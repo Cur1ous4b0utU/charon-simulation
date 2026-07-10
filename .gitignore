@@ -1,0 +1,9 @@
+node_modules/
+.env
+cache/
+artifacts/
+deployments/
+metrics/
+build/
+*.log
+proof_detail_*.json

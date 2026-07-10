@@ -1,0 +1,52 @@
+{
+  "name": "charon-simulation",
+  "version": "2.0.0",
+  "description": "Charon: AI-Driven Decentralized Cross-Chain Routing with Federated Reinforcement Learning",
+  "main": "index.js",
+  "scripts": {
+    "compile": "npx hardhat compile",
+    "test": "npx hardhat test",
+    "node:rc1": "npx hardhat node --port 8545",
+    "node:rc2": "npx hardhat node --port 8546",
+    "node:rc3": "npx hardhat node --port 8547",
+    "deploy:local": "npx hardhat run script/deploy.js --network relayChain1",
+    "deploy:base": "npx hardhat run script/deployAllBaseSepolia.js --network baseSepolia",
+    "deploy:dc": "npx hardhat run script/deploy-dc.js --network ethereumSepolia",
+    "register": "npx hardhat run script/registerRelays.js --network relayChain1",
+    "watchtower": "node script/watchtower.js",
+    "aggregator": "node script/aggregator_server.js",
+    "prover:sc2rc": "node script/prover-sc2rc.js",
+    "prover:rc2dc": "node script/prover-rc2dc.js",
+    "burst": "node script/burst_send.js",
+    "challenger": "node script/challenger.js",
+    "echo": "node script/echo_api.js"
+  },
+  "keywords": [
+    "blockchain",
+    "cross-chain",
+    "federated-learning",
+    "reinforcement-learning",
+    "zkp"
+  ],
+  "author": "Quang Vu",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^6.0.0",
+    "hardhat": "^2.25.0"
+  },
+  "dependencies": {
+    "@reclaimprotocol/zk-fetch": "^0.8.0",
+    "@tensorflow/tfjs": "^4.22.0",
+    "circomlib": "^2.0.5",
+    "circomlibjs": "^0.1.7",
+    "cors": "^2.8.6",
+    "csv-parser": "^3.2.0",
+    "dotenv": "^17.2.0",
+    "express": "^5.2.1",
+    "keccak256": "^1.0.6",
+    "merkletreejs": "^0.6.0",
+    "p-queue": "^6.6.2",
+    "seedrandom": "^3.0.5",
+    "snarkjs": "^0.7.5"
+  }
+}
