@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-phase2-static-baseline-fairness-v1",
+  "roles": {
+    "static_tuning_only": [1121, 1122, 1123, 1124, 1125],
+    "frozen_development_assessment_only": [1131, 1132, 1133, 1134, 1135, 1136, 1137, 1138, 1139, 1140],
+    "smoke_only": [1193, 1194],
+    "protected_validation_never_read": [901,902,903,904,905,906,907,908,909,910,911,912,913,914,915,916,917,918,919,920],
+    "protected_final_never_read": [921,922,923,924,925,926,927,928,929,930,931,932,933,934,935,936,937,938,939,940]
+  },
+  "rules": [
+    "The frozen assessment seeds are not used to select weights or tune the continuous optimizer.",
+    "Every grid resolution and the continuous search share exactly the same tuning workloads.",
+    "Validation and final seeds remain blocked regardless of the Phase-2 result.",
+    "A development result is not a locked-final result."
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-phase2-static-baseline-fairness-v1",
+  "status": "predeclared-development-only-static-baseline-audit",
+  "researchQuestion": "How much does the best fixed MAUT policy improve as grid resolution is refined, and does a deterministic continuous constrained search materially strengthen the static comparator?",
+  "sourceProtocol": "configs/protocol-v2.7-governance-gate0.json",
+  "sourceIntrinsicFourGate": "evidence/review-intrinsic-four/intrinsic-four-action-comparison-pilot-01/gate.json",
+  "sourceIntrinsicFourDecision": "INTRINSIC_FOUR_PILOT_PASS_REVIEW_BEFORE_FEDERATION",
+  "sourceIntrinsicFourCommit": "2a2ffcbc92bd4549ce315aa06e5a311efbd3cdda",
+  "seedManifest": "configs/review-phase2-static-baseline-fairness-seeds-v1.json",
+  "seedGovernance": {
+    "staticTuningSeeds": [1121, 1122, 1123, 1124, 1125],
+    "frozenDevelopmentAssessmentSeeds": [1131, 1132, 1133, 1134, 1135, 1136, 1137, 1138, 1139, 1140],
+    "smokeTuningSeed": 1193,
+    "smokeAssessmentSeed": 1194,
+    "protectedValidationSeeds": [901,902,903,904,905,906,907,908,909,910,911,912,913,914,915,916,917,918,919,920],
+    "protectedFinalSeeds": [921,922,923,924,925,926,927,928,929,930,931,932,933,934,935,936,937,938,939,940]
+  },
+  "weightSpace": {
+    "dimensions": 5,
+    "min": 12,
+    "max": 38,
+    "total": 100
+  },
+  "workload": {
+    "tuningTransactions": 400,
+    "assessmentTransactions": 1600,
+    "epochRequests": 100,
+    "scheduleFamilies": ["persistent_blocks", "alternating_blocks", "random_persistent"],
+    "relayProfiles": ["trace_grounded", "pareto_stress"],
+    "commonRandomNumbers": true
+  },
+  "gridSearch": {
+    "steps": [4, 2, 1],
+    "exhaustive": true,
+    "parallelShards": 2,
+    "checkpointEveryCandidates": 1
+  },
+  "continuousSearch": {
+    "method": "deterministic_best_improvement_pairwise_mass_transfer",
+    "initialStarts": ["equal_weights", "grid_step_4_winner", "grid_step_2_winner", "grid_step_1_winner"],
+    "stepSchedule": [2, 1, 0.5, 0.25, 0.1],
+    "maximumUniqueObjectiveEvaluations": 2000,
+    "improvementTolerance": 1e-10,
+    "feasibilityTolerance": 1e-9,
+    "gradientUsed": false,
+    "randomRestarts": 0
+  },
+  "statistics": {
+    "bootstrapReplicates": 10000,
+    "primaryEndpoint": "mean_constrained_utility",
+    "pairedComparisons": ["grid_step_2_minus_grid_step_4", "grid_step_1_minus_grid_step_4", "continuous_minus_grid_step_4"]
+  },
+  "reporting": {
+    "rawAttributeScores": ["security", "latency", "cost", "load", "reliability"],
+    "outcomes": ["failures", "unserved", "cost_budget_overshoot", "risk_budget_excess", "constraint_violation_rates"],
+    "decision": "STATIC_BASELINE_FAIRNESS_RESULTS_REPORTABLE",
+    "formalOptimalityClaim": false
+  },
+  "outputDefaults": {
+    "folder": "review-phase2-static-fairness",
+    "runId": "intrinsic-four-static-baseline-fairness-development-01",
+    "smokeRunId": "intrinsic-four-static-baseline-fairness-smoke-01"
+  },
+  "blocked": {
+    "federation": true,
+    "validation": true,
+    "final": true,
+    "proofRebuild": true,
+    "publicDeployment": true
+  }
+}
