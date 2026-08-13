@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "campaign": "review-intrinsic-four-sac-pilot-v1",
+  "createdFor": "Major Concern 2: intrinsic/executed SAC action-space correctness",
+  "trainingSeeds": [1101, 1102, 1103, 1104, 1105],
+  "frozenDevelopmentEvaluationSeeds": [1111, 1112, 1113, 1114, 1115],
+  "pairedFrozenCenteredFiveComparatorSeeds": [661, 662, 663, 664, 665],
+  "smokeOnlySeeds": {"training": 1191, "evaluation": 1192},
+  "protectedValidationSeeds": [901, 902, 903, 904, 905, 906, 907, 908, 909, 910,
+    911, 912, 913, 914, 915, 916, 917, 918, 919, 920],
+  "protectedLockedFinalSeeds": [921, 922, 923, 924, 925, 926, 927, 928, 929, 930,
+    931, 932, 933, 934, 935, 936, 937, 938, 939, 940],
+  "rules": {
+    "commonRandomNumbers": true,
+    "noRetuningOnEvaluationSeeds": true,
+    "noValidationOrFinalAccess": true,
+    "pilotOnly": true
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "extendsProtocolConfig": "configs/post-final-centered-five-dagger-sac-development-v1.json",
+  "protocolVersion": "review-intrinsic-four-sac-pilot-v1",
+  "status": "predeclared-review-correction-development-pilot",
+  "researchQuestion": "Does a true four-dimensional SAC distribution on a fixed orthonormal zero-sum basis remove common-mode entropy/action aliasing while retaining the centered-five controller's learning stability and utility?",
+  "seedManifest": "configs/review-intrinsic-four-sac-pilot-seeds-v1.json",
+  "seedGovernance": {
+    "canonicalAlgorithmAndTrainingSeeds": [1101, 1102, 1103, 1104, 1105],
+    "frozenDevelopmentGateSeeds": [1111, 1112, 1113, 1114, 1115],
+    "consumedDevelopmentSeeds": [],
+    "lockedValidationSeeds": [901,902,903,904,905,906,907,908,909,910,911,912,913,914,915,916,917,918,919,920],
+    "lockedFinalSeeds": [921,922,923,924,925,926,927,928,929,930,931,932,933,934,935,936,937,938,939,940],
+    "smokeOnlyAlgorithmSeed": 1191,
+    "smokeOnlyEvaluationSeed": 1192
+  },
+  "action": {
+    "stochasticDimension": 4,
+    "effectiveActionDimension": 4,
+    "deltaWeightDimension": 5,
+    "bounds": {"min": 12, "max": 38, "total": 100},
+    "maximumCoordinateDeltaPerEpoch": 4,
+    "teacherMaximumCoordinateDeltaPerEpoch": 4,
+    "causalMpcMaximumCoordinateDeltaPerEpoch": 4,
+    "expectedWitnessMaximumCoordinateDeltaPerEpoch": 4,
+    "zeroActionMeansHold": true,
+    "deltaAlwaysSumsToZero": true,
+    "mappingId": "intrinsic_four",
+    "basisId": "helmert_zero_sum_5x4_v1",
+    "mapping": "four tanh-squashed intrinsic coordinates z are mapped by a fixed 5x4 orthonormal Helmert basis B with B^T B=I and 1^T B=0 before the existing bounded-simplex/rate-box projection",
+    "constantActionNullDirection": false,
+    "criticAndReplayAction": "four_dimensional_intrinsic_squashed_action",
+    "logProbability": "diagonal Gaussian density minus exact elementwise tanh log-Jacobian in intrinsic coordinates",
+    "evaluationUsesDeterministicMean": true
+  },
+  "training": {
+    "targetEntropy": -4,
+    "maximumHyperparameterConfigurations": 1
+  },
+  "developmentPilotLock": {
+    "enabled": false,
+    "pilotTrainingSeeds": [1101, 1102, 1103, 1104, 1105],
+    "pilotEvaluationSeeds": [1111, 1112, 1113, 1114, 1115],
+    "noFederationBeforePilotReview": true
+  },
+  "reviewPilot": {
+    "enabled": true,
+    "keepCanonicalNetworkShapeInSmoke": true,
+    "pairedFrozenCenteredFiveTrainingDir": "evidence/scenario5-centered-five/centered-five-dagger-sac-training-ensemble-01",
+    "pairedFrozenCenteredFiveSeeds": [661, 662, 663, 664, 665],
+    "primaryMetrics": ["constrained_utility", "gate_rate", "accepted_delta_l1"],
+    "diagnostics": ["intrinsic_action_covariance", "intrinsic_action_eigenvalues", "common_mode", "projection_rate", "clipping_rate", "entropy", "td_error"],
+    "formalSafetyGuarantee": false
+  },
+  "outputDefaults": {
+    "seedDomain": "REVIEW_INTRINSIC4_V1",
+    "trainingFolder": "review-intrinsic-four",
+    "evaluationFolder": "review-intrinsic-four",
+    "smokeTrainingRunId": "intrinsic-four-sac-training-smoke-01",
+    "trainingRunId": "intrinsic-four-sac-training-pilot-01",
+    "smokeEvaluationRunId": "intrinsic-four-sac-evaluation-smoke-01",
+    "evaluationRunId": "intrinsic-four-sac-evaluation-pilot-01",
+    "trainingScenario": "review_intrinsic_four_sac_training_pilot",
+    "evaluationScenario": "review_intrinsic_four_sac_frozen_development_pilot"
+  },
+  "blockedUntilPilotReview": {
+    "federation": true,
+    "cryptographicRebuild": true,
+    "validationSeeds": true,
+    "finalSeeds": true,
+    "publicDeployment": true,
+    "publicationClaim": true
+  }
+}
