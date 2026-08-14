@@ -5,7 +5,7 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const test = require("node:test");
-const { conditions, writeMatrix, readMatrix, summarize }
+const { conditions, writeMatrix, readMatrix, summarize, resolveRunRole }
     = require("../script/audit_review_phase5_robust_aggregation");
 
 const config = JSON.parse(fs.readFileSync(path.resolve(__dirname,
@@ -52,4 +52,19 @@ test("Phase-5 summary preserves primary versus diagnostic scope roles", () => {
     assert.equal(summary.scope_role, "only primary scope for operator conclusions");
     assert.ok(Math.abs(summary.mean_utility_delta_vs_clean + 0.15) < 1e-12);
     assert.equal(summary.mean_relay_selection_disagreement, 0.5);
+});
+
+test("Phase-5 run roles admit only the frozen pilot, smoke and held seeds", () => {
+    const confirmationConfig = JSON.parse(fs.readFileSync(path.resolve(__dirname,
+        "../configs/review-phase5-robust-aggregation-confirmation-v1.json"), "utf8"));
+    assert.equal(resolveRunRole({ smoke: false, confirmation: false, diagnosticSeed: 1181,
+        config }), "development-pilot");
+    assert.equal(resolveRunRole({ smoke: false, confirmation: true, diagnosticSeed: 1182,
+        config, confirmationConfig }), "held-seed-confirmation");
+    assert.equal(resolveRunRole({ smoke: true, confirmation: false, diagnosticSeed: 1294,
+        config }), "smoke");
+    assert.throws(() => resolveRunRole({ smoke: false, confirmation: false, diagnosticSeed: 1182,
+        config }), /use --confirmation/);
+    assert.throws(() => resolveRunRole({ smoke: false, confirmation: true, diagnosticSeed: 901,
+        config, confirmationConfig }), /firewall/);
 });

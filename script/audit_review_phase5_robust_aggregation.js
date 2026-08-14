@@ -19,7 +19,10 @@ const { agentOptions, loadCandidateTargets, workerCell, runDetailedEpisode,
 
 const ROOT = path.resolve(__dirname, "..");
 const DEFAULT_CONFIG = path.join(ROOT, "configs", "review-phase5-robust-aggregation-v1.json");
+const DEFAULT_CONFIRMATION_CONFIG = path.join(ROOT, "configs",
+    "review-phase5-robust-aggregation-confirmation-v1.json");
 const DECISION = "PHASE5_CORRUPTION_SWEEP_COMPLETE_REVIEW_BEFORE_NONIID";
+const CONFIRMATION_DECISION = "PHASE5_HELD_SEED_COMPLETE_AWAIT_MULTI_SEED_ANALYSIS";
 
 function readJson(file) { return JSON.parse(fs.readFileSync(file, "utf8").replace(/^\uFEFF/, "")); }
 function sha256Buffer(value) { return crypto.createHash("sha256").update(value).digest("hex"); }
@@ -99,6 +102,48 @@ function validate(config, baseConfig, v27, sourceGate, phase4Config, phase4Gate)
     if (config.campaign.attacks.map(attack => attack.id).join("|") !== "model_replacement|normalized|min_max"
         || config.campaign.maliciousWorkerSweep.join("|") !== "0|3|6|9|12|14") {
         throw new Error("Phase-5 corruption sweep changed");
+    }
+}
+
+function resolveRunRole({ smoke, confirmation, diagnosticSeed, config, confirmationConfig = null }) {
+    if (smoke && confirmation) throw new Error("Phase-5 smoke and confirmation roles cannot be combined");
+    const protectedSeeds = new Set([...config.seedGovernance.protectedValidationSeeds,
+        ...config.seedGovernance.protectedFinalSeeds]);
+    if (protectedSeeds.has(diagnosticSeed)) throw new Error("Phase-5 seed firewall blocks validation/final seeds");
+    if (smoke) {
+        if (diagnosticSeed !== config.seedGovernance.smokeSeed) throw new Error("Phase-5 smoke seed changed");
+        return "smoke";
+    }
+    if (confirmation) {
+        if (!confirmationConfig?.confirmationSeeds?.includes(diagnosticSeed)) {
+            throw new Error("Phase-5 confirmation seed is outside the held reserve");
+        }
+        return "held-seed-confirmation";
+    }
+    if (diagnosticSeed !== config.seedGovernance.pilotDiagnosticSeed) {
+        throw new Error("Phase-5 pilot seed changed; use --confirmation for held seeds");
+    }
+    return "development-pilot";
+}
+
+function validateConfirmation(confirmation, config, pilotGate) {
+    if (confirmation.protocolVersion !== "review-phase5-intrinsic-four-robust-aggregation-confirmation-v1"
+        || confirmation.status !== "predeclared-after-pilot-before-held-seed-confirmation") {
+        throw new Error("Unexpected Phase-5 confirmation protocol");
+    }
+    if (sha256File(path.resolve(ROOT, confirmation.sourcePilotConfig))
+        !== confirmation.sourcePilotConfigSha256) throw new Error("Phase-5 pilot config hash changed");
+    if (pilotGate.decision !== confirmation.requiredPilotDecision || pilotGate.smoke !== false
+        || pilotGate.seedGovernance?.diagnosticSeed !== confirmation.sourcePilotSeed
+        || pilotGate.seedGovernance?.validationSeedsTouched !== false
+        || pilotGate.seedGovernance?.finalSeedsTouched !== false) {
+        throw new Error("Phase-5 pilot gate is not eligible for held-seed confirmation");
+    }
+    if (confirmation.frozenCampaign.operators.join("|") !== config.operators.map(row => row.id).join("|")
+        || confirmation.frozenCampaign.attacks.join("|") !== config.campaign.attacks.map(row => row.id).join("|")
+        || confirmation.frozenCampaign.corruptionSweep.join("|") !== config.campaign.maliciousWorkerSweep.join("|")
+        || confirmation.frozenCampaign.primaryScope !== config.aggregationScopes.primary.id) {
+        throw new Error("Phase-5 confirmation changed the frozen campaign");
     }
 }
 
@@ -388,25 +433,27 @@ async function main() {
 
     const smoke = process.argv.includes("--smoke"); const run = process.argv.includes("--run");
     const resume = process.argv.includes("--resume");
+    const confirmation = process.argv.includes("--confirmation");
+    const confirmationConfigPath = path.resolve(ROOT,
+        argValue("confirmation-config", DEFAULT_CONFIRMATION_CONFIG));
+    const confirmationConfig = confirmation ? readJson(confirmationConfigPath) : null;
+    const pilotGate = confirmation ? readJson(path.resolve(ROOT, confirmationConfig.sourcePilotGate)) : null;
+    if (confirmation) validateConfirmation(confirmationConfig, config, pilotGate);
     const stage = String(argValue("stage", "all")).toLowerCase();
     if (!new Set(["all","local","aggregation","evaluation"]).has(stage)) throw new Error("--stage must be all, local, aggregation or evaluation");
     const diagnosticSeed = Number(argValue("diagnostic-seed", smoke
-        ? config.seedGovernance.smokeSeed : config.seedGovernance.pilotDiagnosticSeed));
-    const protectedSeeds = new Set([...config.seedGovernance.protectedValidationSeeds,
-        ...config.seedGovernance.protectedFinalSeeds]);
-    if (protectedSeeds.has(diagnosticSeed)) throw new Error("Phase-5 seed firewall blocks validation/final seeds");
-    if (smoke ? diagnosticSeed !== config.seedGovernance.smokeSeed
-        : diagnosticSeed !== config.seedGovernance.pilotDiagnosticSeed) {
-        throw new Error(`Phase-5 ${smoke ? "smoke" : "pilot"} seed changed`);
-    }
+        ? config.seedGovernance.smokeSeed : confirmation
+            ? confirmationConfig.confirmationSeeds[0] : config.seedGovernance.pilotDiagnosticSeed));
+    const runRole = resolveRunRole({ smoke, confirmation, diagnosticSeed, config, confirmationConfig });
     const workersCount = numericArg("workers", smoke ? 6 : config.campaign.workers);
     const rounds = numericArg("rounds", smoke ? 2 : config.campaign.rounds);
     const transactions = numericArg("transactions", smoke ? 200 : config.campaign.transactionsPerWorkerEpisode);
     const epochRequests = config.campaign.epochRequests;
     const runId = String(argValue("run-id", smoke ? "intrinsic-four-robust-aggregation-smoke-01"
-        : config.outputDefaults.pilotRunId));
+        : confirmation ? `${confirmationConfig.output.seedRunIdPrefix}-${diagnosticSeed}`
+            : config.outputDefaults.pilotRunId));
     const outputDir = path.join(ROOT, smoke ? "scratch" : "evidence",
-        config.outputDefaults.folder, runId);
+        confirmation ? confirmationConfig.output.folder : config.outputDefaults.folder, runId);
     const actorFile = path.join(ROOT, config.sourceActorTrainingDir,
         `algorithm-seed-${config.sourceActorSeed}`, "frozen-actor.json");
     const sourceActor = readJson(actorFile);
@@ -422,6 +469,7 @@ async function main() {
     console.log(`  Primary:      ${config.aggregationScopes.primary.id}`);
     console.log(`  Diagnostics:  ${config.aggregationScopes.diagnostic.map(row => row.id).join(",")}`);
     console.log(`  Stage:        ${stage}; resume=${resume}; smoke=${smoke}`);
+    console.log(`  Run role:     ${runRole}`);
     console.log(`  Output:       ${outputDir}`);
     console.log("  Governance:   validation 901--920 and final 921--940 remain untouched");
     if (!run) { console.log("Preflight passed. No Phase-5 computation was run (add --run)."); return; }
@@ -431,7 +479,9 @@ async function main() {
     fs.mkdirSync(outputDir, { recursive: true });
     const metaFile = path.join(outputDir, "checkpoint-meta.json");
     const metadata = { schemaVersion: 1, protocolVersion: config.protocolVersion,
-        configSha256: sha256File(configPath), predeclarationCommit: "07d9f87",
+        configSha256: sha256File(configPath), predeclarationCommit: confirmation ? "22ab146" : "07d9f87",
+        runRole, confirmationProtocolVersion: confirmationConfig?.protocolVersion ?? null,
+        confirmationConfigSha256: confirmation ? sha256File(confirmationConfigPath) : null,
         diagnosticSeed, smoke, workers: workersCount, rounds, transactions, epochRequests };
     if (fs.existsSync(metaFile)) {
         if (JSON.stringify(readJson(metaFile)) !== JSON.stringify(metadata)) {
@@ -468,9 +518,14 @@ async function main() {
     writeCsv(path.join(outputDir, "policy-impact.csv"), evaluated.rows);
     writeCsv(path.join(outputDir, "robust-aggregation-summary.csv"), summaries);
     const primary = summaries.filter(row => row.scope_role === "only primary scope for operator conclusions");
-    const gate = { schemaVersion: 1, protocolVersion: config.protocolVersion,
-        status: smoke ? "smoke" : "development-pilot", runId, smoke,
-        predeclarationCommit: "07d9f87", sourcePhase4Decision: phase4Gate.decision,
+    const decision = confirmation ? CONFIRMATION_DECISION : DECISION;
+    const gate = { schemaVersion: 1,
+        protocolVersion: confirmationConfig?.protocolVersion ?? config.protocolVersion,
+        baseCampaignProtocolVersion: config.protocolVersion,
+        status: runRole, runId, smoke,
+        predeclarationCommit: confirmation ? "22ab146" : "07d9f87",
+        sourcePhase4Decision: phase4Gate.decision,
+        sourcePilotDecision: pilotGate?.decision ?? null,
         sourceActor: { seed: config.sourceActorSeed, file: path.relative(ROOT, actorFile),
             sha256: phase4Gate.sourceActor.sha256, parameters: 21000,
             actionMapping: "intrinsic_four", actionDimension: 4 },
@@ -483,13 +538,17 @@ async function main() {
         policyRows: evaluated.rows.length, primarySummaries: primary,
         nonApplicableOperatorScopeRows: aggregateIndex.nonApplicableOperatorScopeRows ?? [],
         noOperatorWinnerSelected: true, validationSeedsTouched: false, finalSeedsTouched: false,
-        decision: DECISION,
-        interpretation: "The corruption sweep is complete and reportable. Review primary joint-scope patterns before opening any non-IID follow-up; diagnostic scopes cannot select a winner." };
+        decision,
+        interpretation: confirmation
+            ? "One held diagnostic seed is complete. Do not interpret it alone; wait for the predeclared four-seed analysis."
+            : "The corruption sweep is complete and reportable. Review primary joint-scope patterns before opening any non-IID follow-up; diagnostic scopes cannot select a winner." };
     atomicJson(path.join(outputDir, "gate.json"), gate);
     atomicJson(path.join(outputDir, "complete.json"), { schemaVersion: 1, runId,
-        diagnosticSeed, smoke, decision: DECISION, complete: true });
+        diagnosticSeed, smoke, runRole, decision, complete: true });
     writeRunManifest({ projectRoot: ROOT, outputDir, scenario: "review-phase5-robust-aggregation",
-        seed: diagnosticSeed, config: { ...config, configPath }, files: ["checkpoint-meta.json",
+        seed: diagnosticSeed, config: { ...config, configPath,
+            confirmation: confirmationConfig ? { ...confirmationConfig,
+                configPath: confirmationConfigPath } : null }, files: ["checkpoint-meta.json",
             "local-tensors.json", "local-tensors.f64", "aggregate-index.json",
             "aggregation-diagnostics.jsonl", "attack-instrumentation.csv", "operator-domain.csv",
             "parameter-deviation.csv", "policy-impact.csv", "robust-aggregation-summary.csv",
@@ -498,9 +557,9 @@ async function main() {
     for (const row of primary.filter(row => row.attack !== "clean" && row.byzantine_workers === (smoke ? 1 : 9))) {
         console.log(`  ${row.operator}/${row.attack}@${row.byzantine_workers}: utility=${row.mean_utility_delta_vs_clean.toFixed(6)} relay=${row.mean_relay_selection_disagreement.toFixed(4)}`);
     }
-    console.log(`  Decision: ${DECISION}`);
+    console.log(`  Decision: ${decision}`);
 }
 
 if (require.main === module) main().catch(error => { console.error(error.stack || error.message); process.exitCode = 1; });
 
-module.exports = { validate, conditions, writeMatrix, readMatrix, summarize };
+module.exports = { validate, validateConfirmation, resolveRunRole, conditions, writeMatrix, readMatrix, summarize };

@@ -4,6 +4,8 @@ param(
     [switch]$Run,
     [switch]$Resume,
     [switch]$Smoke,
+    [switch]$Confirmation,
+    [string]$ConfirmationConfig = "configs/review-phase5-robust-aggregation-confirmation-v1.json",
     [string]$RunId = "",
     [Nullable[int]]$DiagnosticSeed = $null,
     [Nullable[int]]$Workers = $null,
@@ -21,6 +23,9 @@ $nodeArguments = @(
 if ($Run) { $nodeArguments += "--run" }
 if ($Resume) { $nodeArguments += "--resume" }
 if ($Smoke) { $nodeArguments += "--smoke" }
+if ($Confirmation) {
+    $nodeArguments += @("--confirmation", "--confirmation-config", $ConfirmationConfig)
+}
 if ($RunId) { $nodeArguments += @("--run-id", $RunId) }
 if ($null -ne $DiagnosticSeed) { $nodeArguments += @("--diagnostic-seed", [string]$DiagnosticSeed) }
 if ($null -ne $Workers) { $nodeArguments += @("--workers", [string]$Workers) }
