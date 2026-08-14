@@ -3,6 +3,7 @@
   "protocolVersion": "review-phase5-intrinsic-four-robust-aggregation-v1",
   "status": "predeclared-before-run",
   "sourcePhase4Gate": "evidence/review-phase4-attack-potency-r3/intrinsic-four-seven-attack-potency-pilot-01/gate.json",
+  "sourcePhase4Config": "configs/review-phase4-attack-potency-r3.json",
   "requiredPhase4Decision": "SEVEN_ATTACK_POTENCY_ESTABLISHED_ADVANCE_TO_PHASE5_ROBUST_AGGREGATION",
   "sourceBaseProtocol": "configs/review-intrinsic-four-sac-pilot-v1.json",
   "sourceActorTrainingDir": "evidence/review-intrinsic-four/intrinsic-four-sac-training-pilot-01",

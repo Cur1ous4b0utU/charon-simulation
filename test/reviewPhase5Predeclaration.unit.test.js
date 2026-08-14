@@ -9,6 +9,7 @@ const config = JSON.parse(fs.readFileSync(path.resolve(__dirname,
     "../configs/review-phase5-robust-aggregation-v1.json"), "utf8"));
 
 test("Phase 5 freezes the operator hyperparameters before the campaign", () => {
+    assert.equal(config.sourcePhase4Config, "configs/review-phase4-attack-potency-r3.json");
     const byId = new Map(config.operators.map(row => [row.id, row]));
     assert.equal(byId.get("trimmed_mean_20").trimFraction, 0.20);
     assert.equal(byId.get("trimmed_mean_20").trimCountAt30WorkersPerTail, 6);

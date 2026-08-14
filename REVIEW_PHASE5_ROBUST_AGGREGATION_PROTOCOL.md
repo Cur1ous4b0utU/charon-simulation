@@ -3,6 +3,10 @@
 This protocol was frozen after Phase 4 established attack potency and before
 any Phase-5 result was generated.
 
+Local tensor generation reuses the exact private/shared round schedule declared
+in `configs/review-phase4-attack-potency-r3.json`; it is not reconstructed from
+the Phase-4 outcomes.
+
 ## Fixed operator definitions
 
 ### Trimmed mean

@@ -571,4 +571,5 @@ async function main() {
 if (require.main === module) main().catch(error => { console.error(error.stack || error.message); process.exitCode = 1; });
 
 module.exports = { weightedFedAvg, aggregateDefense, pairedBehavior, summarize, attackConditions, instrumentAttack,
-    agentOptions };
+    agentOptions, loadCandidateTargets, workerCell, runDetailedEpisode, endpointFields,
+    rmsDistance, l2Distance, maxAbsDistance, writeCsv, sha256 };
