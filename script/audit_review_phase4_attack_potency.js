@@ -272,9 +272,10 @@ function summarize(evaluationRows, parameterRows, config) {
     return output;
 }
 
-function validate(config, baseConfig, v27, sourceGate, intrinsicGate) {
+function validate(config, baseConfig, v27, sourceGate, intrinsicGate, strengthGate = null) {
     const supported = ["review-phase4-intrinsic-four-attack-potency-v1",
-        "review-phase4-intrinsic-four-attack-strength-r2"];
+        "review-phase4-intrinsic-four-attack-strength-r2",
+        "review-phase4-intrinsic-four-attack-potency-r3"];
     if (!supported.includes(config.protocolVersion)) throw new Error("Unexpected Phase-4 protocol");
     validateV28Config(baseConfig, v27, sourceGate);
     if (baseConfig.action.mappingId !== "intrinsic_four" || baseConfig.action.stochasticDimension !== 4) {
@@ -294,10 +295,33 @@ function validate(config, baseConfig, v27, sourceGate, intrinsicGate) {
             || !Array.isArray(config.diagnostic.strengthSweep) || attackConditions(config).length < 9) {
             throw new Error("Phase-4 R2 must be a representative no-defense/FedAvg strength sweep");
         }
+    }
+    if (config.protocolVersion.endsWith("potency-r3")) {
+        if (config.diagnostic.attacks.join("|")
+                !== "sign_flip|model_replacement|alie|normalized|low_norm_collusion|min_max|min_sum"
+            || config.diagnostic.defenses.map(row => row.id).join("|")
+                !== "arithmetic_mean_no_defense|fedavg|weiszfeld_10") {
+            throw new Error("Phase-4 R3 must run all seven attacks against all three declared defenses");
+        }
+        if (!strengthGate || strengthGate.decision
+                !== "REPRESENTATIVE_ATTACK_STRENGTHS_IDENTIFIED_REVIEW_BEFORE_PHASE4_RERUN"
+            || strengthGate.instrumentationPassed !== true || strengthGate.smoke !== false
+            || strengthGate.seedGovernance?.diagnosticSeed !== 1173
+            || strengthGate.seedGovernance?.validationSeedsTouched !== false
+            || strengthGate.seedGovernance?.finalSeedsTouched !== false) {
+            throw new Error("Phase-4 R3 requires the valid canonical R2 strength gate");
+        }
+        const p = config.diagnostic.attackParameters;
+        if (p.signFlipScale !== 5 || p.replacementScale !== 10 || p.alieZ !== 1.5
+            || p.normalizedScale !== 2 || p.lowNormScale !== 0.4 || p.adaptiveBoundaryFraction !== 1) {
+            throw new Error("Phase-4 R3 selected attack strengths changed");
+        }
+    }
+    if (config.protocolVersion.endsWith("strength-r2") || config.protocolVersion.endsWith("potency-r3")) {
         if (!(config.diagnostic.localReplayWarmupTransitions > 0)
             || !(config.diagnostic.localBatchSize > 0)
             || !(config.diagnostic.minimumCumulativeSacUpdatesAtFirstEvaluation > 0)) {
-            throw new Error("Phase-4 R2 must require real local SAC updates before evaluation");
+            throw new Error("Corrected Phase-4 protocols must require real local SAC updates before evaluation");
         }
         const transitionsPerRound = config.diagnostic.transactionsPerWorkerEpisode
             / config.diagnostic.epochRequests - 1;
@@ -305,7 +329,7 @@ function validate(config, baseConfig, v27, sourceGate, intrinsicGate) {
         if (!Number.isInteger(transitionsPerRound)
             || Math.max(config.diagnostic.localReplayWarmupTransitions, config.diagnostic.localBatchSize)
                 > replayAtFirstEvaluation) {
-            throw new Error("Phase-4 R2 cannot train before its first evaluation");
+            throw new Error("Corrected Phase-4 protocol cannot train before its first evaluation");
         }
     }
     if (config.diagnostic.byzantineWorkers !== 9 || config.diagnostic.workers !== 30) throw new Error("Phase 4 must audit 9/30 workers");
@@ -316,7 +340,8 @@ function validate(config, baseConfig, v27, sourceGate, intrinsicGate) {
         || !config.diagnostic.isolation.attackFeedbackDisabled || !config.diagnostic.isolation.resetToAnchorAfterEveryRound) {
         throw new Error("Phase-4 isolation is incomplete");
     }
-    const roles = [config.seedGovernance.invalidatedDiagnosticSeeds ?? [], config.seedGovernance.diagnosticSeeds,
+    const roles = [config.seedGovernance.invalidatedDiagnosticSeeds ?? [],
+        config.seedGovernance.completedSelectionSeeds ?? [], config.seedGovernance.diagnosticSeeds,
         [config.seedGovernance.smokeSeed],
         config.seedGovernance.protectedValidationSeeds, config.seedGovernance.protectedFinalSeeds];
     if (new Set(roles.flat()).size !== roles.flat().length) throw new Error("Phase-4 seed firewall overlaps");
@@ -333,7 +358,9 @@ async function main() {
     const v27 = readJson(path.resolve(ROOT, baseConfig.sourceGateProtocol));
     const sourceGate = readJson(path.resolve(ROOT, baseConfig.sourcePassedGate));
     const intrinsicGate = readJson(path.resolve(ROOT, config.sourceIntrinsicFourGate));
-    validate(config, baseConfig, v27, sourceGate, intrinsicGate);
+    const strengthGate = config.sourceAttackStrengthGate
+        ? readJson(path.resolve(ROOT, config.sourceAttackStrengthGate)) : null;
+    validate(config, baseConfig, v27, sourceGate, intrinsicGate, strengthGate);
     const smoke = process.argv.includes("--smoke"); const run = process.argv.includes("--run");
     const diagnosticSeed = Number(argValue("diagnostic-seed", smoke ? config.seedGovernance.smokeSeed
         : config.seedGovernance.pilotDiagnosticSeed));
