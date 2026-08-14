@@ -15,6 +15,39 @@ $logRoot = Join-Path $projectRoot ".run\review-phase5-confirmation"
 $lockFile = Join-Path $logRoot "runner.lock"
 New-Item -ItemType Directory -Force -Path $logRoot | Out-Null
 
+function Test-ExpectedSeedArtifact {
+    param(
+        [int]$Seed,
+        [string]$RequestedStage
+    )
+
+    $runId = "$($config.output.seedRunIdPrefix)-$Seed"
+    $runDir = Join-Path $projectRoot "evidence\$($config.output.folder)\$runId"
+    switch ($RequestedStage) {
+        "Local" {
+            $artifactPath = Join-Path $runDir "local-tensors.json"
+            $expectedDecision = $null
+        }
+        "Aggregation" {
+            $artifactPath = Join-Path $runDir "aggregate-index.json"
+            $expectedDecision = $null
+        }
+        default {
+            $artifactPath = Join-Path $runDir "complete.json"
+            $expectedDecision = "PHASE5_HELD_SEED_COMPLETE_AWAIT_MULTI_SEED_ANALYSIS"
+        }
+    }
+    if (-not (Test-Path -LiteralPath $artifactPath)) { return $false }
+    try {
+        $artifact = Get-Content -LiteralPath $artifactPath -Raw | ConvertFrom-Json
+        if ($artifact.complete -ne $true -or [int]$artifact.diagnosticSeed -ne $Seed) { return $false }
+        if ($null -ne $expectedDecision -and $artifact.decision -ne $expectedDecision) { return $false }
+        return $true
+    } catch {
+        return $false
+    }
+}
+
 if (-not $Run) {
     Write-Host "CHARON Phase-5 held-seed confirmation preflight"
     Write-Host "  Seeds:       $($config.confirmationSeeds -join ',')"
@@ -82,9 +115,16 @@ try {
         foreach ($job in $active) {
             if (-not $job.Process.HasExited) { $remaining += $job; continue }
             $job.Process.WaitForExit(); $job.Process.Refresh()
-            if ($job.Process.ExitCode -ne 0) {
+            $exitCode = $job.Process.ExitCode
+            $artifactComplete = Test-ExpectedSeedArtifact -Seed $job.Seed -RequestedStage $Stage
+            if ($null -eq $exitCode -and $artifactComplete) {
+                Write-Host "Seed $($job.Seed) complete (verified from checkpoint; Windows exit code unavailable)"
+                continue
+            }
+            if ($null -eq $exitCode -or $exitCode -ne 0 -or -not $artifactComplete) {
                 $tail = if (Test-Path $job.Stderr) { Get-Content $job.Stderr -Tail 30 } else { @() }
-                throw "Seed $($job.Seed) failed with exit $($job.Process.ExitCode)`n$($tail -join [Environment]::NewLine)"
+                $displayExit = if ($null -eq $exitCode) { "unavailable" } else { [string]$exitCode }
+                throw "Seed $($job.Seed) failed with exit $displayExit; expected stage artifact complete=$artifactComplete`n$($tail -join [Environment]::NewLine)"
             }
             Write-Host "Seed $($job.Seed) complete"
         }
