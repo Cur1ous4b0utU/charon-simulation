@@ -2,7 +2,7 @@
 
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { weightedFedAvg, aggregateDefense, pairedBehavior, summarize }
+const { weightedFedAvg, aggregateDefense, pairedBehavior, summarize, attackConditions, instrumentAttack }
     = require("../script/audit_review_phase4_attack_potency");
 
 test("equal-example FedAvg is exactly the undefended arithmetic mean", () => {
@@ -10,6 +10,31 @@ test("equal-example FedAvg is exactly the undefended arithmetic mean", () => {
     const arithmetic = aggregateDefense(vectors, { strategy: "arithmetic_mean" }, vectors[0], [5, 5, 5]);
     const fedavg = weightedFedAvg(vectors, [5, 5, 5]);
     assert.deepEqual([...fedavg], [...arithmetic]);
+});
+
+test("strength sweep expands into deterministic attack conditions", () => {
+    const conditions = attackConditions({ diagnostic: { attacks: ["model_replacement"], strengthSweep: [
+        { attack: "model_replacement", levels: [1, 10] }, { attack: "min_max", levels: [0.5, 1] }
+    ] } });
+    assert.deepEqual(conditions.map(row => row.id), ["model_replacement_replacementScale_1",
+        "model_replacement_replacementScale_10", "min_max_adaptiveBoundaryFraction_0p5",
+        "min_max_adaptiveBoundaryFraction_1"]);
+    assert.deepEqual(conditions[2].overrides, { adaptiveBoundaryFraction: 0.5 });
+});
+
+test("attack instrumentation proves malicious tensors enter and move the undefended aggregate", () => {
+    const anchor = Float64Array.from([0, 0]);
+    const locals = [Float64Array.from([1, 0]), Float64Array.from([0, 1]), Float64Array.from([1, 1])];
+    const attacked = [Float64Array.from([-3, 0]), locals[1], locals[2]];
+    const cleanAggregate = weightedFedAvg(locals, [1, 1, 1]);
+    const attackedAggregate = weightedFedAvg(attacked, [1, 1, 1]);
+    const row = instrumentAttack({ condition: { id: "sign_flip", family: "sign_flip" },
+        localModels: locals, attackedModels: attacked, anchor, attackerIndices: [0], cleanAggregate,
+        attackedAggregate, actorCount: 1, diagnosticSeed: 1, round: 1 });
+    assert.equal(row.all_malicious_tensors_modified, true);
+    assert.equal(row.all_submitted_tensors_finite, true);
+    assert.equal(row.aggregate_changed_before_policy_evaluation, true);
+    assert.ok(row.minimum_malicious_counterpart_rms > 0);
 });
 
 test("sample-weighted FedAvg respects unequal local example counts", () => {
@@ -46,6 +71,9 @@ test("potency rule flags semantic effects and leaves negligible attacks unflagge
     const summary = summarize(rows, params, config);
     assert.equal(summary.find(row => row.attack === "strong").semantic_attack_potent, true);
     assert.equal(summary.find(row => row.attack === "strong").harmful_attack_potent, true);
+    assert.equal(summary.find(row => row.attack === "strong").semantic_effect_success_rate, 1);
+    assert.equal(summary.find(row => row.attack === "strong").harmful_effect_success_rate, 1);
     assert.equal(summary.find(row => row.attack === "weak").semantic_attack_potent, false);
     assert.equal(summary.find(row => row.attack === "weak").harmful_attack_potent, false);
+    assert.equal(summary.find(row => row.attack === "weak").semantic_effect_success_rate, 0);
 });

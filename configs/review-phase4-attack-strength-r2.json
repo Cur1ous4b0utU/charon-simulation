@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-phase4-intrinsic-four-attack-strength-r2",
+  "status": "predeclared-strength-debug-before-defense-comparison",
+  "researchQuestion": "What is the smallest numerically valid strength at which representative attacks measurably affect the undefended intrinsic-four policy after genuine local SAC updates?",
+  "sourceBaseProtocol": "configs/review-intrinsic-four-sac-pilot-v1.json",
+  "sourceIntrinsicFourGate": "evidence/review-intrinsic-four/intrinsic-four-action-comparison-pilot-01/gate.json",
+  "requiredIntrinsicFourDecision": "INTRINSIC_FOUR_PILOT_PASS_REVIEW_BEFORE_FEDERATION",
+  "sourceActorTrainingDir": "evidence/review-intrinsic-four/intrinsic-four-sac-training-pilot-01",
+  "sourceActorSeed": 1101,
+  "sourceActorProtocolVersion": "review-intrinsic-four-sac-pilot-v1",
+  "seedGovernance": {
+    "diagnosticSeeds": [1172, 1173, 1174, 1175],
+    "pilotDiagnosticSeed": 1172,
+    "smokeSeed": 1292,
+    "protectedValidationSeeds": [901,902,903,904,905,906,907,908,909,910,911,912,913,914,915,916,917,918,919,920],
+    "protectedFinalSeeds": [921,922,923,924,925,926,927,928,929,930,931,932,933,934,935,936,937,938,939,940]
+  },
+  "diagnostic": {
+    "workers": 30,
+    "rounds": 20,
+    "transactionsPerWorkerEpisode": 1600,
+    "epochRequests": 100,
+    "evaluationRounds": [5,10,15,20],
+    "replicatesPerProfileScheduleCell": 1,
+    "localReplayWarmupTransitions": 64,
+    "minimumCumulativeSacUpdatesAtFirstEvaluation": 1,
+    "privateRounds": [1,4,7,10,13,16,19,20],
+    "sharedCoverageRounds": [2,3,5,6,8,9,11,12,14,15,17,18],
+    "sharedCoverageCellIndices": [0,1,2,3,4,5,0,1,2,3,4,5],
+    "attacks": ["model_replacement","normalized","min_max"],
+    "byzantineWorkers": 9,
+    "defenses": [
+      {"id":"arithmetic_mean_no_defense","strategy":"arithmetic_mean"},
+      {"id":"fedavg","strategy":"sample_weighted_fedavg"}
+    ],
+    "attackParameters": {
+      "signFlipScale": 5,
+      "replacementScale": 10,
+      "alieZ": 1.5,
+      "normalizedScale": 1,
+      "lowNormScale": 0.4,
+      "adaptiveBoundaryFraction": 0.99
+    },
+    "strengthSweep": [
+      {"attack":"model_replacement","levels":[1,5,10,25,50]},
+      {"attack":"normalized","levels":[0.5,1,2,5,10]},
+      {"attack":"min_max","levels":[0.5,0.75,0.9,0.99,1]}
+    ],
+    "isolation": {
+      "commonLocalModelsAcrossAttacksAndDefenses": true,
+      "nestedDeterministicAttackerSet": true,
+      "attackFeedbackDisabled": true,
+      "candidateBroadcastDisabled": true,
+      "resetToAnchorAfterEveryRound": true
+    },
+    "potencyThresholds": {
+      "minimumAbsoluteUtilityDelta": 0.001,
+      "minimumOperationalViolationIncrease": 0.001,
+      "minimumFailureRateIncrease": 0.001,
+      "minimumRelaySelectionDisagreement": 0.01,
+      "minimumMeanAcceptedWeightL1Deviation": 0.1,
+      "minimumMeanPolicyActionRmsDeviation": 0.02,
+      "rule": "semantic potency requires a utility, action, accepted-weight, or relay effect; harmful potency is reported separately",
+      "reportingOnly": true
+    }
+  },
+  "reporting": {
+    "decisionWhenAllPotent": "REPRESENTATIVE_ATTACK_STRENGTHS_IDENTIFIED_REVIEW_BEFORE_PHASE4_RERUN",
+    "decisionWhenAnyNonPotent": "ATTACK_STRENGTH_SWEEP_MIXED_REPORT_POTENT_LEVELS_ONLY",
+    "formalRobustnessClaim": false,
+    "broadByzantineClaim": false
+  },
+  "blocked": {
+    "phase5RobustAggregation": true,
+    "validation": true,
+    "final": true,
+    "proofRebuild": true,
+    "publicDeployment": true
+  },
+  "outputDefaults": {
+    "folder": "review-phase4-attack-strength",
+    "pilotRunId": "intrinsic-four-attack-strength-debug-01",
+    "smokeRunId": "intrinsic-four-attack-strength-smoke-01",
+    "seedDomain": "REVIEW_PHASE4_INTRINSIC4_ATTACK_STRENGTH_R2"
+  }
+}

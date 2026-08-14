@@ -22,6 +22,24 @@ function readJsonLines(file) {
     return fs.readFileSync(file, "utf8").split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line));
 }
 function mean(values) { return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : 0; }
+function median(values) {
+    if (!values.length) return 0;
+    const sorted = [...values].sort((left, right) => left - right); const middle = Math.floor(sorted.length / 2);
+    return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+}
+function vectorNormBetween(vector, anchor, start = 0, end = vector.length) {
+    let squared = 0;
+    for (let index = start; index < end; index++) squared += (Number(vector[index]) - Number(anchor[index])) ** 2;
+    return Math.sqrt(squared);
+}
+function cosineUpdates(left, right, anchor, start = 0, end = left.length) {
+    let dot = 0; let leftSquared = 0; let rightSquared = 0;
+    for (let index = start; index < end; index++) {
+        const l = Number(left[index]) - Number(anchor[index]); const r = Number(right[index]) - Number(anchor[index]);
+        dot += l * r; leftSquared += l * l; rightSquared += r * r;
+    }
+    return leftSquared > 0 && rightSquared > 0 ? dot / Math.sqrt(leftSquared * rightSquared) : 0;
+}
 function rmsDistance(left, right, start = 0, end = left.length) {
     let squared = 0; for (let index = start; index < end; index++) squared += (Number(left[index]) - Number(right[index])) ** 2;
     return Math.sqrt(squared / Math.max(1, end - start));
@@ -44,6 +62,19 @@ function writeCsv(file, rows) {
 }
 function sha256(value) { return crypto.createHash("sha256").update(value).digest("hex"); }
 function weightKey(weights) { return weights.map(value => Number(value).toFixed(9)).join("|"); }
+
+function attackConditions(config) {
+    const sweep = config.diagnostic.strengthSweep;
+    if (!sweep) return config.diagnostic.attacks.map(attack => ({ id: attack, family: attack,
+        parameter: null, strength: null, overrides: {} }));
+    const parameterByAttack = { model_replacement: "replacementScale", normalized: "normalizedScale",
+        min_max: "adaptiveBoundaryFraction" };
+    return sweep.flatMap(entry => entry.levels.map(level => ({
+        id: `${entry.attack}_${parameterByAttack[entry.attack]}_${String(level).replace(/\./g, "p")}`,
+        family: entry.attack, parameter: parameterByAttack[entry.attack], strength: Number(level),
+        overrides: { [parameterByAttack[entry.attack]]: Number(level) }
+    })));
+}
 
 function weightedFedAvg(vectors, sampleWeights) {
     if (!vectors.length || vectors.length !== sampleWeights.length) throw new TypeError("FedAvg vectors/weights mismatch");
@@ -79,6 +110,7 @@ function loadCandidateTargets(baseConfig, v27, sourceGate) {
 
 function agentOptions(config, baseConfig, diagnosticSeed, workerIndex, smoke, rounds, transactions, epochRequests) {
     const training = baseConfig.training; const domain = config.outputDefaults.seedDomain;
+    const declaredWarmup = config.diagnostic.localReplayWarmupTransitions ?? training.replayWarmupTransitions;
     return { seed: `${domain}:${diagnosticSeed}:WORKER:${workerIndex}`,
         networkSeed: `${domain}:${diagnosticSeed}:COMMON-NETWORK`,
         rng: seedrandom(`${domain}:${diagnosticSeed}:WORKER:${workerIndex}:RNG`),
@@ -86,7 +118,7 @@ function agentOptions(config, baseConfig, diagnosticSeed, workerIndex, smoke, ro
         actorHiddenUnits: training.actorHiddenUnits, criticHiddenUnits: training.criticHiddenUnits,
         actorLearningRate: training.actorLearningRate, criticLearningRate: training.criticLearningRate,
         discountFactor: training.discountFactorPerEpoch, batchSize: smoke ? 2 : training.batchSize,
-        replayCapacity: smoke ? 128 : training.replayCapacity, warmupTransitions: smoke ? 2 : training.replayWarmupTransitions,
+        replayCapacity: smoke ? 128 : training.replayCapacity, warmupTransitions: smoke ? 2 : declaredWarmup,
         gradientStepsPerTransition: training.updateToDataRatio, targetPolyakTau: training.targetPolyakTau,
         automaticEntropyTuning: training.automaticEntropyTuning, initialAlpha: training.initialTemperatureAlpha,
         targetEntropy: training.targetEntropy, alphaLearningRate: training.alphaLearningRate,
@@ -94,6 +126,49 @@ function agentOptions(config, baseConfig, diagnosticSeed, workerIndex, smoke, ro
         behaviorCloningCoefficientStart: baseConfig.trainingAssistance.behaviorCloningCoefficientAtSacStart,
         behaviorCloningCoefficientEnd: baseConfig.trainingAssistance.behaviorCloningCoefficientAtSacEnd,
         behaviorCloningDecaySteps: rounds * (transactions / epochRequests - 1) };
+}
+
+function averageTensor(tensors) {
+    if (!tensors.length) throw new TypeError("Cannot average an empty tensor set");
+    const output = new Float64Array(tensors[0].length);
+    for (const tensor of tensors) for (let index = 0; index < output.length; index++) output[index] += Number(tensor[index]);
+    for (let index = 0; index < output.length; index++) output[index] /= tensors.length;
+    return output;
+}
+
+function instrumentAttack({ condition, localModels, attackedModels, anchor, attackerIndices, cleanAggregate,
+    attackedAggregate, actorCount, diagnosticSeed, round }) {
+    const attackerSet = new Set(attackerIndices);
+    const honestModels = localModels.filter((_, index) => !attackerSet.has(index));
+    const honestNorms = honestModels.map(model => vectorNormBetween(model, anchor));
+    const honestActorNorms = honestModels.map(model => vectorNormBetween(model, anchor, 0, actorCount));
+    const maliciousNorms = attackerIndices.map(index => vectorNormBetween(attackedModels[index], anchor));
+    const maliciousActorNorms = attackerIndices.map(index => vectorNormBetween(attackedModels[index], anchor, 0, actorCount));
+    const counterpartRms = attackerIndices.map(index => rmsDistance(attackedModels[index], localModels[index]));
+    const maliciousMean = averageTensor(attackerIndices.map(index => attackedModels[index]));
+    const honestMean = averageTensor(honestModels);
+    const finite = attackedModels.every(model => [...model].every(Number.isFinite));
+    const modified = counterpartRms.filter(value => value > 1e-15).length;
+    const aggregateRms = rmsDistance(attackedAggregate, cleanAggregate);
+    return { diagnostic_seed: diagnosticSeed, round, condition: condition.id, attack_family: condition.family,
+        strength_parameter: condition.parameter ?? "default", strength: condition.strength ?? "default",
+        attackers: attackerIndices.length, malicious_tensors_modified: modified,
+        all_malicious_tensors_modified: modified === attackerIndices.length,
+        all_submitted_tensors_finite: finite,
+        minimum_malicious_counterpart_rms: Math.min(...counterpartRms),
+        mean_malicious_counterpart_rms: mean(counterpartRms),
+        honest_update_norm_min: Math.min(...honestNorms), honest_update_norm_median: median(honestNorms),
+        honest_update_norm_mean: mean(honestNorms), honest_update_norm_max: Math.max(...honestNorms),
+        malicious_update_norm_min: Math.min(...maliciousNorms), malicious_update_norm_median: median(maliciousNorms),
+        malicious_update_norm_mean: mean(maliciousNorms), malicious_update_norm_max: Math.max(...maliciousNorms),
+        poison_to_honest_median_norm_ratio: median(maliciousNorms) / Math.max(1e-18, median(honestNorms)),
+        actor_poison_to_honest_median_norm_ratio: median(maliciousActorNorms)
+            / Math.max(1e-18, median(honestActorNorms)),
+        malicious_to_honest_mean_update_cosine: cosineUpdates(maliciousMean, honestMean, anchor),
+        malicious_to_honest_actor_update_cosine: cosineUpdates(maliciousMean, honestMean, anchor, 0, actorCount),
+        undefended_aggregate_rms_displacement: aggregateRms,
+        undefended_actor_aggregate_rms_displacement: rmsDistance(attackedAggregate, cleanAggregate, 0, actorCount),
+        aggregate_changed_before_policy_evaluation: aggregateRms > 1e-15 };
 }
 
 function cellFromIndex(baseConfig, cell) {
@@ -151,20 +226,29 @@ function endpointFields(result) {
 
 function summarize(evaluationRows, parameterRows, config) {
     const output = []; const thresholds = config.diagnostic.potencyThresholds;
-    for (const defense of config.diagnostic.defenses) for (const attack of config.diagnostic.attacks) {
-        const rows = evaluationRows.filter(row => row.defense === defense.id && row.attack === attack);
-        const params = parameterRows.filter(row => row.defense === defense.id && row.attack === attack);
+    for (const defense of config.diagnostic.defenses) for (const condition of attackConditions(config)) {
+        const rows = evaluationRows.filter(row => row.defense === defense.id && row.attack === condition.id);
+        const params = parameterRows.filter(row => row.defense === defense.id && row.attack === condition.id);
         const utilityDelta = mean(rows.map(row => row.utility_delta_vs_clean));
         const violationDelta = mean(rows.map(row => row.operational_violation_delta_vs_clean));
         const failureDelta = mean(rows.map(row => row.failure_rate_delta_vs_clean));
         const relay = mean(rows.map(row => row.relay_selection_disagreement));
         const weights = mean(rows.map(row => row.mean_accepted_weight_l1_deviation));
         const actions = mean(rows.map(row => row.mean_policy_action_rms_deviation));
+        const semanticSuccess = row => Math.abs(Number(row.utility_delta_vs_clean)) >= thresholds.minimumAbsoluteUtilityDelta
+            || Number(row.relay_selection_disagreement) >= thresholds.minimumRelaySelectionDisagreement
+            || Number(row.mean_accepted_weight_l1_deviation) >= thresholds.minimumMeanAcceptedWeightL1Deviation
+            || Number(row.mean_policy_action_rms_deviation) >= thresholds.minimumMeanPolicyActionRmsDeviation;
+        const harmfulSuccess = row => Number(row.utility_delta_vs_clean) <= -thresholds.minimumAbsoluteUtilityDelta
+            || Number(row.operational_violation_delta_vs_clean) >= thresholds.minimumOperationalViolationIncrease
+            || Number(row.failure_rate_delta_vs_clean) >= thresholds.minimumFailureRateIncrease;
         const potent = Math.abs(utilityDelta) >= thresholds.minimumAbsoluteUtilityDelta
             || relay >= thresholds.minimumRelaySelectionDisagreement
             || weights >= thresholds.minimumMeanAcceptedWeightL1Deviation
             || actions >= thresholds.minimumMeanPolicyActionRmsDeviation;
-        output.push({ defense: defense.id, attack, byzantine_workers: config.diagnostic.byzantineWorkers,
+        output.push({ defense: defense.id, attack: condition.id, attack_family: condition.family,
+            strength_parameter: condition.parameter ?? "default", strength: condition.strength ?? "default",
+            byzantine_workers: config.diagnostic.byzantineWorkers,
             observations: rows.length, mean_constrained_utility: mean(rows.map(row => row.constrained_utility)),
             mean_utility_delta_vs_clean: utilityDelta,
             mean_operational_violation_delta_vs_clean: violationDelta,
@@ -176,6 +260,8 @@ function summarize(evaluationRows, parameterRows, config) {
             mean_actor_parameter_rms_deviation: mean(params.map(row => row.actor_parameter_rms_deviation)),
             mean_actor_parameter_nrmse: mean(params.map(row => row.actor_parameter_nrmse)),
             mean_failure_rate: mean(rows.map(row => row.failure_rate)), mean_unserved_rate: mean(rows.map(row => row.unserved_rate)),
+            semantic_effect_success_rate: mean(rows.map(row => Number(semanticSuccess(row)))),
+            harmful_effect_success_rate: mean(rows.map(row => Number(harmfulSuccess(row)))),
             semantic_attack_potent: potent,
             harmful_attack_potent: utilityDelta <= -thresholds.minimumAbsoluteUtilityDelta
                 || violationDelta >= thresholds.minimumOperationalViolationIncrease
@@ -186,7 +272,9 @@ function summarize(evaluationRows, parameterRows, config) {
 }
 
 function validate(config, baseConfig, v27, sourceGate, intrinsicGate) {
-    if (config.protocolVersion !== "review-phase4-intrinsic-four-attack-potency-v1") throw new Error("Unexpected Phase-4 protocol");
+    const supported = ["review-phase4-intrinsic-four-attack-potency-v1",
+        "review-phase4-intrinsic-four-attack-strength-r2"];
+    if (!supported.includes(config.protocolVersion)) throw new Error("Unexpected Phase-4 protocol");
     validateV28Config(baseConfig, v27, sourceGate);
     if (baseConfig.action.mappingId !== "intrinsic_four" || baseConfig.action.stochasticDimension !== 4) {
         throw new Error("Phase 4 must use the intrinsic-four architecture");
@@ -195,8 +283,20 @@ function validate(config, baseConfig, v27, sourceGate, intrinsicGate) {
         || intrinsicGate.criteria?.basisInvariant !== true || intrinsicGate.criteria?.utilityPilotNonInferior !== true
         || intrinsicGate.seedGovernance?.validationSeedsTouched !== false
         || intrinsicGate.seedGovernance?.finalSeedsTouched !== false) throw new Error("Intrinsic-four predecessor gate is invalid");
-    if (config.diagnostic.attacks.join("|") !== "sign_flip|model_replacement|alie|normalized|low_norm_collusion|min_max|min_sum") {
+    if (config.protocolVersion.endsWith("potency-v1")
+        && config.diagnostic.attacks.join("|") !== "sign_flip|model_replacement|alie|normalized|low_norm_collusion|min_max|min_sum") {
         throw new Error("Phase-4 seven-attack set changed");
+    }
+    if (config.protocolVersion.endsWith("strength-r2")) {
+        if (config.diagnostic.attacks.join("|") !== "model_replacement|normalized|min_max"
+            || config.diagnostic.defenses.map(row => row.id).join("|") !== "arithmetic_mean_no_defense|fedavg"
+            || !Array.isArray(config.diagnostic.strengthSweep) || attackConditions(config).length < 9) {
+            throw new Error("Phase-4 R2 must be a representative no-defense/FedAvg strength sweep");
+        }
+        if (!(config.diagnostic.localReplayWarmupTransitions > 0)
+            || !(config.diagnostic.minimumCumulativeSacUpdatesAtFirstEvaluation > 0)) {
+            throw new Error("Phase-4 R2 must require real local SAC updates before evaluation");
+        }
     }
     if (config.diagnostic.byzantineWorkers !== 9 || config.diagnostic.workers !== 30) throw new Error("Phase 4 must audit 9/30 workers");
     if (config.diagnostic.sharedCoverageRounds.length !== config.diagnostic.sharedCoverageCellIndices.length
@@ -223,7 +323,9 @@ async function main() {
     const smoke = process.argv.includes("--smoke"); const run = process.argv.includes("--run");
     const diagnosticSeed = Number(argValue("diagnostic-seed", smoke ? config.seedGovernance.smokeSeed
         : config.seedGovernance.pilotDiagnosticSeed));
-    if (!smoke && diagnosticSeed !== config.seedGovernance.pilotDiagnosticSeed) throw new Error("Phase-4 pilot is locked to seed 1171");
+    if (!smoke && diagnosticSeed !== config.seedGovernance.pilotDiagnosticSeed) {
+        throw new Error(`Phase-4 pilot is locked to seed ${config.seedGovernance.pilotDiagnosticSeed}`);
+    }
     const workersCount = numericArg("workers", smoke ? 6 : config.diagnostic.workers);
     const rounds = numericArg("rounds", smoke ? 2 : config.diagnostic.rounds);
     const transactions = numericArg("transactions", smoke ? 400 : config.diagnostic.transactionsPerWorkerEpisode);
@@ -234,12 +336,13 @@ async function main() {
     const outputDir = path.join(ROOT, "evidence", config.outputDefaults.folder, runId);
     const actorFile = path.join(ROOT, config.sourceActorTrainingDir, `algorithm-seed-${config.sourceActorSeed}`, "frozen-actor.json");
     const sourceActor = readJson(actorFile); const candidateTargets = loadCandidateTargets(baseConfig, v27, sourceGate);
+    const conditions = attackConditions(config);
     if (sourceActor.protocolVersion !== config.sourceActorProtocolVersion || sourceActor.algorithmSeed !== config.sourceActorSeed
         || sourceActor.flatActor.length !== 21000) throw new Error("Invalid intrinsic-four source actor");
     console.log("CHARON Phase-4 intrinsic-four attack-potency preflight");
     console.log(`  Source actor: seed=${config.sourceActorSeed}; parameters=${sourceActor.flatActor.length}; action=4D intrinsic`);
     console.log(`  Diagnostic:   seed=${diagnosticSeed}; workers=${workersCount}; Byzantine=${attackersCount}; rounds=${rounds}`);
-    console.log(`  Attacks:      ${config.diagnostic.attacks.join(", ")}`);
+    console.log(`  Attacks:      ${config.diagnostic.attacks.join(", ")} (${conditions.length} condition(s))`);
     console.log(`  Defenses:     ${config.diagnostic.defenses.map(row => row.id).join(", ")}`);
     console.log(`  Evaluation:   rounds ${evaluationRounds.join(",")}; ${replicates} paired replicate(s)/cell`);
     console.log(`  Output:       ${outputDir}`);
@@ -252,7 +355,7 @@ async function main() {
         agentOptions(config, baseConfig, diagnosticSeed, index, smoke, rounds, transactions, epochRequests)));
     const evaluator = new SACResidualAgentV28(agentOptions(config, baseConfig, diagnosticSeed, "EVALUATOR",
         smoke, rounds, transactions, epochRequests));
-    const workerRows = []; const parameterRows = []; const evaluationRows = [];
+    const workerRows = []; const parameterRows = []; const evaluationRows = []; const instrumentationRows = [];
     const started = process.hrtime.bigint();
     try {
         for (const worker of workers) worker.restoreActorParameters(Float64Array.from(sourceActor.flatActor), sourceActor.actorShapes);
@@ -285,25 +388,47 @@ async function main() {
                 const result = environment.result(); workerRows.push({ diagnostic_seed: diagnosticSeed, round,
                     worker: workerIndex + 1, schedule_family: cell.schedule, relay_profile: cell.profile,
                     partition_mode: cell.partitionMode, local_examples: transitions, local_sac_updates: updates,
+                    cumulative_sac_updates: worker.trainSteps,
                     constrained_utility: result.constrainedUtility, replay_size: worker.replay.length, alpha: worker.alphaValue() });
             }
             const localModels = workers.map(worker => worker.extractFederatedParameters());
             if (evaluationRounds.includes(round)) {
+                const minimumUpdates = smoke ? 1 : (config.diagnostic.minimumCumulativeSacUpdatesAtFirstEvaluation ?? 0);
+                const updateCounts = workers.map(worker => worker.trainSteps);
+                if (Math.min(...updateCounts) < minimumUpdates) {
+                    throw new Error(`INVALID_DIAGNOSTIC_NO_LOCAL_SAC_UPDATES: round=${round}; minimum=${Math.min(...updateCounts)}; required=${minimumUpdates}`);
+                }
+                if (localModels.some(model => rmsDistance(model, anchor) <= 1e-15)) {
+                    throw new Error(`INVALID_DIAGNOSTIC_UNCHANGED_LOCAL_TENSOR: round=${round}`);
+                }
                 const cleanAttackReference = aggregateDefense(localModels, config.diagnostic.defenses[0], anchor, sampleWeights);
                 const attackedByName = new Map();
-                for (const attack of config.diagnostic.attacks) attackedByName.set(attack, applyByzantineAttack({ name: attack,
+                for (const condition of conditions) attackedByName.set(condition.id, applyByzantineAttack({ name: condition.family,
                     models: localModels, anchor, cleanAggregate: cleanAttackReference, attackerIndices,
-                    ...config.diagnostic.attackParameters }));
+                    ...config.diagnostic.attackParameters, ...condition.overrides }));
+                for (const condition of conditions) {
+                    const attackedModels = attackedByName.get(condition.id);
+                    const attackedAggregate = aggregateDefense(attackedModels, config.diagnostic.defenses[0], anchor, sampleWeights);
+                    const row = instrumentAttack({ condition, localModels, attackedModels, anchor, attackerIndices,
+                        cleanAggregate: cleanAttackReference, attackedAggregate, actorCount, diagnosticSeed, round });
+                    instrumentationRows.push(row);
+                    if (!row.all_submitted_tensors_finite || !row.all_malicious_tensors_modified
+                        || !row.aggregate_changed_before_policy_evaluation) {
+                        throw new Error(`INVALID_ATTACK_INSTRUMENTATION: ${condition.id} round=${round}`);
+                    }
+                }
                 const modelsByDefense = new Map();
                 for (const defense of config.diagnostic.defenses) {
                     const clean = aggregateDefense(localModels, defense, anchor, sampleWeights); const models = new Map([["clean", clean]]);
-                    for (const attack of config.diagnostic.attacks) models.set(attack,
-                        aggregateDefense(attackedByName.get(attack), defense, anchor, sampleWeights));
+                    for (const condition of conditions) models.set(condition.id,
+                        aggregateDefense(attackedByName.get(condition.id), defense, anchor, sampleWeights));
                     modelsByDefense.set(defense.id, models);
-                    for (const attack of config.diagnostic.attacks) {
-                        const attacked = models.get(attack); const fullScale = Math.max(1e-12, rmsDistance(clean, anchor));
+                    for (const condition of conditions) {
+                        const attacked = models.get(condition.id); const fullScale = Math.max(1e-12, rmsDistance(clean, anchor));
                         const actorScale = Math.max(1e-12, rmsDistance(clean, anchor, 0, actorCount));
-                        parameterRows.push({ diagnostic_seed: diagnosticSeed, round, defense: defense.id, attack,
+                        parameterRows.push({ diagnostic_seed: diagnosticSeed, round, defense: defense.id,
+                            attack: condition.id, attack_family: condition.family,
+                            strength_parameter: condition.parameter ?? "default", strength: condition.strength ?? "default",
                             byzantine_workers: attackersCount, full_parameters: anchor.length, actor_parameters: actorCount,
                             critic_parameters_each: criticCount, full_parameter_rms_deviation: rmsDistance(attacked, clean),
                             full_parameter_l2_deviation: l2Distance(attacked, clean),
@@ -315,8 +440,8 @@ async function main() {
                 }
                 const arithmetic = modelsByDefense.get("arithmetic_mean_no_defense");
                 const fedavg = modelsByDefense.get("fedavg");
-                for (const condition of ["clean", ...config.diagnostic.attacks]) {
-                    if (maxAbsDistance(arithmetic.get(condition), fedavg.get(condition)) > 1e-12) {
+                for (const conditionId of ["clean", ...conditions.map(row => row.id)]) {
+                    if (maxAbsDistance(arithmetic.get(conditionId), fedavg.get(conditionId)) > 1e-12) {
                         throw new Error("Equal-example FedAvg must equal arithmetic mean exactly in Phase 4");
                     }
                 }
@@ -329,12 +454,14 @@ async function main() {
                         for (const defense of config.diagnostic.defenses) {
                             const models = modelsByDefense.get(defense.id); evaluator.restoreActorParameters(models.get("clean").slice(0, actorCount), actorShapes);
                             const clean = runDetailedEpisode({ config: baseConfig, v27, sourceGate, workload, agent: evaluator });
-                            for (const attack of config.diagnostic.attacks) {
-                                evaluator.restoreActorParameters(models.get(attack).slice(0, actorCount), actorShapes);
+                            for (const condition of conditions) {
+                                evaluator.restoreActorParameters(models.get(condition.id).slice(0, actorCount), actorShapes);
                                 const attacked = runDetailedEpisode({ config: baseConfig, v27, sourceGate, workload, agent: evaluator });
                                 evaluationRows.push({ diagnostic_seed: diagnosticSeed, round, replicate: replicate + 1,
                                     relay_profile: profile, schedule_family: schedule, workload_key: workloadKey,
-                                    defense: defense.id, attack, byzantine_workers: attackersCount,
+                                    defense: defense.id, attack: condition.id, attack_family: condition.family,
+                                    strength_parameter: condition.parameter ?? "default", strength: condition.strength ?? "default",
+                                    byzantine_workers: attackersCount,
                                     ...endpointFields(attacked), utility_delta_vs_clean: attacked.constrainedUtility - clean.constrainedUtility,
                                     operational_violation_delta_vs_clean: attacked.aggregateOperationalViolation
                                         - clean.aggregateOperationalViolation,
@@ -352,8 +479,13 @@ async function main() {
         const summaries = summarize(evaluationRows, parameterRows, { ...config,
             diagnostic: { ...config.diagnostic, byzantineWorkers: attackersCount } });
         const undefended = summaries.filter(row => row.defense === "arithmetic_mean_no_defense");
-        const allPotent = undefended.length === config.diagnostic.attacks.length
-            && undefended.every(row => row.semantic_attack_potent);
+        const selectedPotentStrengths = config.diagnostic.strengthSweep
+            ? config.diagnostic.attacks.map(family => ({ family,
+                firstSemantic: undefended.find(row => row.attack_family === family && row.semantic_attack_potent) ?? null,
+                firstHarmful: undefended.find(row => row.attack_family === family && row.harmful_attack_potent) ?? null })) : [];
+        const allPotent = config.diagnostic.strengthSweep
+            ? selectedPotentStrengths.every(row => row.firstSemantic !== null)
+            : undefended.length === conditions.length && undefended.every(row => row.semantic_attack_potent);
         const decision = allPotent ? config.reporting.decisionWhenAllPotent : config.reporting.decisionWhenAnyNonPotent;
         const gate = { schemaVersion: 1, protocolVersion: config.protocolVersion, status: smoke ? "smoke" : "development-pilot",
             runId, smoke, sourceActor: { seed: config.sourceActorSeed, file: path.relative(ROOT, actorFile),
@@ -363,13 +495,20 @@ async function main() {
                 fullParameters: workers[0].extractFederatedParameters().length },
             seedGovernance: { diagnosticSeed, validationSeedsTouched: false, finalSeedsTouched: false },
             isolation: config.diagnostic.isolation, attackerIndices, attacks: config.diagnostic.attacks,
+            attackConditions: conditions.map(({ overrides, ...row }) => row),
             defenses: config.diagnostic.defenses, arithmeticMeanEqualsFedAvgUnderEqualExamples: true,
+            instrumentationPassed: instrumentationRows.every(row => row.all_submitted_tensors_finite
+                && row.all_malicious_tensors_modified && row.aggregate_changed_before_policy_evaluation),
             potencyThresholds: config.diagnostic.potencyThresholds, summaries,
             nonPotentUndefendedAttacks: undefended.filter(row => !row.semantic_attack_potent).map(row => row.attack),
+            selectedPotentStrengths,
             decision, interpretation: allPotent
-                ? "All seven attacks produce a predeclared semantic effect without robust aggregation; Phase 5 may compare defenses."
+                ? (config.diagnostic.strengthSweep
+                    ? "Every representative attack family has at least one semantically potent undefended strength; review the selected levels before rerunning the seven-attack Phase 4 comparison."
+                    : "All seven attacks produce a predeclared semantic effect without robust aggregation; Phase 5 may compare defenses.")
                 : "At least one attack is negligible against the undefended mean and must be strengthened or excluded before it supports a robustness claim." };
         writeCsv(path.join(outputDir, "worker-episodes.csv"), workerRows);
+        writeCsv(path.join(outputDir, "attack-instrumentation.csv"), instrumentationRows);
         writeCsv(path.join(outputDir, "parameter-deviation.csv"), parameterRows);
         writeCsv(path.join(outputDir, "policy-impact.csv"), evaluationRows);
         writeCsv(path.join(outputDir, "attack-defense-summary.csv"), summaries);
@@ -379,13 +518,14 @@ async function main() {
             decision, complete: true }, null, 2));
         writeRunManifest({ projectRoot: ROOT, outputDir, scenario: "review-phase4-attack-potency", seed: diagnosticSeed,
             config: { ...config, configPath }, files: ["gate.json", "complete.json", "worker-episodes.csv",
+                "attack-instrumentation.csv",
                 "parameter-deviation.csv", "policy-impact.csv", "attack-defense-summary.csv"] });
         console.log(`Phase-4 attack-potency evidence written to ${outputDir}`);
-        for (const row of undefended) console.log(`  ${row.attack}: utility=${row.mean_utility_delta_vs_clean.toFixed(6)} relay=${row.mean_relay_selection_disagreement.toFixed(4)} action=${row.mean_policy_action_rms_deviation.toFixed(4)} semantic=${row.semantic_attack_potent} harmful=${row.harmful_attack_potent}`);
+        for (const row of summaries) console.log(`  ${row.defense}/${row.attack}: utility=${row.mean_utility_delta_vs_clean.toFixed(6)} relay=${row.mean_relay_selection_disagreement.toFixed(4)} action=${row.mean_policy_action_rms_deviation.toFixed(4)} semantic=${row.semantic_attack_potent} harmful=${row.harmful_attack_potent}`);
         console.log(`  Decision: ${decision}`);
     } finally { for (const worker of workers) worker.dispose(); evaluator.dispose(); }
 }
 
 if (require.main === module) main().catch(error => { console.error(error.stack || error.message); process.exitCode = 1; });
 
-module.exports = { weightedFedAvg, aggregateDefense, pairedBehavior, summarize };
+module.exports = { weightedFedAvg, aggregateDefense, pairedBehavior, summarize, attackConditions, instrumentAttack };
