@@ -10,8 +10,9 @@
   "sourceActorSeed": 1101,
   "sourceActorProtocolVersion": "review-intrinsic-four-sac-pilot-v1",
   "seedGovernance": {
-    "diagnosticSeeds": [1172, 1173, 1174, 1175],
-    "pilotDiagnosticSeed": 1172,
+    "invalidatedDiagnosticSeeds": [1172],
+    "diagnosticSeeds": [1173, 1174, 1175],
+    "pilotDiagnosticSeed": 1173,
     "smokeSeed": 1292,
     "protectedValidationSeeds": [901,902,903,904,905,906,907,908,909,910,911,912,913,914,915,916,917,918,919,920],
     "protectedFinalSeeds": [921,922,923,924,925,926,927,928,929,930,931,932,933,934,935,936,937,938,939,940]
@@ -23,6 +24,7 @@
     "epochRequests": 100,
     "evaluationRounds": [5,10,15,20],
     "replicatesPerProfileScheduleCell": 1,
+    "localBatchSize": 64,
     "localReplayWarmupTransitions": 64,
     "minimumCumulativeSacUpdatesAtFirstEvaluation": 1,
     "privateRounds": [1,4,7,10,13,16,19,20],
@@ -80,7 +82,7 @@
   },
   "outputDefaults": {
     "folder": "review-phase4-attack-strength",
-    "pilotRunId": "intrinsic-four-attack-strength-debug-01",
+    "pilotRunId": "intrinsic-four-attack-strength-debug-02",
     "smokeRunId": "intrinsic-four-attack-strength-smoke-01",
     "seedDomain": "REVIEW_PHASE4_INTRINSIC4_ATTACK_STRENGTH_R2"
   }

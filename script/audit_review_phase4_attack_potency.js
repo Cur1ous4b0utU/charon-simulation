@@ -111,13 +111,14 @@ function loadCandidateTargets(baseConfig, v27, sourceGate) {
 function agentOptions(config, baseConfig, diagnosticSeed, workerIndex, smoke, rounds, transactions, epochRequests) {
     const training = baseConfig.training; const domain = config.outputDefaults.seedDomain;
     const declaredWarmup = config.diagnostic.localReplayWarmupTransitions ?? training.replayWarmupTransitions;
+    const declaredBatchSize = config.diagnostic.localBatchSize ?? training.batchSize;
     return { seed: `${domain}:${diagnosticSeed}:WORKER:${workerIndex}`,
         networkSeed: `${domain}:${diagnosticSeed}:COMMON-NETWORK`,
         rng: seedrandom(`${domain}:${diagnosticSeed}:WORKER:${workerIndex}:RNG`),
         stateSize: baseConfig.environment.stateDimension, actionDimension: baseConfig.action.stochasticDimension,
         actorHiddenUnits: training.actorHiddenUnits, criticHiddenUnits: training.criticHiddenUnits,
         actorLearningRate: training.actorLearningRate, criticLearningRate: training.criticLearningRate,
-        discountFactor: training.discountFactorPerEpoch, batchSize: smoke ? 2 : training.batchSize,
+        discountFactor: training.discountFactorPerEpoch, batchSize: smoke ? 2 : declaredBatchSize,
         replayCapacity: smoke ? 128 : training.replayCapacity, warmupTransitions: smoke ? 2 : declaredWarmup,
         gradientStepsPerTransition: training.updateToDataRatio, targetPolyakTau: training.targetPolyakTau,
         automaticEntropyTuning: training.automaticEntropyTuning, initialAlpha: training.initialTemperatureAlpha,
@@ -294,8 +295,17 @@ function validate(config, baseConfig, v27, sourceGate, intrinsicGate) {
             throw new Error("Phase-4 R2 must be a representative no-defense/FedAvg strength sweep");
         }
         if (!(config.diagnostic.localReplayWarmupTransitions > 0)
+            || !(config.diagnostic.localBatchSize > 0)
             || !(config.diagnostic.minimumCumulativeSacUpdatesAtFirstEvaluation > 0)) {
             throw new Error("Phase-4 R2 must require real local SAC updates before evaluation");
+        }
+        const transitionsPerRound = config.diagnostic.transactionsPerWorkerEpisode
+            / config.diagnostic.epochRequests - 1;
+        const replayAtFirstEvaluation = Math.min(...config.diagnostic.evaluationRounds) * transitionsPerRound;
+        if (!Number.isInteger(transitionsPerRound)
+            || Math.max(config.diagnostic.localReplayWarmupTransitions, config.diagnostic.localBatchSize)
+                > replayAtFirstEvaluation) {
+            throw new Error("Phase-4 R2 cannot train before its first evaluation");
         }
     }
     if (config.diagnostic.byzantineWorkers !== 9 || config.diagnostic.workers !== 30) throw new Error("Phase 4 must audit 9/30 workers");
@@ -306,9 +316,13 @@ function validate(config, baseConfig, v27, sourceGate, intrinsicGate) {
         || !config.diagnostic.isolation.attackFeedbackDisabled || !config.diagnostic.isolation.resetToAnchorAfterEveryRound) {
         throw new Error("Phase-4 isolation is incomplete");
     }
-    const roles = [config.seedGovernance.diagnosticSeeds, [config.seedGovernance.smokeSeed],
+    const roles = [config.seedGovernance.invalidatedDiagnosticSeeds ?? [], config.seedGovernance.diagnosticSeeds,
+        [config.seedGovernance.smokeSeed],
         config.seedGovernance.protectedValidationSeeds, config.seedGovernance.protectedFinalSeeds];
     if (new Set(roles.flat()).size !== roles.flat().length) throw new Error("Phase-4 seed firewall overlaps");
+    if (!config.seedGovernance.diagnosticSeeds.includes(config.seedGovernance.pilotDiagnosticSeed)) {
+        throw new Error("Phase-4 pilot seed is outside the active diagnostic reserve");
+    }
     if (config.reporting.formalRobustnessClaim !== false || config.reporting.broadByzantineClaim !== false
         || config.blocked.validation !== true || config.blocked.final !== true) throw new Error("Phase-4 claims/firewall are too broad");
 }
@@ -345,6 +359,7 @@ async function main() {
     console.log(`  Attacks:      ${config.diagnostic.attacks.join(", ")} (${conditions.length} condition(s))`);
     console.log(`  Defenses:     ${config.diagnostic.defenses.map(row => row.id).join(", ")}`);
     console.log(`  Evaluation:   rounds ${evaluationRounds.join(",")}; ${replicates} paired replicate(s)/cell`);
+    console.log(`  Local SAC:    batch=${smoke ? 2 : (config.diagnostic.localBatchSize ?? baseConfig.training.batchSize)}; warm-up=${smoke ? 2 : (config.diagnostic.localReplayWarmupTransitions ?? baseConfig.training.replayWarmupTransitions)}`);
     console.log(`  Output:       ${outputDir}`);
     console.log("  Governance:   validation 901--920 and final 921--940 remain untouched");
     if (!run) { console.log("Preflight passed. No training or evaluation was run (add --run)."); return; }
@@ -396,7 +411,7 @@ async function main() {
                 const minimumUpdates = smoke ? 1 : (config.diagnostic.minimumCumulativeSacUpdatesAtFirstEvaluation ?? 0);
                 const updateCounts = workers.map(worker => worker.trainSteps);
                 if (Math.min(...updateCounts) < minimumUpdates) {
-                    throw new Error(`INVALID_DIAGNOSTIC_NO_LOCAL_SAC_UPDATES: round=${round}; minimum=${Math.min(...updateCounts)}; required=${minimumUpdates}`);
+                    throw new Error(`INVALID_DIAGNOSTIC_NO_LOCAL_SAC_UPDATES: round=${round}; minimum=${Math.min(...updateCounts)}; required=${minimumUpdates}; replay=${Math.min(...workers.map(worker => worker.replay.length))}`);
                 }
                 if (localModels.some(model => rmsDistance(model, anchor) <= 1e-15)) {
                     throw new Error(`INVALID_DIAGNOSTIC_UNCHANGED_LOCAL_TENSOR: round=${round}`);
@@ -528,4 +543,5 @@ async function main() {
 
 if (require.main === module) main().catch(error => { console.error(error.stack || error.message); process.exitCode = 1; });
 
-module.exports = { weightedFedAvg, aggregateDefense, pairedBehavior, summarize, attackConditions, instrumentAttack };
+module.exports = { weightedFedAvg, aggregateDefense, pairedBehavior, summarize, attackConditions, instrumentAttack,
+    agentOptions };

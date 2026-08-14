@@ -2,7 +2,7 @@
 
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { weightedFedAvg, aggregateDefense, pairedBehavior, summarize, attackConditions, instrumentAttack }
+const { weightedFedAvg, aggregateDefense, pairedBehavior, summarize, attackConditions, instrumentAttack, agentOptions }
     = require("../script/audit_review_phase4_attack_potency");
 
 test("equal-example FedAvg is exactly the undefended arithmetic mean", () => {
@@ -10,6 +10,21 @@ test("equal-example FedAvg is exactly the undefended arithmetic mean", () => {
     const arithmetic = aggregateDefense(vectors, { strategy: "arithmetic_mean" }, vectors[0], [5, 5, 5]);
     const fedavg = weightedFedAvg(vectors, [5, 5, 5]);
     assert.deepEqual([...fedavg], [...arithmetic]);
+});
+
+test("R2 local agent uses the predeclared 64-sample batch and warm-up", () => {
+    const options = agentOptions({ outputDefaults: { seedDomain: "TEST" }, diagnostic: {
+        localBatchSize: 64, localReplayWarmupTransitions: 64
+    } }, { environment: { stateDimension: 26 }, action: { stochasticDimension: 4 }, training: {
+        actorHiddenUnits: [128,128], criticHiddenUnits: [128,128], actorLearningRate: 0.00005,
+        criticLearningRate: 0.0003, discountFactorPerEpoch: 1, batchSize: 128, replayCapacity: 50000,
+        replayWarmupTransitions: 500, updateToDataRatio: 1, targetPolyakTau: 0.005,
+        automaticEntropyTuning: true, initialTemperatureAlpha: 0.1, targetEntropy: -4,
+        alphaLearningRate: 0.0003, logStdBounds: [-5,1]
+    }, trainingAssistance: { behaviorCloningCoefficientAtSacStart: 0,
+        behaviorCloningCoefficientAtSacEnd: 0 } }, 1, 1, false, 20, 1600, 100);
+    assert.equal(options.batchSize, 64);
+    assert.equal(options.warmupTransitions, 64);
 });
 
 test("strength sweep expands into deterministic attack conditions", () => {

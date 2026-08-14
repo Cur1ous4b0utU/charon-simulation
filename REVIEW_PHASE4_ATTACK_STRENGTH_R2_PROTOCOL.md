@@ -14,8 +14,8 @@ robustness claims.
 ## R2 correction
 
 - Intrinsic-four source actor remains frozen at seed 1101.
-- Replay warm-up is predeclared as 64 transitions for this local-learning
-  diagnostic.
+- Replay warm-up and local batch size are both predeclared as 64 transitions
+  for this local-learning diagnostic.
 - The first evaluation remains round 5, after 75 replay transitions.
 - The run fails unless every worker has completed at least one SAC update and
   every local tensor differs from the anchor.
@@ -45,9 +45,10 @@ effect success rates are reported separately.
 
 ## Governance
 
-Diagnostic seed 1172 is fresh. Validation seeds 901-920 and final seeds 921-940
-remain untouched. Phase 5, validation, final, proofs and public deployment stay
-blocked.
+Diagnostic seed 1172 was invalidated by the batch-size preflight failure and is
+not reused. The corrected canonical diagnostic uses fresh seed 1173. Validation
+seeds 901-920 and final seeds 921-940 remain untouched. Phase 5, validation,
+final, proofs and public deployment stay blocked.
 
 ## Commands
 
@@ -64,5 +65,5 @@ Canonical strength diagnostic:
 node script/audit_review_phase4_attack_potency.js `
   --config configs/review-phase4-attack-strength-r2.json `
   --run `
-  --run-id intrinsic-four-attack-strength-debug-01
+  --run-id intrinsic-four-attack-strength-debug-02
 ```
