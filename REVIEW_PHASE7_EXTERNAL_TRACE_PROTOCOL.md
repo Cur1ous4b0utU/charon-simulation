@@ -27,3 +27,14 @@ globally and are not tuned per provider, path, or observed result.
 
 The canonical run must stop rather than silently relax the protocol if fewer
 than 18 eligible held-out provider/path buckets remain after schema validation.
+
+## R2 scoring correction
+
+The first implementation diagnostic exposed a scoring error before its result
+was accepted: it used each adaptive policy's mutable MAUT weights to score that
+policy's realized outcome. Consequently, policies selecting the same provider
+could receive different reported utility. The R2 overlay was frozen before the
+corrected replay. Selection and gate calculations still use each policy's own
+causal weights, while all realized outcomes and the realized oracle use the one
+Phase-2 reporting vector `[12, 31.6, 24.5, 12, 19.9]`. The raw trace and its
+SHA-256 remain unchanged. The first replay is diagnostic and superseded.

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "extendsPhase7Config": "configs/review-phase7-external-trace-replay-v1.json",
+  "protocolVersion": "review-phase7-external-trace-replay-r2",
+  "status": "predeclared-methodological-correction-before-r2-policy-replay",
+  "methodologicalCorrection": {
+    "reason": "The first diagnostic replay incorrectly evaluated each selected outcome under the selecting policy's mutable MAUT weights, so identical provider choices could receive different reported utility.",
+    "supersededDiagnosticRun": "evidence/review-phase7-external-trace-replay/intrinsic-four-external-trace-replay-heldout-01",
+    "correction": "Provider selection continues to use each policy's own causal weights, but every selected realized outcome and realized oracle are scored under one frozen reporting objective shared by every policy.",
+    "fixedBeforeR2Replay": true,
+    "traceDataReusedWithoutChange": true,
+    "traceSha256": "a87b3e1ec7227378432106372ccf9c9179a515a434ad524899ea591bc8b464d7"
+  },
+  "traceObjective": {
+    "realizedReportingWeights": [12, 31.6, 24.5, 12, 19.9],
+    "realizedReportingWeightsProvenance": "Phase-2 deterministic continuous pairwise-transfer winner",
+    "policyWeightsUsedOnlyForCausalSelectionAndGate": true
+  },
+  "outputDefaults": {
+    "replayRunId": "intrinsic-four-external-trace-replay-heldout-r2-01"
+  }
+}
