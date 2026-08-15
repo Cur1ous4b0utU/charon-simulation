@@ -7,9 +7,9 @@ The measurement-corrected canonical run is:
 `evidence/review-phase9-independent-challenger/intrinsic-four-independent-challenger-canonical-02`
 
 Run `canonical-01` established the same lifecycle result but recorded one
-combined localization/recomputation duration in both columns. It is retained as
-an implementation-development record and is superseded for performance
-reporting by `canonical-02`, which measures the two intervals separately.
+combined localization/recomputation duration in both columns. It was excluded
+from the evidence set and is superseded for all reporting by `canonical-02`,
+which measures the two intervals separately.
 
 ## Result
 
@@ -72,4 +72,3 @@ Raw per-case fields are in `case-results.csv` and `case-results.json`; role-leve
 receipts, process IDs, CPU/RSS measurements, and rejected transactions are in
 `role-processes/`. `deployment.json`, `compiler.json`, `gate.json`, and
 `complete.json` provide the deployment and acceptance records.
-
