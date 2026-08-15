@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-phase11-intrinsic-four-final-statistical-expansion-v1",
+  "status": "predeclared-before-phase11-implementation-or-outcomes",
+  "sourceBindings": {
+    "intrinsicFourConfig": {
+      "file": "configs/review-intrinsic-four-sac-pilot-v1.json",
+      "sha256": "db5fb96a1286db082306131c2d5b0471e9c79d1ea41cc9acad445602756a523e"
+    },
+    "intrinsicFourGate": {
+      "file": "evidence/review-intrinsic-four/intrinsic-four-action-comparison-pilot-01/gate.json",
+      "sha256": "8e87f9fd83c756a136db954164906cd8fb3d1914f24d362d988aa45bad485e7e",
+      "decision": "INTRINSIC_FOUR_PILOT_PASS_REVIEW_BEFORE_FEDERATION"
+    },
+    "staticFairnessGate": {
+      "file": "evidence/review-phase2-static-fairness/intrinsic-four-static-baseline-fairness-development-01/gate.json",
+      "sha256": "ac6b69b2a435372dcffcfeca685dd3194d413d5283c89447a8f695b4f09b4fb3",
+      "decision": "STATIC_BASELINE_FAIRNESS_RESULTS_REPORTABLE"
+    },
+    "causalConfig": {
+      "file": "configs/review-phase3-objective-matched-causal-v1.json",
+      "sha256": "9bdaf0c58588df4ac8068e270b5190b663979ccf078de94039f5da7691bc1a15"
+    },
+    "causalGate": {
+      "file": "evidence/review-phase3-causal-fairness/intrinsic-four-objective-matched-causal-development-01/gate.json",
+      "sha256": "c515af54864b0a0f561cbb21903da6212b0fd03172d543de35e2e6c62c086495",
+      "decision": "OBJECTIVE_MATCHED_CAUSAL_RESULTS_REPORTABLE"
+    },
+    "aggregationGate": {
+      "file": "evidence/review-phase5-robust-aggregation-confirmation/intrinsic-four-robust-aggregation-confirmation-multiseed-01/gate.json",
+      "sha256": "9b09db2462a18bbdf23517a8be1302fd4dac78d0e993a7fdb422365d163efaeb",
+      "decision": "PHASE5_MULTI_SEED_CONFIRMATION_COMPLETE_RESULTS_REPORTABLE",
+      "candidateConclusion": "CANDIDATE_DIFFERENCE_INCONCLUSIVE"
+    },
+    "gateTriage": {
+      "file": "evidence/review-phase6-gate-triage/intrinsic-four-gate-triage-multiactor-01/gate.json",
+      "sha256": "079f7819ee5659a8568e6ddbfa857f93ae119d18d529158acc8eee7e453f15c5",
+      "decision": "PHASE6_GATE_TRIAGE_COMPLETE_RESULTS_REPORTABLE",
+      "conclusion": "CURRENT_GATE_HAS_COMPENSATING_EMPIRICAL_RISK_BENEFIT"
+    },
+    "learnedBaselineTemplate": {
+      "file": "configs/centered-five-byzpg-inspired-rfa-sac-v1.json",
+      "sha256": "c8c56a261d0b5e5e1a69f2fca2074fe10bda4518be7e6d60d5708c315fe94081",
+      "adaptation": "replace only centered-five stochastic parameterization with the frozen intrinsic-four Helmert mapping"
+    }
+  },
+  "architecture": {
+    "stateDimension": 26,
+    "actorArchitecture": [26, 128, 128, 8],
+    "actorParameters": 21000,
+    "criticParametersEach": 20609,
+    "jointFederatedParameters": 62218,
+    "actionMapping": "intrinsic_four",
+    "actionDimension": 4,
+    "executedWeightDimension": 5,
+    "basis": "helmert_zero_sum_5x4_v1",
+    "weights": { "minimum": 12, "maximum": 38, "total": 100, "movementLimitL1": 4 },
+    "federation": {
+      "workers": 30,
+      "rounds": 20,
+      "localEpisodesPerRound": 1,
+      "aggregationScope": "joint_actor_q1_q2",
+      "aggregation": "weiszfeld_10",
+      "iterations": 10
+    },
+    "gate": {
+      "id": "current_gate",
+      "formalSafetyGuarantee": false,
+      "minimumExpectedScoreImprovementVersusHold": -0.005
+    }
+  },
+  "comparators": {
+    "static": {
+      "id": "continuous_refined_static",
+      "weights": [12, 31.6, 24.5, 12, 19.9]
+    },
+    "causalPrimary": {
+      "id": "objective_equal_transitions",
+      "objective": "exact_projected_full_episode_constrained_utility_with_residual_cost_and_risk_budgets",
+      "usesFutureTelemetryOrOutcomes": false
+    },
+    "causalSecondary": {
+      "id": "finite_causal_mpc",
+      "role": "provenance_secondary"
+    },
+    "learned": {
+      "id": "intrinsic_four_byzpg_inspired_rfa_sac",
+      "exactByzPG": false,
+      "exactDecByzPG": false,
+      "independentInitialization": true,
+      "charonInitializationUsed": false,
+      "actorOnlyFederation": true,
+      "workers": 30,
+      "rounds": 20,
+      "byzantineWorkers": 6,
+      "aggregation": "rfa_on_actor_updates",
+      "rfaIterations": 8,
+      "rfaNu": 0.1,
+      "attackCurriculum": ["clean", "large_noise", "avg_zero"]
+    }
+  },
+  "seedGovernance": {
+    "centralTrainingSeeds": [7001,7002,7003,7004,7005,7006,7007,7008,7009,7010,7011,7012,7013,7014,7015,7016,7017,7018,7019,7020],
+    "federationSeeds": [7031,7032,7033,7034,7035,7036,7037,7038,7039,7040,7041,7042,7043,7044,7045,7046,7047,7048,7049,7050],
+    "federationInitializationSeeds": [7001,7002,7003,7004,7005,7006,7007,7008,7009,7010,7011,7012,7013,7014,7015,7016,7017,7018,7019,7020],
+    "learnedBaselineTrainingSeeds": [7061,7062,7063,7064,7065,7066,7067,7068,7069,7070,7071,7072,7073,7074,7075,7076,7077,7078,7079,7080],
+    "evaluationSeeds": [7091,7092,7093,7094,7095,7096,7097,7098,7099,7100,7101,7102,7103,7104,7105,7106,7107,7108,7109,7110],
+    "smokeOnly": { "central": 7191, "federation": 7192, "learnedBaseline": 7193, "evaluation": 7194 },
+    "historicalCenteredFiveValidationFinalSeedsAreNotFresh": [901,902,903,904,905,906,907,908,909,910,911,912,913,914,915,916,917,918,919,920,921,922,923,924,925,926,927,928,929,930,931,932,933,934,935,936,937,938,939,940],
+    "developmentActorsExcludedFromFinalCount": [1101,1102,1103,1104,1105,1181,1182,1183,1184,1185],
+    "commonRandomNumbers": true,
+    "noSeedReplacement": true,
+    "noRetuningAfterEvaluation": true
+  },
+  "evaluation": {
+    "transactionsPerCell": 1600,
+    "epochRequests": 100,
+    "scheduleFamilies": ["persistent_blocks", "alternating_blocks", "random_persistent"],
+    "relayProfiles": ["trace_grounded", "pareto_stress"],
+    "crossAllActorsWithAllWorkloads": true,
+    "onlineGradientUpdates": false,
+    "primaryEndpoint": "macro_mean_constrained_utility",
+    "primaryPolicyContrasts": [
+      "charon_minus_continuous_refined_static",
+      "charon_minus_objective_equal_transitions",
+      "charon_minus_intrinsic_four_byzpg_inspired_rfa_sac"
+    ],
+    "rawMetrics": [
+      "mean_security_score", "mean_latency_score", "mean_cost_score", "mean_load_score", "mean_reliability_score",
+      "aggregate_operational_violation", "latency_violation_rate", "cost_violation_rate", "load_violation_rate",
+      "reliability_shortfall_rate", "security_shortfall_rate", "failure_count", "failure_rate", "unserved_count",
+      "unserved_rate", "cost_budget_overshoot", "risk_budget_excess", "mean_cost_gwei", "mean_e2e_ms", "p95_e2e_ms"
+    ]
+  },
+  "terminalRoundRobustness": {
+    "scope": "terminal_round_model_update_sensitivity_not_persistent_feedback",
+    "attacks": ["model_replacement", "normalized", "min_max"],
+    "byzantineWorkers": 9,
+    "operators": ["fedavg", "weiszfeld_10"],
+    "primaryEndpoint": "equal_attack_macro_relay_selection_disagreement_vs_same_replica_clean",
+    "cleanUtilityNonInferiorityMargin": -0.003
+  },
+  "statistics": {
+    "bootstrap": "two_way_actor_and_workload_seed_bootstrap",
+    "replicates": 20000,
+    "descriptiveConfidenceLevel": 0.95,
+    "primaryPolicyFamilyConfidenceLevel": 0.9833333333333333,
+    "primaryMultiplicity": "Bonferroni_three_policy_contrasts",
+    "actorAndWorkloadVarianceComponents": true
+  },
+  "decisionRules": {
+    "staticSuperiorityAdjustedLowerBound": 0,
+    "causalNonInferiorityAdjustedLowerBound": -0.003,
+    "learnedBaselineNonInferiorityAdjustedLowerBound": -0.003,
+    "robustnessCleanUtilityLowerBound": -0.003,
+    "robustnessSuperiorityRequiresUpperBoundBelow": 0,
+    "gateUtilityNonInferiorityLowerBound": -0.003,
+    "gateRequiresAtLeastOneRiskUpperBoundBelow": 0,
+    "failurePolicy": "report_all_results_and_narrow_claim_without_retuning"
+  },
+  "operationalInterpretation": {
+    "targetAbsoluteUtilityDifference": 0.003,
+    "selection": "nearest_matched_policy_pairs_before_scaling",
+    "orientation": "higher_utility_minus_lower_utility",
+    "report": "median_and_central_95_percent_range",
+    "notAUniversalConversion": true
+  },
+  "output": {
+    "centralTrainingFolder": "review-phase11-central-training",
+    "centralTrainingRunId": "intrinsic-four-final-central-training-20seed-01",
+    "federatedTrainingFolder": "review-phase11-charon-federated-training",
+    "federatedTrainingRunId": "intrinsic-four-final-charon-training-20seed-01",
+    "learnedBaselineFolder": "review-phase11-learned-baseline-training",
+    "learnedBaselineRunId": "intrinsic-four-final-byzpg-inspired-training-20seed-01",
+    "evaluationFolder": "review-phase11-final-statistics",
+    "evaluationRunId": "intrinsic-four-final-statistical-expansion-canonical-01"
+  },
+  "artifactRule": {
+    "createImmutableArtifact": false,
+    "createDoi": false,
+    "freezeOnlyAfterPhase11Review": true
+  }
+}
