@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "role": "challenger",
+  "action": "resolveEvidence",
+  "pid": 16308,
+  "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+  "rejected": false,
+  "rejection": null,
+  "transactionHash": "0xb39b73663ece1e359244142a15136bf045ff53c985d1b87edda33b55b3956e70",
+  "gasUsed": "58715",
+  "blockNumber": 13,
+  "elapsedMilliseconds": 90.3971,
+  "cpuUserMicroseconds": 31000,
+  "cpuSystemMicroseconds": 31000,
+  "peakRssBytes": 54956032,
+  "localAudit": null,
+  "result": null
+}

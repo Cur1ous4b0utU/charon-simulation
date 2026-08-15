@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "role": "challenger",
+  "action": "openEvidence",
+  "pid": 8780,
+  "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+  "rejected": true,
+  "rejection": {
+    "code": "UNKNOWN_ERROR",
+    "shortMessage": "could not coalesce error",
+    "message": "could not coalesce error (error={ \"code\": -32603, \"data\": { \"data\": \"0x59b452ef\", \"message\": \"Error: VM Exception while processing transaction: reverted with an unrecognized custom error (return data: 0x59b452ef)\", \"txHash\": \"0x3b6d091298b9cf8fa300cd5968df37470cd630fab17f5fe956b258a610dbb763\" }, \"message\": \"Error: VM Exception while processing transaction: reverted with an unrecognized custom error (return data: 0x59b452ef)\" }, payload={ \"id\": 8, \"jsonrpc\": \"2.0\", \"method\": \"eth_sendRawTransaction\", \"params\": [ \"0x02f90159827a690a843b9aca008448059490830c3500945fbdb2315678afecb367f032d93f642f64180aa3872386f26fc10000b8e43a68c6af0000000000000000000000000000000000000000000000000000000000000005000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000f310000000000000000000000000000000000000000000000000000000000000000b1004fa78ae604ceb5d6da31375fb41810cf353b37f04d2e4a41f36fa181c14465e870ec267a0a4a02928e3d36721ef2f1305415c7813cbd57db186e01fa9ec4c080a01de7c7a475f204dff41d98d936340bda8192549cafe043cd3e0f1f497672a6b9a0247240c414391a9a4b97f1d7044040108cf875a262c0eb6ec8af3a22bd599095\" ] }, code=UNKNOWN_ERROR, version=6.16.0)",
+    "transactionHash": null,
+    "gasUsed": null
+  },
+  "transactionHash": null,
+  "gasUsed": null,
+  "blockNumber": null,
+  "elapsedMilliseconds": 102.4685,
+  "cpuUserMicroseconds": 16000,
+  "cpuSystemMicroseconds": 0,
+  "peakRssBytes": 54005760,
+  "localAudit": null,
+  "result": null
+}

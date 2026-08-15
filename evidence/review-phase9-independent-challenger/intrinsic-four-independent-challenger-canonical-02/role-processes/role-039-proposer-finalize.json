@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "role": "proposer",
+  "action": "finalize",
+  "pid": 4948,
+  "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+  "rejected": false,
+  "rejection": null,
+  "transactionHash": "0x40cd79bd221b3931463afb8945206ed475c84a8c49a87c8562ca9346334b03d9",
+  "gasUsed": "36910",
+  "blockNumber": 43,
+  "elapsedMilliseconds": 77.4589,
+  "cpuUserMicroseconds": 47000,
+  "cpuSystemMicroseconds": 16000,
+  "peakRssBytes": 54521856,
+  "localAudit": null,
+  "result": null
+}

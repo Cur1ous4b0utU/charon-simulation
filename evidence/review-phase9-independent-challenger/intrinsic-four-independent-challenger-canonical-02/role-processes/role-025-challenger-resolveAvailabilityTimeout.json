@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "role": "challenger",
+  "action": "resolveAvailabilityTimeout",
+  "pid": 7392,
+  "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+  "rejected": false,
+  "rejection": null,
+  "transactionHash": "0xd77687fdf629b4013fc43a86d74e8db909b6b0bce00d8e277b2304a53e7bd75e",
+  "gasUsed": "45590",
+  "blockNumber": 27,
+  "elapsedMilliseconds": 78.3935,
+  "cpuUserMicroseconds": 31000,
+  "cpuSystemMicroseconds": 16000,
+  "peakRssBytes": 55054336,
+  "localAudit": null,
+  "result": null
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "role": "challenger",
+  "action": "resolveEvidence",
+  "pid": 3688,
+  "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+  "rejected": true,
+  "rejection": {
+    "code": "UNKNOWN_ERROR",
+    "shortMessage": "could not coalesce error",
+    "message": "could not coalesce error (error={ \"code\": -32603, \"data\": { \"data\": \"0x789b8baf\", \"message\": \"Error: VM Exception while processing transaction: reverted with an unrecognized custom error (return data: 0x789b8baf)\", \"txHash\": \"0x86b4f9f509a87f63c2ec37938282baed131fb16e1b676935090037a65fe5a3c0\" }, \"message\": \"Error: VM Exception while processing transaction: reverted with an unrecognized custom error (return data: 0x789b8baf)\" }, payload={ \"id\": 7, \"jsonrpc\": \"2.0\", \"method\": \"eth_sendRawTransaction\", \"params\": [ \"0x02f901b3827a6914843b9aca00843ce48ae6830f4240945fbdb2315678afecb367f032d93f642f64180aa380b90144c6b527d10000000000000000000000000000000000000000000000000000000000000009000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000c0000000000000000000000000000000000000000000000000000000000000000265e870ec267a0a4a02928e3d36721ef2f1305415c7813cbd57db186e01fa9ec40cc9c89d1caa86990af2e03a280ba2961216357bc5e2920d38613279557b05c8000000000000000000000000000000000000000000000000000000000000000365e870ec267a0a4a02928e3d36721ef2f1305415c7813cbd57db186e01fa9ec40cc9c89d1caa86990af2e03a280ba2961216357bc5e2920d38613279557b05c8442a55e02c2b9fc1ae1c0fe6d7fa1d1f5da7d484b7fc7ae4f0cab275b4fc0f0fc080a0200ce3c5ebdfa1713f795b95d1ba08a49210d5c1e1cd116033e214bdbf5726f4a00349e6af81f18790a690c6389dea089cafac20ac5c8187b36ccb79300738737c\" ] }, code=UNKNOWN_ERROR, version=6.16.0)",
+    "transactionHash": null,
+    "gasUsed": null
+  },
+  "transactionHash": null,
+  "gasUsed": null,
+  "blockNumber": null,
+  "elapsedMilliseconds": 66.0559,
+  "cpuUserMicroseconds": 31000,
+  "cpuSystemMicroseconds": 31000,
+  "peakRssBytes": 54140928,
+  "localAudit": null,
+  "result": null
+}

@@ -1,0 +1,8 @@
+{
+  "registry": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "authorizedGraphRoot": "0xafdc668a9db76c6fa1d8ddd45e645d7a9929b80c239c0a8505e7011e8a628081",
+  "transactionHash": "0x84d6dd7418b575096af02b032f64196936855a0336954415ea8a1befe8c987a6",
+  "gasUsed": "1170281",
+  "chainId": 31337,
+  "deployer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+}

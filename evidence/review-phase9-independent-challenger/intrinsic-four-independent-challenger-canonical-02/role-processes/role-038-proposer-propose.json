@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "role": "proposer",
+  "action": "propose",
+  "pid": 26960,
+  "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+  "rejected": false,
+  "rejection": null,
+  "transactionHash": "0x372a0e86e1740f4f9d3a1a83266ca3a55117eceb9dba660918984e526bdac0f5",
+  "gasUsed": "140946",
+  "blockNumber": 41,
+  "elapsedMilliseconds": 131.4023,
+  "cpuUserMicroseconds": 93000,
+  "cpuSystemMicroseconds": 0,
+  "peakRssBytes": 55115776,
+  "localAudit": null,
+  "result": {
+    "proposalId": "11"
+  }
+}

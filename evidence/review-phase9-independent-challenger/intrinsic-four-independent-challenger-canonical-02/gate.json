@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-phase9-independent-challenger-v1",
+  "runId": "intrinsic-four-independent-challenger-canonical-02",
+  "decision": "PHASE9_INDEPENDENT_CHALLENGER_LIFECYCLE_PASS",
+  "pass": true,
+  "authorizedGraphRoot": "0xafdc668a9db76c6fa1d8ddd45e645d7a9929b80c239c0a8505e7011e8a628081",
+  "registry": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "casesMatched": 11,
+  "casesTotal": 11,
+  "allInvalidTransitionsCancelled": true,
+  "honestControlFinalized": true,
+  "honestFinalizeGas": "36910",
+  "proposerAddresses": [
+    "0x70997970c51812dc3a010c7d01b50e0d17dc79c8"
+  ],
+  "challengerAddresses": [
+    "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc"
+  ],
+  "distinctAddresses": true,
+  "proposerProcessIds": [
+    29088,
+    25988,
+    27176,
+    8432,
+    22108,
+    3684,
+    19716,
+    22956,
+    27668,
+    19592,
+    11640,
+    11636,
+    26960,
+    4948
+  ],
+  "challengerProcessIds": [
+    7316,
+    24664,
+    22708,
+    27612,
+    27380,
+    26588,
+    1876,
+    16308,
+    24436,
+    23600,
+    8780,
+    27456,
+    28124,
+    1588,
+    13108,
+    29600,
+    7392,
+    26956,
+    4380,
+    23184,
+    3688,
+    26628,
+    3768,
+    20800,
+    18528
+  ],
+  "distinctProcesses": true,
+  "sourceChecksums": {
+    "gateSha256": "844e56a0490a09f4d2b642983d8d8b8a31204d1ecb476bd390e8ff20a22a4de0",
+    "commitmentGraphSha256": "f0de0b5f65f3c75539d3d40660a9bb5747572e30153af2df844b545321cb3e7f"
+  },
+  "claimScope": {
+    "allowed": "Controlled local independent-process challenger lifecycle against the Phase-8 authorized commitment graph.",
+    "notAllowed": "This is not a public-testnet campaign and does not turn the authorized Phase-8 graph into a permissionless light client or a monolithic aggregation SNARK."
+  }
+}
