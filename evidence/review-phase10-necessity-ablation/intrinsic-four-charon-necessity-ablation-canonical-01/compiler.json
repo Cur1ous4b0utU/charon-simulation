@@ -1,0 +1,11 @@
+{
+  "compilerVersion": "0.8.26+commit.8a97fa7a.Emscripten.clang",
+  "sourceSha256": "092b6011af952c6581b0facbc5f613383aae46eb1ee23122da7f7fb3f12764ad",
+  "boundDeployedBytecodeSha256": "a4e5ebb97a05141f39c83b9034fd33bde7aee842c7afc2a7061b2e95dae23e35",
+  "unboundDeployedBytecodeSha256": "dffc97337b2461c25a634a73c13e83b6f29f032ab81451908f550189822c78c0",
+  "optimizer": {
+    "enabled": true,
+    "runs": 200
+  },
+  "viaIR": true
+}

@@ -1,0 +1,17 @@
+{
+  "bound": "0x8464135c8F25Da09e49BC8782676a84730C318bC",
+  "unbound": "0x71C95911E9a5D330f4D621842EC243EE1343292e",
+  "sender": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+  "boundDeploymentTx": "0x586baa8c1e88773c109adedda619e493476b2ec0751f1d967614229bda7ea85f",
+  "unboundDeploymentTx": "0x02ca8f33631c188e5304b04bff9e1bed4f371192e540fca3927ebef95a79f349",
+  "chainId": 31337,
+  "canonicalSource": {
+    "modelHash": "0x4e5f17bf62ef2f4c641a456021214eeadb130e87a208ec81db3680db28c86d08",
+    "actionHash": "0x94be88cba460d21fed1a517630d8ae5290be8ee40cc320a5bc43bff26e32b949",
+    "acceptedWeightHash": "0xaa0e32bf8d0300cea6ae5c9d8855ac6bde44b6dc96362af44cb15a2214a37213",
+    "candidateRoot": "0x85dea8312d1811c7c486b479ada534ffef556a9526e1c8138fad7d31747ad8ca",
+    "providerHash": "0xab2489b8c23182d3ad9da125554f789e73b6ba5a582fa4db575a1b99529c8c5b",
+    "baseContextHash": "0x7238f942b9f48e630f3d44cbd752f8f4f85d85ac7033e5a5dfcd266dbb2a7b70",
+    "phase8Binding": "0xbfc914614324ac61a1db0bbde4e3c621d21786ab93c2a9953b3c388c72360617"
+  }
+}

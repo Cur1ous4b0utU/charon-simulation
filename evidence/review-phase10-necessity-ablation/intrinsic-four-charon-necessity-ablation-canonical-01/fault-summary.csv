@@ -1,0 +1,13 @@
+arm,fault,attempts,accepted,rejected,invalidAcceptanceRate,invalidRejectionRate,meanGas
+charon_bound,model_substitution,20,0,20,0,1,30063
+charon_bound,action_substitution,20,0,20,0,1,30082.5
+charon_bound,accepted_weight_substitution,20,0,20,0,1,30109.5
+charon_bound,candidate_mutation_or_omission,20,0,20,0,1,29122.5
+charon_bound,provider_substitution,20,0,20,0,1,30067.5
+charon_bound,context_replay,20,0,20,0,1,30082.5
+control_plane_unbound,model_substitution,20,20,0,1,0,31712.8
+control_plane_unbound,action_substitution,20,20,0,1,0,31717
+control_plane_unbound,accepted_weight_substitution,20,20,0,1,0,31727.2
+control_plane_unbound,candidate_mutation_or_omission,20,20,0,1,0,31331.2
+control_plane_unbound,provider_substitution,20,20,0,1,0,31712.8
+control_plane_unbound,context_replay,20,20,0,1,0,31718.2

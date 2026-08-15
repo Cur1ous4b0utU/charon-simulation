@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-phase10-necessity-ablation-v1",
+  "runId": "intrinsic-four-charon-necessity-ablation-canonical-01",
+  "decision": "PHASE10_CHARON_BINDING_NECESSITY_ABLATION_PASS",
+  "pass": true,
+  "allReceiptsUnambiguous": true,
+  "overall": [
+    {
+      "arm": "charon_bound",
+      "invalidAttempts": 120,
+      "invalidAcceptances": 0,
+      "invalidRejections": 120,
+      "invalidAcceptanceRate": 0,
+      "invalidRejectionRate": 1,
+      "honestAttempts": 20,
+      "honestAcceptances": 20,
+      "honestAcceptanceRate": 1
+    },
+    {
+      "arm": "control_plane_unbound",
+      "invalidAttempts": 120,
+      "invalidAcceptances": 120,
+      "invalidRejections": 0,
+      "invalidAcceptanceRate": 1,
+      "invalidRejectionRate": 0,
+      "honestAttempts": 20,
+      "honestAcceptances": 20,
+      "honestAcceptanceRate": 1
+    }
+  ],
+  "mechanismMatrix": [
+    {
+      "fault": "model_substitution",
+      "charonMechanismPresent": true,
+      "unboundMechanismPresent": false,
+      "charonInvalidAcceptanceRate": 0,
+      "charonInvalidRejectionRate": 1,
+      "unboundInvalidAcceptanceRate": 1,
+      "evidenceSupportsNecessity": true
+    },
+    {
+      "fault": "action_substitution",
+      "charonMechanismPresent": true,
+      "unboundMechanismPresent": false,
+      "charonInvalidAcceptanceRate": 0,
+      "charonInvalidRejectionRate": 1,
+      "unboundInvalidAcceptanceRate": 1,
+      "evidenceSupportsNecessity": true
+    },
+    {
+      "fault": "accepted_weight_substitution",
+      "charonMechanismPresent": true,
+      "unboundMechanismPresent": false,
+      "charonInvalidAcceptanceRate": 0,
+      "charonInvalidRejectionRate": 1,
+      "unboundInvalidAcceptanceRate": 1,
+      "evidenceSupportsNecessity": true
+    },
+    {
+      "fault": "candidate_mutation_or_omission",
+      "charonMechanismPresent": true,
+      "unboundMechanismPresent": false,
+      "charonInvalidAcceptanceRate": 0,
+      "charonInvalidRejectionRate": 1,
+      "unboundInvalidAcceptanceRate": 1,
+      "evidenceSupportsNecessity": true
+    },
+    {
+      "fault": "provider_substitution",
+      "charonMechanismPresent": true,
+      "unboundMechanismPresent": false,
+      "charonInvalidAcceptanceRate": 0,
+      "charonInvalidRejectionRate": 1,
+      "unboundInvalidAcceptanceRate": 1,
+      "evidenceSupportsNecessity": true
+    },
+    {
+      "fault": "context_replay",
+      "charonMechanismPresent": true,
+      "unboundMechanismPresent": false,
+      "charonInvalidAcceptanceRate": 0,
+      "charonInvalidRejectionRate": 1,
+      "unboundInvalidAcceptanceRate": 1,
+      "evidenceSupportsNecessity": true
+    }
+  ],
+  "sourceCommitmentGraphSha256": "f0de0b5f65f3c75539d3d40660a9bb5747572e30153af2df844b545321cb3e7f",
+  "claimScope": {
+    "allowed": "Mechanism-necessity ablation for model-to-route integrity: removing cryptographic component and context bindings admits the predeclared invalid states.",
+    "notAllowed": "The UNBOUND arm is a property ablation, not a claim that ACHERON promises or violates cryptographic route integrity, and the run is not a full reproduction of ACHERON."
+  }
+}

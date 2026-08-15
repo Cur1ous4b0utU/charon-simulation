@@ -1,0 +1,56 @@
+[
+  {
+    "fault": "model_substitution",
+    "charonMechanismPresent": true,
+    "unboundMechanismPresent": false,
+    "charonInvalidAcceptanceRate": 0,
+    "charonInvalidRejectionRate": 1,
+    "unboundInvalidAcceptanceRate": 1,
+    "evidenceSupportsNecessity": true
+  },
+  {
+    "fault": "action_substitution",
+    "charonMechanismPresent": true,
+    "unboundMechanismPresent": false,
+    "charonInvalidAcceptanceRate": 0,
+    "charonInvalidRejectionRate": 1,
+    "unboundInvalidAcceptanceRate": 1,
+    "evidenceSupportsNecessity": true
+  },
+  {
+    "fault": "accepted_weight_substitution",
+    "charonMechanismPresent": true,
+    "unboundMechanismPresent": false,
+    "charonInvalidAcceptanceRate": 0,
+    "charonInvalidRejectionRate": 1,
+    "unboundInvalidAcceptanceRate": 1,
+    "evidenceSupportsNecessity": true
+  },
+  {
+    "fault": "candidate_mutation_or_omission",
+    "charonMechanismPresent": true,
+    "unboundMechanismPresent": false,
+    "charonInvalidAcceptanceRate": 0,
+    "charonInvalidRejectionRate": 1,
+    "unboundInvalidAcceptanceRate": 1,
+    "evidenceSupportsNecessity": true
+  },
+  {
+    "fault": "provider_substitution",
+    "charonMechanismPresent": true,
+    "unboundMechanismPresent": false,
+    "charonInvalidAcceptanceRate": 0,
+    "charonInvalidRejectionRate": 1,
+    "unboundInvalidAcceptanceRate": 1,
+    "evidenceSupportsNecessity": true
+  },
+  {
+    "fault": "context_replay",
+    "charonMechanismPresent": true,
+    "unboundMechanismPresent": false,
+    "charonInvalidAcceptanceRate": 0,
+    "charonInvalidRejectionRate": 1,
+    "unboundInvalidAcceptanceRate": 1,
+    "evidenceSupportsNecessity": true
+  }
+]

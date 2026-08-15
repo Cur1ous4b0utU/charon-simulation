@@ -1,0 +1,122 @@
+[
+  {
+    "arm": "charon_bound",
+    "fault": "model_substitution",
+    "attempts": 20,
+    "accepted": 0,
+    "rejected": 20,
+    "invalidAcceptanceRate": 0,
+    "invalidRejectionRate": 1,
+    "meanGas": 30063
+  },
+  {
+    "arm": "charon_bound",
+    "fault": "action_substitution",
+    "attempts": 20,
+    "accepted": 0,
+    "rejected": 20,
+    "invalidAcceptanceRate": 0,
+    "invalidRejectionRate": 1,
+    "meanGas": 30082.5
+  },
+  {
+    "arm": "charon_bound",
+    "fault": "accepted_weight_substitution",
+    "attempts": 20,
+    "accepted": 0,
+    "rejected": 20,
+    "invalidAcceptanceRate": 0,
+    "invalidRejectionRate": 1,
+    "meanGas": 30109.5
+  },
+  {
+    "arm": "charon_bound",
+    "fault": "candidate_mutation_or_omission",
+    "attempts": 20,
+    "accepted": 0,
+    "rejected": 20,
+    "invalidAcceptanceRate": 0,
+    "invalidRejectionRate": 1,
+    "meanGas": 29122.5
+  },
+  {
+    "arm": "charon_bound",
+    "fault": "provider_substitution",
+    "attempts": 20,
+    "accepted": 0,
+    "rejected": 20,
+    "invalidAcceptanceRate": 0,
+    "invalidRejectionRate": 1,
+    "meanGas": 30067.5
+  },
+  {
+    "arm": "charon_bound",
+    "fault": "context_replay",
+    "attempts": 20,
+    "accepted": 0,
+    "rejected": 20,
+    "invalidAcceptanceRate": 0,
+    "invalidRejectionRate": 1,
+    "meanGas": 30082.5
+  },
+  {
+    "arm": "control_plane_unbound",
+    "fault": "model_substitution",
+    "attempts": 20,
+    "accepted": 20,
+    "rejected": 0,
+    "invalidAcceptanceRate": 1,
+    "invalidRejectionRate": 0,
+    "meanGas": 31712.8
+  },
+  {
+    "arm": "control_plane_unbound",
+    "fault": "action_substitution",
+    "attempts": 20,
+    "accepted": 20,
+    "rejected": 0,
+    "invalidAcceptanceRate": 1,
+    "invalidRejectionRate": 0,
+    "meanGas": 31717
+  },
+  {
+    "arm": "control_plane_unbound",
+    "fault": "accepted_weight_substitution",
+    "attempts": 20,
+    "accepted": 20,
+    "rejected": 0,
+    "invalidAcceptanceRate": 1,
+    "invalidRejectionRate": 0,
+    "meanGas": 31727.2
+  },
+  {
+    "arm": "control_plane_unbound",
+    "fault": "candidate_mutation_or_omission",
+    "attempts": 20,
+    "accepted": 20,
+    "rejected": 0,
+    "invalidAcceptanceRate": 1,
+    "invalidRejectionRate": 0,
+    "meanGas": 31331.2
+  },
+  {
+    "arm": "control_plane_unbound",
+    "fault": "provider_substitution",
+    "attempts": 20,
+    "accepted": 20,
+    "rejected": 0,
+    "invalidAcceptanceRate": 1,
+    "invalidRejectionRate": 0,
+    "meanGas": 31712.8
+  },
+  {
+    "arm": "control_plane_unbound",
+    "fault": "context_replay",
+    "attempts": 20,
+    "accepted": 20,
+    "rejected": 0,
+    "invalidAcceptanceRate": 1,
+    "invalidRejectionRate": 0,
+    "meanGas": 31718.2
+  }
+]
