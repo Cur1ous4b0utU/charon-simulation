@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-phase10-necessity-ablation-v1",
+  "status": "predeclared-before-run",
+  "sourceEvidence": {
+    "phase8Run": "evidence/review-phase8-optimistic-verification/intrinsic-four-optimistic-verification-audit-01",
+    "commitmentGraph": "commitment-graph.json",
+    "expectedCommitmentGraphSha256": "f0de0b5f65f3c75539d3d40660a9bb5747572e30153af2df844b545321cb3e7f",
+    "requiredArchitecture": "26->128->128->8; intrinsic action 4D",
+    "requiredLiveParameters": 62218
+  },
+  "arms": [
+    {
+      "id": "charon_bound",
+      "label": "CHARON BOUND",
+      "mechanisms": ["authorized_model", "action_binding", "accepted_weight_binding", "candidate_root_binding", "provider_binding", "context_replay_guard"]
+    },
+    {
+      "id": "control_plane_unbound",
+      "label": "UNBOUND property ablation",
+      "mechanisms": []
+    }
+  ],
+  "trialsPerFaultPerArm": 20,
+  "honestTrialsPerArm": 20,
+  "faults": [
+    { "id": "model_substitution", "field": "modelHash", "mutation": "domain_separated_nonzero_hash" },
+    { "id": "action_substitution", "field": "actionHash", "mutation": "domain_separated_nonzero_hash" },
+    { "id": "accepted_weight_substitution", "field": "acceptedWeightHash", "mutation": "domain_separated_nonzero_hash" },
+    { "id": "candidate_mutation_or_omission", "field": "candidateRoot", "mutation": "zero_root_models_omission_and_changes_ordered_root" },
+    { "id": "provider_substitution", "field": "providerHash", "mutation": "domain_separated_nonzero_hash" },
+    { "id": "context_replay", "field": "contextHash", "mutation": "repeat_an_already_accepted_statement_and_context" }
+  ],
+  "chain": {
+    "network": "local-hardhat",
+    "chainId": 31337,
+    "rpcPort": 8660,
+    "automining": true
+  },
+  "metrics": [
+    "invalid_state_attempts",
+    "invalid_state_acceptances",
+    "invalid_state_rejections",
+    "invalid_state_acceptance_rate",
+    "invalid_state_rejection_rate",
+    "honest_acceptance_rate",
+    "transaction_gas"
+  ],
+  "acceptance": {
+    "charonBoundInvalidAcceptanceRate": 0.0,
+    "charonBoundInvalidRejectionRate": 1.0,
+    "unboundInvalidAcceptanceRate": 1.0,
+    "charonBoundHonestAcceptanceRate": 1.0,
+    "unboundHonestAcceptanceRate": 1.0
+  },
+  "claimScope": {
+    "allowed": "Mechanism-necessity ablation for model-to-route integrity: removing cryptographic component and context bindings admits the predeclared invalid states.",
+    "notAllowed": "The UNBOUND arm is a property ablation, not a claim that ACHERON promises or violates cryptographic route integrity, and the run is not a full reproduction of ACHERON."
+  },
+  "outputDefaults": {
+    "folder": "review-phase10-necessity-ablation",
+    "runId": "intrinsic-four-charon-necessity-ablation-canonical-01"
+  }
+}
+
