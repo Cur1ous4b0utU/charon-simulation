@@ -38,3 +38,14 @@ corrected replay. Selection and gate calculations still use each policy's own
 causal weights, while all realized outcomes and the realized oracle use the one
 Phase-2 reporting vector `[12, 31.6, 24.5, 12, 19.9]`. The raw trace and its
 SHA-256 remain unchanged. The first replay is diagnostic and superseded.
+
+## R3 UTC normalization correction
+
+A post-acquisition boundary audit found 216 Hyperlane rows shifted seven hours
+before the frozen window. Hyperlane's Hasura UTC timestamp values omit a zone
+suffix; the first normalizer therefore used the host UTC+07 zone. R3 appends
+`Z` only to timezone-naive Hyperlane timestamps, while preserving explicit
+offsets. Canonical records were regenerated solely from the already hashed raw
+page checkpoints. The corrected trace contains 7,624 unique records, zero
+duplicates, and zero timestamps outside the frozen window. R1 and R2 replay
+outputs are superseded diagnostics; only R3 may be reported.

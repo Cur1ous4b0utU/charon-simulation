@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "extendsPhase7Config": "configs/review-phase7-external-trace-replay-r2.json",
+  "protocolVersion": "review-phase7-external-trace-replay-r3",
+  "status": "predeclared-utc-normalization-correction-before-r3-policy-replay",
+  "methodologicalCorrection": {
+    "reason": "Hyperlane Hasura timestamps are UTC timestamp columns serialized without an explicit zone suffix; the first parser interpreted them in the host UTC+07 time zone.",
+    "supersededDiagnosticRuns": [
+      "evidence/review-phase7-external-trace-replay/intrinsic-four-external-trace-replay-heldout-01",
+      "evidence/review-phase7-external-trace-replay/intrinsic-four-external-trace-replay-heldout-r2-01"
+    ],
+    "correction": "Parse an explicit Z/offset as supplied and append Z only to timezone-naive Hyperlane timestamps before bucketing.",
+    "fixedBeforeR3Replay": true,
+    "rawPageCheckpointsReusedWithoutNetworkRefetch": true,
+    "outOfWindowCanonicalRecordsAfterCorrection": 0,
+    "duplicateCanonicalRecordsAfterCorrection": 0,
+    "traceSha256": "51715203f640c772d14aa76eca21d2edd7d67c0a4fce21f04891231757de7e70"
+  },
+  "outputDefaults": {
+    "replayRunId": "intrinsic-four-external-trace-replay-heldout-r3-01"
+  }
+}
