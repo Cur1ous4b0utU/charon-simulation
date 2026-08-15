@@ -55,7 +55,7 @@
     { "id": "incorrect_inverse_weight", "kind": "INVERSE_WEIGHT", "leafIndex": 2, "expected": "CANCELLED" },
     { "id": "incorrect_coordinate_update", "kind": "COORDINATE_UPDATE", "leafIndex": 3, "coordinate": 62217, "expected": "CANCELLED" },
     { "id": "wrong_final_actor", "kind": "FINAL_ACTOR", "leafIndex": 4, "expected": "CANCELLED" },
-    { "id": "wrong_block_index", "kind": "DISTANCE", "leafIndex": 1, "blockIndex": 3889, "expected": "REJECTED_INVALID_INDEX" },
+    { "id": "wrong_block_index", "kind": "DISTANCE", "leafIndex": 1, "blockIndex": 3889, "recoveryBlockIndex": 3888, "expected": "REJECTED_INVALID_INDEX_THEN_CANCELLED" },
     { "id": "invalid_padding", "kind": "PADDING", "leafIndex": 5, "coordinate": 62218, "expected": "CANCELLED" },
     { "id": "withheld_chunk", "kind": "AVAILABILITY", "leafIndex": 6, "chunkIndex": 0, "expected": "CANCELLED_TIMEOUT" },
     { "id": "late_reveal", "kind": "AVAILABILITY", "leafIndex": 6, "chunkIndex": 0, "expected": "REJECTED_LATE_REVEAL_THEN_CANCELLED" },

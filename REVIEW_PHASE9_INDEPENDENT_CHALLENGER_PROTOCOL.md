@@ -45,10 +45,12 @@ The campaign contains one honest finalization control and eleven faults:
 10. malformed proof;
 11. replayed challenge.
 
-Malformed proof and replay tests must first observe the expected rejection and
-then complete a valid cancellation, so an isolated rejected call cannot leave a
-faulty proposal counted as safe. A wrong block index must be rejected before it
-opens a challenge. Withheld and late-reveal cases must end in timeout slashing.
+Malformed proof, replay, and wrong-index tests must first observe the expected
+rejection and then complete a valid cancellation, so an isolated rejected call
+cannot leave a faulty proposal counted as safe. In the wrong-index case, block
+3,889 is rejected and the independently localized valid block 3,888 is then
+used to cancel the proposal. Withheld and late-reveal cases must end in timeout
+slashing.
 
 ## Measurements and acceptance
 
