@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-phase7-external-trace-replay-v1",
+  "status": "predeclared-before-complete-trace-acquisition-and-policy-replay",
+  "researchQuestion": "How do frozen intrinsic-four CHARON policies, the strongest frozen static policy, and an objective-matched causal comparator behave on temporally held-out, independently measured public cross-chain provider/path observations?",
+  "sourceIntrinsicFourProtocol": "configs/review-intrinsic-four-sac-pilot-v1.json",
+  "sourceIntrinsicFourTrainingDirectory": "evidence/review-intrinsic-four/intrinsic-four-sac-training-pilot-01",
+  "sourceIntrinsicFourActorSeeds": [1101, 1102, 1103, 1104, 1105],
+  "sourceStaticFairnessGate": "evidence/review-phase2-static-fairness/intrinsic-four-static-baseline-fairness-development-01/gate.json",
+  "sourceObjectiveMatchedGate": "evidence/review-phase3-causal-fairness/intrinsic-four-objective-matched-causal-development-01/gate.json",
+  "acquisition": {
+    "windowStartUtc": "2026-08-01T00:00:00.000Z",
+    "calibrationEndUtc": "2026-08-03T00:00:00.000Z",
+    "windowEndUtc": "2026-08-05T00:00:00.000Z",
+    "acquireOnlyAfterWindowEnd": true,
+    "bucketSeconds": 21600,
+    "providers": [
+      {
+        "id": "hyperlane",
+        "endpoint": "https://explorer4.hasura.app/v1/graphql",
+        "officialSchemaDocumentation": "https://docs.hyperlane.xyz/docs/reference/explorer/graphql-api",
+        "pageSize": 100,
+        "measurementSemantics": "Hyperlane public explorer message_view records"
+      },
+      {
+        "id": "layerzero",
+        "endpoint": "https://scan.layerzero-api.com/v1/messages/latest",
+        "officialSchemaDocumentation": "https://docs.layerzero.network/v2/tools/layerzeroscan/api",
+        "pageSize": 150,
+        "measurementSemantics": "LayerZero Scan public message lifecycle records"
+      }
+    ],
+    "paths": [
+      {"id": "ethereum_to_base", "sourceChainId": 1, "destinationChainId": 8453, "layerZeroSourceEid": 30101, "layerZeroDestinationEid": 30184},
+      {"id": "base_to_ethereum", "sourceChainId": 8453, "destinationChainId": 1, "layerZeroSourceEid": 30184, "layerZeroDestinationEid": 30101},
+      {"id": "ethereum_to_arbitrum", "sourceChainId": 1, "destinationChainId": 42161, "layerZeroSourceEid": 30101, "layerZeroDestinationEid": 30110},
+      {"id": "arbitrum_to_ethereum", "sourceChainId": 42161, "destinationChainId": 1, "layerZeroSourceEid": 30110, "layerZeroDestinationEid": 30101},
+      {"id": "base_to_arbitrum", "sourceChainId": 8453, "destinationChainId": 42161, "layerZeroSourceEid": 30184, "layerZeroDestinationEid": 30110},
+      {"id": "arbitrum_to_base", "sourceChainId": 42161, "destinationChainId": 8453, "layerZeroSourceEid": 30110, "layerZeroDestinationEid": 30184}
+    ],
+    "rawRecordPolicy": "retain provider response fields used by the canonical schema plus raw-response SHA-256, request parameters, acquisition timestamp, endpoint and documentation URL",
+    "overwritePolicy": "refuse; resume only when request identity and existing raw hashes match"
+  },
+  "canonicalSchema": {
+    "required": ["timestamp_utc", "provider_id", "path_id", "source_chain_id", "destination_chain_id", "message_id", "success", "availability", "provenance"],
+    "whereObservable": ["fee_native", "fee_semantics", "latency_seconds", "confirmation_seconds", "load_proxy", "reliability", "security_configuration"],
+    "securityMissingPolicy": "neutral_equal_score_and_no_comparative_security_claim",
+    "feeComparability": "same-source-chain provider payment/value proxy only; raw semantics are retained and cross-chain native amounts are never pooled",
+    "undeliveredPolicy": "success=false; latency is right-censored at the fixed acquisition window end and is not imputed as a delivered latency"
+  },
+  "alignment": {
+    "minimumMessagesPerProviderPathBucket": 1,
+    "eligibleHeldoutBucketRequiresBothProviders": true,
+    "minimumEligibleHeldoutProviderPathBuckets": 18,
+    "calibrationOnlyQuantiles": [0.05, 0.95],
+    "causalTelemetry": "policy at bucket t sees trailing exponentially weighted summaries through bucket t-1 only",
+    "ewmaAlpha": 0.35,
+    "firstHeldoutPrior": "last calibration-only causal state",
+    "noHeldoutNormalizationLeakage": true
+  },
+  "policies": {
+    "strongestStatic": {
+      "weights": [12, 31.6, 24.5, 12, 19.9],
+      "provenance": "Phase-2 deterministic continuous pairwise-transfer winner",
+      "adaptation": false
+    },
+    "charon": {
+      "frozenActorSeeds": [1101, 1102, 1103, 1104, 1105],
+      "action": "4D intrinsic Helmert action mapped to the existing five-weight bounded simplex",
+      "initialWeights": [12, 31.6, 24.5, 12, 19.9],
+      "empiricalGateEpsilon": -0.005,
+      "gateSemantics": "accept when causal trailing-telemetry predicted operational utility change is at least epsilon; otherwise hold",
+      "formalSafetyGuarantee": false
+    },
+    "objectiveMatchedCausal": {
+      "method": "deterministic_best_improvement_pairwise_mass_transfer",
+      "stepSchedule": [2, 1, 0.5, 0.25],
+      "maximumUniqueCandidateEvaluationsPerDecision": 38,
+      "usesOnlyTelemetryThroughPreviousBucket": true,
+      "formalOptimalityClaim": false
+    }
+  },
+  "traceObjective": {
+    "name": "realized_operational_trace_utility",
+    "attributes": ["security", "latency", "cost", "load", "reliability"],
+    "securityScore": 0.5,
+    "failurePenalty": 1.0,
+    "availabilityPenalty": 0.5,
+    "note": "This trace endpoint is an operational replay endpoint and is not numerically interchangeable with simulator constrained utility."
+  },
+  "strategicTelemetryPerturbations": {
+    "targets": ["hyperlane", "layerzero"],
+    "conditions": {
+      "clean": {},
+      "latency_cost_understatement": {"latencyFactor": 0.7, "costFactor": 0.7},
+      "reliability_inflation": {"reliabilityAdditive": 0.05},
+      "load_understatement": {"loadFactor": 0.7},
+      "delayed_telemetry": {"additionalLagBuckets": 2},
+      "collusion": {"latencyFactor": 0.7, "costFactor": 0.7, "reliabilityAdditive": 0.05, "loadFactor": 0.7},
+      "candidate_omission": {"omitNonTargetCandidate": true}
+    },
+    "realizedOutcomesRemainUnmodified": true,
+    "attackParameterTuningPerProviderOrPath": false
+  },
+  "statistics": {
+    "primaryEndpoint": "mean_realized_operational_trace_utility",
+    "secondaryEndpoints": ["success_rate", "availability", "latency_seconds", "fee_native_by_source_chain", "provider_switch_count", "provider_switch_rate", "attack_induced_choice_change", "realized_oracle_regret"],
+    "bootstrapReplicates": 20000,
+    "clusterUnits": ["calendar_day", "path_id", "frozen_actor_seed"],
+    "cleanComparisons": ["charon_minus_strongest_static", "charon_minus_objective_matched_causal"],
+    "perturbationComparison": "perturbed_minus_clean_with_identical_realized_buckets"
+  },
+  "claimBoundary": {
+    "allowed": "temporal replay on independently measured public provider/path observations from the two named explorer APIs",
+    "notAllowed": ["prospective production validation", "causal effect of provider choice", "comparative security validation", "formal safe-RL guarantee", "universal provider ranking", "liquidity resilience"]
+  },
+  "outputDefaults": {
+    "folder": "review-phase7-external-trace-replay",
+    "rawRunId": "public-provider-traces-20260801-20260805-v1",
+    "replayRunId": "intrinsic-four-external-trace-replay-heldout-01"
+  }
+}

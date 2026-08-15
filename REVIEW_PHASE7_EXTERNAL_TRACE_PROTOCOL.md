@@ -1,0 +1,29 @@
+# Phase 7 external trace replay protocol
+
+This phase uses two independently operated public explorer data sources: the
+Hyperlane Explorer GraphQL API and LayerZero Scan. The frozen acquisition
+window, temporal split, provider/path set, normalization, policies, telemetry
+perturbations, endpoints, and claim boundary are recorded in
+`configs/review-phase7-external-trace-replay-v1.json` before complete trace
+acquisition or any policy replay result is inspected.
+
+The experiment is an **external operational trace replay**, not prospective
+production validation. Policies at six-hour bucket `t` see only causal summaries
+through bucket `t-1`. Quantile transforms are fit only on 1--3 August 2026 UTC;
+3--5 August is held out. A replay bucket is eligible only if both Hyperlane and
+LayerZero contain at least one observation for the same directed chain path.
+
+The primary comparison covers the strongest Phase-2 static policy, five frozen
+intrinsic-four CHARON actors, and an objective-matched causal optimizer. Raw
+latency, success, availability, payment/value proxy, traffic count, security
+configuration when observable, source query, retrieval time, and hashes are
+retained. Missing Hyperlane security configuration receives an equal neutral
+score for both providers, so this phase makes no comparative security claim.
+
+Telemetry attacks alter only the causal observation presented to the policy;
+they never alter the held-out realized outcome. Each attack is applied once
+with Hyperlane as target and once with LayerZero as target. Parameters are fixed
+globally and are not tuned per provider, path, or observed result.
+
+The canonical run must stop rather than silently relax the protocol if fewer
+than 18 eligible held-out provider/path buckets remain after schema validation.
