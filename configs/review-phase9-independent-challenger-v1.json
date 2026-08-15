@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-phase9-independent-challenger-v1",
+  "status": "predeclared-before-run",
+  "requiredPhase8Decision": "PHASE8_INTRINSIC_FOUR_OPTIMISTIC_VERIFICATION_AUDIT_PASS",
+  "sourceEvidence": {
+    "phase8Run": "evidence/review-phase8-optimistic-verification/intrinsic-four-optimistic-verification-audit-01",
+    "gate": "gate.json",
+    "commitmentGraph": "commitment-graph.json",
+    "expectedGateSha256": "844e56a0490a09f4d2b642983d8d8b8a31204d1ecb476bd390e8ff20a22a4de0",
+    "expectedCommitmentGraphSha256": "f0de0b5f65f3c75539d3d40660a9bb5747572e30153af2df844b545321cb3e7f"
+  },
+  "architecture": {
+    "controller": "intrinsic-four",
+    "liveParameters": 62218,
+    "blockSize": 16,
+    "blockCount": 3889,
+    "allocatedSlots": 62224,
+    "paddingCoordinates": 6
+  },
+  "roles": {
+    "transport": "separate-os-processes-over-local-json-rpc",
+    "deployerAccountIndex": 0,
+    "proposerAccountIndex": 1,
+    "challengerAccountIndex": 2,
+    "requireDistinctAddresses": true,
+    "requireDistinctProcessIds": true
+  },
+  "chain": {
+    "network": "local-hardhat",
+    "chainId": 31337,
+    "rpcPort": 8659,
+    "challengePeriodSeconds": 120,
+    "responsePeriodSeconds": 60,
+    "proposalBondWei": "10000000000000000",
+    "challengeBondWei": "10000000000000000"
+  },
+  "canonicalGraph": {
+    "leafCount": 8,
+    "activeLeaves": 7,
+    "leafOrder": [
+      "initialization",
+      "distance",
+      "inverse_weight",
+      "coordinate_update",
+      "final_actor",
+      "padding_policy",
+      "data_availability_chunk",
+      "reserved_zero"
+    ]
+  },
+  "cases": [
+    { "id": "incorrect_initialization", "kind": "INITIALIZATION", "leafIndex": 0, "expected": "CANCELLED" },
+    { "id": "incorrect_distance", "kind": "DISTANCE", "leafIndex": 1, "blockIndex": 3888, "expected": "CANCELLED" },
+    { "id": "incorrect_inverse_weight", "kind": "INVERSE_WEIGHT", "leafIndex": 2, "expected": "CANCELLED" },
+    { "id": "incorrect_coordinate_update", "kind": "COORDINATE_UPDATE", "leafIndex": 3, "coordinate": 62217, "expected": "CANCELLED" },
+    { "id": "wrong_final_actor", "kind": "FINAL_ACTOR", "leafIndex": 4, "expected": "CANCELLED" },
+    { "id": "wrong_block_index", "kind": "DISTANCE", "leafIndex": 1, "blockIndex": 3889, "expected": "REJECTED_INVALID_INDEX" },
+    { "id": "invalid_padding", "kind": "PADDING", "leafIndex": 5, "coordinate": 62218, "expected": "CANCELLED" },
+    { "id": "withheld_chunk", "kind": "AVAILABILITY", "leafIndex": 6, "chunkIndex": 0, "expected": "CANCELLED_TIMEOUT" },
+    { "id": "late_reveal", "kind": "AVAILABILITY", "leafIndex": 6, "chunkIndex": 0, "expected": "REJECTED_LATE_REVEAL_THEN_CANCELLED" },
+    { "id": "malformed_proof", "kind": "INITIALIZATION", "leafIndex": 0, "expected": "REJECTED_MALFORMED_THEN_CANCELLED" },
+    { "id": "replayed_challenge", "kind": "INITIALIZATION", "leafIndex": 0, "expected": "CANCELLED_THEN_REPLAY_REJECTED" }
+  ],
+  "measurements": [
+    "challenger_download_bytes",
+    "localization_milliseconds",
+    "recomputation_milliseconds",
+    "cpu_user_microseconds",
+    "cpu_system_microseconds",
+    "peak_rss_bytes",
+    "challenge_gas",
+    "resolution_gas",
+    "final_outcome"
+  ],
+  "acceptance": {
+    "allCasesMustMatchExpectedOutcome": true,
+    "allInvalidTransitionsMustNotFinalize": true,
+    "proposerAndChallengerMustBeDistinct": true,
+    "processIdsMustBeDistinct": true,
+    "honestControlMustFinalize": true
+  },
+  "claimScope": {
+    "allowed": "Controlled local independent-process challenger lifecycle against the Phase-8 authorized commitment graph.",
+    "notAllowed": "This is not a public-testnet campaign and does not turn the authorized Phase-8 graph into a permissionless light client or a monolithic aggregation SNARK."
+  },
+  "outputDefaults": {
+    "folder": "review-phase9-independent-challenger",
+    "runId": "intrinsic-four-independent-challenger-canonical-01"
+  }
+}
