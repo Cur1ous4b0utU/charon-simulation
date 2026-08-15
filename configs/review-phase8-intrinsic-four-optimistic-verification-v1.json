@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-phase8-intrinsic-four-optimistic-verification-v1",
+  "sourceEvidence": {
+    "phase5Run": "evidence/review-phase5-robust-aggregation-confirmation/intrinsic-four-robust-aggregation-confirmation-seed-1182",
+    "localTensorMetadata": "local-tensors.json",
+    "localTensorBinary": "local-tensors.f64",
+    "expectedTensorSha256": "68da4017de39f8ed4886a2e4a6db4a1268cbdf815392afa52ab17b032d13d243",
+    "diagnosticSeed": 1182,
+    "workerCount": 30
+  },
+  "architecture": {
+    "controller": "intrinsic-four",
+    "actorParameters": 21000,
+    "q1OnlineParameters": 20609,
+    "q2OnlineParameters": 20609,
+    "liveParameters": 62218,
+    "blockSize": 16,
+    "blockCount": 3889,
+    "allocatedSlots": 62224,
+    "paddingCoordinates": 6,
+    "modelTreeDepth": 16,
+    "traceTreeDepth": 12,
+    "weiszfeldIterations": 10
+  },
+  "arithmetic": {
+    "fixedPointScale": 1000000000,
+    "signedWidthBits": 64,
+    "signedMinimum": "-9223372036854775808",
+    "signedMaximum": "9223372036854775807",
+    "bn254ScalarField": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
+    "fieldEncoding": "canonical-signed-residue",
+    "division": "truncation-toward-zero",
+    "remainder": "same-sign-as-dividend",
+    "rounding": "nearest-ties-away-from-zero",
+    "overflow": "reject-before-commit"
+  },
+  "commitmentGraph": {
+    "membership": "ordered-keccak-root-of-worker-addresses",
+    "workerTensor": "signed-q1e9-tensor-root-plus-worker-signature",
+    "aggregationInput": "domain-separated-membership-and-ordered-worker-root-binding",
+    "iterationBlocks": "active-count-bound-block-roots-with-zero-padding",
+    "finalActor": "actor-slice-root-of-final-iteration",
+    "authorizedModel": "domain-separated-model-authorization-hash",
+    "routingBinding": "model-action-weight-candidate-provider-context-binding"
+  },
+  "paddingPolicy": {
+    "indices": [62218, 62219, 62220, 62221, 62222, 62223],
+    "requiredValue": "0",
+    "activeCountInLastBlock": 10,
+    "distanceContribution": "excluded-by-active-mask",
+    "aggregationContribution": "excluded-by-active-mask",
+    "finalModelContribution": "excluded-and-not-addressable"
+  },
+  "acceptance": {
+    "requireAllArithmeticVectors": true,
+    "requireBigIntCircuitInt256Agreement": true,
+    "requireAllWorkerSignatures": true,
+    "requirePaddingMutationRejection": true,
+    "requireFinalActorBinding": true,
+    "requireRoutingBinding": true
+  },
+  "claimScope": {
+    "allowed": "Local deterministic audit of signed fixed-point arithmetic and the intrinsic-four commitment graph.",
+    "notAllowed": "No public-testnet, independent-challenger, or production-finality claim is made by Phase 8 alone."
+  }
+}
