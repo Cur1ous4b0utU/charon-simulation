@@ -5,7 +5,7 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const test = require("node:test");
-const { conditions, writeMatrix, readMatrix, summarize, resolveRunRole }
+const { conditions, writeMatrix, readMatrix, summarize, resolveRunRole, validateNonIidFollowUp }
     = require("../script/audit_review_phase5_robust_aggregation");
 
 const config = JSON.parse(fs.readFileSync(path.resolve(__dirname,
@@ -67,4 +67,23 @@ test("Phase-5 run roles admit only the frozen pilot, smoke and held seeds", () =
         config }), /use --confirmation/);
     assert.throws(() => resolveRunRole({ smoke: false, confirmation: true, diagnosticSeed: 901,
         config, confirmationConfig }), /firewall/);
+});
+
+test("Phase-5 Non-IID follow-up reuses paired held seeds and blocks current reruns", () => {
+    const nonIidConfig = JSON.parse(fs.readFileSync(path.resolve(__dirname,
+        "../configs/review-phase5-noniid-sensitivity-v1.json"), "utf8"));
+    const confirmationGate = JSON.parse(fs.readFileSync(path.resolve(__dirname,
+        `../${nonIidConfig.sourceConfirmationGate}`), "utf8"));
+    const regimes = validateNonIidFollowUp(nonIidConfig, config, confirmationGate);
+    assert.deepEqual([...regimes].map(([id, regime]) => [id, regime.privateRounds.length]),
+        [["low",4],["current",8],["high",14]]);
+    assert.equal(resolveRunRole({ smoke: false, confirmation: false, nonIidFollowUp: true,
+        diagnosticSeed: 1182, config, nonIidConfig, severity: "low" }),
+    "noniid-low-paired-sensitivity");
+    assert.equal(resolveRunRole({ smoke: true, confirmation: false, nonIidFollowUp: true,
+        diagnosticSeed: 1294, config, nonIidConfig, severity: "high" }), "smoke-noniid-high");
+    assert.throws(() => resolveRunRole({ smoke: false, confirmation: false, nonIidFollowUp: true,
+        diagnosticSeed: 1182, config, nonIidConfig, severity: "current" }), /low\/high/);
+    assert.throws(() => resolveRunRole({ smoke: false, confirmation: false, nonIidFollowUp: true,
+        diagnosticSeed: 1186, config, nonIidConfig, severity: "high" }), /paired held-seed/);
 });

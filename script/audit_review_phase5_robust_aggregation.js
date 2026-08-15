@@ -21,8 +21,10 @@ const ROOT = path.resolve(__dirname, "..");
 const DEFAULT_CONFIG = path.join(ROOT, "configs", "review-phase5-robust-aggregation-v1.json");
 const DEFAULT_CONFIRMATION_CONFIG = path.join(ROOT, "configs",
     "review-phase5-robust-aggregation-confirmation-v1.json");
+const DEFAULT_NONIID_CONFIG = path.join(ROOT, "configs", "review-phase5-noniid-sensitivity-v1.json");
 const DECISION = "PHASE5_CORRUPTION_SWEEP_COMPLETE_REVIEW_BEFORE_NONIID";
 const CONFIRMATION_DECISION = "PHASE5_HELD_SEED_COMPLETE_AWAIT_MULTI_SEED_ANALYSIS";
+const NONIID_DECISION = "PHASE5_NONIID_SEVERITY_SEED_COMPLETE_AWAIT_ANALYSIS";
 
 function readJson(file) { return JSON.parse(fs.readFileSync(file, "utf8").replace(/^\uFEFF/, "")); }
 function sha256Buffer(value) { return crypto.createHash("sha256").update(value).digest("hex"); }
@@ -105,11 +107,19 @@ function validate(config, baseConfig, v27, sourceGate, phase4Config, phase4Gate)
     }
 }
 
-function resolveRunRole({ smoke, confirmation, diagnosticSeed, config, confirmationConfig = null }) {
+function resolveRunRole({ smoke, confirmation, nonIidFollowUp = false, diagnosticSeed, config,
+    confirmationConfig = null, nonIidConfig = null, severity = null }) {
     if (smoke && confirmation) throw new Error("Phase-5 smoke and confirmation roles cannot be combined");
     const protectedSeeds = new Set([...config.seedGovernance.protectedValidationSeeds,
         ...config.seedGovernance.protectedFinalSeeds]);
     if (protectedSeeds.has(diagnosticSeed)) throw new Error("Phase-5 seed firewall blocks validation/final seeds");
+    if (smoke && nonIidFollowUp) {
+        if (diagnosticSeed !== config.seedGovernance.smokeSeed
+            || !nonIidConfig?.executedRegimes?.includes(severity)) {
+            throw new Error("Phase-5 Non-IID smoke role changed");
+        }
+        return `smoke-noniid-${severity}`;
+    }
     if (smoke) {
         if (diagnosticSeed !== config.seedGovernance.smokeSeed) throw new Error("Phase-5 smoke seed changed");
         return "smoke";
@@ -119,6 +129,15 @@ function resolveRunRole({ smoke, confirmation, diagnosticSeed, config, confirmat
             throw new Error("Phase-5 confirmation seed is outside the held reserve");
         }
         return "held-seed-confirmation";
+    }
+    if (nonIidFollowUp) {
+        if (!nonIidConfig?.diagnosticSeeds?.includes(diagnosticSeed)) {
+            throw new Error("Phase-5 Non-IID seed is outside the paired held-seed set");
+        }
+        if (!nonIidConfig.executedRegimes.includes(severity)) {
+            throw new Error("Only the predeclared low/high Non-IID regimes may be executed");
+        }
+        return `noniid-${severity}-paired-sensitivity`;
     }
     if (diagnosticSeed !== config.seedGovernance.pilotDiagnosticSeed) {
         throw new Error("Phase-5 pilot seed changed; use --confirmation for held seeds");
@@ -147,6 +166,47 @@ function validateConfirmation(confirmation, config, pilotGate) {
     }
 }
 
+function validateNonIidFollowUp(followUp, config, confirmationGate) {
+    if (followUp.protocolVersion !== "review-phase5-intrinsic-four-noniid-sensitivity-v1"
+        || followUp.status !== "predeclared-after-confirmation-before-run") {
+        throw new Error("Unexpected Phase-5 Non-IID follow-up protocol");
+    }
+    if (sha256File(path.resolve(ROOT, followUp.sourcePhase5Config)) !== followUp.sourcePhase5ConfigSha256
+        || sha256File(path.resolve(ROOT, followUp.sourceConfirmationConfig)) !== followUp.sourceConfirmationConfigSha256
+        || sha256File(path.resolve(ROOT, followUp.sourceConfirmationGate)) !== followUp.sourceConfirmationGateSha256) {
+        throw new Error("Phase-5 Non-IID predecessor hash changed");
+    }
+    if (confirmationGate.decision !== followUp.requiredConfirmationDecision
+        || confirmationGate.validationSeedsTouched !== false || confirmationGate.finalSeedsTouched !== false
+        || confirmationGate.analysis?.candidateConclusion !== "CANDIDATE_DIFFERENCE_INCONCLUSIVE") {
+        throw new Error("Phase-5 confirmation gate is not eligible for Non-IID follow-up");
+    }
+    if (followUp.diagnosticSeeds.join("|") !== confirmationGate.diagnosticSeeds.join("|")
+        || followUp.frozenCampaign.attacks.join("|") !== config.campaign.attacks.map(row => row.id).join("|")
+        || followUp.frozenCampaign.corruptionSweep.join("|") !== config.campaign.maliciousWorkerSweep.join("|")
+        || followUp.frozenCampaign.primaryScope !== config.aggregationScopes.primary.id
+        || followUp.frozenCampaign.analyzedOperators.join("|") !== "fedavg|weiszfeld_10|multi_krum") {
+        throw new Error("Phase-5 Non-IID follow-up changed the frozen campaign");
+    }
+    const regimes = new Map(followUp.regimes.map(regime => [regime.id, regime]));
+    if (regimes.size !== 3 || !regimes.has("low") || !regimes.has("current") || !regimes.has("high")) {
+        throw new Error("Phase-5 Non-IID regimes changed");
+    }
+    for (const regime of regimes.values()) {
+        const rounds = [...regime.privateRounds, ...regime.sharedCoverageRounds].sort((a, b) => a - b);
+        if (rounds.join("|") !== Array.from({ length: config.campaign.rounds }, (_, index) => index + 1).join("|")
+            || new Set(rounds).size !== config.campaign.rounds
+            || regime.sharedCoverageRounds.length !== regime.sharedCoverageCellIndices.length) {
+            throw new Error(`Invalid Non-IID round partition: ${regime.id}`);
+        }
+    }
+    if (!(regimes.get("low").privateRoundFraction < regimes.get("current").privateRoundFraction
+        && regimes.get("current").privateRoundFraction < regimes.get("high").privateRoundFraction)) {
+        throw new Error("Non-IID severity ordering changed");
+    }
+    return regimes;
+}
+
 function conditions(config, smoke) {
     const sweep = smoke ? [0,1,2] : config.campaign.maliciousWorkerSweep;
     const output = [{ id: "clean_b0", attack: "clean", byzantineWorkers: 0, overrides: {} }];
@@ -170,7 +230,8 @@ function phase4Compatibility(config) {
 }
 
 function trainLocalTensors({ config, phase4Config, baseConfig, v27, sourceGate, sourceActor,
-    diagnosticSeed, smoke, workersCount, rounds, transactions, epochRequests, outputDir }) {
+    diagnosticSeed, smoke, workersCount, rounds, transactions, epochRequests, outputDir,
+    partitionDiagnostic = null }) {
     const compatibility = phase4Compatibility(config);
     const candidateTargets = loadCandidateTargets(baseConfig, v27, sourceGate);
     const workers = Array.from({ length: workersCount }, (_, index) => new SACResidualAgentV28(
@@ -185,7 +246,8 @@ function trainLocalTensors({ config, phase4Config, baseConfig, v27, sourceGate, 
         for (let round = 1; round <= rounds; round++) {
             for (let workerIndex = 0; workerIndex < workers.length; workerIndex++) {
                 const worker = workers[workerIndex];
-                const cell = workerCell(phase4Config, baseConfig, workerIndex, round);
+                const cell = workerCell(partitionDiagnostic ? { diagnostic: partitionDiagnostic } : phase4Config,
+                    baseConfig, workerIndex, round);
                 const workload = generateV27Workload(v27,
                     `${config.outputDefaults.seedDomain}-LOCAL-${diagnosticSeed}-W${workerIndex + 1}-R${round}`,
                     cell.schedule, cell.profile, transactions, epochRequests);
@@ -434,26 +496,38 @@ async function main() {
     const smoke = process.argv.includes("--smoke"); const run = process.argv.includes("--run");
     const resume = process.argv.includes("--resume");
     const confirmation = process.argv.includes("--confirmation");
+    const nonIidFollowUp = process.argv.includes("--noniid-followup");
     const confirmationConfigPath = path.resolve(ROOT,
         argValue("confirmation-config", DEFAULT_CONFIRMATION_CONFIG));
     const confirmationConfig = confirmation ? readJson(confirmationConfigPath) : null;
     const pilotGate = confirmation ? readJson(path.resolve(ROOT, confirmationConfig.sourcePilotGate)) : null;
     if (confirmation) validateConfirmation(confirmationConfig, config, pilotGate);
+    const nonIidConfigPath = path.resolve(ROOT, argValue("noniid-config", DEFAULT_NONIID_CONFIG));
+    const nonIidConfig = nonIidFollowUp ? readJson(nonIidConfigPath) : null;
+    const nonIidConfirmationGate = nonIidFollowUp
+        ? readJson(path.resolve(ROOT, nonIidConfig.sourceConfirmationGate)) : null;
+    const nonIidRegimes = nonIidFollowUp
+        ? validateNonIidFollowUp(nonIidConfig, config, nonIidConfirmationGate) : null;
+    const severity = nonIidFollowUp ? String(argValue("severity", "")) : null;
     const stage = String(argValue("stage", "all")).toLowerCase();
     if (!new Set(["all","local","aggregation","evaluation"]).has(stage)) throw new Error("--stage must be all, local, aggregation or evaluation");
     const diagnosticSeed = Number(argValue("diagnostic-seed", smoke
         ? config.seedGovernance.smokeSeed : confirmation
-            ? confirmationConfig.confirmationSeeds[0] : config.seedGovernance.pilotDiagnosticSeed));
-    const runRole = resolveRunRole({ smoke, confirmation, diagnosticSeed, config, confirmationConfig });
+            ? confirmationConfig.confirmationSeeds[0] : nonIidFollowUp
+                ? nonIidConfig.diagnosticSeeds[0] : config.seedGovernance.pilotDiagnosticSeed));
+    const runRole = resolveRunRole({ smoke, confirmation, nonIidFollowUp, diagnosticSeed, config,
+        confirmationConfig, nonIidConfig, severity });
     const workersCount = numericArg("workers", smoke ? 6 : config.campaign.workers);
     const rounds = numericArg("rounds", smoke ? 2 : config.campaign.rounds);
     const transactions = numericArg("transactions", smoke ? 200 : config.campaign.transactionsPerWorkerEpisode);
     const epochRequests = config.campaign.epochRequests;
     const runId = String(argValue("run-id", smoke ? "intrinsic-four-robust-aggregation-smoke-01"
         : confirmation ? `${confirmationConfig.output.seedRunIdPrefix}-${diagnosticSeed}`
+            : nonIidFollowUp ? `${nonIidConfig.output.seedRunIdPrefix}-${severity}-seed-${diagnosticSeed}`
             : config.outputDefaults.pilotRunId));
     const outputDir = path.join(ROOT, smoke ? "scratch" : "evidence",
-        confirmation ? confirmationConfig.output.folder : config.outputDefaults.folder, runId);
+        confirmation ? confirmationConfig.output.folder : nonIidFollowUp
+            ? nonIidConfig.output.folder : config.outputDefaults.folder, runId);
     const actorFile = path.join(ROOT, config.sourceActorTrainingDir,
         `algorithm-seed-${config.sourceActorSeed}`, "frozen-actor.json");
     const sourceActor = readJson(actorFile);
@@ -470,6 +544,10 @@ async function main() {
     console.log(`  Diagnostics:  ${config.aggregationScopes.diagnostic.map(row => row.id).join(",")}`);
     console.log(`  Stage:        ${stage}; resume=${resume}; smoke=${smoke}`);
     console.log(`  Run role:     ${runRole}`);
+    if (nonIidFollowUp) {
+        const regime = nonIidRegimes.get(severity);
+        console.log(`  Non-IID:      ${severity}; private=${regime.privateRounds.length}/${config.campaign.rounds}; shared=${regime.sharedCoverageRounds.length}/${config.campaign.rounds}`);
+    }
     console.log(`  Output:       ${outputDir}`);
     console.log("  Governance:   validation 901--920 and final 921--940 remain untouched");
     if (!run) { console.log("Preflight passed. No Phase-5 computation was run (add --run)."); return; }
@@ -479,9 +557,13 @@ async function main() {
     fs.mkdirSync(outputDir, { recursive: true });
     const metaFile = path.join(outputDir, "checkpoint-meta.json");
     const metadata = { schemaVersion: 1, protocolVersion: config.protocolVersion,
-        configSha256: sha256File(configPath), predeclarationCommit: confirmation ? "22ab146" : "07d9f87",
+        configSha256: sha256File(configPath), predeclarationCommit: confirmation ? "22ab146"
+            : nonIidFollowUp ? "43c22a9" : "07d9f87",
         runRole, confirmationProtocolVersion: confirmationConfig?.protocolVersion ?? null,
         confirmationConfigSha256: confirmation ? sha256File(confirmationConfigPath) : null,
+        nonIidProtocolVersion: nonIidConfig?.protocolVersion ?? null,
+        nonIidConfigSha256: nonIidFollowUp ? sha256File(nonIidConfigPath) : null,
+        nonIidSeverity: severity,
         diagnosticSeed, smoke, workers: workersCount, rounds, transactions, epochRequests };
     if (fs.existsSync(metaFile)) {
         if (JSON.stringify(readJson(metaFile)) !== JSON.stringify(metadata)) {
@@ -497,7 +579,8 @@ async function main() {
     } else {
         if (stage === "aggregation" || stage === "evaluation") throw new Error("Requested stage requires local-tensors checkpoint");
         local = trainLocalTensors({ config, phase4Config, baseConfig, v27, sourceGate, sourceActor,
-            diagnosticSeed, smoke, workersCount, rounds, transactions, epochRequests, outputDir });
+            diagnosticSeed, smoke, workersCount, rounds, transactions, epochRequests, outputDir,
+            partitionDiagnostic: nonIidFollowUp ? nonIidRegimes.get(severity) : null });
     }
     if (stage === "local") { console.log(`Phase-5 local tensor checkpoint written to ${outputDir}`); return; }
 
@@ -518,19 +601,21 @@ async function main() {
     writeCsv(path.join(outputDir, "policy-impact.csv"), evaluated.rows);
     writeCsv(path.join(outputDir, "robust-aggregation-summary.csv"), summaries);
     const primary = summaries.filter(row => row.scope_role === "only primary scope for operator conclusions");
-    const decision = confirmation ? CONFIRMATION_DECISION : DECISION;
+    const decision = confirmation ? CONFIRMATION_DECISION : nonIidFollowUp ? NONIID_DECISION : DECISION;
     const gate = { schemaVersion: 1,
-        protocolVersion: confirmationConfig?.protocolVersion ?? config.protocolVersion,
+        protocolVersion: confirmationConfig?.protocolVersion ?? nonIidConfig?.protocolVersion ?? config.protocolVersion,
         baseCampaignProtocolVersion: config.protocolVersion,
         status: runRole, runId, smoke,
-        predeclarationCommit: confirmation ? "22ab146" : "07d9f87",
+        predeclarationCommit: confirmation ? "22ab146" : nonIidFollowUp ? "43c22a9" : "07d9f87",
         sourcePhase4Decision: phase4Gate.decision,
         sourcePilotDecision: pilotGate?.decision ?? null,
         sourceActor: { seed: config.sourceActorSeed, file: path.relative(ROOT, actorFile),
             sha256: phase4Gate.sourceActor.sha256, parameters: 21000,
             actionMapping: "intrinsic_four", actionDimension: 4 },
         tensorShape: { actorParameters: 21000, criticParametersEach: 20609, fullParameters: 62218 },
-        seedGovernance: { diagnosticSeed, validationSeedsTouched: false, finalSeedsTouched: false },
+        seedGovernance: { diagnosticSeed, reusedForPairedNonIidSensitivity: nonIidFollowUp,
+            validationSeedsTouched: false, finalSeedsTouched: false },
+        nonIidRegime: nonIidFollowUp ? nonIidRegimes.get(severity) : null,
         primaryScope: config.aggregationScopes.primary,
         diagnosticScopes: config.aggregationScopes.diagnostic,
         operators: config.operators, corruptionSweep: smoke ? [0,1,2] : config.campaign.maliciousWorkerSweep,
@@ -539,16 +624,20 @@ async function main() {
         nonApplicableOperatorScopeRows: aggregateIndex.nonApplicableOperatorScopeRows ?? [],
         noOperatorWinnerSelected: true, validationSeedsTouched: false, finalSeedsTouched: false,
         decision,
-        interpretation: confirmation
+        interpretation: nonIidFollowUp
+            ? "One paired Non-IID severity seed is complete. Do not interpret it alone; wait for the predeclared multi-seed sensitivity analysis."
+            : confirmation
             ? "One held diagnostic seed is complete. Do not interpret it alone; wait for the predeclared four-seed analysis."
             : "The corruption sweep is complete and reportable. Review primary joint-scope patterns before opening any non-IID follow-up; diagnostic scopes cannot select a winner." };
     atomicJson(path.join(outputDir, "gate.json"), gate);
     atomicJson(path.join(outputDir, "complete.json"), { schemaVersion: 1, runId,
-        diagnosticSeed, smoke, runRole, decision, complete: true });
+        diagnosticSeed, smoke, runRole, nonIidSeverity: severity, decision, complete: true });
     writeRunManifest({ projectRoot: ROOT, outputDir, scenario: "review-phase5-robust-aggregation",
         seed: diagnosticSeed, config: { ...config, configPath,
             confirmation: confirmationConfig ? { ...confirmationConfig,
-                configPath: confirmationConfigPath } : null }, files: ["checkpoint-meta.json",
+                configPath: confirmationConfigPath } : null,
+            nonIidFollowUp: nonIidConfig ? { ...nonIidConfig, configPath: nonIidConfigPath,
+                severity } : null }, files: ["checkpoint-meta.json",
             "local-tensors.json", "local-tensors.f64", "aggregate-index.json",
             "aggregation-diagnostics.jsonl", "attack-instrumentation.csv", "operator-domain.csv",
             "parameter-deviation.csv", "policy-impact.csv", "robust-aggregation-summary.csv",
@@ -562,4 +651,5 @@ async function main() {
 
 if (require.main === module) main().catch(error => { console.error(error.stack || error.message); process.exitCode = 1; });
 
-module.exports = { validate, validateConfirmation, resolveRunRole, conditions, writeMatrix, readMatrix, summarize };
+module.exports = { validate, validateConfirmation, validateNonIidFollowUp, resolveRunRole, conditions,
+    writeMatrix, readMatrix, summarize };
