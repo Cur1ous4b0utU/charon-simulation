@@ -75,18 +75,26 @@
       "weights": [12, 31.6, 24.5, 12, 19.9]
     },
     "causalPrimary": {
-      "id": "objective_equal_transitions",
-      "objective": "exact_projected_full_episode_constrained_utility_with_residual_cost_and_risk_budgets",
+      "id": "finite_causal_mpc",
+      "role": "strongest_observed_phase3_causal_comparator_and_go_no_go_reference",
+      "shortlistProvenance": "historical_top_32_static_grid_rows_plus_best_static_plus_eight_regime_optima",
+      "expectedUniqueShortlist": 38,
       "usesFutureTelemetryOrOutcomes": false
     },
     "causalSecondary": {
-      "id": "finite_causal_mpc",
-      "role": "provenance_secondary"
+      "id": "objective_equal_transitions",
+      "role": "objective_matched_secondary_diagnostic",
+      "objective": "exact_projected_full_episode_constrained_utility_with_residual_cost_and_risk_budgets",
+      "usesFutureTelemetryOrOutcomes": false,
+      "controlsGoNoGo": false
     },
     "learned": {
       "id": "intrinsic_four_byzpg_inspired_rfa_sac",
       "exactByzPG": false,
       "exactDecByzPG": false,
+      "authorValidated": false,
+      "implementationEquivalenceEstablished": false,
+      "claimScope": "implementation inspired by the published method; not a claim of exact reproduction unless implementation equivalence is independently established",
       "independentInitialization": true,
       "charonInitializationUsed": false,
       "actorOnlyFederation": true,
@@ -122,8 +130,11 @@
     "primaryEndpoint": "macro_mean_constrained_utility",
     "primaryPolicyContrasts": [
       "charon_minus_continuous_refined_static",
-      "charon_minus_objective_equal_transitions",
+      "charon_minus_finite_causal_mpc",
       "charon_minus_intrinsic_four_byzpg_inspired_rfa_sac"
+    ],
+    "secondaryDiagnosticContrasts": [
+      "charon_minus_objective_equal_transitions"
     ],
     "rawMetrics": [
       "mean_security_score", "mean_latency_score", "mean_cost_score", "mean_load_score", "mean_reliability_score",
@@ -150,7 +161,7 @@
   },
   "decisionRules": {
     "staticSuperiorityAdjustedLowerBound": 0,
-    "causalNonInferiorityAdjustedLowerBound": -0.003,
+    "finiteMpcNonInferiorityAdjustedLowerBound": -0.003,
     "learnedBaselineNonInferiorityAdjustedLowerBound": -0.003,
     "robustnessCleanUtilityLowerBound": -0.003,
     "robustnessSuperiorityRequiresUpperBoundBelow": 0,

@@ -19,13 +19,20 @@ artifact.
   improvement versus hold equal to `-0.005`.
 - Static comparator: the frozen continuous Phase-2 vector
   `[12, 31.6, 24.5, 12, 19.9]`.
-- Causal comparator: the Phase-3 exact constrained-utility optimizer under
-  the equal-simulator-transition budget. The historical finite-shortlist MPC
-  remains a provenance-only secondary comparator.
+- Primary causal comparator: the Phase-3 finite causal MPC with its frozen
+  38-target shortlist. Phase 3 found this comparator stronger than the
+  objective-matched optimizer, so `CHARON - finite MPC` controls the causal
+  GO/NO-GO decision.
+- Secondary causal diagnostic: the Phase-3 exact constrained-utility optimizer
+  under the equal-simulator-transition budget. It is reported on the same
+  workloads but does not replace finite MPC in the confirmatory family.
 - Learned comparator: the strongest previously observed independent learned
   comparator, the ByzPG-inspired RFA-SAC engineering baseline. It is rebuilt
   with the intrinsic-four action parameterization. It is not claimed to be an
-  exact implementation of ByzPG or DecByzPG.
+  exact or author-validated implementation of ByzPG or DecByzPG. This
+  comparator is an implementation inspired by the published method, not a
+  claim of exact reproduction unless implementation equivalence has been
+  independently established.
 
 Weiszfeld is retained as a continuity choice. Phase 5 found it clearly better
 than FedAvg under the representative attack macro, but statistically
@@ -62,12 +69,16 @@ weight across the six schedule/profile cells.
 Predeclared primary policy contrasts:
 
 1. CHARON minus continuous refined static.
-2. CHARON minus objective-matched causal optimizer (equal transitions).
+2. CHARON minus finite causal MPC.
 3. CHARON minus independent intrinsic-four ByzPG-inspired RFA-SAC.
 
 The three policy contrasts use two-way actor/workload bootstrap and
 Bonferroni-adjusted 98.3333% intervals as the confirmatory family. Ordinary
 95% intervals are also reported descriptively.
+
+`CHARON - objective-matched causal optimizer (equal transitions)` is retained
+as a secondary descriptive diagnostic with an ordinary 95% interval. It is
+not a substitute for the finite-MPC primary causal contrast.
 
 The retained gate is evaluated as `current_gate - no_gate` on the same CHARON
 actors and workloads. It is not a formal safety guarantee.
@@ -121,7 +132,8 @@ learned-baseline actors, all 20 evaluation seeds, finite outputs, exact actor
 hashes, exact seed separation, and no online training during evaluation.
 
 - Static superiority: adjusted lower confidence bound greater than zero.
-- Causal non-inferiority: adjusted lower confidence bound at least -0.003.
+- Finite-MPC causal non-inferiority: adjusted lower confidence bound of
+  `CHARON - finite MPC` at least -0.003.
 - Learned-baseline non-inferiority: adjusted lower confidence bound at least
   -0.003. Superiority is claimed only if its adjusted lower bound exceeds zero.
 - Robust aggregation: Weiszfeld clean utility lower bound at least -0.003
@@ -133,4 +145,3 @@ hashes, exact seed separation, and no online training during evaluation.
 
 Every result is reported even when a rule fails. Failure narrows the
 manuscript claim; it never triggers post-hoc retuning or seed replacement.
-

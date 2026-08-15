@@ -76,9 +76,23 @@ test("Phase 11 predecessor files and decisions remain cryptographically pinned",
 test("Phase 11 comparators, robustness scope, statistics, and failure policy are fixed", () => {
     const config = readJson(CONFIG_FILE);
     assert.deepEqual(config.comparators.static.weights, [12, 31.6, 24.5, 12, 19.9]);
-    assert.equal(config.comparators.causalPrimary.id, "objective_equal_transitions");
+    assert.equal(config.comparators.causalPrimary.id, "finite_causal_mpc");
+    assert.equal(config.comparators.causalPrimary.expectedUniqueShortlist, 38);
+    assert.equal(config.comparators.causalSecondary.id, "objective_equal_transitions");
+    assert.equal(config.comparators.causalSecondary.controlsGoNoGo, false);
     assert.equal(config.comparators.learned.independentInitialization, true);
     assert.equal(config.comparators.learned.charonInitializationUsed, false);
+    assert.equal(config.comparators.learned.exactByzPG, false);
+    assert.equal(config.comparators.learned.exactDecByzPG, false);
+    assert.equal(config.comparators.learned.authorValidated, false);
+    assert.equal(config.comparators.learned.implementationEquivalenceEstablished, false);
+    assert.equal(config.evaluation.primaryPolicyContrasts.includes(
+        "charon_minus_finite_causal_mpc"), true);
+    assert.equal(config.evaluation.primaryPolicyContrasts.includes(
+        "charon_minus_objective_equal_transitions"), false);
+    assert.deepEqual(config.evaluation.secondaryDiagnosticContrasts,
+        ["charon_minus_objective_equal_transitions"]);
+    assert.equal(config.decisionRules.finiteMpcNonInferiorityAdjustedLowerBound, -0.003);
     assert.deepEqual(config.terminalRoundRobustness.attacks,
         ["model_replacement", "normalized", "min_max"]);
     assert.deepEqual(config.terminalRoundRobustness.operators, ["fedavg", "weiszfeld_10"]);
@@ -89,4 +103,3 @@ test("Phase 11 comparators, robustness scope, statistics, and failure policy are
         "report_all_results_and_narrow_claim_without_retuning");
     assert.equal(config.artifactRule.createImmutableArtifact, false);
 });
-
