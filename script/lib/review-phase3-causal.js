@@ -154,9 +154,24 @@ function objectiveMatchedDecision(context, options = {}, prototypes = null) {
             best = candidateBest;
         }
     }
+    // The equal-transition comparator is protocol-locked to the finite MPC's
+    // actual candidate-evaluation budget. A local search can exhaust its
+    // unique neighborhood before that budget (for example at a simplex
+    // boundary). Consume the residual budget with deterministic incumbent
+    // reevaluations so accounting reflects real simulator work without
+    // changing the frozen search trajectory or selected target.
+    let paddingEvaluations = 0;
+    if (Number.isFinite(evaluationBudget) && best !== null) {
+        while (evaluations < evaluationBudget) {
+            objectiveMatchedScore(context, best.weights, requests);
+            evaluations++;
+            paddingEvaluations++;
+        }
+    }
     const elapsedNs = process.hrtime.bigint() - started;
     return { target: [...best.weights], score: best.score, evaluations,
         simulatedTransitions: evaluations * requests.length, elapsedNs,
+        paddingEvaluations,
         residualCostBudgetGwei: best.residualCostBudgetGwei, residualRiskBudget: best.residualRiskBudget,
         projectedCostBudgetOvershoot: best.projectedCostBudgetOvershoot,
         projectedRiskBudgetExcess: best.projectedRiskBudgetExcess };
@@ -199,6 +214,7 @@ function simulateInstrumentedPolicy({ protocol, workload, policyName, initialWei
         decisions.push({ decisionIndex, epochIndex, policy: policyName, appliedWeights: [...weights],
             targetWeights: [...result.target], score: result.score ?? null, evaluations: result.evaluations,
             simulatedTransitions: result.simulatedTransitions, latencyNs: Number(result.elapsedNs),
+            paddingEvaluations: result.paddingEvaluations ?? 0,
             latencyMs: Number(result.elapsedNs) / 1e6,
             referenceBudgetNs: finiteBudgets?.[decisionIndex] == null ? null
                 : Number(finiteBudgets[decisionIndex].elapsedNs ?? finiteBudgets[decisionIndex].latencyNs),

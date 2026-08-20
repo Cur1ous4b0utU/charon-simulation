@@ -47,3 +47,14 @@ test("equal-transition objective search consumes the exact finite MPC transition
         assert.equal(matched.decisions[index].simulatedTransitions, finite.decisions[index].simulatedTransitions);
     }
 });
+
+test("equal-transition accounting pads a search that exhausts its neighborhood early", () => {
+    const workload = generateV27Workload(protocol, 1199, "random_persistent", "pareto_stress", 400, 100);
+    const finite = simulateInstrumentedPolicy({ protocol, workload, policyName: "finite_causal_mpc",
+        initialWeights, candidateTargets: candidates });
+    const matched = simulateInstrumentedPolicy({ protocol, workload, policyName: "objective_equal_transitions",
+        initialWeights, objectiveMode: "equal_transitions", finiteBudgets: finite.decisions,
+        objectiveSteps: [] });
+    assert.equal(matched.simulatorTransitions, finite.simulatorTransitions);
+    assert.ok(matched.decisions.every(row => row.paddingEvaluations > 0));
+});

@@ -280,7 +280,7 @@ async function main() {
                 finiteRelay: finite.relaySequence, objectiveRelay: objective.relaySequence,
                 finiteDecisions: finite.decisions, objectiveDecisions: objective.decisions,
                 equalTransitionBudget: finite.simulatorTransitions === objective.simulatorTransitions };
-            if (!comparator.equalTransitionBudget) throw new Error("Causal comparator transition accounting changed");
+            if (!comparator.equalTransitionBudget) throw new Error(`Causal comparator transition accounting changed: ${keyBase}; finite=${finite.simulatorTransitions}; objective=${objective.simulatorTransitions}`);
             appendJsonLine(cellFile, comparator); rows.push(comparator); done.add(comparatorKey);
         } else comparator = rows.find(row => row.key === comparatorKey);
         for (let ai = 0; ai < actors.length; ai++) {
