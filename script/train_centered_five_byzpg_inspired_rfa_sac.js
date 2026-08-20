@@ -222,7 +222,12 @@ async function main() {
     console.log("  Scope:      inspired comparator only; not exact ByzPG/DecByzPG and inherits none of their convergence guarantees");
     console.log("  Governance: validation 901--920/final 921--940 and shared evaluation 951--960 are untouched by training");
     if (!run) { console.log("Preflight passed. No training was run (add --run; use --smoke first)."); return; }
-    if (fs.existsSync(outputDir) && !resume) throw new Error(`Refusing to overwrite ${outputDir}; use --resume`);
+    // Parallel ensemble shards intentionally share one output root while
+    // writing disjoint algorithm-seed directories. trainOne still refuses to
+    // overwrite an existing seed directory unless --resume is present.
+    if (fs.existsSync(outputDir) && !resume && !ensembleShard) {
+        throw new Error(`Refusing to overwrite ${outputDir}; use --resume`);
+    }
     fs.mkdirSync(outputDir, { recursive: true });
     for (const trainingSeed of trainingSeeds) await trainOne({ config, runtime, v27, sourceGate,
         trainingSeed, smoke, resume, outputDir });

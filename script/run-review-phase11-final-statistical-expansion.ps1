@@ -16,6 +16,7 @@ $federation = Get-Content (Join-Path $projectRoot "configs\review-phase11-charon
 $learned = Get-Content (Join-Path $projectRoot "configs\review-phase11-byzpg-inspired-rfa-sac-v1.json") -Raw | ConvertFrom-Json
 $logRoot = Join-Path $projectRoot ".run\review-phase11-final-statistics"
 $lockFile = Join-Path $logRoot "runner.lock"
+$script:Phase11Processes = @()
 New-Item -ItemType Directory -Force -Path $logRoot | Out-Null
 
 function Invoke-NodeChecked([string[]]$Arguments) {
@@ -48,6 +49,7 @@ function Invoke-SeedShards {
             if ($Resume -and (Test-Path (Join-Path $OutputRoot "algorithm-seed-$seed"))) { $arguments += '--resume' }
             $process = Start-Process node -ArgumentList $arguments -WorkingDirectory $projectRoot `
                 -RedirectStandardOutput $stdout -RedirectStandardError $stderr -WindowStyle Hidden -PassThru
+            $script:Phase11Processes += $process
             $active += [pscustomobject]@{ Seed=$seed; Process=$process; Stdout=$stdout; Stderr=$stderr }
             Write-Host "Started $Name seed $seed (PID $($process.Id))"
         }
@@ -150,6 +152,11 @@ try {
         if ($Resume) { $a += '--resume' }; Invoke-NodeChecked $a
     }
 } finally {
+    foreach ($process in $script:Phase11Processes) {
+        if ($null -ne $process -and -not $process.HasExited) {
+            Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue
+        }
+    }
     if ($null -ne $lock) { $lock.Dispose() }
     if (Test-Path $lockFile) { Remove-Item $lockFile -Force }
 }
