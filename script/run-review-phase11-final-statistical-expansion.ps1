@@ -4,7 +4,7 @@ param(
     [switch]$Run,
     [switch]$Resume,
     [switch]$Smoke,
-    [ValidateRange(1, 2)]
+    [ValidateRange(1, 3)]
     [int]$Parallelism = 2
 )
 

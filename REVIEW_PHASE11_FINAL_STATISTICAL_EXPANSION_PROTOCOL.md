@@ -185,6 +185,8 @@ powershell -ExecutionPolicy Bypass `
 The runner checkpoints every training seed independently and writes a
 terminal-round float64 tensor matrix for each CHARON federation replica. A
 machine interruption is recovered with the same command and `-Resume`.
-Parallelism is capped at two because each federation shard creates 30 SAC
-workers. The final evaluator never updates a frozen actor and never replaces
-or retunes a failed seed.
+Parallelism defaults to two because each federation or learned-baseline shard
+creates 30 SAC workers. The runner permits three only when the host has at
+least roughly 6 GB of free RAM; four or more simultaneous shards are outside
+the supported 16-GB workstation profile. The final evaluator never updates a
+frozen actor and never replaces or retunes a failed seed.
