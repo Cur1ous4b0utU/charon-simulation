@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "runId": "intrinsic-four-final-statistical-expansion-canonical-01",
+  "createdAtUtc": "2026-08-20T16:35:04.3997597Z",
+  "pathBase": "repositoryRoot",
+  "scope": "Phase-11 local final outputs, evaluation shards, training indexes, protocol, configs, executables, manifest, and runbook",
+  "selfExcluded": true,
+  "files": [
+    {
+      "path": "REVIEW_PHASE11_FINAL_STATISTICAL_EXPANSION_PROTOCOL.md",
+      "bytes": 8581,
+      "sha256": "1c9d14f494aa56007678a122e53291cda72a6a74c09335f64eb026681adb032a"
+    },
+    {
+      "path": "configs/review-phase11-final-statistical-expansion-v1.json",
+      "bytes": 10104,
+      "sha256": "9a2b72480185b400e61ab8000e05c78900e36efd331f23644c074b93a68501d6"
+    },
+    {
+      "path": "configs/review-phase11-central-training-v1.json",
+      "bytes": 1337,
+      "sha256": "58a4a5154d28ce0716e938ba4d349a4ad3487e402a10a63e483e973c6235f88a"
+    },
+    {
+      "path": "configs/review-phase11-charon-federation-v1.json",
+      "bytes": 3333,
+      "sha256": "c08ba740ed2445a8fdf7a0a8b7260aa84ca8c581d533eba511814bbb2c5111c9"
+    },
+    {
+      "path": "configs/review-phase11-byzpg-inspired-rfa-sac-v1.json",
+      "bytes": 3244,
+      "sha256": "7f38533e7527acd42b9f4adba2498dc554c77d3b714f0c372a77d7c34e428293"
+    },
+    {
+      "path": "script/run-review-phase11-final-statistical-expansion.ps1",
+      "bytes": 9679,
+      "sha256": "75bc9ce88917b97051af621ae9506854ee13477dcc4a06af9deb06f14a68ffac"
+    },
+    {
+      "path": "script/evaluate_review_phase11_final_statistics.js",
+      "bytes": 37025,
+      "sha256": "9f959e7507ec1bbfbe3bf58ef72ca981faffca4e6c3bedcab38c03b219dffdf3"
+    },
+    {
+      "path": "script/train_v28_cumulative_sac.js",
+      "bytes": 43939,
+      "sha256": "f2f2523ee3d4c2734571387d1d32e6410a2fa3c3964b4ddb367ed604d0e6ec52"
+    },
+    {
+      "path": "script/train_v286_federated_sac.js",
+      "bytes": 67117,
+      "sha256": "e984ef53490fc2648f335dd060109ee210e13a52ee4f9ed6bf0d76ca635725e3"
+    },
+    {
+      "path": "script/train_centered_five_byzpg_inspired_rfa_sac.js",
+      "bytes": 18348,
+      "sha256": "fa24cb87cacfe3c024ce374030b0e98b91ffaa709f15063afa34d8ebfa52287e"
+    },
+    {
+      "path": "evidence/review-phase11-central-training/intrinsic-four-final-central-training-20seed-01/training-index.json",
+      "bytes": 3190,
+      "sha256": "4150c9c6c4a6fd5820d0fa663a600005cb64bf3d1ed8877320203c1038a1eeb3"
+    },
+    {
+      "path": "evidence/review-phase11-charon-federated-training/intrinsic-four-final-charon-training-20seed-01/training-index.json",
+      "bytes": 4193,
+      "sha256": "3c31f3261e87c682c69e03c3d996d8e16b30248728b933dbe14b05d5f345b21b"
+    },
+    {
+      "path": "evidence/review-phase11-learned-baseline-training/intrinsic-four-final-byzpg-inspired-training-20seed-01/training-index.json",
+      "bytes": 9100,
+      "sha256": "156d5b2ab60f89bc870e7f78b3f82d63ae5ae7e323f70498d70a7f6a7bf4d38d"
+    },
+    {
+      "path": "evidence/review-phase11-final-statistics/intrinsic-four-final-statistical-expansion-canonical-01/cell-checkpoint.jsonl",
+      "bytes": 241885971,
+      "sha256": "8f7a1113dd42ab11a5c6cf857b42666139025c7aee614fb079ee76a6ffb73ee2"
+    },
+    {
+      "path": "evidence/review-phase11-final-statistics/intrinsic-four-final-statistical-expansion-canonical-01/robustness-checkpoint.jsonl",
+      "bytes": 6085838,
+      "sha256": "b9c6f759797f5f274125dd5dce6eb0fd9e0a0fed33a949e3748e0d9c0d5ba37f"
+    },
+    {
+      "path": "evidence/review-phase11-final-statistics/intrinsic-four-final-statistical-expansion-canonical-01/policy-cells.csv",
+      "bytes": 3925119,
+      "sha256": "1cece649e26fa55d0b4fba140082a07d86b5e3bf27b917315bba9594ffd19cc7"
+    },
+    {
+      "path": "evidence/review-phase11-final-statistics/intrinsic-four-final-statistical-expansion-canonical-01/policy-decisions.csv",
+      "bytes": 43992888,
+      "sha256": "40dc248ceef303fc2a0e84f0e94db6b98f9ee7be08a302b84812b75c5b89273a"
+    },
+    {
+      "path": "evidence/review-phase11-final-statistics/intrinsic-four-final-statistical-expansion-canonical-01/terminal-robustness.csv",
+      "bytes": 3047613,
+      "sha256": "905afa7a86f3e22af959a8a6e8b5fcaa3b35e966f43c96d9a91f46c91b2092cc"
+    },
+    {
+      "path": "evidence/review-phase11-final-statistics/intrinsic-four-final-statistical-expansion-canonical-01/gate.json",
+      "bytes": 6624,
+      "sha256": "a8a218c3faa54093b67aee3d06fc0f8351d2718238e59396467541942af95d5e"
+    },
+    {
+      "path": "evidence/review-phase11-final-statistics/intrinsic-four-final-statistical-expansion-canonical-01/shards/shard-1-of-3/cell-checkpoint.jsonl",
+      "bytes": 84754030,
+      "sha256": "e7a6e54e947339934d2ad09e17d2357a5e928ea2a3311c0141d624f8809124a9"
+    },
+    {
+      "path": "evidence/review-phase11-final-statistics/intrinsic-four-final-statistical-expansion-canonical-01/shards/shard-1-of-3/robustness-checkpoint.jsonl",
+      "bytes": 2131306,
+      "sha256": "0d7e2848c03accf29a248109549da91a7255cbdc53a415248f31cbe94a278f10"
+    },
+    {
+      "path": "evidence/review-phase11-final-statistics/intrinsic-four-final-statistical-expansion-canonical-01/shards/shard-1-of-3/terminal-robustness.csv",
+      "bytes": 1068041,
+      "sha256": "12057c855a352a06948df0cd3e0f1fe99db6587698538c98710e821bddd151bd"
+    },
+    {
+      "path": "evidence/review-phase11-final-statistics/intrinsic-four-final-statistical-expansion-canonical-01/shards/shard-2-of-3/cell-checkpoint.jsonl",
+      "bytes": 84658480,
+      "sha256": "a9c74e00b506b327412b9e34ffc1b3f5adf47e373e22709cf1a575a199054145"
+    },
+    {
+      "path": "evidence/review-phase11-final-statistics/intrinsic-four-final-statistical-expansion-canonical-01/shards/shard-2-of-3/robustness-checkpoint.jsonl",
+      "bytes": 2129658,
+      "sha256": "dd76921ebc0f1d4429de2a27b5f94120dba8341d5dde9da4665ba4af8d89775a"
+    },
+    {
+      "path": "evidence/review-phase11-final-statistics/intrinsic-four-final-statistical-expansion-canonical-01/shards/shard-2-of-3/terminal-robustness.csv",
+      "bytes": 1066393,
+      "sha256": "517949500205a907232e1ca10fee7373700b751c2429bc6884cee8030cc34d00"
+    },
+    {
+      "path": "evidence/review-phase11-final-statistics/intrinsic-four-final-statistical-expansion-canonical-01/shards/shard-3-of-3/cell-checkpoint.jsonl",
+      "bytes": 72473461,
+      "sha256": "bd0a34a9c5bcec88f1e4db715b5c9acc172b116c87bf7a44689a54459eaf7fa8"
+    },
+    {
+      "path": "evidence/review-phase11-final-statistics/intrinsic-four-final-statistical-expansion-canonical-01/shards/shard-3-of-3/robustness-checkpoint.jsonl",
+      "bytes": 1824874,
+      "sha256": "b725b20958f71500cc15eb77dae3ded967d3f15284092f1a1b474fef9e0c8edb"
+    },
+    {
+      "path": "evidence/review-phase11-final-statistics/intrinsic-four-final-statistical-expansion-canonical-01/shards/shard-3-of-3/terminal-robustness.csv",
+      "bytes": 913529,
+      "sha256": "9a6e563d21110c429c1dbcdd32f1ac7084e506da8192e0db38e966f406f6a4c1"
+    },
+    {
+      "path": "evidence/review-phase11-final-statistics/intrinsic-four-final-statistical-expansion-canonical-01/intrinsic-four-final-statistical-expansion-canonical-01_manifest.json",
+      "bytes": 7397,
+      "sha256": "b5a0e68b0bad87424989f15518f39293c4372da21fb8e7ee1f7d335ac70d7cb3"
+    },
+    {
+      "path": "evidence/review-phase11-final-statistics/intrinsic-four-final-statistical-expansion-canonical-01/REPRODUCE.md",
+      "bytes": 4633,
+      "sha256": "f70f3299ad0e86419d1f21bcdc3bb905b5cd0a934543b6918faa89ea951899ca"
+    }
+  ]
+}

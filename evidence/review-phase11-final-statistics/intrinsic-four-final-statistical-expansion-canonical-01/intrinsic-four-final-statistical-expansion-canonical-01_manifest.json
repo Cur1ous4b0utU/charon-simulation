@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "runId": "intrinsic-four-final-statistical-expansion-canonical-01",
+  "protocolVersion": "review-phase11-intrinsic-four-final-statistical-expansion-v1",
+  "canonical": true,
+  "smoke": false,
+  "createdAtUtc": "2026-08-20T16:35:04.3997597Z",
+  "artifactStatus": {
+    "scope": "verified local reproducibility manifest for the completed Phase-11 canonical campaign",
+    "mutableLocalEvidence": true,
+    "immutablePublicArchive": false,
+    "doiAssigned": false,
+    "uploaded": false,
+    "warning": "This manifest and SHA256SUMS.json document the local evidence state only. They are not an immutable public deposit."
+  },
+  "integrityAudit": {
+    "status": "PASS_COMPLETE_LOCAL_EVIDENCE",
+    "finiteOutputs": true,
+    "duplicateKeys": 0,
+    "shardMergeMismatches": 0,
+    "models": {
+      "centralInitializers": 20,
+      "charonFederatedActors": 20,
+      "learnedBaselineActors": 20,
+      "complete": 60,
+      "actorHashesVerified": 60,
+      "actorHashLocations": [
+        "evidence/review-phase11-central-training/intrinsic-four-final-central-training-20seed-01/training-index.json",
+        "evidence/review-phase11-charon-federated-training/intrinsic-four-final-charon-training-20seed-01/training-index.json",
+        "evidence/review-phase11-learned-baseline-training/intrinsic-four-final-byzpg-inspired-training-20seed-01/training-index.json"
+      ]
+    },
+    "terminalTensorMatrices": {
+      "verified": 20,
+      "rowsEach": 31,
+      "columnsEach": 62218,
+      "workerRowsEach": 30,
+      "totalBytes": 308601280
+    },
+    "rowCounts": {
+      "cellCheckpointJsonl": 2520,
+      "cellCheckpointComparatorRows": 120,
+      "cellCheckpointPolicyRows": 2400,
+      "policyCellsCsv": 14400,
+      "policyCellsPerPolicy": 2400,
+      "policyDecisionsCsv": 180000,
+      "policyDecisionsPerDynamicPolicy": 36000,
+      "robustnessCheckpointJsonl": 14400,
+      "terminalRobustnessCsv": 14400,
+      "terminalRobustnessPerOperatorAttack": 2400
+    },
+    "policyCellPolicies": [
+      "charon",
+      "charon_no_gate",
+      "continuous_refined_static",
+      "finite_causal_mpc",
+      "objective_equal_transitions",
+      "byzpg_inspired"
+    ],
+    "decisionPolicies": [
+      "charon",
+      "charon_no_gate",
+      "finite_causal_mpc",
+      "objective_equal_transitions",
+      "byzpg_inspired"
+    ],
+    "robustnessCrossing": {
+      "operators": ["fedavg", "weiszfeld_10"],
+      "attacks": ["model_replacement", "normalized", "min_max"],
+      "actorReplicas": 20,
+      "workloadSeeds": 20,
+      "scheduleProfileCells": 6
+    },
+    "shards": [
+      {
+        "id": "shard-1-of-3",
+        "workloadSeeds": [7091, 7094, 7097, 7100, 7103, 7106, 7109],
+        "cellCheckpointRows": 882,
+        "robustnessRows": 5040
+      },
+      {
+        "id": "shard-2-of-3",
+        "workloadSeeds": [7092, 7095, 7098, 7101, 7104, 7107, 7110],
+        "cellCheckpointRows": 882,
+        "robustnessRows": 5040
+      },
+      {
+        "id": "shard-3-of-3",
+        "workloadSeeds": [7093, 7096, 7099, 7102, 7105, 7108],
+        "cellCheckpointRows": 756,
+        "robustnessRows": 4320
+      }
+    ]
+  },
+  "seedFirewall": {
+    "status": "PASS_EXACT_DISJOINT_ROLES",
+    "centralTrainingSeeds": [7001, 7002, 7003, 7004, 7005, 7006, 7007, 7008, 7009, 7010, 7011, 7012, 7013, 7014, 7015, 7016, 7017, 7018, 7019, 7020],
+    "federationSeeds": [7031, 7032, 7033, 7034, 7035, 7036, 7037, 7038, 7039, 7040, 7041, 7042, 7043, 7044, 7045, 7046, 7047, 7048, 7049, 7050],
+    "federationInitializationSeeds": [7001, 7002, 7003, 7004, 7005, 7006, 7007, 7008, 7009, 7010, 7011, 7012, 7013, 7014, 7015, 7016, 7017, 7018, 7019, 7020],
+    "learnedBaselineTrainingSeeds": [7061, 7062, 7063, 7064, 7065, 7066, 7067, 7068, 7069, 7070, 7071, 7072, 7073, 7074, 7075, 7076, 7077, 7078, 7079, 7080],
+    "evaluationSeeds": [7091, 7092, 7093, 7094, 7095, 7096, 7097, 7098, 7099, 7100, 7101, 7102, 7103, 7104, 7105, 7106, 7107, 7108, 7109, 7110],
+    "smokeOnly": {
+      "central": 7191,
+      "federation": 7192,
+      "learnedBaseline": 7193,
+      "evaluation": 7194
+    },
+    "historicalCenteredFiveValidationFinalSeedsExcluded": "901-940",
+    "developmentActorsExcluded": [1101, 1102, 1103, 1104, 1105, 1181, 1182, 1183, 1184, 1185],
+    "noSeedReplacement": true,
+    "noRetuningAfterEvaluation": true,
+    "onlineGradientUpdatesDuringEvaluation": false
+  },
+  "sourceProvenance": {
+    "protocolPredeclarationCommit": "3a00a38f7714976bff006f22c1051a24666ffa0a",
+    "implementationCommit": "9999a8ab330e0e2ef48efc2c5986ede8b228f054",
+    "centralAndFederatedTrainingManifestCommit": "6624c861a94c9174c204c3ebb927720ec1096ad6",
+    "learnedTrainingManifestCommit": "fe5be50c7cec4d2369b0291bd6a5900f8363bbbc",
+    "exactComparatorBudgetFixCommit": "5bb6adcc9c693f77f26df5de1dc7730691b9ab1c",
+    "evaluationAndMergeCommit": "85d9c24bcd22bf2145f88a0704fe32fef2be98a7",
+    "repositoryHeadAtAudit": "85d9c24bcd22bf2145f88a0704fe32fef2be98a7",
+    "repositoryDirtyAtAudit": true,
+    "phase11BoundConfigAndExecutablePathsMatchHead": true,
+    "caveat": "The repository contained unrelated pre-existing modifications and untracked files. The Phase-11 bound configs and executable scripts listed in SHA256SUMS.json matched HEAD at audit time; the local evidence directory itself was untracked."
+  },
+  "runtimeProvenance": {
+    "platform": "win32",
+    "release": "10.0.26200",
+    "architecture": "x64",
+    "node": "v20.11.0",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "evaluationParallelism": 3
+  },
+  "reproduction": {
+    "runbook": "evidence/review-phase11-final-statistics/intrinsic-four-final-statistical-expansion-canonical-01/REPRODUCE.md",
+    "checksumManifest": "evidence/review-phase11-final-statistics/intrinsic-four-final-statistical-expansion-canonical-01/SHA256SUMS.json",
+    "canonicalCommand": "powershell -ExecutionPolicy Bypass -File script/run-review-phase11-final-statistical-expansion.ps1 -Stage All -Run -Resume -Parallelism 3",
+    "evaluationOnlyCommand": "powershell -ExecutionPolicy Bypass -File script/run-review-phase11-final-statistical-expansion.ps1 -Stage Evaluation -Run -Resume -Parallelism 3",
+    "preflightCommand": "node script/evaluate_review_phase11_final_statistics.js",
+    "testCommand": "node --test test/byzpgInspiredRfa.unit.test.js test/reviewPhase11Protocol.unit.test.js test/reviewPhase11Evaluator.unit.test.js test/reviewPhase11CausalSmoke.unit.test.js"
+  },
+  "decision": {
+    "primaryDecisionPass": false,
+    "empiricalGateDecisionPass": true,
+    "terminalRoundRobustnessDecisionPass": true,
+    "value": "PHASE11_FINAL_STATISTICAL_EXPANSION_REPORT_AND_NARROW_NO_RETUNING",
+    "claimBoundary": "CHARON is superior to the refined static and ByzPG-inspired engineering baselines in this campaign, but it fails the predeclared non-inferiority rule versus finite causal MPC. Report all results and narrow the claim without retuning. The empirical gate is not a formal safety guarantee, and the ByzPG-inspired comparator is not an exact or author-validated reproduction."
+  },
+  "files": [
+    "gate.json",
+    "policy-cells.csv",
+    "policy-decisions.csv",
+    "terminal-robustness.csv",
+    "cell-checkpoint.jsonl",
+    "robustness-checkpoint.jsonl",
+    "shards/",
+    "intrinsic-four-final-statistical-expansion-canonical-01_manifest.json",
+    "SHA256SUMS.json",
+    "REPRODUCE.md"
+  ]
+}
