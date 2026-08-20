@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-phase11-intrinsic-four-byzpg-inspired-rfa-sac-v1",
+  "status": "predeclared-independent-engineering-comparator-not-exact-or-author-validated",
+  "baselineMetadata": {
+    "baselineId": "intrinsic_four_byzpg_inspired_rfa_sac",
+    "trainingSemantics": "independent_robust_frl_no_charon_initialization",
+    "independentTraining": true,
+    "charonInitializationUsed": false,
+    "teacherUsedAtRuntime": false,
+    "runtimeActionSource": "frozen_actor_only",
+    "exactPublishedReproduction": false,
+    "authorValidated": false
+  },
+  "sourceRuntimeConfig": "configs/review-phase11-charon-federation-v1.json",
+  "sourceRuntimeConfigSha256": "c08ba740ed2445a8fdf7a0a8b7260aa84ca8c581d533eba511814bbb2c5111c9",
+  "runtimeBinding": {
+    "mappingId": "intrinsic_four",
+    "stochasticDimension": 4,
+    "actorOutputDimension": 8,
+    "actorParameterCount": 21000
+  },
+  "trainingSeeds": [7061,7062,7063,7064,7065,7066,7067,7068,7069,7070,7071,7072,7073,7074,7075,7076,7077,7078,7079,7080],
+  "evaluationSeeds": [7091,7092,7093,7094,7095,7096,7097,7098,7099,7100,7101,7102,7103,7104,7105,7106,7107,7108,7109,7110],
+  "smokeTrainingSeed": 7193,
+  "smokeEvaluationSeed": 7194,
+  "initialization": {
+    "independentFreshSeededNetworks": true,
+    "sharedWithinTrainingReplicaOnly": true,
+    "charonCheckpointUsed": false,
+    "teacherOrDaggerUsed": false,
+    "initializationDomain": "PHASE11-BYZPG-INSPIRED-RFA-SAC:<training-seed>:FRESH-COMMON-NETWORK"
+  },
+  "federation": {
+    "workers": 30,
+    "rounds": 20,
+    "localEpisodesPerRound": 1,
+    "byzantineWorkers": 6,
+    "actorOnlyFederation": true,
+    "aggregation": "rfa_on_actor_updates",
+    "rfaIterations": 8,
+    "rfaNu": 0.1,
+    "attackCurriculum": ["clean", "large_noise", "avg_zero"],
+    "largeNoiseMultiplier": 20,
+    "resetActorOptimizerAfterBroadcast": true
+  },
+  "environment": {"transactions": 1600, "epochRequests": 100, "commonRandomNumbers": true},
+  "paperProvenance": {
+    "title": "Decentralized Federated Policy Gradient with Byzantine Fault-Tolerance and Provably Fast Convergence",
+    "venue": "AAMAS 2024",
+    "officialCodeCommit": "e023935b27ccdeff66ec3b184420da6efde70c5b"
+  },
+  "scope": {
+    "comparatorLabel": "ByzPG-inspired robust federated RL baseline",
+    "exactByzPG": false,
+    "exactDecByzPG": false,
+    "authorValidated": false,
+    "implementationEquivalenceEstablished": false,
+    "claimBoundary": "Implementation inspired by the published method; not a claim of exact reproduction unless implementation equivalence is independently established."
+  },
+  "outputDefaults": {
+    "trainingFolder": "review-phase11-learned-baseline-training",
+    "trainingRunId": "intrinsic-four-final-byzpg-inspired-training-20seed-01",
+    "smokeTrainingRunId": "intrinsic-four-final-byzpg-inspired-training-smoke-01"
+  },
+  "governance": {
+    "isolated": true,
+    "noRetuningAfterEvaluation": true,
+    "lockedValidationSeeds": [901,902,903,904,905,906,907,908,909,910,911,912,913,914,915,916,917,918,919,920],
+    "lockedFinalSeeds": [921,922,923,924,925,926,927,928,929,930,931,932,933,934,935,936,937,938,939,940],
+    "smokeSeedsOutsideGovernedRanges": true,
+    "oldEvidenceModified": false
+  }
+}

@@ -40,6 +40,7 @@ const protocolLabel = config.protocolVersion.startsWith("2.8.5") ? "V2.8.5"
 const smoke = process.argv.includes("--smoke"); const shouldRun = process.argv.includes("--run");
 const bcOnly = process.argv.includes("--bc-only");
 const resume = process.argv.includes("--resume");
+const ensembleShard = process.argv.includes("--ensemble-shard");
 const keepCanonicalNetworkShapeInSmoke
     = config.componentAblation?.keepCanonicalNetworkShapeInSmoke === true
         || config.reviewPilot?.keepCanonicalNetworkShapeInSmoke === true;
@@ -590,6 +591,11 @@ async function main() {
     if (!shouldRun) { console.log("Preflight passed. No training was run (add --run)."); return; }
     fs.mkdirSync(outputDir, { recursive: true });
     for (const seed of algorithmSeeds) await trainOne(seed);
+    if (ensembleShard) {
+        if (algorithmSeeds.length !== 1) throw new Error("Central training shard requires exactly one seed");
+        console.log(`${protocolLabel} cumulative SAC shard complete: seed ${algorithmSeeds[0]}`);
+        return;
+    }
     const completionFiles = algorithmSeeds.map(seed => path.join(outputDir, `algorithm-seed-${seed}`, "complete.json"));
     if (!completionFiles.every(fs.existsSync)) throw new Error("Not all requested V2.8 models completed");
     const summary = completionFiles.map(file => JSON.parse(fs.readFileSync(file, "utf8")));

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "extendsProtocolConfig": "configs/review-intrinsic-four-sac-pilot-v1.json",
+  "protocolVersion": "review-phase11-intrinsic-four-final-v1",
+  "status": "predeclared-phase11-final-central-training-before-canonical-outcomes",
+  "seedGovernance": {
+    "canonicalAlgorithmAndTrainingSeeds": [7001,7002,7003,7004,7005,7006,7007,7008,7009,7010,7011,7012,7013,7014,7015,7016,7017,7018,7019,7020],
+    "frozenDevelopmentGateSeeds": [],
+    "consumedDevelopmentSeeds": [1101,1102,1103,1104,1105,1111,1112,1113,1114,1115,1181,1182,1183,1184,1185],
+    "lockedValidationSeeds": [7091,7092,7093,7094,7095,7096,7097,7098,7099,7100,7101,7102,7103,7104,7105,7106,7107,7108,7109,7110],
+    "lockedFinalSeeds": [901,902,903,904,905,906,907,908,909,910,911,912,913,914,915,916,917,918,919,920,921,922,923,924,925,926,927,928,929,930,931,932,933,934,935,936,937,938,939,940],
+    "smokeOnlyAlgorithmSeed": 7191
+  },
+  "developmentPilotLock": {"enabled": false},
+  "outputDefaults": {
+    "seedDomain": "REVIEW_PHASE11_INTRINSIC4_FINAL_V1",
+    "trainingFolder": "review-phase11-central-training",
+    "trainingRunId": "intrinsic-four-final-central-training-20seed-01",
+    "smokeTrainingRunId": "intrinsic-four-final-central-training-smoke-01",
+    "trainingScenario": "review_phase11_intrinsic_four_final_central_training"
+  }
+}

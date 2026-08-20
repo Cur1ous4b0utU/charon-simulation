@@ -44,6 +44,20 @@
       "adaptation": "replace only centered-five stochastic parameterization with the frozen intrinsic-four Helmert mapping"
     }
   },
+  "implementationBindings": {
+    "centralTraining": {
+      "file": "configs/review-phase11-central-training-v1.json",
+      "sha256": "58a4a5154d28ce0716e938ba4d349a4ad3487e402a10a63e483e973c6235f88a"
+    },
+    "charonFederation": {
+      "file": "configs/review-phase11-charon-federation-v1.json",
+      "sha256": "c08ba740ed2445a8fdf7a0a8b7260aa84ca8c581d533eba511814bbb2c5111c9"
+    },
+    "learnedBaselineTraining": {
+      "file": "configs/review-phase11-byzpg-inspired-rfa-sac-v1.json",
+      "sha256": "7f38533e7527acd42b9f4adba2498dc554c77d3b714f0c372a77d7c34e428293"
+    }
+  },
   "architecture": {
     "stateDimension": 26,
     "actorArchitecture": [26, 128, 128, 8],
@@ -184,7 +198,8 @@
     "learnedBaselineFolder": "review-phase11-learned-baseline-training",
     "learnedBaselineRunId": "intrinsic-four-final-byzpg-inspired-training-20seed-01",
     "evaluationFolder": "review-phase11-final-statistics",
-    "evaluationRunId": "intrinsic-four-final-statistical-expansion-canonical-01"
+    "evaluationRunId": "intrinsic-four-final-statistical-expansion-canonical-01",
+    "smokeEvaluationRunId": "intrinsic-four-final-statistical-expansion-smoke-v2-01"
   },
   "artifactRule": {
     "createImmutableArtifact": false,

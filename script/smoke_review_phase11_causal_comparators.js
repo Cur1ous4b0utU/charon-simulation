@@ -99,7 +99,8 @@ function main() {
         charon = runFrozenV28ActorEpisode({ config: runtime, v27Protocol: v27, sourceGate, workload, agent: evaluator });
     } finally { evaluator.dispose(); }
     const common = { protocol: v27, workload, initialWeights: phase3.initialWeights };
-    const staticResult = simulateInstrumentedPolicy({ ...common, policyName: "continuous_static" });
+    const staticResult = simulateInstrumentedPolicy({ ...common, initialWeights: config.comparators.static.weights,
+        policyName: "continuous_static" });
     const finite = simulateInstrumentedPolicy({ ...common, policyName: "finite_causal_mpc", candidateTargets: shortlist });
     const objective = simulateInstrumentedPolicy({ ...common, policyName: "objective_equal_transitions",
         objectiveMode: "equal_transitions", finiteBudgets: finite.decisions,

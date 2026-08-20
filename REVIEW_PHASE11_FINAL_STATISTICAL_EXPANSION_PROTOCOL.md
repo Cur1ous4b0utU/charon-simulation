@@ -145,3 +145,46 @@ hashes, exact seed separation, and no online training during evaluation.
 
 Every result is reported even when a rule fails. Failure narrows the
 manuscript claim; it never triggers post-hoc retuning or seed replacement.
+
+## Executable campaign
+
+The executable implementation is split into three independently seeded
+training ensembles and one frozen shared evaluator. The configuration files
+are SHA-256 pinned in
+`configs/review-phase11-final-statistical-expansion-v1.json` before any
+canonical Phase-11 outcome is observed.
+
+Run the complete smoke first:
+
+```powershell
+powershell -ExecutionPolicy Bypass `
+  -File script/run-review-phase11-final-statistical-expansion.ps1 `
+  -Stage All `
+  -Smoke `
+  -Run `
+  -Resume `
+  -Parallelism 2
+```
+
+The smoke uses only seeds 7191--7194, 6 workers, 2 federation rounds, one
+200-request workload cell, and reduced bootstrap replication. Its only valid
+decision is `PHASE11_END_TO_END_SMOKE_PASS`; its numerical policy differences
+are not scientific evidence and do not control the canonical GO/NO-GO.
+
+After the smoke and protocol review, run the canonical campaign with:
+
+```powershell
+powershell -ExecutionPolicy Bypass `
+  -File script/run-review-phase11-final-statistical-expansion.ps1 `
+  -Stage All `
+  -Run `
+  -Resume `
+  -Parallelism 2
+```
+
+The runner checkpoints every training seed independently and writes a
+terminal-round float64 tensor matrix for each CHARON federation replica. A
+machine interruption is recovered with the same command and `-Resume`.
+Parallelism is capped at two because each federation shard creates 30 SAC
+workers. The final evaluator never updates a frozen actor and never replaces
+or retunes a failed seed.

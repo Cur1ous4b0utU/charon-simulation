@@ -73,6 +73,17 @@ test("Phase 11 predecessor files and decisions remain cryptographically pinned",
     }
 });
 
+test("Phase 11 executable training configurations are pinned before canonical outcomes", () => {
+    const config = readJson(CONFIG_FILE);
+    assert.deepEqual(Object.keys(config.implementationBindings).sort(),
+        ["centralTraining", "charonFederation", "learnedBaselineTraining"].sort());
+    for (const binding of Object.values(config.implementationBindings)) {
+        const file = path.resolve(ROOT, binding.file);
+        assert.equal(fs.existsSync(file), true, binding.file);
+        assert.equal(sha256(file), binding.sha256, binding.file);
+    }
+});
+
 test("Phase 11 comparators, robustness scope, statistics, and failure policy are fixed", () => {
     const config = readJson(CONFIG_FILE);
     assert.deepEqual(config.comparators.static.weights, [12, 31.6, 24.5, 12, 19.9]);

@@ -210,6 +210,7 @@ function simulateInstrumentedPolicy({ protocol, workload, policyName, initialWei
     }
     const result = endpoint(accounting, workload, protocol);
     return { policy: policyName, ...result, finalWeights: weights, decisions,
+        relaySequence: [...accounting.relaySequence],
         decisionCount: decisions.length,
         objectiveEvaluations: decisions.reduce((sum, row) => sum + row.evaluations, 0),
         simulatorTransitions: decisions.reduce((sum, row) => sum + row.simulatedTransitions, 0),

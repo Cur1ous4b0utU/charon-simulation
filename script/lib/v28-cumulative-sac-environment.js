@@ -44,6 +44,7 @@ function validateV28Config(config, v27Protocol, sourceGate) {
         "post-final-centered-five-coordinate-median-federated-pilot-v1",
         "post-final-centered-five-geometric-median-federated-pilot-v1",
         "review-intrinsic-four-sac-pilot-v1",
+        "review-phase11-intrinsic-four-final-v1",
     ]);
     if (!config || (!supported.has(config.protocolVersion)
         && config.componentAblation?.enabled !== true
@@ -483,6 +484,7 @@ class V28CumulativeSacEnvironment {
         if (!this.finalMetrics) throw new Error("V2.8 episode has not completed");
         return { ...this.finalMetrics, scheduleFamily: this.workload.scheduleFamily,
             relayProfile: this.workload.relayProfile, decisions: this.decisionRows,
+            relaySequence: [...this.accounting.relaySequence],
             finalWeights: [...this.weights], initialUncontrolledContribution: this.initialUncontrolledContribution };
     }
 }
