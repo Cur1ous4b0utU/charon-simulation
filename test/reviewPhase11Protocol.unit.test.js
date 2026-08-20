@@ -103,6 +103,7 @@ test("Phase 11 comparators, robustness scope, statistics, and failure policy are
         "charon_minus_objective_equal_transitions"), false);
     assert.deepEqual(config.evaluation.secondaryDiagnosticContrasts,
         ["charon_minus_objective_equal_transitions"]);
+    assert.equal(config.evaluation.parallelism, 3);
     assert.equal(config.decisionRules.finiteMpcNonInferiorityAdjustedLowerBound, -0.003);
     assert.deepEqual(config.terminalRoundRobustness.attacks,
         ["model_replacement", "normalized", "min_max"]);

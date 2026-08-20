@@ -135,6 +135,7 @@
     "noRetuningAfterEvaluation": true
   },
   "evaluation": {
+    "parallelism": 3,
     "transactionsPerCell": 1600,
     "epochRequests": 100,
     "scheduleFamilies": ["persistent_blocks", "alternating_blocks", "random_persistent"],
