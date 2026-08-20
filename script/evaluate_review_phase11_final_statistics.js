@@ -248,11 +248,13 @@ async function main() {
         const script = path.resolve(__filename);
         const shardDirectories = Array.from({ length: effectiveParallelism }, (_, index) =>
             path.join(shardRoot, `shard-${index + 1}-of-${effectiveParallelism}`));
-        await Promise.all(shardDirectories.map((directory, index) => runEvaluationShard(script, [
+        const shardResults = await Promise.allSettled(shardDirectories.map((directory, index) => runEvaluationShard(script, [
             "--config", configPath, "--runtime-config", runtimePath, "--run", "--resume",
             "--worker-shard", "--compute-only", "--shard-index", String(index),
             "--shard-count", String(effectiveParallelism), "--output-dir", directory
         ], `evaluation-${index + 1}/${effectiveParallelism}`)));
+        const shardFailures = shardResults.filter(result => result.status === "rejected");
+        if (shardFailures.length) throw new Error(`Phase-11 evaluation shard failure(s): ${shardFailures.map(result => result.reason.message).join("; ")}`);
         fs.mkdirSync(outputDir, { recursive: true });
         mergeJsonLineCheckpoints(path.join(outputDir, "cell-checkpoint.jsonl"),
             shardDirectories.map(directory => path.join(directory, "cell-checkpoint.jsonl")));
