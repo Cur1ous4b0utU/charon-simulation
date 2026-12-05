@@ -7,10 +7,11 @@ selected experimental records. Start with [REPRODUCE.md](REPRODUCE.md), the
 [the current reporting assets](assets/current/).
 
 The evidence in Git includes summary tables, paired contrasts, eligible
-per-cell results, and selected frozen actors. It is not a complete copy of the
-local experiment store. Large raw traces, intermediate checkpoints, private
-credentials, dependencies, build outputs, and duplicate archives remain local.
-An artifact checksum manifest may list files not present in this snapshot.
+per-cell results, and selected frozen actors. The remaining raw evidence is
+available separately as a GitHub Release; see the [download and verification
+instructions](README.md#download-the-raw-experimental-evidence). Local
+credentials, ignored logs, dependencies, and build outputs are not part of that
+release. An artifact checksum manifest may list files not tracked in Git.
 
 For local Hardhat signing, configure `PRIVATE_KEY_SC1` and `PRIVATE_KEY_DC1`
 (or the existing `PRIVATE_KEY` for the destination) in your own untracked
