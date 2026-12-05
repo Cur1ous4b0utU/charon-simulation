@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-phase11-intrinsic-four-final-v1",
+  "algorithmSeed": 7015,
+  "rounds": [
+    {
+      "round": 1,
+      "rolloutEpisodes": 12,
+      "actorVisitedTransitions": 180,
+      "accumulatedDemonstrations": 1980,
+      "precloneActorTeacherMse": 0.21110593411630288,
+      "cloningSteps": 250,
+      "steps": 250,
+      "firstLoss": 0.22186413407325745,
+      "finalLoss": 0.2086814045906067,
+      "meanLoss": 0.20455915731191635
+    },
+    {
+      "round": 2,
+      "rolloutEpisodes": 12,
+      "actorVisitedTransitions": 180,
+      "accumulatedDemonstrations": 2160,
+      "precloneActorTeacherMse": 0.19750230053979725,
+      "cloningSteps": 250,
+      "steps": 250,
+      "firstLoss": 0.21188011765480042,
+      "finalLoss": 0.2032083421945572,
+      "meanLoss": 0.20273045998811723
+    },
+    {
+      "round": 3,
+      "rolloutEpisodes": 12,
+      "actorVisitedTransitions": 180,
+      "accumulatedDemonstrations": 2340,
+      "precloneActorTeacherMse": 0.20914192815825314,
+      "cloningSteps": 250,
+      "steps": 250,
+      "firstLoss": 0.21267086267471313,
+      "finalLoss": 0.20329102873802185,
+      "meanLoss": 0.19838582056760787
+    },
+    {
+      "round": 4,
+      "rolloutEpisodes": 12,
+      "actorVisitedTransitions": 180,
+      "accumulatedDemonstrations": 2520,
+      "precloneActorTeacherMse": 0.18358489953227394,
+      "cloningSteps": 250,
+      "steps": 250,
+      "firstLoss": 0.2193840891122818,
+      "finalLoss": 0.17785702645778656,
+      "meanLoss": 0.19634347718954087
+    },
+    {
+      "round": 5,
+      "rolloutEpisodes": 12,
+      "actorVisitedTransitions": 180,
+      "accumulatedDemonstrations": 2700,
+      "precloneActorTeacherMse": 0.18306587877650876,
+      "cloningSteps": 250,
+      "steps": 250,
+      "firstLoss": 0.18754355609416962,
+      "finalLoss": 0.1869002878665924,
+      "meanLoss": 0.1902761536836624
+    }
+  ]
+}

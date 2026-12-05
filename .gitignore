@@ -1,5 +1,18 @@
 node_modules/
 .env
+.env.demo
+.env.*
+!.env.example
+!.env.*.example
+/.envs/
+/scratch/*
+/tmp/
+/archive/
+/backup/
+/release/
+/external/
+/AI_REVIEW_PACKAGE_*/
+/AI_REVIEW_PACKAGE_*.zip
 cache/
 artifacts/
 deployments/
@@ -7,3 +20,7 @@ metrics/
 build/
 *.log
 proof_detail_*.json
+.run/
+raw-results/
+__pycache__/
+*.pyc

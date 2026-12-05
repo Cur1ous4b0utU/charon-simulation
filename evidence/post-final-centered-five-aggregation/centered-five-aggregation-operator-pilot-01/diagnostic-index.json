@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "post-final-centered-five-aggregation-operator-diagnostic-v1",
+  "canonical": false,
+  "smoke": false,
+  "diagnosticSeeds": [
+    701
+  ],
+  "completedDiagnostics": 1,
+  "decisions": [
+    {
+      "diagnosticSeed": 701,
+      "decision": "STOP_AGGREGATION_OPERATOR_REDESIGN",
+      "selectedCandidate": null
+    }
+  ],
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

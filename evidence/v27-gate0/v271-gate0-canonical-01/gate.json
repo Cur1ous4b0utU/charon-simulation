@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "status": "frozen-development-gate-not-validation-or-final-evidence",
+  "protocolVersion": "2.7.1-governance-gate0-hold-enabled-development",
+  "canonical": true,
+  "smoke": false,
+  "provenance": {
+    "trace_grounded": "Unmodified Scenario 1 relay traces and common outcome draws.",
+    "pareto_stress": "Controlled synthetic stress profile with explicit latency/cost/trust/capacity trade-offs; never presented as measured deployment data."
+  },
+  "seedGovernance": {
+    "developmentSeeds": [
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130
+    ],
+    "gateSeeds": [
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140
+    ],
+    "futureSacTrainingSeedsUntouched": true,
+    "futureResidualSacGateSeedsUntouched": true,
+    "validationSeedsUntouched": true,
+    "finalSeedsUntouched": true
+  },
+  "bestStatic": {
+    "candidateId": 203,
+    "weights": [
+      12,
+      36,
+      24,
+      12,
+      16
+    ],
+    "cells": 60,
+    "meanConstrainedUtility": -0.04679902363222405
+  },
+  "regimeOptima": [
+    {
+      "profile": "trace_grounded",
+      "regime": "latency_critical",
+      "candidateId": 378,
+      "weights": [
+        16,
+        36,
+        12,
+        20,
+        16
+      ],
+      "cells": 10,
+      "meanConstrainedUtility": 0.6378761638132863,
+      "rank": 1
+    },
+    {
+      "profile": "trace_grounded",
+      "regime": "cost_critical",
+      "candidateId": 310,
+      "weights": [
+        16,
+        20,
+        36,
+        12,
+        16
+      ],
+      "cells": 10,
+      "meanConstrainedUtility": 0.5663785691825939,
+      "rank": 1
+    },
+    {
+      "profile": "trace_grounded",
+      "regime": "trust_critical",
+      "candidateId": 170,
+      "weights": [
+        12,
+        32,
+        12,
+        12,
+        32
+      ],
+      "cells": 10,
+      "meanConstrainedUtility": -1.0980528541048642,
+      "rank": 1
+    },
+    {
+      "profile": "trace_grounded",
+      "regime": "capacity_critical",
+      "candidateId": 200,
+      "weights": [
+        12,
+        36,
+        20,
+        12,
+        20
+      ],
+      "cells": 10,
+      "meanConstrainedUtility": 0.4243445787800623,
+      "rank": 1
+    },
+    {
+      "profile": "pareto_stress",
+      "regime": "latency_critical",
+      "candidateId": 648,
+      "weights": [
+        24,
+        36,
+        12,
+        12,
+        16
+      ],
+      "cells": 10,
+      "meanConstrainedUtility": 0.6384224034324347,
+      "rank": 1
+    },
+    {
+      "profile": "pareto_stress",
+      "regime": "cost_critical",
+      "candidateId": 337,
+      "weights": [
+        16,
+        24,
+        32,
+        12,
+        16
+      ],
+      "cells": 10,
+      "meanConstrainedUtility": 0.497572562622453,
+      "rank": 1
+    },
+    {
+      "profile": "pareto_stress",
+      "regime": "trust_critical",
+      "candidateId": 778,
+      "weights": [
+        32,
+        20,
+        20,
+        12,
+        16
+      ],
+      "cells": 10,
+      "meanConstrainedUtility": -1.14356574537865,
+      "rank": 1
+    },
+    {
+      "profile": "pareto_stress",
+      "regime": "capacity_critical",
+      "candidateId": 205,
+      "weights": [
+        12,
+        36,
+        28,
+        12,
+        12
+      ],
+      "cells": 10,
+      "meanConstrainedUtility": 0.19873678969007919,
+      "rank": 1
+    }
+  ],
+  "shortlistSize": 38,
+  "diagnostics": {
+    "witnessOverStatic": {
+      "mean": 0.026957886768728942,
+      "low": 0.02383722303598253,
+      "high": 0.030336109491584006,
+      "n": 60
+    },
+    "profileWitnessGains": {
+      "trace_grounded": 0.019652534008831803,
+      "pareto_stress": 0.0342632395286261
+    },
+    "medianRegimeOptimalWeightL1Distance": 32,
+    "meanRelaySelectionDisagreement": 0.42139756944444445,
+    "causalMpcOverPeriodicDao": {
+      "mean": 0.03150347401293199,
+      "low": 0.025816389154403038,
+      "high": 0.0374346720559999,
+      "n": 60
+    },
+    "causalMpcOverEventDao": {
+      "mean": 0.030865785714661597,
+      "low": 0.024912772334740606,
+      "high": 0.03710287467533438,
+      "n": 60
+    },
+    "causalMpcOverStatic": {
+      "mean": 0.019293018074967364,
+      "low": 0.014855420378848206,
+      "high": 0.023718493345932443,
+      "n": 60
+    },
+    "causalMpcVsIdealZeroDelay": {
+      "mean": 0.0054260748530489495,
+      "low": 0.0027637087572065745,
+      "high": 0.008316098202878415,
+      "n": 60
+    },
+    "witnessMinusCausalMpcDiagnosticOnly": {
+      "mean": 0.007664868693761584,
+      "low": 0.005382118938103891,
+      "high": 0.010241337144270533,
+      "n": 60
+    },
+    "meanCausalActionChangeRate": 0.821111111111111,
+    "paretoByProfile": {
+      "trace_grounded": {
+        "meanFrontierRelays": 8.024875,
+        "meanDominatedRelays": 1.9751249999999998
+      },
+      "pareto_stress": {
+        "meanFrontierRelays": 8.135625,
+        "meanDominatedRelays": 1.864375
+      }
+    }
+  },
+  "thresholds": {
+    "minimumWitnessGainOverStatic": 0.005,
+    "requirePositivePairedBootstrapLowerBound": true,
+    "minimumMeanRelaySelectionDisagreement": 0.15,
+    "minimumMedianRegimeOptimalWeightL1Distance": 16,
+    "minimumProfileSpecificWitnessGain": 0.002,
+    "governanceReferenceDelayEpochs": 5,
+    "minimumCausalMpcGainOverPeriodicDao": 0.002,
+    "minimumCausalMpcGainOverEventDao": 0.001,
+    "minimumCausalMpcGainOverStatic": 0.002,
+    "causalMpcNonInferiorityToZeroDelayMargin": 0.002,
+    "minimumCausalActionChangeRate": 0.1,
+    "bootstrapReplicates": 10000,
+    "witnessMinusCausalMpcIsDiagnosticOnly": true,
+    "advanceOnlyIfAllCriteriaPass": true,
+    "passDecision": "ADVANCE_TO_RESIDUAL_SAC_DEVELOPMENT",
+    "failDecisions": [
+      "STOP_NO_REPRESENTATIONAL_HEADROOM",
+      "STOP_NO_GOVERNANCE_GAP",
+      "STOP_NO_CAUSAL_LEARNABILITY"
+    ]
+  },
+  "criteria": {
+    "gate0ARepresentationalRelevance": {
+      "witnessGainOverStatic": true,
+      "positivePairedBootstrapLowerBound": true,
+      "relaySelectionDisagreement": true,
+      "separatedRegimeOptima": true,
+      "profileSpecificWitnessGain": true
+    },
+    "gate0BGovernanceGap": {
+      "causalMpcOverPeriodicDao": true,
+      "causalMpcOverEventDao": true
+    },
+    "gate0CCausalLearnability": {
+      "causalMpcOverStatic": true,
+      "causalMpcNonInferiorToZeroDelay": true,
+      "causalActionChangeRate": true
+    }
+  },
+  "gatePass": {
+    "gate0A": true,
+    "gate0B": true,
+    "gate0C": true,
+    "all": true
+  },
+  "decision": "ADVANCE_TO_RESIDUAL_SAC_DEVELOPMENT",
+  "interpretation": "Gate 0 supports developing residual SAC as a causal automated-governance surrogate; it does not yet establish a CHARON performance claim."
+}

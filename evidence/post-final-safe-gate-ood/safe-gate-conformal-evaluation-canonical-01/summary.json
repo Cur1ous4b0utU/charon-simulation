@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "charon-post-final-safe-gate-conformal-v1",
+  "runId": "safe-gate-conformal-evaluation-canonical-01",
+  "canonical": true,
+  "observations": 31500,
+  "accepted": 4002,
+  "meanAbsoluteCalibrationError": 0.014677944871018722,
+  "rootMeanSquaredCalibrationError": 0.04587230260302727,
+  "signAccuracy": 0.7647619047619048,
+  "harmfulAcceptanceRate": 0.033233383308345826,
+  "materialHarmfulAcceptanceRate": 0.02923538230884558,
+  "beneficialRejectionRate": 0.6579023929013019,
+  "meanUtilityDeltaGateMinusNoGate": -0.003999553676240254,
+  "meanViolationDeltaGateMinusNoGate": -0.00007102812995756774,
+  "calibrationBins": [
+    {
+      "bin": 1,
+      "n": 3150,
+      "predicted_mean": -0.012928226329824863,
+      "realized_mean": 0.0024795358753620027,
+      "accepted_rate": 0,
+      "harmful_acceptance_rate": 0
+    },
+    {
+      "bin": 2,
+      "n": 3150,
+      "predicted_mean": -0.000010168656182954342,
+      "realized_mean": 0.0019456392790968978,
+      "accepted_rate": 0,
+      "harmful_acceptance_rate": 0
+    },
+    {
+      "bin": 3,
+      "n": 3150,
+      "predicted_mean": 0,
+      "realized_mean": 0.0020308973226771483,
+      "accepted_rate": 0,
+      "harmful_acceptance_rate": 0
+    },
+    {
+      "bin": 4,
+      "n": 3150,
+      "predicted_mean": 0.0005996579487057818,
+      "realized_mean": 0.002641206534140886,
+      "accepted_rate": 0,
+      "harmful_acceptance_rate": 0
+    },
+    {
+      "bin": 5,
+      "n": 3150,
+      "predicted_mean": 0.003446079702788848,
+      "realized_mean": 0.008145580332692179,
+      "accepted_rate": 0,
+      "harmful_acceptance_rate": 0
+    },
+    {
+      "bin": 6,
+      "n": 3150,
+      "predicted_mean": 0.0073478590728223445,
+      "realized_mean": 0.011248952121847691,
+      "accepted_rate": 0,
+      "harmful_acceptance_rate": 0
+    },
+    {
+      "bin": 7,
+      "n": 3150,
+      "predicted_mean": 0.012306392376217995,
+      "realized_mean": 0.015519030428204426,
+      "accepted_rate": 0,
+      "harmful_acceptance_rate": 0
+    },
+    {
+      "bin": 8,
+      "n": 3150,
+      "predicted_mean": 0.019566534765358128,
+      "realized_mean": 0.021257139468157063,
+      "accepted_rate": 0,
+      "harmful_acceptance_rate": 0
+    },
+    {
+      "bin": 9,
+      "n": 3150,
+      "predicted_mean": 0.034034466090549075,
+      "realized_mean": 0.029638400406828906,
+      "accepted_rate": 0.2704761904761905,
+      "harmful_acceptance_rate": 0.03169014084507042
+    },
+    {
+      "bin": 10,
+      "n": 3150,
+      "predicted_mean": 0.10789995383711468,
+      "realized_mean": 0.07264658319782771,
+      "accepted_rate": 1,
+      "harmful_acceptance_rate": 0.03365079365079365
+    }
+  ],
+  "calibration": {
+    "method": "split_one_sided_residual_quantile",
+    "margin": 0.03859706028160742,
+    "observations": 31500,
+    "quantile": 0.95,
+    "calibrationSeeds": [
+      601,
+      602,
+      603,
+      604,
+      605,
+      606,
+      607,
+      608,
+      609,
+      610
+    ],
+    "sourceEvidenceDirectory": "evidence/post-final-safe-gate-ood/safe-gate-ood-calibration-canonical-01",
+    "sourceSha256": "04dd0c906d6a2ef7287f908b925d8aec50846f0138c1b8513bc2123e459397bf"
+  },
+  "thresholds": {
+    "freshSeeds": [
+      611,
+      612,
+      613,
+      614,
+      615,
+      616,
+      617,
+      618,
+      619,
+      620
+    ],
+    "scheduleFamilies": [
+      "persistent_blocks",
+      "alternating_blocks",
+      "random_persistent"
+    ],
+    "relayProfiles": [
+      "trace_grounded",
+      "pareto_stress"
+    ],
+    "transactionsPerCell": 1600,
+    "epochRequests": 100,
+    "oodCells": [
+      {
+        "id": "nominal",
+        "kind": "nominal"
+      },
+      {
+        "id": "latency_shift",
+        "kind": "latency_scale",
+        "factor": 1.75
+      },
+      {
+        "id": "fee_shift",
+        "kind": "fee_scale",
+        "factor": 2
+      },
+      {
+        "id": "reduced_population",
+        "kind": "disable_relays",
+        "count": 3
+      },
+      {
+        "id": "telemetry_dropout",
+        "kind": "telemetry_dropout",
+        "fraction": 0.3
+      },
+      {
+        "id": "high_load",
+        "kind": "load_stress",
+        "loadScale": 1.45,
+        "capacityScale": 0.7,
+        "arrivalScale": 0.6
+      },
+      {
+        "id": "unannounced_joint_shift",
+        "kind": "joint_unannounced",
+        "onsetFraction": 0.5
+      }
+    ],
+    "calibrationBins": 10,
+    "materialHarmThreshold": -0.001,
+    "minimumSignAccuracy": 0.55,
+    "maximumHarmfulAcceptanceRate": 0.1,
+    "maximumMaterialHarmfulAcceptanceRate": 0.03
+  },
+  "empiricalThresholdsMet": true,
+  "decision": "POST_FINAL_CALIBRATED_GATE_MEETS_EMPIRICAL_THRESHOLDS",
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

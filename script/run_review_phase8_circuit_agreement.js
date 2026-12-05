@@ -12,6 +12,7 @@ const ROOT = path.resolve(__dirname, "..");
 const argv = process.argv.slice(2);
 const valueOf = flag => { const i = argv.indexOf(flag); return i >= 0 ? argv[i + 1] : null; };
 const run = argv.includes("--run");
+const protocolVersion = valueOf("--protocol-version") || "review-phase8-intrinsic-four-optimistic-verification-v1";
 const outputDir = path.resolve(ROOT, valueOf("--output-dir") ||
     "evidence/review-phase8-optimistic-verification/intrinsic-four-optimistic-verification-audit-01");
 
@@ -61,7 +62,7 @@ async function main() {
     } catch { invalidWitnessRejected = true; }
     if (!invalidWitnessRejected) throw new Error("Circuit accepted an invalid round increment");
     const evidence = { schemaVersion: 1,
-        protocolVersion: "review-phase8-intrinsic-four-optimistic-verification-v1",
+        protocolVersion,
         sourceSha256: sha256(source), r1csSha256: sha256(path.join(build, `${stem}.r1cs`)),
         wasmSha256: sha256(wasmFile), vectorCount: rows.length, invalidWitnessRejected, rows };
     atomicJson(path.join(outputDir, "circuit-agreement.json"), evidence);

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "runId": "centered_five_independent_sac_lagrangian_training_941-942-943-944-945",
+  "scenario": "centered_five_independent_sac_lagrangian_training",
+  "seed": "941-942-943-944-945",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-11T03:30:50.332Z",
+  "config": {
+    "runId": "centered-five-independent-sac-lagrangian-training-canonical-01",
+    "protocolVersion": "centered-five-independent-sac-lagrangian-v1",
+    "canonical": true,
+    "smoke": false,
+    "bcOnly": false,
+    "algorithmSeeds": [
+      941,
+      942,
+      943,
+      944,
+      945
+    ],
+    "episodes": 200,
+    "transactions": 1600,
+    "daoRuntimeActions": false,
+    "mpcRuntimeActions": false,
+    "teacherRuntimeActions": false,
+    "trainingOnlyTeacher": false,
+    "empiricalSafeRlComparator": true,
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false,
+    "proofStackTouched": false
+  },
+  "files": [
+    "training-index.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

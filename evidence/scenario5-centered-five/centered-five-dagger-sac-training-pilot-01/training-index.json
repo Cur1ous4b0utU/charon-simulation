@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "post-final-centered-five-dagger-sac-development-v1",
+  "canonical": true,
+  "smoke": false,
+  "bcOnly": false,
+  "algorithmSeeds": [
+    661
+  ],
+  "episodes": 200,
+  "transactions": 1600,
+  "completedModels": 1,
+  "actorHashes": [
+    {
+      "algorithmSeed": 661,
+      "sha256": "aa12e43ce001b53b213c038c39b2dfc4bac0fd02b51b915ba3ab63616ab15a88"
+    }
+  ],
+  "daoRuntimeActions": false,
+  "mpcRuntimeActions": false,
+  "teacherRuntimeActions": false,
+  "trainingOnlyTeacher": true,
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

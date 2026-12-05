@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "extendsProtocolConfig": "configs/protocol-v2.8.9-geometric-median-federated-sac-development.json",
+  "protocolVersion": "2.8.9-geometric-median-coverage-federated-dagger-sac-development",
+  "status": "advancement-config-after-passed-v2.8.9-single-model-pilot-before-full-ensemble",
+  "sourcePassedPilotGate": "evidence/scenario1-v289/v289-geometric-median-federated-sac-gate-pilot-01/gate.json",
+  "developmentPilotLock": {
+    "enabled": false,
+    "trainingSeed": 311,
+    "evaluationSeed": 321,
+    "remainingTrainingSeedsBlocked": [],
+    "remainingEvaluationSeedsBlocked": []
+  },
+  "ensemblePromotion": {
+    "enabled": true,
+    "pilotAlgorithmSeed": 311,
+    "sourcePilotTrainingDir": "evidence/scenario5-v289/v289-geometric-median-federated-sac-training-pilot-01",
+    "copyExactCompletedArtifact": true,
+    "requireFullCanonicalSeedList": true,
+    "requiresResumeFlag": true
+  },
+  "outputDefaults": {
+    "smokeTrainingRunId": "v2891-geometric-median-federated-ensemble-training-smoke-01",
+    "trainingRunId": "v289-geometric-median-federated-sac-training-canonical-01",
+    "smokeEvaluationRunId": "v2891-geometric-median-federated-ensemble-gate-smoke-01",
+    "evaluationRunId": "v289-geometric-median-federated-sac-gate-canonical-01",
+    "trainingScenario": "v2891_geometric_median_coverage_federated_sac_ensemble_training",
+    "evaluationScenario": "v2891_geometric_median_coverage_federated_sac_crossed_gate"
+  }
+}

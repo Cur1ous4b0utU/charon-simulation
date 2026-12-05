@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "runId": "e2c-full-stack-deployment-01",
+  "createdAtUtc": "2026-08-04T10:26:21.223Z",
+  "profile": "threshold_attested_two_chain",
+  "claimScope": "Operational Base Sepolia to Ethereum Sepolia vertical-slice evidence with explicit threshold-attestation trust assumptions.",
+  "trustStatement": "Source, execution, and finality facts require a fixed reporter quorum. This profile is not a destination light client and does not prove consensus finality on the source chain.",
+  "recovery": {
+    "diagnosisFile": "evidence\\e2c-deployment\\e2c-full-stack-deployment-01\\source-diagnosis.json",
+    "originalFailureStage": "modelAuthorization",
+    "reusedSourceDeployments": true
+  },
+  "source": {
+    "chainId": 84532,
+    "router": {
+      "address": "0x83019E3f42C8615dE57B4f9eD53be9A372Ed3da9",
+      "deployed": true,
+      "codeHash": "0x711602a20be73d13280ac2ad5e07d5e89f9fbbf1e52ec5fde6f781374e814fea"
+    },
+    "sourceStack": {
+      "inferenceVerifier": "0x5C85d47082f32121439238930a841F6c1709E6A3",
+      "policyVerifier": "0x052AaAF1869E47d167a723fE937Be356B8d2b5b2",
+      "inferenceRegistry": "0x3a2c7984d7AB04DF2FF5BEFF32b5470ABD6FC830",
+      "router": "0x83019E3f42C8615dE57B4f9eD53be9A372Ed3da9",
+      "modelCommitment": "0x769cd8951ad92e0ded16be64f6ff21efee0a7643cecaf3b8281e08ee5dcc2ebb",
+      "modelNeuronRoot": "0x6e3980abb27c1466b145c4cc95ea06229aa0703da186e8633bde55da1815fd1a",
+      "challengeBlocks": 300,
+      "proposerBondWei": "10000000000000000",
+      "challengerBondWei": "1000000000000000"
+    },
+    "adapter": {
+      "address": "0xa3cEf71536C459297B7C71c37Fb0C9AC60237A4f",
+      "deployed": true,
+      "codeHash": "0xd8580a098d8d84d3eb0fe6a84bb22dce99c14d0a34a7e2e4124742f3f1313d07"
+    }
+  },
+  "destination": {
+    "chainId": 11155111,
+    "receiver": {
+      "address": "0x42651976018E0DA9dEf0E38b1a7162D596cA3fE1",
+      "deployed": true,
+      "codeHash": "0xdf8ea94e85cc81d0d3023588896994e47a31a32edc69ebbe3c08b05336679c6f"
+    },
+    "application": {
+      "address": "0x9Ce5297a485BCe5D89CCa6dae11597957586B181",
+      "deployed": true,
+      "codeHash": "0xf02374cfb1e8e0d9cdd054e065c3bb5aec188196806ac6fbc1c19a282fa66cf6"
+    },
+    "minimumConfirmations": 12
+  },
+  "adapterId": "0xdc866c22762a1770d2d8f4c5fc2c166e12d9d489b448b1e5c3c9fe1550d8221f",
+  "reporters": [
+    "0x8c52DEc60F48cF60ed11809649d032B9f590B4a8",
+    "0x457EBacabDe1BB78CbB4F5FbD214B4401fDf43F5",
+    "0xAccC67E8a5fA3440531B20Ae38A0f91cb690F5dd"
+  ],
+  "reporterThreshold": 2,
+  "transactions": {
+    "inferenceDeployment": {
+      "transactionHash": "0xf9f15a892088cb928f1bb65dfafda7380f8616c69a88f5a3939f9367c09a37f3",
+      "status": 1,
+      "blockNumber": 45035088,
+      "blockHash": "0x3c4ce4baeb5ed091c34b5d52d75e3d57843db3eb812575174105e15d3d4f7f2c",
+      "blockTimestampUtc": "2026-08-04T10:14:24.000Z",
+      "gasUsed": "956102",
+      "gasPriceWei": "6000000",
+      "costWei": "5736612000000",
+      "contractAddress": "0x5C85d47082f32121439238930a841F6c1709E6A3"
+    },
+    "policyDeployment": {
+      "transactionHash": "0x7748133f140051c1052965404dd40947ce49054126c738f673f7c353c25639e5",
+      "status": 1,
+      "blockNumber": 45035088,
+      "blockHash": "0x3c4ce4baeb5ed091c34b5d52d75e3d57843db3eb812575174105e15d3d4f7f2c",
+      "blockTimestampUtc": "2026-08-04T10:14:24.000Z",
+      "gasUsed": "916187",
+      "gasPriceWei": "6000000",
+      "costWei": "5497122000000",
+      "contractAddress": "0x052AaAF1869E47d167a723fE937Be356B8d2b5b2"
+    },
+    "registryDeployment": {
+      "transactionHash": "0x3655d497bb580ebdc89bbdda2dbf5dc73b6460ba8b09c9c259e1b3887a7eaaf9",
+      "status": 1,
+      "blockNumber": 45035091,
+      "blockHash": "0xd62590cad4a4336360fe12e5fb0b4c5e790d937c85af562465f14844f75d44c5",
+      "blockTimestampUtc": "2026-08-04T10:14:30.000Z",
+      "gasUsed": "2527720",
+      "gasPriceWei": "6000000",
+      "costWei": "15166320000000",
+      "contractAddress": "0x3a2c7984d7AB04DF2FF5BEFF32b5470ABD6FC830"
+    },
+    "routerDeployment": {
+      "transactionHash": "0xcce966bd8b9a342d1358b38d0fb2daff4011cb821d5ae3a16232add06aab57cf",
+      "status": 1,
+      "blockNumber": 45035091,
+      "blockHash": "0xd62590cad4a4336360fe12e5fb0b4c5e790d937c85af562465f14844f75d44c5",
+      "blockTimestampUtc": "2026-08-04T10:14:30.000Z",
+      "gasUsed": "1932565",
+      "gasPriceWei": "6000000",
+      "costWei": "11595390000000",
+      "contractAddress": "0x83019E3f42C8615dE57B4f9eD53be9A372Ed3da9"
+    },
+    "modelAuthorization": {
+      "transactionHash": "0x26a228ea948fc19c57b6c29ceeb3f2009a44d8bbfe33f0a01aa5533811a79d75",
+      "status": 1,
+      "blockNumber": 45035325,
+      "blockHash": "0x1e3dcc2157aa90a7c8b2406e2688793ecec405f6e6ac974c541f27dfbcae91a1",
+      "blockTimestampUtc": "2026-08-04T10:22:18.000Z",
+      "gasUsed": "46073",
+      "gasPriceWei": "6000000",
+      "costWei": "276438000000",
+      "contractAddress": null
+    },
+    "destinationReceiver": {
+      "transactionHash": "0x14091e0a8c7d0ae20d220228c126f7b9852576d66b52d11291f5278a63ddfe60",
+      "status": 1,
+      "blockNumber": 11416749,
+      "blockHash": "0xd54b22534e0b7101680aa4ceb3b2d33adddad2350ea51427b54251ef24e39a51",
+      "blockTimestampUtc": "2026-08-04T10:25:36.000Z",
+      "gasUsed": "734747",
+      "gasPriceWei": "1093377206",
+      "costWei": "803355621976882",
+      "contractAddress": "0x42651976018E0DA9dEf0E38b1a7162D596cA3fE1"
+    },
+    "destinationApplication": {
+      "transactionHash": "0x45fd55e6a507dd53db51dadd14df325a905682a87e786dc0367307445b4c3c8a",
+      "status": 1,
+      "blockNumber": 11416750,
+      "blockHash": "0x9ab01b980e4f982e74465312bdf0a5229512287de46f1434b916f50e633767fc",
+      "blockTimestampUtc": "2026-08-04T10:25:48.000Z",
+      "gasUsed": "199989",
+      "gasPriceWei": "1053357080",
+      "costWei": "210659829072120",
+      "contractAddress": "0x9Ce5297a485BCe5D89CCa6dae11597957586B181"
+    },
+    "sourceAdapter": {
+      "transactionHash": "0x81292b763511ba6db1b70a4b58b51e9e06f012e1d0913c3654ddf31a2b0469b1",
+      "status": 1,
+      "blockNumber": 45035432,
+      "blockHash": "0x54c69827a373646118ab9f0b6529964594d3bd888b28c3cd3bdebea42ada129d",
+      "blockTimestampUtc": "2026-08-04T10:25:52.000Z",
+      "gasUsed": "1293746",
+      "gasPriceWei": "6000000",
+      "costWei": "7762476000000",
+      "contractAddress": "0xa3cEf71536C459297B7C71c37Fb0C9AC60237A4f"
+    },
+    "receiverSourceBinding": {
+      "transactionHash": "0x7fc012f99721e59872748bd8814ea72902d6f33b67b9089b751a168d26ceb08a",
+      "status": 1,
+      "blockNumber": 11416752,
+      "blockHash": "0xcde6118261e3e3fa971452bc2e6cee628acc7e49cdc80f1c927f7670074168a7",
+      "blockTimestampUtc": "2026-08-04T10:26:12.000Z",
+      "gasUsed": "44248",
+      "gasPriceWei": "1119158047",
+      "costWei": "49520505263656",
+      "contractAddress": null
+    },
+    "routerAdapterAuthorization": {
+      "transactionHash": "0x550c16bc49e92be720bc050e9d251ec7dfad00027d42b263309243b633670ddf",
+      "status": 1,
+      "blockNumber": 45035445,
+      "blockHash": "0x84e31da0e59f3a5a917f618f7a5ba0acc149be9e70d0f788466316f81d5b4d65",
+      "blockTimestampUtc": "2026-08-04T10:26:18.000Z",
+      "gasUsed": "46373",
+      "gasPriceWei": "6000000",
+      "costWei": "278238000000",
+      "contractAddress": null
+    }
+  },
+  "status": "DEPLOYED_AND_BOUND_RECOVERED"
+}

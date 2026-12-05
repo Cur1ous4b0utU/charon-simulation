@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "charon-e5-fixed-runtime-replication-v1",
+  "status": "predeclared-before-first-e5-fixed-runtime-replication",
+  "source": {
+    "evaluationConfig": "configs/protocol-v2.9.4-locked-final-evaluation.json",
+    "sourceE0Audit": "evidence/e2e-e0/e0-fixed-actor-decision-equivalence-canonical-01/audit.json",
+    "fixedActorDirectory": "evidence/e2e-e0/e0-fixed-actor-decision-equivalence-canonical-01/models",
+    "trainingDirectory": "evidence/scenario5-v291/v292-byzantine-robustness-training-development-01",
+    "condition": "clean",
+    "algorithmSeeds": [351, 352, 353, 354, 355]
+  },
+  "replication": {
+    "freshSeeds": [521, 522, 523, 524, 525, 526, 527, 528, 529, 530, 531, 532, 533, 534, 535, 536, 537, 538, 539, 540],
+    "scheduleFamilies": ["persistent_blocks", "alternating_blocks", "random_persistent"],
+    "relayProfiles": ["trace_grounded", "pareto_stress"],
+    "transactionsPerCell": 1600,
+    "epochRequests": 100,
+    "bootstrapReplicates": 10000,
+    "comparators": ["retuned_best_static", "causal_mpc", "periodic_dao_delay_5", "event_dao_delay_5"]
+  },
+  "equivalenceThresholds": {
+    "maximumMeanAbsoluteActionError": 0.00002,
+    "maximumAbsoluteActionError": 0.0002,
+    "maximumMeanProjectedWeightL1": 0.002,
+    "maximumProjectedWeightL1": 0.02,
+    "maximumMeanAcceptedWeightTrajectoryL1": 0.002,
+    "maximumAcceptedWeightTrajectoryL1": 0.02,
+    "maximumGateDecisionDisagreementRate": 0,
+    "maximumRelaySelectionDisagreementRate": 0,
+    "maximumCellAbsoluteUtilityDelta": 1e-12
+  },
+  "performanceThresholdSource": "Reuse the frozen V2.9.4 clean-performance criteria without relaxation or retuning.",
+  "governance": {
+    "lockedFinalSeedsMayBeReused": false,
+    "consumedValidationSeedsMayBeReused": false,
+    "e0DiagnosticSeedsMayBeReused": false,
+    "freshSeedsWereNotUsedForTrainingTuningValidationOrFinalEvaluation": true,
+    "architectureActorsComparatorsAndThresholdsFrozen": true,
+    "existingEvidenceMayBeOverwritten": false,
+    "postFinalReplicationMayNotBeRelabeledAsUntouchedFinalEvidence": true,
+    "negativeResultsMustBeRetainedWithoutRetuning": true
+  },
+  "output": {
+    "folder": "evidence/e5-fixed-runtime",
+    "canonicalRunId": "e5-fixed-runtime-replication-canonical-01"
+  }
+}

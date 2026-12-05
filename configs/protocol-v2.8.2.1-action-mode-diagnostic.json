@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.8.2.1-rate-aligned-action-mode-diagnostic",
+  "status": "development-diagnostic-after-v2.8.2-rate-envelope-confound-discovery",
+  "sourceRepresentationalProtocol": "configs/protocol-v2.8.2-representational-gate.json",
+  "sourceControllerProtocol": "configs/protocol-v2.8.1-demonstration-sac-development.json",
+  "sourceGateProtocol": "configs/protocol-v2.7-governance-gate0.json",
+  "sourcePassedGate": "evidence/v27-gate0/v271-gate0-canonical-01/gate.json",
+  "confoundedEvidenceRetained": "evidence/v282-representational-gate/v282-representational-gate-canonical-01",
+  "researchQuestion": "After matching the teacher, classifier, and causal-MPC action envelope at plus/minus four weight points per epoch, are causal optimizer actions materially multimodal, and is classification more faithful than continuous MSE regression?",
+  "seedGovernance": {
+    "consumedDiagnosticTrainingSeeds": [181],
+    "consumedDiagnosticEvaluationSeeds": [191],
+    "reservedV283TrainingSeeds": [201,202,203,204,205,206,207,208,209,210],
+    "reservedV283DevelopmentSeeds": [211,212,213,214,215,216,217,218,219,220],
+    "lockedValidationSeeds": [61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80],
+    "lockedFinalSeeds": [41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60]
+  },
+  "actionEnvelope": {
+    "controllerMaximumCoordinateDeltaPerEpoch": 4,
+    "legacyComparatorMaximumCoordinateDeltaPerEpoch": 8,
+    "canonicalizeAfterProjectionAndRateLimit": true,
+    "exactHoldIsSeparateMode": true
+  },
+  "dataset": {
+    "representation": "relayAware116",
+    "trainingEpisodesPerSeed": 120,
+    "transactions": 1600,
+    "epochRequests": 100,
+    "scheduleFamilies": ["persistent_blocks","alternating_blocks","random_persistent"],
+    "relayProfiles": ["trace_grounded","pareto_stress"]
+  },
+  "objectives": {
+    "continuousRegression": "retained V2.8.2 frozen-actor evidence; do not retrain except overfit sanity",
+    "hardClassification": true,
+    "utilityAwareSoftClassification": true,
+    "softTargetTemperatureRule": "median strictly-positive top1-minus-top2 expected-score margin on diagnostic training data, floored at 1e-4",
+    "frozenActionRule": "argmax class; never average residual actions"
+  },
+  "training": {
+    "hiddenUnits": [128,64],
+    "learningRate": 0.0003,
+    "batchSize": 128,
+    "gradientSteps": 1500,
+    "overfitExamples": 200,
+    "overfitGradientSteps": 2500,
+    "topK": 3
+  },
+  "interpretation": {
+    "teacherScoreMeaning": "causal expected prototype score from observed history and announced next application context; not a future-return Q value",
+    "nearestNeighborUsesNormalizedState": true,
+    "nearestNeighborIsDiagnosticOnly": true,
+    "evaluationComparator": "rate-aligned causal MPC",
+    "legacyPlusMinusEightMpcReportedAsConfoundOnly": true,
+    "noSacTraining": true,
+    "noPublicationClaim": true
+  },
+  "blocked": {
+    "validationSeeds": true,
+    "finalSeeds": true,
+    "federation": true,
+    "cryptographicRebuild": true,
+    "fullSystem": true
+  }
+}

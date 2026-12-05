@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-intrinsic-four-sac-pilot-v1",
+  "status": "development-pilot-not-validation-or-final",
+  "runId": "intrinsic-four-action-comparison-canonical-shape-smoke-03",
+  "smoke": true,
+  "architecture": {
+    "actorOutputUnits": 8,
+    "criticActionDimension": 4,
+    "executedDisplacementDimension": 5,
+    "basis": {
+      "basisId": "helmert_zero_sum_5x4_v1",
+      "rows": 5,
+      "columns": 4,
+      "gram": [
+        [
+          0.9999999999999998,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1.0000000000000002,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1.0000000000000002,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0.9999999999999999
+        ]
+      ],
+      "columnSums": [
+        0,
+        0,
+        1.1102230246251565e-16,
+        0
+      ],
+      "identityError": 2.220446049250313e-16,
+      "zeroSumError": 1.1102230246251565e-16
+    },
+    "tanhJacobianCorrection": true,
+    "projectionAndGateRemainEnvironmentFacing": true
+  },
+  "seedGovernance": {
+    "intrinsicTrainingSeeds": [
+      1191
+    ],
+    "pairedFrozenCenteredFiveSeeds": [
+      661
+    ],
+    "environmentSeeds": [
+      1192
+    ],
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false
+  },
+  "utilityIntrinsicMinusCenteredFive": {
+    "mean": -0.01387236843203607,
+    "low": -0.029112287840055873,
+    "high": -0.0013634194156044444,
+    "actorPairs": 1,
+    "workloadCells": 4
+  },
+  "absolute": {
+    "intrinsicFourMeanUtility": 0.38361457847592806,
+    "centeredFiveMeanUtility": 0.3974869469079641,
+    "intrinsicFourGateRate": 0,
+    "centeredFiveGateRate": 0,
+    "intrinsicFourAcceptedDeltaL1": 0.25826068248541834,
+    "centeredFiveAcceptedDeltaL1": 5.813033321639519
+  },
+  "diagnostics": {
+    "intrinsicCommonModeMaximumAbsolute": 6.938893903907229e-19,
+    "centeredFiveLatentCommonModeMeanAbsolute": 0.010808864047673221,
+    "trainingActionAudits": [
+      {
+        "schemaVersion": 1,
+        "protocolVersion": "review-intrinsic-four-sac-pilot-v1",
+        "algorithmSeed": 1191,
+        "basis": {
+          "basisId": "helmert_zero_sum_5x4_v1",
+          "rows": 5,
+          "columns": 4,
+          "gram": [
+            [
+              0.9999999999999998,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1.0000000000000002,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1.0000000000000002,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0.9999999999999999
+            ]
+          ],
+          "columnSums": [
+            0,
+            0,
+            1.1102230246251565e-16,
+            0
+          ],
+          "identityError": 2.220446049250313e-16,
+          "zeroSumError": 1.1102230246251565e-16
+        },
+        "stochasticDimension": 4,
+        "executedWeightDimension": 5,
+        "commonModeMaximumAbsolute": 2.4980018054066023e-17,
+        "projectionActivationRate": 0.8888888888888888,
+        "intrinsicDirectionSaturationRate": 0,
+        "meanBoundClippingCoordinates": 1.3333333333333333,
+        "sampledEntropyMeanNats": 1.4822880460156336,
+        "actionMoments": {
+          "count": 18,
+          "mean": [
+            -0.022789694795695443,
+            0.001184751797053549,
+            0.08361993570967267,
+            0.12981103960838583
+          ],
+          "covariance": [
+            [
+              0.1672382450856998,
+              -0.007774610257381374,
+              -0.0007752773529258755,
+              0.00802053866202015
+            ],
+            [
+              -0.007774610257381374,
+              0.11351614081396098,
+              0.011518175989639739,
+              -0.0039042318086507342
+            ],
+            [
+              -0.0007752773529258755,
+              0.011518175989639739,
+              0.14848351395639067,
+              0.018608416596753677
+            ],
+            [
+              0.00802053866202015,
+              -0.0039042318086507342,
+              0.018608416596753677,
+              0.1327713611538171
+            ]
+          ],
+          "eigenvalues": [
+            0.1705143918004675,
+            0.16147193191062265,
+            0.12411182911429668,
+            0.10591110818448168
+          ]
+        }
+      }
+    ]
+  },
+  "criteria": {
+    "basisInvariant": true,
+    "noCommonMode": true,
+    "criticAndReplayIntrinsic": true,
+    "utilityPilotNonInferior": false,
+    "actorDoesNotCollapseToHold": true,
+    "finite": true
+  },
+  "decision": "INTRINSIC_FOUR_SMOKE_PIPELINE_COMPLETE_NOT_A_GATE",
+  "interpretation": "Smoke execution validates shapes, mappings, logging, checkpointing, and comparison plumbing only. Its short-trained actor and utility delta are not an advancement gate."
+}

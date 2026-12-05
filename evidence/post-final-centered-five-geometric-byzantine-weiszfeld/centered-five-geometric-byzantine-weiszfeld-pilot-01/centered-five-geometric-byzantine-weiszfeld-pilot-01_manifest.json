@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "runId": "centered-five-geometric-byzantine-weiszfeld-pilot-01",
+  "scenario": "post_final_centered_five_geometric_byzantine_weiszfeld_pilot",
+  "seed": "841",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-10T10:38:16.999Z",
+  "config": {
+    "runId": "centered-five-geometric-byzantine-weiszfeld-pilot-01",
+    "protocolVersion": "post-final-centered-five-geometric-byzantine-weiszfeld-pilot-v1",
+    "smoke": false,
+    "diagnosticSeeds": [
+      841
+    ],
+    "workers": 30,
+    "rounds": 20,
+    "transactions": 1600,
+    "candidates": [
+      "clean",
+      "sign_flip_b9",
+      "sign_flip_b15",
+      "model_replacement_b9",
+      "model_replacement_b15",
+      "alie_b9",
+      "alie_b15",
+      "normalized_b9",
+      "normalized_b15",
+      "low_norm_collusion_b9",
+      "low_norm_collusion_b15",
+      "min_max_b9",
+      "min_max_b15",
+      "min_sum_b9",
+      "min_sum_b15"
+    ],
+    "commonLocalModelsAcrossCandidates": false,
+    "commonLocalModelsAcrossConditions": true,
+    "candidateBroadcastDisabled": true,
+    "attackFeedbackDisabled": true,
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false,
+    "proofStackTouched": false
+  },
+  "files": [
+    "diagnostic-index.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

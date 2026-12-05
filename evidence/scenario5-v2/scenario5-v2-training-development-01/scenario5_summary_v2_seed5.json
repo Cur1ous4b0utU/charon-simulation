@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 2,
+  "seed": "5",
+  "protocolVersion": "2.0.0-pre-final-lock",
+  "stateSchema": {
+    "dimension": 15,
+    "parameterCount": 5509
+  },
+  "controllerCadence": {
+    "updateCadenceRequests": 10,
+    "activationDelayRequests": 1,
+    "decisionRewardAggregation": "mean_over_cadence"
+  },
+  "effectiveDqnConfigs": {
+    "reference": {
+      "learningRate": 0.0005,
+      "discountFactor": 0.5987369392383786,
+      "epsilonDecay": 0.9801790433519494,
+      "targetUpdateFreq": 5,
+      "stateSize": 15,
+      "clampEpsilon": true
+    },
+    "lr_low": {
+      "learningRate": 0.0001,
+      "discountFactor": 0.5987369392383786,
+      "epsilonDecay": 0.9801790433519494,
+      "targetUpdateFreq": 5,
+      "stateSize": 15,
+      "clampEpsilon": true
+    },
+    "lr_high": {
+      "learningRate": 0.001,
+      "discountFactor": 0.5987369392383786,
+      "epsilonDecay": 0.9801790433519494,
+      "targetUpdateFreq": 5,
+      "stateSize": 15,
+      "clampEpsilon": true
+    },
+    "epsilon_fast": {
+      "learningRate": 0.0005,
+      "discountFactor": 0.5987369392383786,
+      "epsilonDecay": 0.9511101304657719,
+      "targetUpdateFreq": 5,
+      "stateSize": 15,
+      "clampEpsilon": true
+    },
+    "epsilon_slow": {
+      "learningRate": 0.0005,
+      "discountFactor": 0.5987369392383786,
+      "epsilonDecay": 0.9900448802097482,
+      "targetUpdateFreq": 5,
+      "stateSize": 15,
+      "clampEpsilon": true
+    },
+    "discount_low": {
+      "learningRate": 0.0005,
+      "discountFactor": 0.3486784401000001,
+      "epsilonDecay": 0.9801790433519494,
+      "targetUpdateFreq": 5,
+      "stateSize": 15,
+      "clampEpsilon": true
+    },
+    "discount_high": {
+      "learningRate": 0.0005,
+      "discountFactor": 0.9043820750088044,
+      "epsilonDecay": 0.9801790433519494,
+      "targetUpdateFreq": 5,
+      "stateSize": 15,
+      "clampEpsilon": true
+    }
+  },
+  "developmentCandidateConfig": "configs/protocol-v2-development-candidate.json",
+  "provenance": "SYNTHETIC_NON_IID_MULTIWORKER_DQN_AND_CONTROLLED_FULL_TENSOR_ATTACK_REPLAY",
+  "dqn": [
+    {
+      "seed": "5",
+      "config": "reference",
+      "steps": 2700,
+      "meanReward": 0.7749562254321001,
+      "tailMeanReward": 0.7941583849382714,
+      "medianLatencyMs": 175,
+      "p95LatencyMs": 478.0499999999997,
+      "relayEntropy": 1.7573412276899167,
+      "finalEpsilon": 0.01,
+      "finalWeights": [
+        12.4,
+        38,
+        12.4,
+        15.1,
+        22.1
+      ]
+    },
+    {
+      "seed": "5",
+      "config": "lr_low",
+      "steps": 2700,
+      "meanReward": 0.7448727337777766,
+      "tailMeanReward": 0.7150723162962962,
+      "medianLatencyMs": 195,
+      "p95LatencyMs": 664.0499999999997,
+      "relayEntropy": 1.7090839708534311,
+      "finalEpsilon": 0.01,
+      "finalWeights": [
+        13.7,
+        12.5,
+        38,
+        17.6,
+        18.2
+      ]
+    },
+    {
+      "seed": "5",
+      "config": "lr_high",
+      "steps": 2700,
+      "meanReward": 0.7839157132098783,
+      "tailMeanReward": 0.7754997024691356,
+      "medianLatencyMs": 173,
+      "p95LatencyMs": 398.44999999999754,
+      "relayEntropy": 1.7432968271651428,
+      "finalEpsilon": 0.01,
+      "finalWeights": [
+        15.1,
+        21.8,
+        18.8,
+        31.8,
+        12.5
+      ]
+    },
+    {
+      "seed": "5",
+      "config": "epsilon_fast",
+      "steps": 2700,
+      "meanReward": 0.793133213333335,
+      "tailMeanReward": 0.7927716255555547,
+      "medianLatencyMs": 177,
+      "p95LatencyMs": 340,
+      "relayEntropy": 1.717026460794566,
+      "finalEpsilon": 0.01,
+      "finalWeights": [
+        34.7,
+        12,
+        12,
+        23.5,
+        17.8
+      ]
+    },
+    {
+      "seed": "5",
+      "config": "epsilon_slow",
+      "steps": 2700,
+      "meanReward": 0.7891319152839527,
+      "tailMeanReward": 0.7677811293827157,
+      "medianLatencyMs": 170,
+      "p95LatencyMs": 331.0499999999997,
+      "relayEntropy": 1.6804505885588628,
+      "finalEpsilon": 0.09244043443640382,
+      "finalWeights": [
+        12,
+        17.9,
+        12.6,
+        33.4,
+        24.1
+      ]
+    },
+    {
+      "seed": "5",
+      "config": "discount_low",
+      "steps": 2700,
+      "meanReward": 0.7937631599012352,
+      "tailMeanReward": 0.7945338051851849,
+      "medianLatencyMs": 170,
+      "p95LatencyMs": 289.0499999999997,
+      "relayEntropy": 1.746879916171106,
+      "finalEpsilon": 0.01,
+      "finalWeights": [
+        18.8,
+        34.8,
+        22.4,
+        12,
+        12
+      ]
+    },
+    {
+      "seed": "5",
+      "config": "discount_high",
+      "steps": 2700,
+      "meanReward": 0.7869091286172852,
+      "tailMeanReward": 0.8049126430864193,
+      "medianLatencyMs": 182,
+      "p95LatencyMs": 396.0499999999997,
+      "relayEntropy": 1.7792555087232298,
+      "finalEpsilon": 0.01,
+      "finalWeights": [
+        16.1,
+        29.5,
+        13.9,
+        12,
+        28.5
+      ]
+    }
+  ],
+  "mautUpdateReplay": {
+    "rounds": 200,
+    "attacks": [
+      "clean",
+      "sign_flip",
+      "model_replacement",
+      "little_is_enough",
+      "in_distribution"
+    ],
+    "strategies": [
+      "fedavg",
+      "median",
+      "trimmed_mean",
+      "geometric_median"
+    ],
+    "workers": 30,
+    "byzantineWorkers": 9
+  },
+  "federatedDqn": {
+    "workers": 30,
+    "byzantineWorkers": 9,
+    "rounds": 200,
+    "polyakTau": 0.3,
+    "aggregation": "coordinate_median_full_dqn_tensor",
+    "mautAggregation": "commitment_bound_quantized_coordinate_median_v1",
+    "tensorParameters": 5509,
+    "robustnessEvery": 10,
+    "probeCount": 32,
+    "attacksInjectedIntoTraining": false,
+    "robustnessDesign": "one-round deterministic replay over honest Non-IID DQN worker updates",
+    "attackerKnowledge": "static Byzantine set with white-box coordinate moments",
+    "attackSuccessPolicyDiversion": 0.1,
+    "attackSuccessMeanCleanPolicyRegret": 0.01
+  },
+  "runtime": {
+    "elapsedSeconds": 136.1415098,
+    "clock": "process.hrtime.bigint",
+    "excludesExternalServiceWaits": true
+  },
+  "limitations": [
+    "Synthetic deterministic relay observations rather than public-chain wall-clock telemetry",
+    "Adaptive poisoning is evaluated by one-round trace replay and is not fed back into later worker training",
+    "No privacy, secure-aggregation, or production-network claim"
+  ]
+}

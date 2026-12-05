@@ -1,0 +1,3 @@
+# Aggregation and Non-IID uncertainty figure
+
+Panel (a) is the complete held matrix available under the Phase-5 protocol: three attacks by seven operators at 9/30 Byzantine workers. It is not a 7-by-7 attack matrix. Asterisks/daggers use paired 95% hierarchical-bootstrap contrasts against FedAvg. Panel (b) reports the Table-XI macro endpoint with 95% intervals across attacks and corruption levels 3/6/9. Panel (c) reports 4/8/14 private Non-IID federation rounds as discrete point estimates with 95% intervals and no connecting trend lines. Lower relay disagreement is favorable. Intervals use held seeds 1182-1185 and 20,000 bootstrap replicates.

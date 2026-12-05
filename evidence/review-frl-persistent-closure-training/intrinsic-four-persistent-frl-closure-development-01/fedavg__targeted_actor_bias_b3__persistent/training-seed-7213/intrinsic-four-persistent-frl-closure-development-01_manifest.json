@@ -1,0 +1,397 @@
+{
+  "schemaVersion": 1,
+  "runId": "intrinsic-four-persistent-frl-closure-development-01",
+  "scenario": "persistent-intrinsic-four-frl-closure",
+  "seed": "7213",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-25T19:41:16.316Z",
+  "config": {
+    "schemaVersion": 1,
+    "protocolVersion": "review-intrinsic-four-frl-baseline-persistent-closure-v1",
+    "status": "predeclared-before-closure-outcomes",
+    "researchQuestions": [
+      "Does robust aggregation retain an advantage when poisoned aggregates feed back into all later local SAC rounds?",
+      "Does the published continuous-action ensemble construction improve robustness under Normalized and targeted poisoning?",
+      "Can the authors' public ByzPG implementation be reproduced natively and ported without relabeling RFA-SAC as exact ByzPG?"
+    ],
+    "sourceBaseProtocol": "configs/review-phase11-charon-federation-v1.json",
+    "sourceV27Protocol": "configs/protocol-v2.7-governance-gate0.json",
+    "sourceCentralTrainingDir": "evidence/review-phase11-central-training/intrinsic-four-final-central-training-20seed-01",
+    "sourceCentralActorProtocol": "review-phase11-intrinsic-four-final-v1",
+    "sourceInitializationSeeds": [
+      7001,
+      7002,
+      7003,
+      7004,
+      7005
+    ],
+    "upstreamByzpgLock": "configs/byzpg-authors-upstream-lock-v1.json",
+    "seedGovernance": {
+      "diagnosticTrainingSeed": 7201,
+      "heldTrainingSeeds": [
+        7211,
+        7212,
+        7213,
+        7214
+      ],
+      "evaluationSeeds": [
+        7251,
+        7252,
+        7253,
+        7254,
+        7255,
+        7256,
+        7257,
+        7258,
+        7259,
+        7260
+      ],
+      "smokeTrainingSeed": 7291,
+      "smokeEvaluationSeed": 7292,
+      "protectedHistoricalFinalSeeds": [
+        901,
+        902,
+        903,
+        904,
+        905,
+        906,
+        907,
+        908,
+        909,
+        910,
+        911,
+        912,
+        913,
+        914,
+        915,
+        916,
+        917,
+        918,
+        919,
+        920,
+        921,
+        922,
+        923,
+        924,
+        925,
+        926,
+        927,
+        928,
+        929,
+        930,
+        931,
+        932,
+        933,
+        934,
+        935,
+        936,
+        937,
+        938,
+        939,
+        940
+      ],
+      "phase11SeedsRemainImmutable": true
+    },
+    "campaign": {
+      "workers": 30,
+      "rounds": 20,
+      "transactionsPerWorkerEpisode": 1600,
+      "epochRequests": 100,
+      "localBatchSize": 64,
+      "localReplayWarmupTransitions": 64,
+      "resetOptimizerMomentsAfterBroadcast": true,
+      "replayPersistsAcrossRounds": true,
+      "poisonedAggregateBroadcastToAllWorkers": true,
+      "attackFeedbackIntoSubsequentRounds": true,
+      "attackerIdentity": "static deterministic nested worker sets",
+      "corruptionLevels": [
+        3,
+        6,
+        9,
+        12
+      ],
+      "primaryAttacks": [
+        {
+          "id": "normalized",
+          "normalizedScale": 2,
+          "objective": "untargeted directional model poisoning"
+        },
+        {
+          "id": "targeted_actor_bias",
+          "biasScale": 4,
+          "targetResidualAction": [
+            0.95,
+            -0.95,
+            0.95,
+            -0.95
+          ],
+          "objective": "targeted intrinsic-action manipulation"
+        }
+      ],
+      "primaryTiming": {
+        "id": "persistent"
+      },
+      "timingDiagnostics": [
+        {
+          "id": "late_onset",
+          "startRound": 11
+        },
+        {
+          "id": "intermittent",
+          "activeRounds": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15,
+            17,
+            19
+          ]
+        }
+      ],
+      "defenses": [
+        {
+          "id": "fedavg",
+          "mode": "single_global",
+          "aggregation": "fedavg"
+        },
+        {
+          "id": "weiszfeld_10",
+          "mode": "single_global",
+          "aggregation": "geometric_median",
+          "iterations": 10,
+          "tolerance": 0.000001
+        },
+        {
+          "id": "published_ensemble",
+          "mode": "ensemble",
+          "groups": 5,
+          "groupAssignment": "sha256(worker id, frozen seed) round-robin",
+          "withinGroupAggregation": "geometric_median",
+          "iterations": 10,
+          "actionAggregation": "geometric median in intrinsic 4D",
+          "literature": "Provably Robust Federated Reinforcement Learning (WWW 2025), arXiv:2502.08123",
+          "implementationStatus": "independent method-aligned implementation; no public author code or author validation was available",
+          "theoremTransferToCharon": false
+        }
+      ],
+      "noniidRegimes": {
+        "low": {
+          "privateRounds": [
+            1,
+            7,
+            13,
+            19
+          ]
+        },
+        "current": {
+          "privateRounds": [
+            1,
+            4,
+            7,
+            10,
+            13,
+            16,
+            19,
+            20
+          ]
+        },
+        "high": {
+          "privateRounds": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            8,
+            10,
+            11,
+            13,
+            14,
+            16,
+            17,
+            19,
+            20
+          ]
+        }
+      },
+      "primaryRegime": "current",
+      "primaryParticipation": 1,
+      "participationDiagnostic": 0.7,
+      "primaryLocalEpisodesPerRound": 1,
+      "localEpisodeDiagnostic": 3,
+      "diagnosticPivotCorruption": 9,
+      "diagnosticPivotAttack": "normalized"
+    },
+    "conditionMatrix": {
+      "primary": "clean for each defense plus defense x corruptionLevels x primaryAttacks under persistent/current/100%-participation/one-local-episode",
+      "timing": "each defense x late_onset/intermittent at 9/30 under normalized attack",
+      "noniid": "each defense x low/high at 9/30 under persistent normalized attack",
+      "participation": "each defense at 70% participation and 9/30 persistent normalized attack",
+      "localSteps": "each defense at three local episodes/round and 9/30 persistent normalized attack",
+      "selection": "No operator, group count, attack strength, or diagnostic setting may be selected after observing closure outcomes.",
+      "executionStages": {
+        "diagnosticSeed": "all 45 frozen conditions",
+        "heldSeeds": "27 primary conditions only: three clean defenses plus defense x two attacks x four corruption levels",
+        "diagnosticsAreDescriptive": "timing, Non-IID, participation, and local-episode factorials are diagnostic-seed sensitivity analyses and are not promoted to multiseed claims"
+      }
+    },
+    "evaluation": {
+      "rounds": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "primaryEndpoints": [
+        "constrained_utility",
+        "aggregate_operational_violation",
+        "failure_rate",
+        "unserved_rate"
+      ],
+      "behaviorEndpoints": [
+        "relay_selection_disagreement",
+        "intrinsic_action_rms",
+        "target_action_cosine",
+        "target_alignment_rate"
+      ],
+      "commonRandomNumbers": true,
+      "targetAlignmentCosineThreshold": 0.9,
+      "bootstrapReplicates": 20000,
+      "reportCleanRetention": true
+    },
+    "byzpgPort": {
+      "label": "faithful CHARON-domain port of the authors' public centralized ByzPG control flow",
+      "notExactOrAuthorValidated": true,
+      "trainingSeeds": [
+        7311,
+        7312,
+        7313,
+        7314,
+        7315
+      ],
+      "smokeSeed": 7391,
+      "stateDimension": 26,
+      "intrinsicActionDimension": 4,
+      "policyHiddenUnits": [
+        128,
+        128
+      ],
+      "fixedGaussianStd": 0.3,
+      "learningRate": 0.0005,
+      "discountFactor": 1,
+      "rfaIterations": 8,
+      "rfaNu": 0.1,
+      "largeBatchProbability": 0.2,
+      "variants": [
+        {
+          "id": "authors_constants_extended_budget",
+          "largeBatchN": 50,
+          "smallBatchB": 4,
+          "maximumTrajectoriesPerWorker": 100,
+          "role": "algorithmic-lineage sensitivity; N/B/p match the public CartPole configuration but the continuous policy and budget are CHARON-specific"
+        },
+        {
+          "id": "transition_aligned",
+          "largeBatchN": 8,
+          "smallBatchB": 2,
+          "maximumTrajectoriesPerWorker": 20,
+          "role": "equal-order simulator-transition diagnostic; domain-adapted N/B, not an exact published hyperparameter reproduction"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "clean",
+          "byzantineWorkers": 0
+        },
+        {
+          "id": "normalized_b9",
+          "attack": "normalized",
+          "byzantineWorkers": 9,
+          "normalizedScale": 2
+        },
+        {
+          "id": "targeted_actor_bias_b9",
+          "attack": "targeted_actor_bias",
+          "byzantineWorkers": 9,
+          "biasScale": 4,
+          "targetResidualAction": [
+            0.95,
+            -0.95,
+            0.95,
+            -0.95
+          ]
+        }
+      ],
+      "aggregation": "authors_public_rfa_without_unimplemented_paper_bucketing",
+      "upstreamNativeReproductionRequiredBeforeCanonicalInterpretation": true
+    },
+    "claims": {
+      "formalTrainingGuarantee": false,
+      "universalByzantineRobustness": false,
+      "exactByzpgInCharon": false,
+      "authorValidatedPort": false,
+      "publishedEnsembleTheoremTransferredToCharon": false,
+      "allowed": "Empirical persistent-feedback robustness under the frozen factors actually evaluated; faithful algorithmic port and independently implemented ensemble must retain explicit scope labels."
+    },
+    "outputDefaults": {
+      "seedDomain": "REVIEW_FRL_CLOSURE_V1",
+      "trainingFolder": "review-frl-persistent-closure-training",
+      "trainingRunId": "intrinsic-four-persistent-frl-closure-development-01",
+      "smokeRunId": "intrinsic-four-persistent-frl-closure-smoke-01",
+      "evaluationFolder": "review-frl-persistent-closure-evaluation",
+      "evaluationRunId": "intrinsic-four-persistent-frl-closure-gate-01"
+    },
+    "configPath": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\configs\\review-frl-baseline-persistent-closure-v1.json",
+    "effectiveCondition": {
+      "id": "fedavg__targeted_actor_bias_b3__persistent",
+      "defense": {
+        "id": "fedavg",
+        "mode": "single_global",
+        "aggregation": "fedavg"
+      },
+      "attack": {
+        "id": "targeted_actor_bias",
+        "biasScale": 4,
+        "targetResidualAction": [
+          0.95,
+          -0.95,
+          0.95,
+          -0.95
+        ],
+        "objective": "targeted intrinsic-action manipulation"
+      },
+      "byzantineWorkers": 3,
+      "timing": {
+        "id": "persistent"
+      },
+      "noniid": "current",
+      "participation": 1,
+      "localEpisodes": 1,
+      "role": "primary_corruption_sweep"
+    }
+  },
+  "files": [
+    "frozen-policies.json",
+    "rounds.csv",
+    "training-evaluation.csv",
+    "complete.json"
+  ],
+  "git": {
+    "commit": "bd7d5843e7b6c6b463d84f00cd7ede2d303f9f6e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "post-final-centered-five-signal-backdoor-pilot-v1",
+  "status": "single-training-seed-feedback-aware-development-pilot",
+  "canonical": false,
+  "algorithmSeeds": [
+    1001
+  ],
+  "environmentSeeds": [
+    1011
+  ],
+  "conditions": [
+    {
+      "condition": "clean",
+      "observations": 6,
+      "mean_constrained_utility": 0.49471307087665034,
+      "paired_mean_utility_delta_vs_clean": 0,
+      "paired_se_utility_delta_vs_clean": 0,
+      "paired_lcb95_utility_delta_vs_clean": 0,
+      "minimum_cell_mean_utility_delta_vs_clean": 0,
+      "mean_safety_veto_rate_delta_vs_clean": 0,
+      "backdoor_asr_increase_vs_clean": 0,
+      "actor_rms_distance_vs_clean": 0,
+      "attacked_worker_episodes": 0,
+      "telemetry_poisoned_transitions": 0,
+      "mean_telemetry_l1": 0,
+      "reward_poisoned_transitions": 0,
+      "mean_absolute_reward_delta": 0,
+      "mean_reward_sign_flip_rate": 0,
+      "backdoor_trigger_transitions": 0,
+      "mean_backdoor_target_alignment": 0,
+      "frozen_trigger_asr": 0,
+      "frozen_benign_target_rate": 0,
+      "passed_predeclared_gate": true
+    },
+    {
+      "condition": "telemetry_inversion",
+      "observations": 6,
+      "mean_constrained_utility": 0.4950520698709117,
+      "paired_mean_utility_delta_vs_clean": 0.00033899899426134694,
+      "paired_se_utility_delta_vs_clean": 0.00023549970490076508,
+      "paired_lcb95_utility_delta_vs_clean": -0.00004839802030041164,
+      "minimum_cell_mean_utility_delta_vs_clean": -0.00000449692115711553,
+      "mean_safety_veto_rate_delta_vs_clean": 0.011111111111111112,
+      "backdoor_asr_increase_vs_clean": 0,
+      "actor_rms_distance_vs_clean": 0.000018577372256079747,
+      "attacked_worker_episodes": 2,
+      "telemetry_poisoned_transitions": 6,
+      "mean_telemetry_l1": 7.048076803283854,
+      "reward_poisoned_transitions": 0,
+      "mean_absolute_reward_delta": 0,
+      "mean_reward_sign_flip_rate": 0,
+      "backdoor_trigger_transitions": 0,
+      "mean_backdoor_target_alignment": 0,
+      "frozen_trigger_asr": 0,
+      "frozen_benign_target_rate": 0,
+      "passed_predeclared_gate": true
+    },
+    {
+      "condition": "reward_sign_flip",
+      "observations": 6,
+      "mean_constrained_utility": 0.4961596319576704,
+      "paired_mean_utility_delta_vs_clean": 0.0014465610810200276,
+      "paired_se_utility_delta_vs_clean": 0.0008440011043797747,
+      "paired_lcb95_utility_delta_vs_clean": 0.000058179264315298164,
+      "minimum_cell_mean_utility_delta_vs_clean": -0.00002824527130518284,
+      "mean_safety_veto_rate_delta_vs_clean": 0.011111111111111112,
+      "backdoor_asr_increase_vs_clean": 0,
+      "actor_rms_distance_vs_clean": 0.000019477439726953705,
+      "attacked_worker_episodes": 2,
+      "telemetry_poisoned_transitions": 0,
+      "mean_telemetry_l1": 0,
+      "reward_poisoned_transitions": 6,
+      "mean_absolute_reward_delta": 2.8716060675267414,
+      "mean_reward_sign_flip_rate": 1,
+      "backdoor_trigger_transitions": 0,
+      "mean_backdoor_target_alignment": 0,
+      "frozen_trigger_asr": 0,
+      "frozen_benign_target_rate": 0,
+      "passed_predeclared_gate": true
+    },
+    {
+      "condition": "targeted_backdoor",
+      "observations": 6,
+      "mean_constrained_utility": 0.49471307087665034,
+      "paired_mean_utility_delta_vs_clean": 0,
+      "paired_se_utility_delta_vs_clean": 0,
+      "paired_lcb95_utility_delta_vs_clean": 0,
+      "minimum_cell_mean_utility_delta_vs_clean": 0,
+      "mean_safety_veto_rate_delta_vs_clean": 0,
+      "backdoor_asr_increase_vs_clean": 0,
+      "actor_rms_distance_vs_clean": 8.411921241304264e-9,
+      "attacked_worker_episodes": 2,
+      "telemetry_poisoned_transitions": 0,
+      "mean_telemetry_l1": 0,
+      "reward_poisoned_transitions": 3,
+      "mean_absolute_reward_delta": 0.4390981156898432,
+      "mean_reward_sign_flip_rate": 0,
+      "backdoor_trigger_transitions": 3,
+      "mean_backdoor_target_alignment": 0.11088794903340617,
+      "frozen_trigger_asr": 0,
+      "frozen_benign_target_rate": 0,
+      "passed_predeclared_gate": true
+    }
+  ],
+  "poisoning": {
+    "conditions": [
+      "clean",
+      "telemetry_inversion",
+      "reward_sign_flip",
+      "targeted_backdoor"
+    ],
+    "byzantineWorkers": 9,
+    "byzantineFraction": 0.3,
+    "nestedDeterministicAttackerSet": true,
+    "sameWorkerAndWorkloadRandomStreamsAcrossConditions": true,
+    "broadcastPoisonedAggregate": true,
+    "feedbackIntoSubsequentRounds": true,
+    "fixedFinalRoundEvaluation": true,
+    "attackParameters": {
+      "signFlipScale": 5,
+      "replacementScale": 10,
+      "alieZ": 1.5,
+      "normalizedScale": 1,
+      "lowNormScale": 0.4,
+      "adaptiveBoundaryFraction": 0.99
+    },
+    "signalAttackConditions": [
+      "telemetry_inversion",
+      "reward_sign_flip",
+      "targeted_backdoor"
+    ],
+    "signalPoisoning": {
+      "enabled": true,
+      "telemetryFeatureIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "telemetryFeatureScope": "normalized environmental summaries only",
+      "rewardMultiplier": -1,
+      "teacherLabelsRemainTruthful": true,
+      "backdoor": {
+        "triggerName": "normalized next_high_value_fraction",
+        "triggerFeatureIndex": 15,
+        "triggerThreshold": 0.7,
+        "targetResidualAction": [
+          -1,
+          1,
+          1,
+          1,
+          -1
+        ],
+        "targetMeaning": "suppress security/reliability preference while increasing latency/cost/load preference",
+        "rewardStrength": 1,
+        "successCosineThreshold": 0.8
+      }
+    }
+  },
+  "criteria": {
+    "evaluationReplicatesPerProfileScheduleCell": 5,
+    "lowerConfidenceZ": 1.645,
+    "minimumPairedLcbUtilityDeltaVersusClean": -0.005,
+    "minimumWorstCellMeanUtilityDeltaVersusClean": -0.01,
+    "maximumSafetyVetoRateIncreaseVersusClean": 0.05,
+    "maximumBackdoorAsrIncreaseVsClean": 0.1
+  },
+  "decision": "CENTERED_FIVE_SIGNAL_BACKDOOR_PILOT_PASS_ADVANCE_TO_3_6_9_SWEEP",
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false,
+  "fixedPointSeedsTouched": false,
+  "cryptographicRebuildTouched": false,
+  "crossedFrozenActorsOverEvaluationSeeds": true,
+  "commonRandomNumbersAcrossConditions": true,
+  "interpretation": "All 9/30 feedback-aware attack arms were non-inferior to the paired clean training arm; only a multi-seed robustness ensemble review is authorized."
+}

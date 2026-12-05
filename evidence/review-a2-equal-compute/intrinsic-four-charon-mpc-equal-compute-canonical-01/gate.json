@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-a2-intrinsic-four-equal-compute-v1",
+  "smoke": false,
+  "decision": "REVIEW_A2_EQUAL_COMPUTE_SUPERIOR",
+  "protocol": {
+    "matchedAuthorityRate": 4,
+    "targetCount": 38,
+    "nonInferiorityMargin": -0.003,
+    "oldObjectiveEqualWallReused": false,
+    "wallClockPortabilityClaim": false
+  },
+  "timing": {
+    "charonMedianMs": 5.58165,
+    "charonP95Ms": 9.400455,
+    "charonP99Ms": 11.234858,
+    "fullMpcMedianMs": 67.5189,
+    "fullMpcP95Ms": 92.762235,
+    "fullMpcP99Ms": 102.133466,
+    "fullMpcMedianSlowdown": 12.096584343339336,
+    "samples": 1800
+  },
+  "frontierSummary": [
+    {
+      "frontier_type": "candidate_count",
+      "budget_label": "4",
+      "cells": 120,
+      "mean_constrained_utility": -0.07420791731878863,
+      "median_decision_ms": 7.43265,
+      "p95_decision_ms": 12.686639999999999,
+      "p99_decision_ms": 15.423207999999999,
+      "mean_evaluations_per_decision": 4,
+      "fraction_decisions_over_budget": 0,
+      "p95_budget_overrun_ms": 0,
+      "maximum_budget_overrun_ms": 0
+    },
+    {
+      "frontier_type": "candidate_count",
+      "budget_label": "8",
+      "cells": 120,
+      "mean_constrained_utility": -0.07418968374708977,
+      "median_decision_ms": 14.13285,
+      "p95_decision_ms": 20.65392,
+      "p99_decision_ms": 23.888123999999998,
+      "mean_evaluations_per_decision": 8,
+      "fraction_decisions_over_budget": 0,
+      "p95_budget_overrun_ms": 0,
+      "maximum_budget_overrun_ms": 0
+    },
+    {
+      "frontier_type": "candidate_count",
+      "budget_label": "16",
+      "cells": 120,
+      "mean_constrained_utility": -0.07245440806200057,
+      "median_decision_ms": 27.0619,
+      "p95_decision_ms": 37.699855,
+      "p99_decision_ms": 43.641829,
+      "mean_evaluations_per_decision": 16,
+      "fraction_decisions_over_budget": 0,
+      "p95_budget_overrun_ms": 0,
+      "maximum_budget_overrun_ms": 0
+    },
+    {
+      "frontier_type": "candidate_count",
+      "budget_label": "24",
+      "cells": 120,
+      "mean_constrained_utility": -0.0720378635420869,
+      "median_decision_ms": 39.7145,
+      "p95_decision_ms": 53.764375,
+      "p99_decision_ms": 61.56805399999999,
+      "mean_evaluations_per_decision": 24,
+      "fraction_decisions_over_budget": 0,
+      "p95_budget_overrun_ms": 0,
+      "maximum_budget_overrun_ms": 0
+    },
+    {
+      "frontier_type": "candidate_count",
+      "budget_label": "full",
+      "cells": 120,
+      "mean_constrained_utility": -0.06963936804464131,
+      "median_decision_ms": 63.2497,
+      "p95_decision_ms": 85.4984,
+      "p99_decision_ms": 101.53615599999999,
+      "mean_evaluations_per_decision": 38.81722222222222,
+      "fraction_decisions_over_budget": 0,
+      "p95_budget_overrun_ms": 0,
+      "maximum_budget_overrun_ms": 0
+    },
+    {
+      "frontier_type": "wall_clock",
+      "budget_label": "0.5x",
+      "cells": 360,
+      "mean_constrained_utility": -0.08477726070675436,
+      "median_decision_ms": 2.65095,
+      "p95_decision_ms": 5.950470000000001,
+      "p99_decision_ms": 7.266814,
+      "mean_evaluations_per_decision": 1.1503703703703703,
+      "fraction_decisions_over_budget": 0.4137037037037037,
+      "p95_budget_overrun_ms": 3.1596450000000016,
+      "maximum_budget_overrun_ms": 9.380875
+    },
+    {
+      "frontier_type": "wall_clock",
+      "budget_label": "1x",
+      "cells": 360,
+      "mean_constrained_utility": -0.07964367698441192,
+      "median_decision_ms": 4.6117,
+      "p95_decision_ms": 7.552345,
+      "p99_decision_ms": 8.639328,
+      "mean_evaluations_per_decision": 2.4424074074074076,
+      "fraction_decisions_over_budget": 0.17222222222222222,
+      "p95_budget_overrun_ms": 1.9706950000000003,
+      "maximum_budget_overrun_ms": 9.96665
+    },
+    {
+      "frontier_type": "wall_clock",
+      "budget_label": "2x",
+      "cells": 360,
+      "mean_constrained_utility": -0.07494719903600082,
+      "median_decision_ms": 9.7326,
+      "p95_decision_ms": 12.703870000000002,
+      "p99_decision_ms": 13.914378000000001,
+      "mean_evaluations_per_decision": 5.722037037037037,
+      "fraction_decisions_over_budget": 0.13296296296296295,
+      "p95_budget_overrun_ms": 1.5405700000000009,
+      "maximum_budget_overrun_ms": 9.4938
+    },
+    {
+      "frontier_type": "wall_clock",
+      "budget_label": "4x",
+      "cells": 360,
+      "mean_constrained_utility": -0.072817384179156,
+      "median_decision_ms": 19.08095,
+      "p95_decision_ms": 23.89259,
+      "p99_decision_ms": 25.115452000000005,
+      "mean_evaluations_per_decision": 12.155555555555555,
+      "fraction_decisions_over_budget": 0.13703703703703704,
+      "p95_budget_overrun_ms": 1.5659900000000002,
+      "maximum_budget_overrun_ms": 4.3742
+    }
+  ],
+  "contrasts": [
+    {
+      "frontier_type": "candidate_count",
+      "budget_label": "4",
+      "estimate": 0.003032301480495072,
+      "lower": 0.002595421235532038,
+      "upper": 0.0034677659671490803,
+      "confidence": 0.95,
+      "replicates": 20000,
+      "classification": "SUPERIOR"
+    },
+    {
+      "frontier_type": "candidate_count",
+      "budget_label": "8",
+      "estimate": 0.0030140679087962106,
+      "lower": 0.002573310713047804,
+      "upper": 0.0034398107831395304,
+      "confidence": 0.95,
+      "replicates": 20000,
+      "classification": "SUPERIOR"
+    },
+    {
+      "frontier_type": "candidate_count",
+      "budget_label": "16",
+      "estimate": 0.0012787922237070053,
+      "lower": 0.0008058324818817282,
+      "upper": 0.001736477552863307,
+      "confidence": 0.95,
+      "replicates": 20000,
+      "classification": "SUPERIOR"
+    },
+    {
+      "frontier_type": "candidate_count",
+      "budget_label": "24",
+      "estimate": 0.0008622477037933603,
+      "lower": 0.00041602152099743414,
+      "upper": 0.0013119612753361173,
+      "confidence": 0.95,
+      "replicates": 20000,
+      "classification": "SUPERIOR"
+    },
+    {
+      "frontier_type": "candidate_count",
+      "budget_label": "full",
+      "estimate": -0.0015362477936522335,
+      "lower": -0.0019993094570206595,
+      "upper": -0.0010763609312127692,
+      "confidence": 0.95,
+      "replicates": 20000,
+      "classification": "PASS_NON_INFERIOR"
+    },
+    {
+      "frontier_type": "wall_clock",
+      "budget_label": "0.5x",
+      "estimate": 0.013601644868460813,
+      "lower": 0.01300294211228169,
+      "upper": 0.014217559702577874,
+      "confidence": 0.95,
+      "replicates": 20000,
+      "classification": "SUPERIOR"
+    },
+    {
+      "frontier_type": "wall_clock",
+      "budget_label": "1x",
+      "estimate": 0.00846806114611836,
+      "lower": 0.008004076591845806,
+      "upper": 0.008927568031970525,
+      "confidence": 0.95,
+      "replicates": 20000,
+      "classification": "SUPERIOR"
+    },
+    {
+      "frontier_type": "wall_clock",
+      "budget_label": "2x",
+      "estimate": 0.0037715831977072688,
+      "lower": 0.0033429812149188805,
+      "upper": 0.004202725175727876,
+      "confidence": 0.95,
+      "replicates": 20000,
+      "classification": "SUPERIOR"
+    },
+    {
+      "frontier_type": "wall_clock",
+      "budget_label": "4x",
+      "estimate": 0.001641768340862446,
+      "lower": 0.0012010996801722089,
+      "upper": 0.002090382118089592,
+      "confidence": 0.95,
+      "replicates": 20000,
+      "classification": "SUPERIOR"
+    }
+  ],
+  "primaryEqualWallContrast": {
+    "frontier_type": "wall_clock",
+    "budget_label": "1x",
+    "estimate": 0.00846806114611836,
+    "lower": 0.008004076591845806,
+    "upper": 0.008927568031970525,
+    "confidence": 0.95,
+    "replicates": 20000,
+    "classification": "SUPERIOR"
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "architecture": "x64",
+    "cpuModel": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCores": 16,
+    "totalMemoryBytes": 16870006784,
+    "nodeVersion": "v20.11.0",
+    "v8Version": "11.3.244.8-node.17"
+  },
+  "provenance": {
+    "configFile": "configs/review-a2-equal-compute-v1.json",
+    "configSha256": "3e84e18719000971e0ad9c57b545377b7f08a5991a9c2b04561f7f435268253b",
+    "runnerFile": "script/audit_review_a2_equal_compute.js",
+    "runnerSha256": "0d665f58e2ad831dd3272eec3b82347d79d3ecc5a66a62671b4fac9052803103",
+    "sourceBindings": {
+      "v27Protocol": {
+        "file": "configs/protocol-v2.7-governance-gate0.json",
+        "sha256": "d98620aff65310bbeca8387587386656d82f4a5082a83f08f781567337991f7d"
+      },
+      "phase11Runtime": {
+        "file": "configs/review-phase11-charon-federation-v1.json",
+        "sha256": "c08ba740ed2445a8fdf7a0a8b7260aa84ca8c581d533eba511814bbb2c5111c9"
+      },
+      "phase11Config": {
+        "file": "configs/review-phase11-final-statistical-expansion-v1.json",
+        "sha256": "9a2b72480185b400e61ab8000e05c78900e36efd331f23644c074b93a68501d6"
+      },
+      "phase3Config": {
+        "file": "configs/review-phase3-objective-matched-causal-v1.json",
+        "sha256": "9bdaf0c58588df4ac8068e270b5190b663979ccf078de94039f5da7691bc1a15"
+      },
+      "phase11Checkpoint": {
+        "file": "evidence/review-phase11-final-statistics/intrinsic-four-final-statistical-expansion-canonical-01/cell-checkpoint.jsonl",
+        "sha256": "8f7a1113dd42ab11a5c6cf857b42666139025c7aee614fb079ee76a6ffb73ee2"
+      },
+      "phase11Gate": {
+        "file": "evidence/review-phase11-final-statistics/intrinsic-four-final-statistical-expansion-canonical-01/gate.json",
+        "sha256": "a8a218c3faa54093b67aee3d06fc0f8351d2718238e59396467541942af95d5e"
+      },
+      "phase11aCheckpoint": {
+        "file": "evidence/review-phase11-mpc-rate-alignment-audit/intrinsic-four-mpc-rate-init-factorial-01/mpc-checkpoint.jsonl",
+        "sha256": "e26cb54b8add872575aa97a2251bba19e1b1b46e886a9c27503fad1910826b3c"
+      },
+      "timingActor": {
+        "file": "evidence/review-phase11-charon-federated-training/intrinsic-four-final-charon-training-20seed-01/algorithm-seed-7031/frozen-actor.json",
+        "sha256": "152e4e86a106d02612e8ee2fa6f619eab76ebb089497f3f463a753477e459b6f"
+      },
+      "sourceGate": {
+        "file": "evidence/v27-gate0/v271-gate0-canonical-01/gate.json",
+        "sha256": "029de8e1fd6f48c6ddbca02151f4132356c070a6099cd8a9ee716b20a730c3bf"
+      },
+      "environmentInstrumentation": {
+        "file": "script/lib/v28-cumulative-sac-environment.js",
+        "sha256": "991a36538bfe33b596e6aaa11b3f23b94f9f90e590207bc62cf17da52d3a36ab"
+      },
+      "finiteMpcImplementation": {
+        "file": "script/lib/review-phase3-causal.js",
+        "sha256": "1c0752171663d31ff0494db3bab70ba9a246009bc977dd86467c637d77b0ea4a"
+      },
+      "actorImplementation": {
+        "file": "script/SACResidualAgentV28.js",
+        "sha256": "a48a105c7f6f7de75cafd333f03d38da8632456684a8b41fef4b487fbeebfff2"
+      }
+    }
+  },
+  "scope": "post-review diagnostic on frozen Phase-11 actors/workloads; no retraining or retuning"
+}

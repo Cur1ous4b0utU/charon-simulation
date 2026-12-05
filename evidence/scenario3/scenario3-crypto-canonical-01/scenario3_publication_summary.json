@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "runId": "scenario3-crypto-canonical-01",
+  "provenance": "CONTROLLED_LOCAL_CRYPTO_AND_EVM_BENCHMARK",
+  "independentUnit": "sequential measured proof repetition",
+  "bootstrap": {
+    "samples": 10000,
+    "seed": "20260720-scenario3"
+  },
+  "measurements": 10,
+  "allProofsVerified": true,
+  "provingTimeMs": {
+    "count": 10,
+    "mean": 3845.8544200000006,
+    "median": 3825.66125,
+    "sampleStandardDeviation": 109.58981024523324,
+    "min": 3712.31,
+    "max": 4042.882,
+    "bootstrap95CiMean": [
+      3784.7184325000003,
+      3911.1399827500004
+    ]
+  },
+  "offchainVerificationTimeMs": {
+    "count": 10,
+    "mean": 10.11555,
+    "median": 9.82425,
+    "sampleStandardDeviation": 1.2665910663842708,
+    "min": 8.4098,
+    "max": 12.6687,
+    "bootstrap95CiMean": [
+      9.417127500000001,
+      10.899777
+    ]
+  },
+  "processMaxRssMb": {
+    "count": 10,
+    "mean": 2394.79296875,
+    "median": 2394.79296875,
+    "sampleStandardDeviation": 0,
+    "min": 2394.79296875,
+    "max": 2394.79296875
+  },
+  "zkmlLocalReceiptGas": {
+    "count": 10,
+    "mean": 213710.4,
+    "median": 213708,
+    "sampleStandardDeviation": 7.58946638440411,
+    "min": 213696,
+    "max": 213720,
+    "bootstrap95CiMean": [
+      213705.6,
+      213715.2
+    ]
+  },
+  "modexpGenerationTimeMs": {
+    "count": 10,
+    "mean": 0.1099,
+    "median": 0.08885,
+    "sampleStandardDeviation": 0.10763100544607643,
+    "min": 0.0415,
+    "max": 0.4076,
+    "bootstrap95CiMean": [
+      0.06526,
+      0.181022
+    ]
+  },
+  "modexpLocalReceiptGas": {
+    "count": 10,
+    "mean": 23777,
+    "median": 23780,
+    "sampleStandardDeviation": 9.486832980505138,
+    "min": 23750,
+    "max": 23780,
+    "bootstrap95CiMean": [
+      23771,
+      23780
+    ]
+  },
+  "warning": "Controlled local cryptographic/EVM component benchmark. Not public-testnet gas, ZK-TLS, a complete VDF, a complete model-bound fraud proof, or physical latency."
+}

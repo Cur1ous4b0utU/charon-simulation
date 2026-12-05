@@ -1,0 +1,7 @@
+regime,endpoint,contrast,lowerIsBetter,estimate,ci95Low,ci95High,replicates,robustImprovement
+low,macro_relay_disagreement,weiszfeld_10_minus_fedavg,true,-0.02005642361111111,-0.029013346354166667,-0.010740668402777787,20000,true
+low,macro_relay_disagreement,multi_krum_minus_fedavg,true,-0.013891782407407408,-0.021415002893518522,-0.0058203125,20000,true
+current,macro_relay_disagreement,weiszfeld_10_minus_fedavg,true,-0.024165219907407408,-0.028873010706018516,-0.020018735532407413,20000,true
+current,macro_relay_disagreement,multi_krum_minus_fedavg,true,-0.023569155092592595,-0.03034584780092593,-0.01736537905092593,20000,true
+high,macro_relay_disagreement,weiszfeld_10_minus_fedavg,true,-0.024296875,-0.028383969907407408,-0.020122974537037038,20000,true
+high,macro_relay_disagreement,multi_krum_minus_fedavg,true,-0.017594039351851852,-0.02219487847222222,-0.012905056423611116,20000,true

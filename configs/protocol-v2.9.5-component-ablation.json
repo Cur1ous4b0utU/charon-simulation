@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "extendsProtocolConfig": "configs/protocol-v2.9.1-feedback-aware-byzantine-pilot.json",
+  "protocolVersion": "2.9.5-secondary-component-ablation",
+  "experimentStage": "2.9.5-post-final-secondary-component-ablation",
+  "status": "post-final-explanatory-only; does not reopen or replace V2.9.4 final evidence",
+  "sourceLockedFinalConfig": "configs/protocol-v2.9.4-locked-final-evaluation.json",
+  "componentAblation": {
+    "enabled": true,
+    "secondaryExplanatoryEvidence": true,
+    "algorithmSeeds": [351,352,353,354,355],
+    "evaluationSeeds": [421,422,423,424,425,426,427,428,429,430,431,432,433,434,435,436,437,438,439,440],
+    "bootstrapReplicates": 10000,
+    "fullTrainingRoot": "evidence/scenario5-v291/v292-byzantine-robustness-training-development-01",
+    "ablationTrainingRoot": "evidence/component-ablation/v295-component-ablation-training-canonical-01",
+    "variants": {
+      "a0_full": {
+        "label": "Full CHARON",
+        "conditions": ["clean","sign_flip","model_replacement","alie"],
+        "source": "full",
+        "expectedProtocolPrefix": "2.9.1-feedback-aware-byzantine-geometric-median-pilot"
+      },
+      "a1_no_dagger": {
+        "label": "w/o DAgger",
+        "conditions": ["clean"],
+        "source": "ablation",
+        "expectedProtocolPrefix": "2.9.5-component-ablation-a1-no-dagger"
+      },
+      "a2_no_shared_coverage": {
+        "label": "w/o shared coverage",
+        "conditions": ["clean","sign_flip","model_replacement","alie"],
+        "source": "ablation",
+        "expectedProtocolPrefix": "2.9.5-component-ablation-a2-no-shared-coverage"
+      },
+      "a3_fedavg": {
+        "label": "FedAvg",
+        "conditions": ["clean","sign_flip","model_replacement","alie"],
+        "source": "ablation",
+        "expectedProtocolPrefix": "2.9.5-component-ablation-a3-fedavg"
+      },
+      "a4_no_runtime_shield": {
+        "label": "w/o runtime shield",
+        "conditions": ["clean"],
+        "source": "full",
+        "sourceVariant": "a0_full",
+        "runtimeShieldEnabled": false,
+        "expectedProtocolPrefix": "2.9.1-feedback-aware-byzantine-geometric-median-pilot"
+      }
+    }
+  },
+  "outputDefaults": {
+    "evaluationFolder": "component-ablation",
+    "smokeEvaluationRunId": "v295-component-ablation-pilot-01",
+    "evaluationRunId": "v295-component-ablation-evaluation-canonical-01",
+    "evaluationScenario": "v295_secondary_component_ablation"
+  }
+}

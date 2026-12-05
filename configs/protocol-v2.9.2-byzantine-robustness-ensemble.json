@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "extendsProtocolConfig": "configs/protocol-v2.9.1-feedback-aware-byzantine-pilot.json",
+  "protocolVersion": "2.9.1-feedback-aware-byzantine-geometric-median-pilot",
+  "experimentStage": "2.9.2-multiseed-byzantine-robustness-development-ensemble",
+  "status": "advancement-config-after-passed-v2.9.1-feedback-pilot-before-five-by-five-ensemble",
+  "sourcePassedFeedbackPilot": "evidence/scenario1-v291/v291-feedback-byzantine-gate-pilot-01/gate.json",
+  "seedGovernance": {
+    "initializationAlgorithmSeeds": [241,242,243,244,245],
+    "canonicalAlgorithmAndTrainingSeeds": [351,352,353,354,355],
+    "frozenDevelopmentGateSeeds": [361,362,363,364,365],
+    "consumedDevelopmentSeeds": [141,151,161,171,181,191,201,211,221,231,241,242,243,244,245,246,247,248,249,250,251,261,271,281,291,301,311,312,313,314,315,316,317,318,319,320,321,322,323,324,325,326,327,328,329,330,341],
+    "retiredWithoutExecution": [342,343,344,345,346,347,348,349,350],
+    "lockedValidationSeeds": [61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80],
+    "lockedFinalSeeds": [41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60]
+  },
+  "developmentPilotLock": {
+    "enabled": false,
+    "trainingSeed": 351,
+    "evaluationSeed": 361,
+    "remainingTrainingSeedsBlocked": [],
+    "remainingEvaluationSeedsBlocked": []
+  },
+  "ensemblePromotion": {
+    "enabled": true,
+    "pilotAlgorithmSeed": 351,
+    "sourcePilotTrainingDir": "evidence/scenario5-v291/v291-feedback-byzantine-training-pilot-01",
+    "copyExactCompletedArtifactPerCondition": true,
+    "requireFullOrderedTrainingSeedList": true,
+    "requiresResumeFlag": true
+  },
+  "feedbackPilotGate": {
+    "evaluationReplicatesPerProfileScheduleCell": 1,
+    "lowerConfidenceZ": 1.645,
+    "minimumPairedLcbUtilityDeltaVersusClean": -0.003,
+    "minimumWorstCellMeanUtilityDeltaVersusClean": -0.005,
+    "maximumSafetyVetoRateIncreaseVersusClean": 0.03
+  },
+  "outputDefaults": {
+    "trainingRunId": "v292-byzantine-robustness-training-development-01",
+    "evaluationRunId": "v292-byzantine-robustness-gate-development-01",
+    "trainingScenario": "v292_feedback_aware_byzantine_robustness_ensemble_training",
+    "evaluationScenario": "v292_feedback_aware_byzantine_robustness_crossed_gate"
+  }
+}

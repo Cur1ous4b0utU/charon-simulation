@@ -1,0 +1,569 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-intrinsic-four-sac-pilot-v1",
+  "status": "development-pilot-not-validation-or-final",
+  "runId": "intrinsic-four-action-comparison-pilot-01",
+  "smoke": false,
+  "architecture": {
+    "actorOutputUnits": 8,
+    "criticActionDimension": 4,
+    "executedDisplacementDimension": 5,
+    "basis": {
+      "basisId": "helmert_zero_sum_5x4_v1",
+      "rows": 5,
+      "columns": 4,
+      "gram": [
+        [
+          0.9999999999999998,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1.0000000000000002,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1.0000000000000002,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0.9999999999999999
+        ]
+      ],
+      "columnSums": [
+        0,
+        0,
+        1.1102230246251565e-16,
+        0
+      ],
+      "identityError": 2.220446049250313e-16,
+      "zeroSumError": 1.1102230246251565e-16
+    },
+    "tanhJacobianCorrection": true,
+    "projectionAndGateRemainEnvironmentFacing": true
+  },
+  "seedGovernance": {
+    "intrinsicTrainingSeeds": [
+      1101,
+      1102,
+      1103,
+      1104,
+      1105
+    ],
+    "pairedFrozenCenteredFiveSeeds": [
+      661,
+      662,
+      663,
+      664,
+      665
+    ],
+    "environmentSeeds": [
+      1111,
+      1112,
+      1113,
+      1114,
+      1115
+    ],
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false
+  },
+  "utilityIntrinsicMinusCenteredFive": {
+    "mean": -0.0006295283294749335,
+    "low": -0.0019704032682518542,
+    "high": 0.000778953654091146,
+    "actorPairs": 5,
+    "workloadCells": 30
+  },
+  "absolute": {
+    "intrinsicFourMeanUtility": 0.09653675248567097,
+    "centeredFiveMeanUtility": 0.09716628081514585,
+    "intrinsicFourGateRate": 0.0057777777777777775,
+    "centeredFiveGateRate": 0.007111111111111111,
+    "intrinsicFourAcceptedDeltaL1": 4.438491582037414,
+    "centeredFiveAcceptedDeltaL1": 4.665064520786553
+  },
+  "diagnostics": {
+    "intrinsicCommonModeMaximumAbsolute": 5.689893001203927e-17,
+    "centeredFiveLatentCommonModeMeanAbsolute": 0.023489207804389275,
+    "trainingActionAudits": [
+      {
+        "schemaVersion": 1,
+        "protocolVersion": "review-intrinsic-four-sac-pilot-v1",
+        "algorithmSeed": 1101,
+        "basis": {
+          "basisId": "helmert_zero_sum_5x4_v1",
+          "rows": 5,
+          "columns": 4,
+          "gram": [
+            [
+              0.9999999999999998,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1.0000000000000002,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1.0000000000000002,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0.9999999999999999
+            ]
+          ],
+          "columnSums": [
+            0,
+            0,
+            1.1102230246251565e-16,
+            0
+          ],
+          "identityError": 2.220446049250313e-16,
+          "zeroSumError": 1.1102230246251565e-16
+        },
+        "stochasticDimension": 4,
+        "executedWeightDimension": 5,
+        "commonModeMaximumAbsolute": 8.881784197001253e-17,
+        "projectionActivationRate": 0.5816666666666667,
+        "intrinsicDirectionSaturationRate": 0.14766666666666667,
+        "meanBoundClippingCoordinates": 0.741,
+        "sampledEntropyMeanNats": 1.7633147250687082,
+        "actionMoments": {
+          "count": 3000,
+          "mean": [
+            0.07908773315272992,
+            0.06334051057125907,
+            0.016629240055287178,
+            -0.01593283270452715
+          ],
+          "covariance": [
+            [
+              0.309888889629218,
+              -0.08863934335132945,
+              0.021518390484345347,
+              0.016265002295554224
+            ],
+            [
+              -0.08863934335132945,
+              0.44293674872295286,
+              -0.0854434173659479,
+              -0.029691945351842605
+            ],
+            [
+              0.021518390484345347,
+              -0.0854434173659479,
+              0.2918027813225216,
+              0.01021958207124897
+            ],
+            [
+              0.016265002295554224,
+              -0.029691945351842605,
+              0.01021958207124897,
+              0.2813634176311503
+            ]
+          ],
+          "eigenvalues": [
+            0.5249919725836819,
+            0.282132193848095,
+            0.2744946216681323,
+            0.24437304920593353
+          ]
+        }
+      },
+      {
+        "schemaVersion": 1,
+        "protocolVersion": "review-intrinsic-four-sac-pilot-v1",
+        "algorithmSeed": 1102,
+        "basis": {
+          "basisId": "helmert_zero_sum_5x4_v1",
+          "rows": 5,
+          "columns": 4,
+          "gram": [
+            [
+              0.9999999999999998,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1.0000000000000002,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1.0000000000000002,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0.9999999999999999
+            ]
+          ],
+          "columnSums": [
+            0,
+            0,
+            1.1102230246251565e-16,
+            0
+          ],
+          "identityError": 2.220446049250313e-16,
+          "zeroSumError": 1.1102230246251565e-16
+        },
+        "stochasticDimension": 4,
+        "executedWeightDimension": 5,
+        "commonModeMaximumAbsolute": 8.881784197001253e-17,
+        "projectionActivationRate": 0.578,
+        "intrinsicDirectionSaturationRate": 0.16466666666666666,
+        "meanBoundClippingCoordinates": 0.7686666666666667,
+        "sampledEntropyMeanNats": 1.7814421243617933,
+        "actionMoments": {
+          "count": 3000,
+          "mean": [
+            0.0685139373091127,
+            0.0597377227054579,
+            0.002825364992090423,
+            -0.007902496406420444
+          ],
+          "covariance": [
+            [
+              0.3390953105830981,
+              -0.07675041768663599,
+              0.014569577650477023,
+              0.011594741803961655
+            ],
+            [
+              -0.07675041768663599,
+              0.46899674209137654,
+              -0.07536388656638712,
+              -0.022952508180940065
+            ],
+            [
+              0.014569577650477023,
+              -0.07536388656638712,
+              0.28159487492345064,
+              0.005245116782389316
+            ],
+            [
+              0.011594741803961655,
+              -0.022952508180940065,
+              0.005245116782389316,
+              0.26739118072555645
+            ]
+          ],
+          "eigenvalues": [
+            0.5299108181055582,
+            0.30966982682863037,
+            0.2649682499899871,
+            0.2525292133993065
+          ]
+        }
+      },
+      {
+        "schemaVersion": 1,
+        "protocolVersion": "review-intrinsic-four-sac-pilot-v1",
+        "algorithmSeed": 1103,
+        "basis": {
+          "basisId": "helmert_zero_sum_5x4_v1",
+          "rows": 5,
+          "columns": 4,
+          "gram": [
+            [
+              0.9999999999999998,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1.0000000000000002,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1.0000000000000002,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0.9999999999999999
+            ]
+          ],
+          "columnSums": [
+            0,
+            0,
+            1.1102230246251565e-16,
+            0
+          ],
+          "identityError": 2.220446049250313e-16,
+          "zeroSumError": 1.1102230246251565e-16
+        },
+        "stochasticDimension": 4,
+        "executedWeightDimension": 5,
+        "commonModeMaximumAbsolute": 8.881784197001253e-17,
+        "projectionActivationRate": 0.5973333333333334,
+        "intrinsicDirectionSaturationRate": 0.17766666666666667,
+        "meanBoundClippingCoordinates": 0.794,
+        "sampledEntropyMeanNats": 1.702146148768564,
+        "actionMoments": {
+          "count": 3000,
+          "mean": [
+            0.06712491163567756,
+            0.03821408905783513,
+            0.04183644261866963,
+            -0.014851116348184102
+          ],
+          "covariance": [
+            [
+              0.30816153015695313,
+              -0.06457373412367447,
+              0.008078248114364093,
+              0.00004006276783788129
+            ],
+            [
+              -0.06457373412367447,
+              0.5036353470487408,
+              -0.0768141548338821,
+              -0.010405475454097658
+            ],
+            [
+              0.008078248114364093,
+              -0.0768141548338821,
+              0.2779184118945029,
+              0.01048339437069785
+            ],
+            [
+              0.00004006276783788129,
+              -0.010405475454097658,
+              0.01048339437069785,
+              0.36522278735470637
+            ]
+          ],
+          "eigenvalues": [
+            0.5455635496786653,
+            0.3650305300167106,
+            0.2934274088033118,
+            0.25091658795621563
+          ]
+        }
+      },
+      {
+        "schemaVersion": 1,
+        "protocolVersion": "review-intrinsic-four-sac-pilot-v1",
+        "algorithmSeed": 1104,
+        "basis": {
+          "basisId": "helmert_zero_sum_5x4_v1",
+          "rows": 5,
+          "columns": 4,
+          "gram": [
+            [
+              0.9999999999999998,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1.0000000000000002,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1.0000000000000002,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0.9999999999999999
+            ]
+          ],
+          "columnSums": [
+            0,
+            0,
+            1.1102230246251565e-16,
+            0
+          ],
+          "identityError": 2.220446049250313e-16,
+          "zeroSumError": 1.1102230246251565e-16
+        },
+        "stochasticDimension": 4,
+        "executedWeightDimension": 5,
+        "commonModeMaximumAbsolute": 8.881784197001253e-17,
+        "projectionActivationRate": 0.5343333333333333,
+        "intrinsicDirectionSaturationRate": 0.11033333333333334,
+        "meanBoundClippingCoordinates": 0.6746666666666666,
+        "sampledEntropyMeanNats": 1.7243732724065581,
+        "actionMoments": {
+          "count": 3000,
+          "mean": [
+            0.11649423877535932,
+            0.06828193035805209,
+            0.03414786842390701,
+            -0.02500983845423131
+          ],
+          "covariance": [
+            [
+              0.25941286837620176,
+              -0.08085594965672982,
+              0.02436171310891209,
+              0.005614686503099411
+            ],
+            [
+              -0.08085594965672982,
+              0.45172152873979565,
+              -0.07536399070338337,
+              -0.012935650354262482
+            ],
+            [
+              0.02436171310891209,
+              -0.07536399070338337,
+              0.24816329469990236,
+              -0.003924208537338115
+            ],
+            [
+              0.005614686503099411,
+              -0.012935650354262482,
+              -0.003924208537338115,
+              0.21489688466005127
+            ]
+          ],
+          "eigenvalues": [
+            0.5060619918569789,
+            0.23210415754743327,
+            0.22613583171753854,
+            0.20989259535400057
+          ]
+        }
+      },
+      {
+        "schemaVersion": 1,
+        "protocolVersion": "review-intrinsic-four-sac-pilot-v1",
+        "algorithmSeed": 1105,
+        "basis": {
+          "basisId": "helmert_zero_sum_5x4_v1",
+          "rows": 5,
+          "columns": 4,
+          "gram": [
+            [
+              0.9999999999999998,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1.0000000000000002,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1.0000000000000002,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0.9999999999999999
+            ]
+          ],
+          "columnSums": [
+            0,
+            0,
+            1.1102230246251565e-16,
+            0
+          ],
+          "identityError": 2.220446049250313e-16,
+          "zeroSumError": 1.1102230246251565e-16
+        },
+        "stochasticDimension": 4,
+        "executedWeightDimension": 5,
+        "commonModeMaximumAbsolute": 8.881784197001253e-17,
+        "projectionActivationRate": 0.554,
+        "intrinsicDirectionSaturationRate": 0.136,
+        "meanBoundClippingCoordinates": 0.7166666666666667,
+        "sampledEntropyMeanNats": 1.6702838009310266,
+        "actionMoments": {
+          "count": 3000,
+          "mean": [
+            0.06446946994421887,
+            0.059186989006363246,
+            0.014632390481885523,
+            -0.020580981027383434
+          ],
+          "covariance": [
+            [
+              0.32684881977713426,
+              -0.08077272891044857,
+              0.021027044997272707,
+              -0.005391178122823627
+            ],
+            [
+              -0.08077272891044857,
+              0.4295503999458912,
+              -0.09600380879518723,
+              -0.001057834938377727
+            ],
+            [
+              0.021027044997272707,
+              -0.09600380879518723,
+              0.256612924246065,
+              0.00003231770558471998
+            ],
+            [
+              -0.005391178122823627,
+              -0.001057834938377727,
+              0.00003231770558471998,
+              0.3233851262674522
+            ]
+          ],
+          "eigenvalues": [
+            0.5095389352049366,
+            0.324215577478859,
+            0.290867964447172,
+            0.21177479310557432
+          ]
+        }
+      }
+    ]
+  },
+  "criteria": {
+    "basisInvariant": true,
+    "noCommonMode": true,
+    "criticAndReplayIntrinsic": true,
+    "utilityPilotNonInferior": true,
+    "actorDoesNotCollapseToHold": true,
+    "finite": true
+  },
+  "decision": "INTRINSIC_FOUR_PILOT_PASS_REVIEW_BEFORE_FEDERATION",
+  "interpretation": "This development pilot tests action-space correctness and empirical non-inferiority only. It does not authorize validation/final reuse, a formal safe-RL claim, or a production routing claim."
+}

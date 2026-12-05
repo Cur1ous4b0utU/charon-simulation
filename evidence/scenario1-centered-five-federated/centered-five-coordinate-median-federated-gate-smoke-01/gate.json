@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "post-final-centered-five-coordinate-median-federated-pilot-v1",
+  "status": "single-model-pilot-not-canonical-gate",
+  "canonical": false,
+  "smoke": true,
+  "pilot": true,
+  "runtimeArchitecture": {
+    "cumulativeFromCurrentAcceptedWeights": true,
+    "daoRuntimeActions": false,
+    "mpcRuntimeActions": false,
+    "teacherRuntimeActions": false,
+    "rejectedUpdateHoldsCurrent": true,
+    "federatedGlobalActor": true,
+    "federationWorkers": 30,
+    "aggregation": "coordinate_median_actor_q1_q2_online_parameters"
+  },
+  "seedGovernance": {
+    "algorithmAndTrainingSeeds": [
+      721
+    ],
+    "frozenEnvironmentSeeds": [
+      731
+    ],
+    "validationSeedsUntouched": true,
+    "finalSeedsUntouched": true
+  },
+  "primaryBootstrapSacMinusStatic": {
+    "mean": 0.003878636551784914,
+    "low": 0.0011610933119821643,
+    "high": 0.006596179791587664,
+    "algorithms": 1,
+    "cells": 4
+  },
+  "secondaryBootstrapSacMinusCausalMpc": {
+    "mean": -0.0021170124219362096,
+    "low": -0.01090080168667687,
+    "high": 0.004431750791882516,
+    "algorithms": 1,
+    "cells": 4
+  },
+  "pairedBootstrapSacMinusCentralizedInitialization": {
+    "mean": 0.000013610742286812583,
+    "low": 0,
+    "high": 0.00004083222686043775,
+    "algorithms": 1,
+    "cells": 4
+  },
+  "aggregate": [
+    {
+      "policy": "retuned_best_static",
+      "observations": 4,
+      "mean_constrained_utility": -1.3467856051575877
+    },
+    {
+      "policy": "causal_mpc",
+      "observations": 4,
+      "mean_constrained_utility": -1.3407899561838668
+    },
+    {
+      "policy": "expected_dynamic_witness",
+      "observations": 4,
+      "mean_constrained_utility": -1.3423281786930796
+    },
+    {
+      "policy": "cumulative_sac",
+      "observations": 4,
+      "mean_constrained_utility": -1.3429069686058028
+    },
+    {
+      "policy": "centralized_initialization",
+      "observations": 4,
+      "mean_constrained_utility": -1.3429205793480896
+    }
+  ],
+  "headroomCaptured": {
+    "numerator": 0.0038786365517848864,
+    "denominator": 0.004457426464508085,
+    "ratio": 0.8701515510504169
+  },
+  "profileScheduleSummary": [
+    {
+      "relay_profile": "trace_grounded",
+      "schedule_family": "persistent_blocks",
+      "sac_minus_static": 0,
+      "sac_minus_causal_mpc": 0,
+      "sac_minus_centralized_initialization": 0
+    },
+    {
+      "relay_profile": "trace_grounded",
+      "schedule_family": "alternating_blocks",
+      "sac_minus_static": 0.007052844032755523,
+      "sac_minus_causal_mpc": 0.005909001055843355,
+      "sac_minus_centralized_initialization": 0
+    },
+    {
+      "relay_profile": "pareto_stress",
+      "schedule_family": "persistent_blocks",
+      "sac_minus_static": 0.0023221866239643285,
+      "sac_minus_causal_mpc": 0.00023602725797144952,
+      "sac_minus_centralized_initialization": 0.00005444296914725033
+    },
+    {
+      "relay_profile": "pareto_stress",
+      "schedule_family": "alternating_blocks",
+      "sac_minus_static": 0.006139515550419805,
+      "sac_minus_causal_mpc": -0.014613078001559643,
+      "sac_minus_centralized_initialization": 0
+    }
+  ],
+  "behavior": {
+    "safetyVetoRate": 0,
+    "meanAcceptedDeltaL1": 3.8297480304415132
+  },
+  "criteria": {
+    "sacSuperiorToStatic": false,
+    "sacNonInferiorToCausalMpc": false,
+    "sacNonInferiorToCentralizedInitialization": true,
+    "capturesWitnessHeadroom": true,
+    "noProfileScheduleLossVsStatic": true,
+    "boundedProfileScheduleLossVsMpc": false,
+    "boundedProfileScheduleLossVsCentralized": true,
+    "safetyVetoRateAcceptable": true,
+    "actorDoesNotCollapseToHold": true,
+    "finiteTrainingAndEvaluation": true
+  },
+  "fullGateDecision": "CENTERED_FIVE_COORDINATE_MEDIAN_FEDERATED_SAC_INFERIOR_STOP",
+  "decision": "PILOT_FAIL_REVIEW_BEFORE_FULL_ENSEMBLE",
+  "pilotCriteria": {
+    "meanGainOverStatic": false,
+    "meanNonInferiorToCausalMpc": true,
+    "meanNonInferiorToCentralizedInitialization": true,
+    "selectedCheckpointContainsSacUpdates": false,
+    "stable": true
+  },
+  "pilotDecision": "PILOT_FAIL_REVIEW_BEFORE_FULL_ENSEMBLE",
+  "interpretation": "The single-model development pilot failed its predeclared advancement gate; full-ensemble training and downstream stages remain blocked."
+}

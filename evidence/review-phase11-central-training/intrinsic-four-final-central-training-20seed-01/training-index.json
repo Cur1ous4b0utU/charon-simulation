@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-phase11-intrinsic-four-final-v1",
+  "canonical": true,
+  "smoke": false,
+  "bcOnly": false,
+  "algorithmSeeds": [
+    7001,
+    7002,
+    7003,
+    7004,
+    7005,
+    7006,
+    7007,
+    7008,
+    7009,
+    7010,
+    7011,
+    7012,
+    7013,
+    7014,
+    7015,
+    7016,
+    7017,
+    7018,
+    7019,
+    7020
+  ],
+  "episodes": 200,
+  "transactions": 1600,
+  "completedModels": 20,
+  "actorHashes": [
+    {
+      "algorithmSeed": 7001,
+      "sha256": "51899018fb3e5aa8c9e2d2281bf8bad3d46f5c582e38984241d3e670bb2b7e66"
+    },
+    {
+      "algorithmSeed": 7002,
+      "sha256": "d0cd358d330dd1756cc62b6318ceb043981a56aa7875040dc8c3e60543463e6a"
+    },
+    {
+      "algorithmSeed": 7003,
+      "sha256": "7e96cbd61f58e30a5c739b3f43246e20890c3c09a8ca2e12e4fd2696d2ed498d"
+    },
+    {
+      "algorithmSeed": 7004,
+      "sha256": "ccebfdb97bdd08994ed52b12627e297d3cae7700e9bae6bfb2e0e835d586d648"
+    },
+    {
+      "algorithmSeed": 7005,
+      "sha256": "a3ecb17ae631a465177d738315ec1f9e1eedfc4ef108e136177fcf19bf744a33"
+    },
+    {
+      "algorithmSeed": 7006,
+      "sha256": "99d968a126a00769d92fa7c913c5cdcc10d0ced45a4dbc29a362f7b23c94430e"
+    },
+    {
+      "algorithmSeed": 7007,
+      "sha256": "9384f5da52037975101472ec5d7de1d620595ecf5739573f83f92fb094a4db06"
+    },
+    {
+      "algorithmSeed": 7008,
+      "sha256": "2d9117c971b4894351ca090fc01ac04d92d3fd34b815d268b515b7654df22ebf"
+    },
+    {
+      "algorithmSeed": 7009,
+      "sha256": "caa1c6b4c0ef733441f5dcd5a7c5bd8b84edb6b87643ec0853654e763cca1293"
+    },
+    {
+      "algorithmSeed": 7010,
+      "sha256": "dc04f9be2633105b31a5f5203d7f2265bdf0bfdbc06c68ae34e8c2d310a3ab10"
+    },
+    {
+      "algorithmSeed": 7011,
+      "sha256": "1c32387b65db0be772bfe3e7a7e57890eb7aa382810b2319ddd827d130bda0e6"
+    },
+    {
+      "algorithmSeed": 7012,
+      "sha256": "6ac31be5ec11ba8d4d6f5b3833318bd6f33ea81989a975bd41260ceb91d89940"
+    },
+    {
+      "algorithmSeed": 7013,
+      "sha256": "585c838fd84cda68bcc83de2d4e8bea75edf579c0643dd74a2e2d8583af29e41"
+    },
+    {
+      "algorithmSeed": 7014,
+      "sha256": "6812704f2adc1fbc8b649e26f1d8229c37ab997e8ab7eb9ceb589e1d14b104e6"
+    },
+    {
+      "algorithmSeed": 7015,
+      "sha256": "384c588ff251f8eab9c6921373124468f69cee5411469f792f5542a4bb30ab65"
+    },
+    {
+      "algorithmSeed": 7016,
+      "sha256": "24db232c9ece2e9ad538385c959552aaafbcae1a65bcac09fb193487892a3061"
+    },
+    {
+      "algorithmSeed": 7017,
+      "sha256": "538a2f3899eba13f0ee293921126ffd59893aa273878e0bf12dab0a589106217"
+    },
+    {
+      "algorithmSeed": 7018,
+      "sha256": "0b6ed9db79094eebcddcc0be26b2b59aed7cfed787a6ad5e1e2074a7bb38cc11"
+    },
+    {
+      "algorithmSeed": 7019,
+      "sha256": "10a7b1d342c8da27d2619fe5ceb90a6432f3356782dfce4080c9943c8addcc68"
+    },
+    {
+      "algorithmSeed": 7020,
+      "sha256": "a913dd78e9d76dc2fb36b55f5cc6e14c7ee5c17672de1024b9a8f708f06932bc"
+    }
+  ],
+  "daoRuntimeActions": false,
+  "mpcRuntimeActions": false,
+  "teacherRuntimeActions": false,
+  "trainingOnlyTeacher": true,
+  "empiricalSafeRlComparator": false,
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

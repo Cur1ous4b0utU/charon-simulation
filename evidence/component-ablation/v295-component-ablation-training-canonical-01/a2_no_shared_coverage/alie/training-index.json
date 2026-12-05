@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.9.5-component-ablation-a2-no-shared-coverage",
+  "canonical": false,
+  "smoke": false,
+  "federationSeeds": [
+    351,
+    352,
+    353,
+    354,
+    355
+  ],
+  "poisonCondition": "alie",
+  "byzantineWorkers": 9,
+  "broadcastPoisonedAggregate": true,
+  "feedbackIntoSubsequentRounds": true,
+  "initializationAlgorithmSeeds": [
+    241,
+    242,
+    243,
+    244,
+    245
+  ],
+  "workers": 30,
+  "rounds": 20,
+  "completedModels": 5,
+  "actorHashes": [
+    {
+      "algorithmSeed": 351,
+      "initializationAlgorithmSeed": 241,
+      "sha256": "1a817f2904c472d73b007f5a9dd4c29f3fd0a00f60b5cb04a836b277b7dddb50"
+    },
+    {
+      "algorithmSeed": 352,
+      "initializationAlgorithmSeed": 242,
+      "sha256": "76eefbcb14a2bdb670813fe54648cacda3129ebc1ca004f31f01e5143d03aa20"
+    },
+    {
+      "algorithmSeed": 353,
+      "initializationAlgorithmSeed": 243,
+      "sha256": "e8cbe2be996b5758f90836a7d639290b066f6c3978227fb2e4fa6b858780181d"
+    },
+    {
+      "algorithmSeed": 354,
+      "initializationAlgorithmSeed": 244,
+      "sha256": "35be3ba7151f29171cb3bbc543860d9130ee7a20bf9072e2493f37cfb767eb26"
+    },
+    {
+      "algorithmSeed": 355,
+      "initializationAlgorithmSeed": 245,
+      "sha256": "f704cacdec1a91bce818fc91bd47c15c6b69510a46ab1dc620721cfd7c098975"
+    }
+  ],
+  "daoRuntimeActions": false,
+  "mpcRuntimeActions": false,
+  "teacherRuntimeActions": false,
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

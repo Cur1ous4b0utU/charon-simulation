@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "runId": "scenario1_sac_v231_development_analysis_Charon2026-sac-v231-development-gate",
+  "scenario": "scenario1_sac_v231_development_analysis",
+  "seed": "Charon2026-sac-v231-development-gate",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-07-29T02:30:49.168Z",
+  "config": {
+    "inputDir": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\scenario1-v23-sac\\scenario1-sac-v231-development-01",
+    "repetitions": 10000,
+    "bootstrapSeed": "Charon2026-sac-v231-development-gate",
+    "clusters": [
+      "training_model_seed",
+      "evaluation_seed"
+    ],
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false
+  },
+  "files": [
+    "policy_summary.csv",
+    "paired_effects.csv",
+    "post_shift_regret.csv",
+    "development_gate.json",
+    "analysis.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

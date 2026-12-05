@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.3.1-sac-neutral-centred-development-candidate",
+  "seed": 17,
+  "steps": 2700,
+  "workers": 30,
+  "rounds": 20,
+  "provenance": "SYNTHETIC_NON_IID_FEDERATED_SAC_TRAINING",
+  "stateDimension": 15,
+  "actionParameterization": "neutral_centered_bounded_stick_breaking_r4_to_maut5",
+  "deterministicEvaluation": true,
+  "decisionTiming": {
+    "algorithm": "soft_actor_critic",
+    "updateCadenceRequests": 10,
+    "activationDelayRequests": 1,
+    "decisionRewardAggregation": "mean_after_activation_complete_interval",
+    "actionParameterization": "neutral_centered_bounded_stick_breaking_r4_to_maut5",
+    "actionBounds": {
+      "min": 12,
+      "max": 38,
+      "total": 100
+    },
+    "smoothing": {
+      "beta": 0.35,
+      "maxDeltaPerDecision": 4
+    },
+    "evaluationAction": "deterministic_actor_mean",
+    "oracleTiming": "same_activation_delay_and_smoothing"
+  },
+  "modelParameters": 16842,
+  "finalMeanReward": 0.7899609121646088,
+  "finalFailedRequestRate": 0.010123456790123457,
+  "elapsedSeconds": 194.2476857,
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false,
+  "proofStackTouched": false
+}

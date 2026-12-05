@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "runId": "intrinsic-four-public-base-ethereum-canonical-01",
+  "createdAtUtc": "2026-08-20T18:33:26.787Z",
+  "profile": "intrinsic-four-trust-v1-hyperlane-public-v1",
+  "deployment": {
+    "path": "deployments/intrinsic-four-public/baseSepolia-ethereumSepolia-hyperlane-v1.json",
+    "sha256": "b46d1a37803c7a1d9b459d31bb199b3eda53223404fcbb931095e3956e21d57f"
+  },
+  "actor": {
+    "algorithmSeed": 7031,
+    "parameterCount": 21000,
+    "architecture": [
+      26,
+      128,
+      128,
+      8
+    ],
+    "actionCoordinates": 4,
+    "frozenActor": "evidence/review-phase11-charon-federated-training/intrinsic-four-final-charon-training-20seed-01/algorithm-seed-7031/frozen-actor.json",
+    "frozenActorSha256": "152e4e86a106d02612e8ee2fa6f619eab76ebb089497f3f463a753477e459b6f",
+    "actorSha256": "4959664dd3dbba3f4846c3172655f776121deb0183ebd97f28fb14031ee94b9e",
+    "canonicalModelCommitment": "0x4c61d5524e9b5cea812d8a60add4f6bff829853360ec72b11680e20d066cae58",
+    "modelNeuronRoot": "0x80ba3d98da177709ded826ac4a01d154214fcd3bef7c64e6bfb86624bfe2b45e",
+    "modelBindingHash": "0xb919f773d133251d008ae00a44147af6498f4a950df041acf6998d715faa407d"
+  },
+  "proofMigration": {
+    "jointParameterCount": 62218,
+    "localGate": "evidence/review-phase8-optimistic-verification/intrinsic-four-phase11-proof-migration-local-01/gate.json",
+    "localGateSha256": "e51a9ef335f5ad1a29f6ded8fcd25d3847e9c90a595f3e3c2e08577b0d70ceec",
+    "exactWitnessAudit": "evidence/intrinsic-four-exact-witness-audit/intrinsic-four-phase11-terminal-witness-7031-01/exact-witness-provenance.json",
+    "exactWitnessAuditSha256": "ef040582b79b56b630d792de410d844b07b4c6d889fb44ddd12e4f1e5e9e1eff",
+    "blockCount": 3889
+  },
+  "bindingChecks": {
+    "registryVerifier": true,
+    "routerRegistry": true,
+    "modelRoot": true,
+    "modelBinding": true,
+    "adapter": true,
+    "adapterRouter": true,
+    "destinationSourceAdapter": true
+  },
+  "bindings": {
+    "registryVerifier": "0xa5A1070615CDFfB03d159E4938928f446a3F4fbD",
+    "routerRegistry": "0x803705185Ab889466EC688f7270Cf8f73Fb67441",
+    "authorizedModelRoot": "0x80ba3d98da177709ded826ac4a01d154214fcd3bef7c64e6bfb86624bfe2b45e",
+    "authorizedModelBinding": "0xb919f773d133251d008ae00a44147af6498f4a950df041acf6998d715faa407d",
+    "authorizedAdapter": "0x7EA27EadD26a01762F3958f77391E92cd9c5fC48",
+    "adapterRouter": "0xaE460103A3D4B8536609246F409Af0714a802578",
+    "destinationSourceAdapter": "0x0000000000000000000000007ea27eadd26a01762f3958f77391e92cd9c5fc48"
+  },
+  "observation": {
+    "values": [
+      0.9183333333333334,
+      0.11583333333333333,
+      0.16,
+      0.29333333333333333,
+      0,
+      0.15666666666666665,
+      0.981,
+      0.75,
+      1,
+      0.08,
+      0.2,
+      0.28,
+      0.28,
+      0.12,
+      0.12,
+      0.15,
+      0.2,
+      0.05,
+      0.9,
+      0.4,
+      0.1,
+      0.7,
+      0.3,
+      0.2,
+      0.6,
+      0.5
+    ],
+    "provenance": "Deterministic public-integration fixture derived from the committed candidate snapshot; not a performance-evaluation sample."
+  },
+  "proposal": {
+    "proposalId": "0x1488c6ad66b13bd26a7307159c6a7594f617d6a9f82e2d187c8d201c43372118",
+    "status": 3,
+    "contextualInferenceHash": "0x1c473427e6edbcce3c6c62fb397cead4f8adc9c5c3ba97d221771d86807e497b",
+    "dataArtifactHash": "0x57460768338fb09e037096fe7e773e7ea6ff0b87f4ee33f0d984801a950178d6",
+    "dataChunkRoot": "0x87e689de246dc41d76c55cf375fd4c10a52d4977ff54b59955798653a1fdecd9"
+  },
+  "route": {
+    "routeDecisionHash": "0x2d85259dcfe81f2fbd77b353aa81c07e68d8593ad40b57b220966826a5609b15",
+    "relayId": "0x1c5845169a92661ed3deeaf2e47bdd46908f78b04fb97d7278561d45bff45f09",
+    "adapterId": "0xa01685d2f1d10814b7b03bd18acea78eeb3a0ccac6e2915ef4a6340645727727",
+    "acceptedWeightHash": "0x8ba84448c749479b262d08b2a5935039b8ca74549be7214fddb1c44071e995f5",
+    "messageId": "0x48358f5bf7374e933c2ca2ffef076e14c6e1c14faa2a4f2caf1d220bff3ed3c7",
+    "payloadHash": "0x3beea54ef71d4c97390e64b0c65e6606160dff58e679102259114f31dd2091fa",
+    "sourceReceiptHash": "0x345dfae3ee0d5c8dfd43ae6c43977abf27f6893fe0d9184f0a46bae340e0e390",
+    "destinationReceiptHash": "0x90175a08beccc1df5d7fdd6bd0f5b9fe660ad544b7c2fe18d8b430034ea92536",
+    "finalityReceiptHash": "0x3f4e93b39cd82f66679d83b48ca6ef03a0c44a89781abb6b1238517c18bfdb7c",
+    "status": 5
+  },
+  "provider": {
+    "name": "Hyperlane Mailbox",
+    "providerMessageId": "0xae476494064013ccd3c9febd96f704820a210f6650bd6b9fcd8537f811796f8f",
+    "acknowledgementProviderMessageId": "0x0b3d75a13780513a96fa9983aebfe604544b51a31b1f500e4f720da9619cc78e",
+    "forwardDelivered": true,
+    "acknowledgementDelivered": true,
+    "destinationMatched": true
+  },
+  "failureCampaign": {
+    "publicUnderfundedDispatchRejected": true,
+    "retryAfterProviderFeeRecoverySucceeded": true,
+    "controlledProviderUnavailableRetryCoveredLocally": true,
+    "publicReorgExperimentPerformed": false,
+    "controlledLocalReorgRollbackAndReplayCovered": true,
+    "finalityEvidence": "public Hyperlane forward and acknowledgement delivery receipts",
+    "liquiditySemantics": "not_applicable_message_transport_no_liquidity_pool"
+  },
+  "negativeLifecycle": {
+    "checks": [
+      {
+        "expected": "UnknownModel",
+        "actual": "UnknownModel",
+        "pass": true
+      },
+      {
+        "expected": "StatementAlreadyUsed",
+        "actual": "StatementAlreadyUsed",
+        "pass": true
+      },
+      {
+        "expected": "InvalidCandidateMaterial",
+        "actual": "InvalidCandidateMaterial",
+        "pass": true
+      },
+      {
+        "expected": "WrongRelayOrAdapter",
+        "actual": "WrongRelayOrAdapter",
+        "pass": true
+      },
+      {
+        "expected": "UnauthorizedLifecycleCaller",
+        "actual": "UnauthorizedLifecycleCaller",
+        "pass": true
+      },
+      {
+        "expected": "InsufficientProviderFee",
+        "actual": "InsufficientProviderFee",
+        "pass": true
+      }
+    ],
+    "badActionProposalId": "0xd6c244f3d9960357dfd9e02887d6fb12ab73ad95db3f1c70035e1989bbf3a9e5",
+    "badActionRejected": true,
+    "missedDaProposalId": "0x0987cac56926ec3baef8250a2736015ad65121dac639863bd7f29f72b0d62476",
+    "missedDaSlashed": true
+  },
+  "transactions": [
+    {
+      "component": "snapshot_authorization",
+      "transactionHash": "0x46d6391c783c4e9aed65c3bfb7c711073564df0dfe8706794734964989b09884",
+      "status": 1,
+      "blockNumber": 45741165,
+      "blockHash": "0xd0c49ebe6e434f4742ff443677f3eb4ba81fc676205c46ba4ab768bf1f587165",
+      "blockTimestampUtc": "2026-08-20T18:30:18.000Z",
+      "gasUsed": "116434",
+      "gasPriceWei": "6000000",
+      "costWei": "698604000000"
+    },
+    {
+      "component": "fraudulent_action_proposal",
+      "transactionHash": "0xb86d348ea2125315e4b54998b49a0c9ef98631541d92c1486c04d372b5284058",
+      "status": 1,
+      "blockNumber": 45741168,
+      "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "blockTimestampUtc": "2026-08-20T18:30:24.000Z",
+      "gasUsed": "639330",
+      "gasPriceWei": "6000000",
+      "costWei": "3835980000000"
+    },
+    {
+      "component": "fraudulent_action_challenge",
+      "transactionHash": "0x1db871fc7055aace0ef8f9b720cba9d096865e6c29bfc7ba32ed98dac95acd19",
+      "status": 1,
+      "blockNumber": 45741169,
+      "blockHash": "0x5207f6208751fe6cd8194e74908193a67b343f053223cebbb83ab726fb0f86cc",
+      "blockTimestampUtc": "2026-08-20T18:30:26.000Z",
+      "gasUsed": "93158",
+      "gasPriceWei": "6000000",
+      "costWei": "558948000000"
+    },
+    {
+      "component": "missed_da_proposal",
+      "transactionHash": "0x1653957dd004e01c5dc15be1aa2e423d9edd292e485a3f15b5900bbe0cad86b0",
+      "status": 1,
+      "blockNumber": 45741172,
+      "blockHash": "0xcaf4e2e7b762fd408aaf41378e39bb4a7834212e504fee303328d26a00ebf562",
+      "blockTimestampUtc": "2026-08-20T18:30:32.000Z",
+      "gasUsed": "622278",
+      "gasPriceWei": "6000000",
+      "costWei": "3733668000000"
+    },
+    {
+      "component": "missed_da_request",
+      "transactionHash": "0xb42e75f474d2ae8747c3a0a9f68613388ae37879acca87e3f320cff49389f0a2",
+      "status": 1,
+      "blockNumber": 45741174,
+      "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "blockTimestampUtc": "2026-08-20T18:30:36.000Z",
+      "gasUsed": "100940",
+      "gasPriceWei": "6000000",
+      "costWei": "605640000000"
+    },
+    {
+      "component": "missed_da_slash",
+      "transactionHash": "0xbdb0e4a49a1d6534f8b2d7d00208c807a30c5d772bdfa43cb3893d6321ec995d",
+      "status": 1,
+      "blockNumber": 45741186,
+      "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "blockTimestampUtc": "2026-08-20T18:31:00.000Z",
+      "gasUsed": "46123",
+      "gasPriceWei": "6000000",
+      "costWei": "276738000000"
+    },
+    {
+      "component": "valid_proposal",
+      "transactionHash": "0x379a71e761c750bc592dcd03b51157c6daf8d904f1316764640a3b9e09823b54",
+      "status": 1,
+      "blockNumber": 45741187,
+      "blockHash": "0x9a9a73bfac6491fbc15857c7e6872bf979def11b2b76d948bc6ed7ba115b0c85",
+      "blockTimestampUtc": "2026-08-20T18:31:02.000Z",
+      "gasUsed": "622278",
+      "gasPriceWei": "6000000",
+      "costWei": "3733668000000"
+    },
+    {
+      "component": "valid_da_request",
+      "transactionHash": "0xca41906a364c94c54b3ec8a3c5f76ba7fffb670c0296e32dfc095a171b202528",
+      "status": 1,
+      "blockNumber": 45741190,
+      "blockHash": "0x203cf97f551c8f271605943504dc49a2dc516ea1b46b9d16c6a54e7ccf4be2e5",
+      "blockTimestampUtc": "2026-08-20T18:31:08.000Z",
+      "gasUsed": "120852",
+      "gasPriceWei": "6000000",
+      "costWei": "725112000000"
+    },
+    {
+      "component": "valid_da_reveal",
+      "transactionHash": "0xf5ad7c42d65d10ea1e5c5ec246faeb51e3d7baa9387080f8c6f3e189f2f90ba4",
+      "status": 1,
+      "blockNumber": 45741192,
+      "blockHash": "0x575dae48f8f6441a6b89c456eaf4036e1b6a74e1df862657990e719c0ef2a911",
+      "blockTimestampUtc": "2026-08-20T18:31:12.000Z",
+      "gasUsed": "76320",
+      "gasPriceWei": "6000000",
+      "costWei": "457920000000"
+    },
+    {
+      "component": "valid_finalization",
+      "transactionHash": "0xf44bac266e2c7bdbc278b16e1357cda92845b1f5798bf98a801863e598453816",
+      "status": 1,
+      "blockNumber": 45741221,
+      "blockHash": "0xbedbc534243a1cc9b61eb22aef776e65e7bcdd906fc83db6c757e5af7f14af49",
+      "blockTimestampUtc": "2026-08-20T18:32:10.000Z",
+      "gasUsed": "38523",
+      "gasPriceWei": "6000000",
+      "costWei": "231138000000"
+    },
+    {
+      "component": "route_selection",
+      "transactionHash": "0xb7f596f455f2c6228bb28333f9eab06e6632cd3f177a94844bacc64f175a1138",
+      "status": 1,
+      "blockNumber": 45741223,
+      "blockHash": "0x48f3e8c8c80148df9ad3d6bcdf7340c8b34f786e2f1cad9279c868d8a4578f57",
+      "blockTimestampUtc": "2026-08-20T18:32:14.000Z",
+      "gasUsed": "329657",
+      "gasPriceWei": "6000000",
+      "costWei": "1977942000000"
+    },
+    {
+      "component": "provider_fee_withdrawal_for_failure_injection",
+      "transactionHash": "0x5958fdb697542e8cbac39ed50a1df9fcea3bcbf6debe80ab067913f7179e4baa",
+      "status": 1,
+      "blockNumber": 45741226,
+      "blockHash": "0x6345d890ab715c3a1730e1fd6d67cced8d5585f8f34df22fbd15a111ce2e7513",
+      "blockTimestampUtc": "2026-08-20T18:32:20.000Z",
+      "gasUsed": "29188",
+      "gasPriceWei": "6000000",
+      "costWei": "175128000000"
+    },
+    {
+      "component": "provider_fee_refund_for_retry",
+      "transactionHash": "0x831ce3806dc319a53d4331dd835d316a1c503402b00c1d39c14041d858a6b3ef",
+      "status": 1,
+      "blockNumber": 45741228,
+      "blockHash": "0xd48b64c065b4b9ee90461e4696be3eaa9b9b139708de0ddedc4ebd664fb78b0f",
+      "blockTimestampUtc": "2026-08-20T18:32:24.000Z",
+      "gasUsed": "22490",
+      "gasPriceWei": "6000000",
+      "costWei": "134940000000"
+    },
+    {
+      "component": "provider_dispatch",
+      "transactionHash": "0xb97bf5343dbca3cf3fb3e57b16bed0d1d3bfbd1328665922afb1d5681911e2fe",
+      "status": 1,
+      "blockNumber": 45741231,
+      "blockHash": "0x6c48bcde490c9b1e13bd3ab8681d6e30b6867866397a51189a446e1efb3c3a3a",
+      "blockTimestampUtc": "2026-08-20T18:32:30.000Z",
+      "gasUsed": "409259",
+      "gasPriceWei": "6000000",
+      "costWei": "2455554000000"
+    },
+    {
+      "component": "source_provider_confirmation",
+      "transactionHash": "0x62538811b6f7c014ff1dcbe7ad5aa9a124131426a18c6994f1ddd71f916ab63e",
+      "status": 1,
+      "blockNumber": 45741233,
+      "blockHash": "0x95f4844ea6552fb6e0657c26c3b880ab9f42d60755df063270f4509c84d45a47",
+      "blockTimestampUtc": "2026-08-20T18:32:34.000Z",
+      "gasUsed": "70105",
+      "gasPriceWei": "6000000",
+      "costWei": "420630000000"
+    }
+  ],
+  "governance": {
+    "noRetraining": true,
+    "phase11EvidenceImmutable": true,
+    "publicDeploymentDoesNotRetuneTheFrozenActor": true,
+    "existingEvidenceMayBeOverwritten": false
+  },
+  "claimScope": {
+    "establishes": "A versioned public vertical slice binding the frozen Phase-11 intrinsic-four actor, optimistic inference statement, accepted weights, deterministic candidate route, Hyperlane adapter, and destination acknowledgement.",
+    "doesNotEstablish": [
+      "formal safe-RL guarantees",
+      "permissionless telemetry truth",
+      "source-chain consensus verification by a destination light client",
+      "mainnet economics",
+      "general Hyperlane security beyond the configured testnet ISM and relayer path"
+    ]
+  },
+  "decision": "INTRINSIC_FOUR_V1_PUBLIC_TRUST_AND_HYPERLANE_VERTICAL_SLICE_PASS"
+}

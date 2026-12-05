@@ -1,0 +1,3 @@
+dataset,totalStateIds,referencePairedStates,competitiveStates,competitiveRate,competitiveDivergentStates,anyDivergentStates
+measured_trace,48,48,3,0.0625,0,0
+simulator,1800,1646,1026,0.6233292831105711,623,842

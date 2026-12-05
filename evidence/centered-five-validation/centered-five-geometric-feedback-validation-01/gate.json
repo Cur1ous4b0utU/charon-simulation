@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "centered-five-geometric-feedback-validation-v1",
+  "experimentStage": "centered-five-locked-one-time-validation",
+  "status": "locked-one-time-validation",
+  "canonical": false,
+  "validation": true,
+  "final": false,
+  "oneTimeEvaluation": true,
+  "algorithmSeeds": [
+    861,
+    862,
+    863,
+    864,
+    865
+  ],
+  "environmentSeeds": [
+    901,
+    902,
+    903,
+    904,
+    905,
+    906,
+    907,
+    908,
+    909,
+    910,
+    911,
+    912,
+    913,
+    914,
+    915,
+    916,
+    917,
+    918,
+    919,
+    920
+  ],
+  "observations": 4800,
+  "workloadCells": 120,
+  "bootstraps": {
+    "clean_vs_retuned_static": {
+      "mean": 0.012910623696964668,
+      "low": 0.010835414510664214,
+      "high": 0.01508559906419319,
+      "models": 5,
+      "cells": 120
+    },
+    "clean_vs_causal_mpc": {
+      "mean": -0.0006662004240439256,
+      "low": -0.0019271858585979225,
+      "high": 0.0005973628446900938,
+      "models": 5,
+      "cells": 120
+    },
+    "attacks_vs_paired_clean": {
+      "sign_flip": {
+        "mean": -0.0000453127659939546,
+        "low": -0.0005695581678934048,
+        "high": 0.0004273353630559929,
+        "models": 5,
+        "cells": 120
+      },
+      "model_replacement": {
+        "mean": -0.000045970129496036434,
+        "low": -0.0004991826267229301,
+        "high": 0.0003530547398538518,
+        "models": 5,
+        "cells": 120
+      },
+      "alie": {
+        "mean": -0.0001901044429893363,
+        "low": -0.0007107662712722577,
+        "high": 0.0003304161768046007,
+        "models": 5,
+        "cells": 120
+      },
+      "normalized": {
+        "mean": -0.00013704179519311008,
+        "low": -0.0005265953308872601,
+        "high": 0.00023557069368626652,
+        "models": 5,
+        "cells": 120
+      },
+      "low_norm_collusion": {
+        "mean": -0.00008845363656206622,
+        "low": -0.0004645764056308859,
+        "high": 0.0003202640834709982,
+        "models": 5,
+        "cells": 120
+      },
+      "min_max": {
+        "mean": -0.0000979827735766591,
+        "low": -0.00046264383477206435,
+        "high": 0.0002726197047740636,
+        "models": 5,
+        "cells": 120
+      },
+      "min_sum": {
+        "mean": -0.0000760994128449156,
+        "low": -0.0004787648256277834,
+        "high": 0.00033163369821519585,
+        "models": 5,
+        "cells": 120
+      }
+    }
+  },
+  "profileScheduleSummary": [
+    {
+      "relay_profile": "trace_grounded",
+      "schedule_family": "persistent_blocks",
+      "clean_minus_retuned_static": 0.011427611498164519,
+      "clean_minus_causal_mpc": -0.0016601409380425974,
+      "sign_flip_minus_clean": -0.00016187495311436928,
+      "model_replacement_minus_clean": -0.00046508659303087395,
+      "alie_minus_clean": -0.0004264662926702889,
+      "normalized_minus_clean": -0.00039600133263427873,
+      "low_norm_collusion_minus_clean": -0.00033166048734463606,
+      "min_max_minus_clean": -0.00030388612270864924,
+      "min_sum_minus_clean": -0.00042947919611754817
+    },
+    {
+      "relay_profile": "trace_grounded",
+      "schedule_family": "alternating_blocks",
+      "clean_minus_retuned_static": 0.006821342381695584,
+      "clean_minus_causal_mpc": 0.0009497043810006622,
+      "sign_flip_minus_clean": -0.00010811249864180417,
+      "model_replacement_minus_clean": -0.00003843465985852668,
+      "alie_minus_clean": -0.00031549061851052495,
+      "normalized_minus_clean": 0.00007131938214410382,
+      "low_norm_collusion_minus_clean": 0.00007701032246119011,
+      "min_max_minus_clean": 0.00013354311555288767,
+      "min_sum_minus_clean": 0.00013325484903511432
+    },
+    {
+      "relay_profile": "trace_grounded",
+      "schedule_family": "random_persistent",
+      "clean_minus_retuned_static": 0.009222330986454096,
+      "clean_minus_causal_mpc": -0.0004628904436423889,
+      "sign_flip_minus_clean": 0.00010175051837505416,
+      "model_replacement_minus_clean": 0.00020320880078985692,
+      "alie_minus_clean": -0.00019508010168013345,
+      "normalized_minus_clean": -0.0002678311212113868,
+      "low_norm_collusion_minus_clean": -0.0001827326435846541,
+      "min_max_minus_clean": -0.00017716189515806918,
+      "min_sum_minus_clean": -0.00017519015594000292
+    },
+    {
+      "relay_profile": "pareto_stress",
+      "schedule_family": "persistent_blocks",
+      "clean_minus_retuned_static": 0.022964001873020654,
+      "clean_minus_causal_mpc": -0.001034553356919215,
+      "sign_flip_minus_clean": -0.0000972430417320161,
+      "model_replacement_minus_clean": -0.00009107911677733976,
+      "alie_minus_clean": -0.0002284258560469657,
+      "normalized_minus_clean": -0.00015474141490754933,
+      "low_norm_collusion_minus_clean": 0.000055731821684888715,
+      "min_max_minus_clean": -0.00001087214546018428,
+      "min_sum_minus_clean": 0.00003147439963095716
+    },
+    {
+      "relay_profile": "pareto_stress",
+      "schedule_family": "alternating_blocks",
+      "clean_minus_retuned_static": 0.01294748618151018,
+      "clean_minus_causal_mpc": -0.0007142048852385146,
+      "sign_flip_minus_clean": 0.00008054231606075046,
+      "model_replacement_minus_clean": 0.00024844345192055804,
+      "alie_minus_clean": 0.00007128595721970055,
+      "normalized_minus_clean": -0.00010654193569265946,
+      "low_norm_collusion_minus_clean": -0.00023134803014719207,
+      "min_max_minus_clean": -0.0001761337124184409,
+      "min_sum_minus_clean": -0.00013638408062562556
+    },
+    {
+      "relay_profile": "pareto_stress",
+      "schedule_family": "random_persistent",
+      "clean_minus_retuned_static": 0.01408096926094295,
+      "clean_minus_causal_mpc": -0.0010751173014214971,
+      "sign_flip_minus_clean": -0.00008693893691134268,
+      "model_replacement_minus_clean": -0.00013287266001989318,
+      "alie_minus_clean": -0.00004644974624780529,
+      "normalized_minus_clean": 0.00003154565114311003,
+      "low_norm_collusion_minus_clean": 0.00008227719755800611,
+      "min_max_minus_clean": -0.00005338588126749866,
+      "min_sum_minus_clean": 0.00011972770694761159
+    }
+  ],
+  "attackDiagnostics": {
+    "sign_flip": {
+      "bootstrapLcbWithinMargin": true,
+      "worstProfileScheduleWithinMargin": true,
+      "safetyVetoIncreaseWithinLimit": true,
+      "meanDeltaVsClean": -0.0000453127659939546,
+      "worstProfileScheduleDeltaVsClean": -0.00016187495311436928,
+      "safetyVetoRateIncreaseVsClean": 0.0004444444444444461
+    },
+    "model_replacement": {
+      "bootstrapLcbWithinMargin": true,
+      "worstProfileScheduleWithinMargin": true,
+      "safetyVetoIncreaseWithinLimit": true,
+      "meanDeltaVsClean": -0.000045970129496036434,
+      "worstProfileScheduleDeltaVsClean": -0.00046508659303087395,
+      "safetyVetoRateIncreaseVsClean": 0.0003333333333333348
+    },
+    "alie": {
+      "bootstrapLcbWithinMargin": true,
+      "worstProfileScheduleWithinMargin": true,
+      "safetyVetoIncreaseWithinLimit": true,
+      "meanDeltaVsClean": -0.0001901044429893363,
+      "worstProfileScheduleDeltaVsClean": -0.0004264662926702889,
+      "safetyVetoRateIncreaseVsClean": 0.0015555555555555609
+    },
+    "normalized": {
+      "bootstrapLcbWithinMargin": true,
+      "worstProfileScheduleWithinMargin": true,
+      "safetyVetoIncreaseWithinLimit": true,
+      "meanDeltaVsClean": -0.00013704179519311008,
+      "worstProfileScheduleDeltaVsClean": -0.00039600133263427873,
+      "safetyVetoRateIncreaseVsClean": 0
+    },
+    "low_norm_collusion": {
+      "bootstrapLcbWithinMargin": true,
+      "worstProfileScheduleWithinMargin": true,
+      "safetyVetoIncreaseWithinLimit": true,
+      "meanDeltaVsClean": -0.00008845363656206622,
+      "worstProfileScheduleDeltaVsClean": -0.00033166048734463606,
+      "safetyVetoRateIncreaseVsClean": -0.0004444444444444452
+    },
+    "min_max": {
+      "bootstrapLcbWithinMargin": true,
+      "worstProfileScheduleWithinMargin": true,
+      "safetyVetoIncreaseWithinLimit": true,
+      "meanDeltaVsClean": -0.0000979827735766591,
+      "worstProfileScheduleDeltaVsClean": -0.00030388612270864924,
+      "safetyVetoRateIncreaseVsClean": 0.0001111111111111113
+    },
+    "min_sum": {
+      "bootstrapLcbWithinMargin": true,
+      "worstProfileScheduleWithinMargin": true,
+      "safetyVetoIncreaseWithinLimit": true,
+      "meanDeltaVsClean": -0.0000760994128449156,
+      "worstProfileScheduleDeltaVsClean": -0.00042947919611754817,
+      "safetyVetoRateIncreaseVsClean": -0.0001111111111111113
+    }
+  },
+  "thresholds": {
+    "enabled": true,
+    "architecture": "centered_five_geometric_median",
+    "artifactProtocolVersion": "post-final-centered-five-geometric-feedback-development-multiseed-v1",
+    "evaluationSeeds": [
+      901,
+      902,
+      903,
+      904,
+      905,
+      906,
+      907,
+      908,
+      909,
+      910,
+      911,
+      912,
+      913,
+      914,
+      915,
+      916,
+      917,
+      918,
+      919,
+      920
+    ],
+    "oneTimeEvaluation": true,
+    "architectureAndThresholdsFrozen": true,
+    "frozenActorManifest": "evidence/centered-five-validation-freeze/centered-five-validation-freeze-01/freeze.json",
+    "comparators": [
+      "retuned_best_static",
+      "causal_mpc",
+      "paired_clean"
+    ],
+    "twoWayBootstrapReplicates": 10000,
+    "minimumCleanGainOverStaticBootstrapLcb95": 0,
+    "cleanNonInferiorityToCausalMpcMargin": 0.003,
+    "minimumAttackDeltaVsCleanBootstrapLcb95": -0.003,
+    "minimumWorstProfileScheduleAttackDeltaVsClean": -0.005,
+    "maximumAttackSafetyVetoRateIncreaseVsClean": 0.03,
+    "maximumMeanProfileScheduleCleanLossVsStatic": 0,
+    "maximumMeanProfileScheduleCleanLossVsMpc": 0.005,
+    "passDecision": "CENTERED_FIVE_VALIDATION_PASS_ADVANCE_TO_LOCKED_FINAL_REVIEW",
+    "failDecision": "CENTERED_FIVE_VALIDATION_FAIL_FREEZE_NEGATIVE_RESULT_NO_RETUNING"
+  },
+  "criteria": {
+    "cleanSuperiorToRetunedStatic": true,
+    "cleanNonInferiorToCausalMpc": true,
+    "noProfileScheduleCleanLossVsStatic": true,
+    "boundedProfileScheduleCleanLossVsMpc": true,
+    "attacks": {
+      "sign_flip": true,
+      "model_replacement": true,
+      "alie": true,
+      "normalized": true,
+      "low_norm_collusion": true,
+      "min_max": true,
+      "min_sum": true
+    },
+    "finiteEvaluation": true
+  },
+  "decision": "CENTERED_FIVE_VALIDATION_PASS_ADVANCE_TO_LOCKED_FINAL_REVIEW",
+  "validationSeedsTouched": true,
+  "finalSeedsTouched": false,
+  "cryptographicRebuildTouched": false,
+  "interpretation": "The frozen federated SAC ensemble passed the one-time validation gate for clean adaptive routing and 9/30 feedback-aware Byzantine training attacks. This authorizes a separate review before any final-seed execution; it is not final evidence."
+}

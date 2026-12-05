@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "charon-post-final-adaptive-model-update-attacks-v1",
+  "diagnosticMode": "byzantine_operator",
+  "status": "predeclared-post-final-adaptive-model-update-pilot",
+  "sourceBaseProtocol": "configs/protocol-v2.8.7-coverage-aware-federated-sac-development.json",
+  "sourcePassedDevelopmentGate": "evidence/scenario1-v289/v289-geometric-median-federated-sac-gate-canonical-01/gate.json",
+  "requiredPredecessorDecision": "ADVANCE_TO_GEOMETRIC_MEDIAN_FEDERATED_ROBUSTNESS_AND_VALIDATION_REVIEW",
+  "sourceCentralizedTrainingDir": "evidence/scenario5-v285/v285-dagger-conservative-sac-training-pilot-01",
+  "researchQuestion": "Under identical real SAC worker tensors, does the geometric-median server remain useful against adaptive min-max and min-sum constrained model-update attacks through 9 of 30 colluding clients?",
+  "seedGovernance": {
+    "initializationAlgorithmSeeds": [241],
+    "diagnosticSeeds": [761],
+    "pilotDiagnosticSeed": 761,
+    "allowCanonicalEnsemble": false,
+    "consumedDevelopmentSeeds": [341,641,642,643,644,645,701,721,722,723,724,725,726,727,728,729,730,741,742,743,744,745,746,747,748,749,750,751,752,753,754,755,756,757,758,759,760],
+    "retiredWithoutExecution": [],
+    "lockedValidationSeeds": [61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80],
+    "lockedFinalSeeds": [41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60]
+  },
+  "diagnostic": {
+    "workers": 30,
+    "rounds": 20,
+    "transactionsPerWorkerEpisode": 1600,
+    "evaluationRounds": [5,10,15,20],
+    "replicatesPerProfileScheduleCell": 5,
+    "aggregation": {"strategy":"geometric_median","iterations":10,"tolerance":0.000001},
+    "attacks": ["min_max","min_sum"],
+    "byzantineWorkerCounts": [3,6,9,12,15],
+    "requiredPassWorkerCounts": [3,6,9],
+    "boundaryCharacterizationWorkerCount": 15,
+    "attackParameters": {"adaptiveBoundaryFraction":0.99},
+    "commonLocalModelsAcrossConditions": true,
+    "nestedDeterministicAttackerSets": true,
+    "candidateBroadcastDisabled": true,
+    "attackFeedbackDisabled": true,
+    "roundAnchor": "exact paired centralized actor plus common fresh critics",
+    "lowerConfidenceZ": 1.645,
+    "advanceCriteria": {
+      "minimumPairedLcbUtilityDeltaVersusClean": -0.003,
+      "minimumWorstCellMeanUtilityDeltaVersusClean": -0.005,
+      "maximumMeanParameterNrmseVersusClean": 0.5
+    },
+    "weiszfeldDiagnostics": {
+      "enabled": true,
+      "fixedIterations": 10,
+      "maximumIterations": 100,
+      "tolerance": 0.000001,
+      "conditionIds": ["clean","min_max_b9","min_sum_b9"],
+      "moduleWise": true
+    },
+    "passDecision": "ADAPTIVE_MODEL_UPDATE_PILOT_PASS_ADVANCE_TO_FEEDBACK_ATTACKS",
+    "failDecision": "ADAPTIVE_MODEL_UPDATE_PILOT_FAIL_LIMIT_ROBUSTNESS_CLAIM"
+  },
+  "outputDefaults": {
+    "seedDomain": "POST-FINAL-ADAPTIVE-MODEL-UPDATE",
+    "folder": "post-final-adaptive-byzantine-aggregation",
+    "smokeRunId": "adaptive-model-update-attacks-smoke-01",
+    "pilotRunId": "adaptive-model-update-attacks-pilot-01",
+    "scenario": "post_final_adaptive_model_update_attacks"
+  }
+}

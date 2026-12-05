@@ -6,7 +6,8 @@ const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, '../.env') });
 const WID = process.argv[2] || process.env.WORKER_ID || "1";
 const { init: initRNG, getSeed } = require("./rng");
-initRNG(`Charon2026_worker_${WID}`); // Unique seed per worker for Non-IID FRL
+const EXPERIMENT_SEED = process.env.EXPERIMENT_SEED || "Charon2026";
+initRNG(`${EXPERIMENT_SEED}_worker_${WID}`); // Reproducible but distinct Non-IID stream per worker
 const { ethers } = require("ethers");
 const axios = require('axios');
 const fs = require("fs");
@@ -14,11 +15,16 @@ const { DQNAgent } = require("./DQNAgent");
 
 // === ABSOLUTE PATHS ===
 const PROJECT_ROOT = path.join(__dirname, '..');
-const METRICS_DIR = path.join(PROJECT_ROOT, 'metrics');
+const METRICS_DIR = process.env.EXPERIMENT_OUTPUT_DIR
+    ? path.resolve(process.env.EXPERIMENT_OUTPUT_DIR)
+    : path.join(PROJECT_ROOT, 'metrics');
 if (!fs.existsSync(METRICS_DIR)) fs.mkdirSync(METRICS_DIR, { recursive: true });
 
 const NAME = `worker_${WID}`;
-const BRAIN = path.join(METRICS_DIR, `brain_${NAME}.json`);
+const safeExperimentSeed = EXPERIMENT_SEED.replace(/[^a-zA-Z0-9_-]/g, "_");
+const BRAIN = path.join(METRICS_DIR, `brain_${NAME}_seed${safeExperimentSeed}.json`);
+const RESUME_BRAIN = process.env.RESUME_BRAIN === "1";
+const RECOVERY_STABILIZATION_ALPHA = Number(process.env.RECOVERY_STABILIZATION_ALPHA || 0);
 
 function saveBrain(a){try{fs.writeFileSync(BRAIN,JSON.stringify({epsilon:a.epsilon,weights:a.weights,neuralNetwork:a.extractBrain(),lastSaved:new Date().toISOString()}));}catch(e){}}
 function loadBrain(a){if(fs.existsSync(BRAIN)){try{const d=JSON.parse(fs.readFileSync(BRAIN,"utf8"));if(d.epsilon!==undefined)a.epsilon=d.epsilon;if(d.weights)a.weights=d.weights;if(d.neuralNetwork)a.restoreBrain(d.neuralNetwork);console.log(`🧠 [${NAME}] Brain loaded ε=${a.epsilon.toFixed(3)}`);}catch(e){}}else console.log(`🌱 [${NAME}] Fresh start`);}
@@ -36,9 +42,13 @@ const RELAYS = PORTS.map((p,i) => ({
 
 const agent = new DQNAgent();
 agent.weights = [20,20,20,20,20];
-loadBrain(agent);
+if (RESUME_BRAIN) loadBrain(agent);
+else console.log(`Fresh experiment start for ${NAME} (RESUME_BRAIN=0)`);
+console.log(`Recovery stabilization alpha for ${NAME}: ${RECOVERY_STABILIZATION_ALPHA}`);
 let buf=[], lastS=null, lastA=null, loads=new Array(10).fill(0);
 let rewardHistory = [];
+let lastChosenRelay = -1;
+
 
 async function getMetrics(relay, wts) {
     let lat=50, cost=BigInt(1e9), load=BigInt(0), suc=BigInt(10000);
@@ -98,26 +108,34 @@ async function telemetry() {
  * to avoid Gradient Conflict during FedAvg aggregation.
  */
 function calcReward(currentState, prevState, maxLoadInNetwork) {
-    const [lat, load, cost, rel, thr] = currentState;
+    const chosenIdx = lastChosenRelay >= 0 ? lastChosenRelay : 0;
     
-    // 4-dimensional advantage against a neutral baseline (0.5)
-    const latAdvantage  = 0.5 - lat;           // Lower latency = positive
-    const loadAdvantage = 0.5 - load;          // Lower load = positive
-    const costAdvantage = 0.5 - cost;          // Lower cost = positive
-    const relAdvantage  = (rel - 0.95) * 20;   // Reliability > 0.95 = positive boost
+    // Performance of the CHOSEN relay
+    const ld = loads[chosenIdx] / 10000; 
+    const lt = Math.min(([10, 10, 150, 150, 80, 80, 50, 50, 50, 50][chosenIdx] + ld * 450) / 500, 1.0); 
+    const gs = Math.min(([40, 40, 5, 5, 30, 30, 15, 15, 15, 15][chosenIdx] + (loads[chosenIdx]/200)) / 75, 1.0);
+    const rl = loads[chosenIdx] > 8000 ? 0.95 : 1.0; 
     
-    // 4-dimensional reward with Reliability having double weight (matches watchtower.js)
-    let reward = (latAdvantage + loadAdvantage + costAdvantage + relAdvantage * 2.0) * 2.5;
-    
-    // Penalize if max node load is too high (congestion)
-    if (maxLoadInNetwork > 0.8) {
-        reward -= (maxLoadInNetwork - 0.8) * 5.0;
+    // Average performance of the NETWORK
+    let avgLd = 0, avgLt = 0, avgGs = 0, avgRl = 0;
+    for(let i=0; i<10; i++) {
+        const _ld = loads[i] / 10000;
+        avgLd += _ld;
+        avgLt += Math.min(([10, 10, 150, 150, 80, 80, 50, 50, 50, 50][i] + _ld * 450) / 500, 1.0);
+        avgGs += Math.min(([40, 40, 5, 5, 30, 30, 15, 15, 15, 15][i] + (loads[i]/200)) / 75, 1.0);
+        avgRl += (loads[i] > 8000 ? 0.95 : 1.0);
     }
+    avgLd /= 10; avgLt /= 10; avgGs /= 10; avgRl /= 10;
     
-    // Bonus for high reliability + low load
-    if (rel >= 0.999 && load < 0.4) {
-        reward += 0.5;
-    }
+    const loadAdvantage = avgLd - ld;       
+    const latAdvantage  = avgLt - lt;       
+    const gasAdvantage  = avgGs - gs;       
+    const relAdvantage  = rl - avgRl;       
+    
+    let reward = (loadAdvantage + latAdvantage + gasAdvantage + relAdvantage * 2.0) * 2.5;
+    
+    if (ld > 0.8) reward -= (ld - 0.8) * 5.0; 
+    if (rl >= 1.0 && ld < 0.4) reward += 0.5;
 
     return Math.max(-1.5, Math.min(2.5, reward));
 }
@@ -152,6 +170,24 @@ async function learning() {
         }
         const ai=agent.act(st), nw=agent.getWeightsFromAction(ai);
         agent.weights = nw; // Sync local weights with action output
+
+        // === THÊM ĐOẠN NÀY ĐỂ MÔ PHỎNG HÀNH ĐỘNG CHỌN RELAY ===
+        try {
+            const scores = RELAYS.map((r, i) => {
+                const ld = loads[i] / 10000;
+                const lt = Math.min(([10, 10, 150, 150, 80, 80, 50, 50, 50, 50][i] + ld * 450) / 500, 1.0);
+                const gs = Math.min(([40, 40, 5, 5, 30, 30, 15, 15, 15, 15][i] + (loads[i]/200)) / 75, 1.0);
+                const rel = loads[i] > 8000 ? 0.95 : 1.0;
+                return {
+                    idx: i,
+                    score: nw[0]*rel + nw[1]*(1-lt) + nw[2]*(1-gs) + nw[3]*(1-ld) + nw[4]*rel
+                };
+            });
+            scores.sort((a, b) => b.score - a.score);
+            lastChosenRelay = scores[0].idx;
+        } catch { lastChosenRelay = Math.floor(Math.random() * 10); }
+        // ======================================================
+
         try{
             const res=await axios.post(CFG.AGG_URL,{workerId:CFG.WORKER_ID,weights:nw,neuralNetwork:agent.extractBrain()});
             // Blend: 70% local + 30% global (same as Main, preserves local adaptation)
@@ -161,6 +197,11 @@ async function learning() {
             }
             if(res.data?.globalNeuralNetwork){agent.softRestoreBrain(res.data.globalNeuralNetwork);console.log(`      🌐 [${NAME}] FedAvg synced`);}
         }catch{}
+        if (RECOVERY_STABILIZATION_ALPHA > 0) {
+            agent.weights = agent.weights.map((w) =>
+                w * (1 - RECOVERY_STABILIZATION_ALPHA) + 20 * RECOVERY_STABILIZATION_ALPHA
+            );
+        }
         lastS=[...st]; lastA=ai;
     }, CFG.LEARN_INT);
 }

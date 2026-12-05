@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "runId": "scenario3-testnet-gas-02",
+  "status": "COMPLETE",
+  "provenance": "OBSERVED_PUBLIC_TESTNET_RECEIPT_GAS_VALID_INPUTS",
+  "startedAtUtc": "2026-07-20T07:52:25.331Z",
+  "finishedAtUtc": "2026-07-20T07:53:10.651Z",
+  "preflight": {
+    "capturedAtUtc": "2026-07-20T07:52:25.262Z",
+    "network": "baseSepolia",
+    "chainId": 84532,
+    "rpcProvider": "https://base-sepolia.g.alchemy.com/<redacted>",
+    "signer": "0x55D6d835Ac23490885055eB872b6b524Df84A833",
+    "signerBalanceWei": "3997641902246352",
+    "countPerComponent": 3,
+    "deployCurrentArtifacts": true,
+    "contracts": {
+      "batchGroth16Verifier": {
+        "address": "0x26c7013ebeF163C4BcEa9eFD918691e3D6ca67D2",
+        "runtimeBytecodeHash": "0x2040d16f047b2cca3f72ba6838480204a1a093f31c74ffcd109c8b94fbceadae",
+        "expectedRuntimeBytecodeHash": "0xf4708d467a0d4fe40f214f905cdb4a3e9bd5b2754a8aeabc528fed4e8d58ff58",
+        "artifactMatchesDeployment": false
+      },
+      "modularExponentiationVerifier": {
+        "address": "0x27E1062905c76A73435c4143922C4E57B3c1f6b6",
+        "runtimeBytecodeHash": "0xeee8fde76162e5de9a767ccbcb30d1be9389a65169e933d75416af0ad178d2c3",
+        "expectedRuntimeBytecodeHash": "0xe74e79e7784e2e222932a1e786561477bce19ba69288413163343bac48df4b0e",
+        "artifactMatchesDeployment": false
+      }
+    },
+    "limitations": [
+      "This collector measures public-testnet transaction receipt gas only; it does not measure throughput or physical latency.",
+      "The modular-exponentiation verifier is not a complete Wesolowski VDF.",
+      "No MetricsVerifier/ZK-TLS result is included because no matching circuit/proving-key provenance is present.",
+      "The batch Groth16 proof and ZKML FedAvg proof are separate circuits; this run does not benchmark a combined SNARK."
+    ]
+  },
+  "signer": "0x55D6d835Ac23490885055eB872b6b524Df84A833",
+  "signerBalanceBeforeWei": "3997641902246352",
+  "signerBalanceAfterWei": "3990473051919521",
+  "proofGenerationTimeMs": 2612.8493,
+  "completedTransactions": 6,
+  "expectedTransactions": 6,
+  "deploymentTransactions": 2,
+  "deployments": [
+    {
+      "component": "batch_groth16_verifier_deployment",
+      "contractAddress": "0x3b27c01ab20d185Cd35a1303f3E72d85033AcDcd",
+      "transactionHash": "0xd12e4d04f5b09a8cee3f55d6bbba9c753337bb0169be48694d3d5a0dc17ce9d2",
+      "blockNumber": 44382830,
+      "blockHash": "0x37c676fbd73aab000df56ddb5c78fb9848ff5c1351596759c641055215c76d98",
+      "blockTimestampUtc": "2026-07-20T07:52:28.000Z",
+      "status": 1,
+      "gasUsed": 297146,
+      "effectiveGasPriceWei": "6000000",
+      "executionFeeWei": "1782876000000",
+      "l1FeeWei": "56244809940",
+      "totalFeeWei": "1839120809940",
+      "runtimeBytecodeHash": "0xf4708d467a0d4fe40f214f905cdb4a3e9bd5b2754a8aeabc528fed4e8d58ff58"
+    },
+    {
+      "component": "modexp_verifier_deployment",
+      "contractAddress": "0xEd02b08088aB903a524aaE513c9aBdDA5f668B98",
+      "transactionHash": "0x038a3ac9a4ee2fc1941e6254e1279bf68fba3175678b3ec63cc802bb28f2e8ad",
+      "blockNumber": 44382833,
+      "blockHash": "0x07d8f256a55f9da2c330e1e0742c51edeb963db5ac3fc1905280540cdf2730ee",
+      "blockTimestampUtc": "2026-07-20T07:52:34.000Z",
+      "status": 1,
+      "gasUsed": 159427,
+      "effectiveGasPriceWei": "6000000",
+      "executionFeeWei": "956562000000",
+      "l1FeeWei": "24741397049",
+      "totalFeeWei": "981303397049",
+      "runtimeBytecodeHash": "0xe74e79e7784e2e222932a1e786561477bce19ba69288413163343bac48df4b0e"
+    }
+  ],
+  "gasSummary": {
+    "batch_groth16_valid_proof": {
+      "count": 3,
+      "mean": 214080,
+      "median": 214080,
+      "sampleStandardDeviation": 0,
+      "min": 214080,
+      "max": 214080
+    },
+    "modexp_valid_statement": {
+      "count": 3,
+      "mean": 23750,
+      "median": 23750,
+      "sampleStandardDeviation": 0,
+      "min": 23750,
+      "max": 23750
+    }
+  },
+  "limitations": [
+    "This collector measures public-testnet transaction receipt gas only; it does not measure throughput or physical latency.",
+    "The modular-exponentiation verifier is not a complete Wesolowski VDF.",
+    "No MetricsVerifier/ZK-TLS result is included because no matching circuit/proving-key provenance is present.",
+    "The batch Groth16 proof and ZKML FedAvg proof are separate circuits; this run does not benchmark a combined SNARK."
+  ]
+}

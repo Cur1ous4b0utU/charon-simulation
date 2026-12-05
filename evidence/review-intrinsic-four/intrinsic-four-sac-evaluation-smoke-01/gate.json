@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-intrinsic-four-sac-pilot-v1",
+  "status": "frozen-development-gate-not-validation-or-final-evidence",
+  "canonical": false,
+  "smoke": true,
+  "pilot": false,
+  "runtimeArchitecture": {
+    "cumulativeFromCurrentAcceptedWeights": true,
+    "daoRuntimeActions": false,
+    "mpcRuntimeActions": false,
+    "teacherRuntimeActions": false,
+    "rejectedUpdateHoldsCurrent": true,
+    "federatedGlobalActor": false
+  },
+  "seedGovernance": {
+    "algorithmAndTrainingSeeds": [
+      1191
+    ],
+    "frozenEnvironmentSeeds": [
+      1192
+    ],
+    "validationSeedsUntouched": true,
+    "finalSeedsUntouched": true
+  },
+  "primaryBootstrapSacMinusStatic": {
+    "mean": 0.00027639952543402624,
+    "low": 0.0001626557640889148,
+    "high": 0.0003688341148743446,
+    "algorithms": 1,
+    "cells": 4
+  },
+  "secondaryBootstrapSacMinusCausalMpc": {
+    "mean": -0.00020656797919796355,
+    "low": -0.04104390066666336,
+    "high": 0.031757425676587625,
+    "algorithms": 1,
+    "cells": 4
+  },
+  "sameSeedBootstrapSacMinusDaggerOnly": {
+    "mean": 0.000279148854085573,
+    "low": 0,
+    "high": 0.0005625761237420396,
+    "algorithms": 1,
+    "cells": 4
+  },
+  "aggregate": [
+    {
+      "policy": "retuned_best_static",
+      "observations": 4,
+      "mean_constrained_utility": 0.3844231660871984
+    },
+    {
+      "policy": "causal_mpc",
+      "observations": 4,
+      "mean_constrained_utility": 0.38490613359183035
+    },
+    {
+      "policy": "cumulative_sac",
+      "observations": 4,
+      "mean_constrained_utility": 0.3846995656126324
+    },
+    {
+      "policy": "dagger_only",
+      "observations": 4,
+      "mean_constrained_utility": 0.3844204167585468
+    }
+  ],
+  "headroomCaptured": null,
+  "profileScheduleSummary": [
+    {
+      "relay_profile": "trace_grounded",
+      "schedule_family": "persistent_blocks",
+      "sac_minus_static": 0.00022658327980329407,
+      "sac_minus_causal_mpc": 0.027782114871295505,
+      "sac_minus_dagger_only": 0.0007501014983227194
+    },
+    {
+      "relay_profile": "trace_grounded",
+      "schedule_family": "alternating_blocks",
+      "sac_minus_static": 0.00036649391801957254,
+      "sac_minus_causal_mpc": -0.014423883571623941,
+      "sac_minus_dagger_only": 0.00036649391801957254
+    },
+    {
+      "relay_profile": "pareto_stress",
+      "schedule_family": "persistent_blocks",
+      "sac_minus_static": 0.00037117431172911663,
+      "sac_minus_causal_mpc": 0.035732736481879745,
+      "sac_minus_dagger_only": 0
+    },
+    {
+      "relay_profile": "pareto_stress",
+      "schedule_family": "alternating_blocks",
+      "sac_minus_static": 0.0001413465921841217,
+      "sac_minus_causal_mpc": -0.04991723969834316,
+      "sac_minus_dagger_only": 0
+    }
+  ],
+  "behavior": {
+    "safetyVetoRate": 0,
+    "meanAcceptedDeltaL1": 0.277999051351075
+  },
+  "criteria": {
+    "sacSuperiorToStatic": false,
+    "sacNonInferiorToCausalMpc": false,
+    "sacNonInferiorToDaggerOnly": true,
+    "capturesWitnessHeadroom": true,
+    "noProfileScheduleLossVsStatic": true,
+    "boundedProfileScheduleLossVsMpc": false,
+    "safetyVetoRateAcceptable": true,
+    "actorDoesNotCollapseToHold": true,
+    "finiteTrainingAndEvaluation": true
+  },
+  "fullGateDecision": "DAGGER_CONSERVATIVE_SAC_INFERIOR_STOP",
+  "decision": "DAGGER_CONSERVATIVE_SAC_INFERIOR_STOP",
+  "pilotCriteria": null,
+  "pilotDecision": null,
+  "interpretation": "Autonomous cumulative SAC failed at least one predeclared criterion; federation, proofs, validation, final evaluation, and publication claims remain blocked."
+}

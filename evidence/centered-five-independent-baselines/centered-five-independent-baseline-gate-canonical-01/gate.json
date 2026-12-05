@@ -1,0 +1,572 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "post-final-centered-five-independent-baseline-gate-v1",
+  "runId": "centered-five-independent-baseline-gate-canonical-01",
+  "createdAtUtc": "2026-08-11T03:52:19.026Z",
+  "canonical": true,
+  "commonRandomNumbersAcrossAllPolicies": true,
+  "allFrozenActorsCrossed": true,
+  "charonActorSeeds": [
+    801,
+    802,
+    803,
+    804,
+    805,
+    806,
+    807,
+    808,
+    809,
+    810
+  ],
+  "sharedEnvironmentSeeds": [
+    951,
+    952,
+    953,
+    954,
+    955,
+    956,
+    957,
+    958,
+    959,
+    960
+  ],
+  "objectiveProfiles": [
+    {
+      "id": "reference"
+    },
+    {
+      "id": "penalty_half",
+      "terminalPenaltyScale": 0.5
+    },
+    {
+      "id": "penalty_one_half",
+      "terminalPenaltyScale": 1.5
+    },
+    {
+      "id": "security_priority",
+      "componentWeights": {
+        "security": 0.4,
+        "latency": 0.15,
+        "cost": 0.15,
+        "load": 0.15,
+        "reliability": 0.15
+      }
+    },
+    {
+      "id": "latency_priority",
+      "componentWeights": {
+        "security": 0.15,
+        "latency": 0.4,
+        "cost": 0.15,
+        "load": 0.15,
+        "reliability": 0.15
+      }
+    },
+    {
+      "id": "cost_priority",
+      "componentWeights": {
+        "security": 0.15,
+        "latency": 0.15,
+        "cost": 0.4,
+        "load": 0.15,
+        "reliability": 0.15
+      }
+    },
+    {
+      "id": "load_priority",
+      "componentWeights": {
+        "security": 0.15,
+        "latency": 0.15,
+        "cost": 0.15,
+        "load": 0.4,
+        "reliability": 0.15
+      }
+    },
+    {
+      "id": "reliability_priority",
+      "componentWeights": {
+        "security": 0.15,
+        "latency": 0.15,
+        "cost": 0.15,
+        "load": 0.15,
+        "reliability": 0.4
+      }
+    }
+  ],
+  "baselineReports": [
+    {
+      "baselineId": "independent_sac_lagrangian",
+      "label": "Independent SAC-Lagrangian",
+      "trainingSeeds": [
+        941,
+        942,
+        943,
+        944,
+        945
+      ],
+      "sharedEnvironmentSeeds": [
+        951,
+        952,
+        953,
+        954,
+        955,
+        956,
+        957,
+        958,
+        959,
+        960
+      ],
+      "primaryUtility": {
+        "mean": 0.014120122830548393,
+        "low": 0.010923927060591017,
+        "high": 0.01813298021112327,
+        "confidence": 0.95,
+        "charonModels": 10,
+        "comparatorModels": 5,
+        "cells": 480
+      },
+      "primaryViolation": {
+        "mean": -0.029358591778803667,
+        "low": -0.050198586174812994,
+        "high": -0.015062279779180307,
+        "confidence": 0.95,
+        "charonModels": 10,
+        "comparatorModels": 5,
+        "cells": 480
+      },
+      "profileIntervals": [
+        {
+          "objectiveProfile": "reference",
+          "utility": {
+            "mean": 0.014012994752973058,
+            "low": 0.010181871330049752,
+            "high": 0.01926880207562372,
+            "confidence": 0.95,
+            "charonModels": 10,
+            "comparatorModels": 5,
+            "cells": 60
+          },
+          "violation": {
+            "mean": -0.02908970227933774,
+            "low": -0.051966322807287094,
+            "high": -0.013497131351526265,
+            "confidence": 0.95,
+            "charonModels": 10,
+            "comparatorModels": 5,
+            "cells": 60
+          }
+        },
+        {
+          "objectiveProfile": "penalty_half",
+          "utility": {
+            "mean": 0.008806998279934959,
+            "low": 0.00647540214710503,
+            "high": 0.011289072930889132,
+            "confidence": 0.95,
+            "charonModels": 10,
+            "comparatorModels": 5,
+            "cells": 60
+          },
+          "violation": {
+            "mean": -0.031173935752879703,
+            "low": -0.05687107252591773,
+            "high": -0.014032900650238904,
+            "confidence": 0.95,
+            "charonModels": 10,
+            "comparatorModels": 5,
+            "cells": 60
+          }
+        },
+        {
+          "objectiveProfile": "penalty_one_half",
+          "utility": {
+            "mean": 0.01876114269012529,
+            "low": 0.012847676224527748,
+            "high": 0.02706209260993534,
+            "confidence": 0.95,
+            "charonModels": 10,
+            "comparatorModels": 5,
+            "cells": 60
+          },
+          "violation": {
+            "mean": -0.0281550290622633,
+            "low": -0.048873663634759104,
+            "high": -0.013627062622098883,
+            "confidence": 0.95,
+            "charonModels": 10,
+            "comparatorModels": 5,
+            "cells": 60
+          }
+        },
+        {
+          "objectiveProfile": "security_priority",
+          "utility": {
+            "mean": 0.013213823188461682,
+            "low": 0.009210382231670854,
+            "high": 0.018753596698749663,
+            "confidence": 0.95,
+            "charonModels": 10,
+            "comparatorModels": 5,
+            "cells": 60
+          },
+          "violation": {
+            "mean": -0.02885768928303033,
+            "low": -0.05117833827737586,
+            "high": -0.013654607965667708,
+            "confidence": 0.95,
+            "charonModels": 10,
+            "comparatorModels": 5,
+            "cells": 60
+          }
+        },
+        {
+          "objectiveProfile": "latency_priority",
+          "utility": {
+            "mean": 0.017646614482904926,
+            "low": 0.012983533474947184,
+            "high": 0.022771599208405248,
+            "confidence": 0.95,
+            "charonModels": 10,
+            "comparatorModels": 5,
+            "cells": 60
+          },
+          "violation": {
+            "mean": -0.029638221495742578,
+            "low": -0.05286329057343145,
+            "high": -0.013035555585945506,
+            "confidence": 0.95,
+            "charonModels": 10,
+            "comparatorModels": 5,
+            "cells": 60
+          }
+        },
+        {
+          "objectiveProfile": "cost_priority",
+          "utility": {
+            "mean": 0.011183467701664836,
+            "low": 0.006654059067301028,
+            "high": 0.01773168483319386,
+            "confidence": 0.95,
+            "charonModels": 10,
+            "comparatorModels": 5,
+            "cells": 60
+          },
+          "violation": {
+            "mean": -0.029577654964185726,
+            "low": -0.05073933723201686,
+            "high": -0.014994511250024479,
+            "confidence": 0.95,
+            "charonModels": 10,
+            "comparatorModels": 5,
+            "cells": 60
+          }
+        },
+        {
+          "objectiveProfile": "load_priority",
+          "utility": {
+            "mean": 0.016116386897418792,
+            "low": 0.012419521600038841,
+            "high": 0.020718686758568576,
+            "confidence": 0.95,
+            "charonModels": 10,
+            "comparatorModels": 5,
+            "cells": 60
+          },
+          "violation": {
+            "mean": -0.0295188121099594,
+            "low": -0.0540120162199055,
+            "high": -0.01313468467292508,
+            "confidence": 0.95,
+            "charonModels": 10,
+            "comparatorModels": 5,
+            "cells": 60
+          }
+        },
+        {
+          "objectiveProfile": "reliability_priority",
+          "utility": {
+            "mean": 0.013219554650903596,
+            "low": 0.009318739464775416,
+            "high": 0.01889078570217866,
+            "confidence": 0.95,
+            "charonModels": 10,
+            "comparatorModels": 5,
+            "cells": 60
+          },
+          "violation": {
+            "mean": -0.02885768928303033,
+            "low": -0.050997027104184085,
+            "high": -0.013695579349195314,
+            "confidence": 0.95,
+            "charonModels": 10,
+            "comparatorModels": 5,
+            "cells": 60
+          }
+        }
+      ],
+      "dynamics": {
+        "holdActionRate": 0,
+        "meanAcceptedDeltaL1": 1.4810790589295126,
+        "safetyVetoRate": 0.06874999999999969
+      },
+      "validity": {
+        "finiteCompleteCross": true,
+        "baselineNotCollapsedToHold": true,
+        "baselineAcceptedMovementNontrivial": true,
+        "primaryPrecisionAdequate": true
+      },
+      "utilityClassification": "CHARON_SUPERIOR",
+      "worstProfileMeanUtilityDelta": 0.008806998279934959,
+      "profileFloorWithinDeclaredMargin": true
+    },
+    {
+      "baselineId": "byzpg_inspired_robust_frl",
+      "label": "ByzPG-inspired robust FRL",
+      "trainingSeeds": [
+        946,
+        947,
+        948,
+        949,
+        950
+      ],
+      "sharedEnvironmentSeeds": [
+        951,
+        952,
+        953,
+        954,
+        955,
+        956,
+        957,
+        958,
+        959,
+        960
+      ],
+      "primaryUtility": {
+        "mean": 0.012771429429304457,
+        "low": 0.011469679704542591,
+        "high": 0.014147328846089397,
+        "confidence": 0.95,
+        "charonModels": 10,
+        "comparatorModels": 5,
+        "cells": 480
+      },
+      "primaryViolation": {
+        "mean": -0.01428242901027427,
+        "low": -0.01954759338075156,
+        "high": -0.009770832667024864,
+        "confidence": 0.95,
+        "charonModels": 10,
+        "comparatorModels": 5,
+        "cells": 480
+      },
+      "profileIntervals": [
+        {
+          "objectiveProfile": "reference",
+          "utility": {
+            "mean": 0.0125105173148872,
+            "low": 0.010010072897987953,
+            "high": 0.015112021853933255,
+            "confidence": 0.95,
+            "charonModels": 10,
+            "comparatorModels": 5,
+            "cells": 60
+          },
+          "violation": {
+            "mean": -0.014027619471750736,
+            "low": -0.021434349367761358,
+            "high": -0.007373265820771371,
+            "confidence": 0.95,
+            "charonModels": 10,
+            "comparatorModels": 5,
+            "cells": 60
+          }
+        },
+        {
+          "objectiveProfile": "penalty_half",
+          "utility": {
+            "mean": 0.009645382337907278,
+            "low": 0.00741371733636951,
+            "high": 0.011928995348269154,
+            "confidence": 0.95,
+            "charonModels": 10,
+            "comparatorModels": 5,
+            "cells": 60
+          },
+          "violation": {
+            "mean": -0.013939604368236392,
+            "low": -0.021452503729790733,
+            "high": -0.007172462559240757,
+            "confidence": 0.95,
+            "charonModels": 10,
+            "comparatorModels": 5,
+            "cells": 60
+          }
+        },
+        {
+          "objectiveProfile": "penalty_one_half",
+          "utility": {
+            "mean": 0.01554358630128337,
+            "low": 0.012193048509393123,
+            "high": 0.019041637900481013,
+            "confidence": 0.95,
+            "charonModels": 10,
+            "comparatorModels": 5,
+            "cells": 60
+          },
+          "violation": {
+            "mean": -0.014604105273165555,
+            "low": -0.021464485291133425,
+            "high": -0.008184435615778944,
+            "confidence": 0.95,
+            "charonModels": 10,
+            "comparatorModels": 5,
+            "cells": 60
+          }
+        },
+        {
+          "objectiveProfile": "security_priority",
+          "utility": {
+            "mean": 0.011078255815163902,
+            "low": 0.008774339930376825,
+            "high": 0.013471674485135005,
+            "confidence": 0.95,
+            "charonModels": 10,
+            "comparatorModels": 5,
+            "cells": 60
+          },
+          "violation": {
+            "mean": -0.014263065857710627,
+            "low": -0.021338254871544466,
+            "high": -0.007671146698292304,
+            "confidence": 0.95,
+            "charonModels": 10,
+            "comparatorModels": 5,
+            "cells": 60
+          }
+        },
+        {
+          "objectiveProfile": "latency_priority",
+          "utility": {
+            "mean": 0.019132213199345036,
+            "low": 0.014631212809209156,
+            "high": 0.02395473258390136,
+            "confidence": 0.95,
+            "charonModels": 10,
+            "comparatorModels": 5,
+            "cells": 60
+          },
+          "violation": {
+            "mean": -0.013622288340111609,
+            "low": -0.02093861318265775,
+            "high": -0.006894266229239337,
+            "confidence": 0.95,
+            "charonModels": 10,
+            "comparatorModels": 5,
+            "cells": 60
+          }
+        },
+        {
+          "objectiveProfile": "cost_priority",
+          "utility": {
+            "mean": 0.007417565788555702,
+            "low": 0.005281464799682718,
+            "high": 0.009727829778651645,
+            "confidence": 0.95,
+            "charonModels": 10,
+            "comparatorModels": 5,
+            "cells": 60
+          },
+          "violation": {
+            "mean": -0.01580283290299533,
+            "low": -0.022662478370476382,
+            "high": -0.009518130247566802,
+            "confidence": 0.95,
+            "charonModels": 10,
+            "comparatorModels": 5,
+            "cells": 60
+          }
+        },
+        {
+          "objectiveProfile": "load_priority",
+          "utility": {
+            "mean": 0.01575161259306196,
+            "low": 0.012869013374732705,
+            "high": 0.018818130195579454,
+            "confidence": 0.95,
+            "charonModels": 10,
+            "comparatorModels": 5,
+            "cells": 60
+          },
+          "violation": {
+            "mean": -0.013736850010513344,
+            "low": -0.020880991737835565,
+            "high": -0.007038938969853501,
+            "confidence": 0.95,
+            "charonModels": 10,
+            "comparatorModels": 5,
+            "cells": 60
+          }
+        },
+        {
+          "objectiveProfile": "reliability_priority",
+          "utility": {
+            "mean": 0.011092302084231122,
+            "low": 0.00877255218535105,
+            "high": 0.013563045461808676,
+            "confidence": 0.95,
+            "charonModels": 10,
+            "comparatorModels": 5,
+            "cells": 60
+          },
+          "violation": {
+            "mean": -0.014263065857710627,
+            "low": -0.021296241943891948,
+            "high": -0.007824864850476891,
+            "confidence": 0.95,
+            "charonModels": 10,
+            "comparatorModels": 5,
+            "cells": 60
+          }
+        }
+      ],
+      "dynamics": {
+        "holdActionRate": 0,
+        "meanAcceptedDeltaL1": 0.48321433363495797,
+        "safetyVetoRate": 0.037333333333333524
+      },
+      "validity": {
+        "finiteCompleteCross": true,
+        "baselineNotCollapsedToHold": true,
+        "baselineAcceptedMovementNontrivial": true,
+        "primaryPrecisionAdequate": true
+      },
+      "utilityClassification": "CHARON_SUPERIOR",
+      "worstProfileMeanUtilityDelta": 0.007417565788555702,
+      "profileFloorWithinDeclaredMargin": true
+    }
+  ],
+  "decisionRules": {
+    "primaryEndpoint": "macro-average constrained utility over all eight objective profiles",
+    "pairedDirection": "CHARON minus comparator",
+    "nonInferiorityMargin": 0.003,
+    "superiorityThreshold": 0,
+    "maximumWorstProfileMeanUtilityDegradation": 0.01,
+    "maximumPrimaryBootstrapCiWidth": 0.02,
+    "maximumBaselineHoldActionRate": 0.95,
+    "minimumBaselineMeanAcceptedDeltaL1": 0.05,
+    "profileIntervalsAreDescriptive": true,
+    "constraintEndpoint": "aggregateOperationalViolation; negative CHARON-minus-comparator values favor CHARON",
+    "passDecision": "INDEPENDENT_BASELINES_VALID_RESULTS_REPORTABLE",
+    "failDecision": "INDEPENDENT_BASELINE_EVALUATION_INVALID_REVIEW_REQUIRED"
+  },
+  "decision": "INDEPENDENT_BASELINES_VALID_RESULTS_REPORTABLE",
+  "claimBoundaries": [
+    "The gate validates comparator independence, runtime alignment, numerical completeness, and reportability; it does not require CHARON to win.",
+    "Superiority is reported only when the two-way-bootstrap 95% lower bound of CHARON-minus-comparator constrained utility is above zero.",
+    "Non-inferiority is reported only when that lower bound is at least -0.003.",
+    "Per-profile intervals are secondary descriptive analyses and do not authorize eight separate confirmatory superiority claims.",
+    "Clean objective-profile evaluation of a ByzPG-inspired baseline does not establish Byzantine robustness; attacked evaluation remains separate.",
+    "SAC-Lagrangian is an independently implemented constrained-policy comparator, not a formal safe-RL certificate."
+  ],
+  "interpretation": "A passing gate means both independently trained comparator artifacts and the shared crossed evaluation are valid and reportable. Performance classifications are reported separately and are never a gate precondition."
+}

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "post-final-centered-five-geometric-safe-gate-calibration-v1",
+  "status": "post-final-development-diagnostic-calibration-only-not-validation-or-final-evidence",
+  "source": {
+    "evaluationConfig": "configs/post-final-centered-five-geometric-median-federated-ensemble-v1.json",
+    "architectureGate": "evidence/scenario1-centered-five-geometric/centered-five-geometric-median-gate-development-01/gate.json",
+    "requiredArchitectureDecision": "ADVANCE_TO_CENTERED_FIVE_GEOMETRIC_MEDIAN_ENSEMBLE_REVIEW",
+    "trainingDirectory": "evidence/scenario5-centered-five-geometric/centered-five-geometric-median-training-ensemble-01",
+    "algorithmSeeds": [801,802,803,804,805,806,807,808,809,810]
+  },
+  "campaign": {
+    "freshSeeds": [821,822,823,824,825,826,827,828,829,830],
+    "scheduleFamilies": ["persistent_blocks", "alternating_blocks", "random_persistent"],
+    "relayProfiles": ["trace_grounded", "pareto_stress"],
+    "transactionsPerCell": 1600,
+    "epochRequests": 100,
+    "oodCells": [
+      {"id":"nominal", "kind":"nominal"},
+      {"id":"latency_shift", "kind":"latency_scale", "factor":1.75},
+      {"id":"fee_shift", "kind":"fee_scale", "factor":2.0},
+      {"id":"reduced_population", "kind":"disable_relays", "count":3},
+      {"id":"telemetry_dropout", "kind":"telemetry_dropout", "fraction":0.30},
+      {"id":"high_load", "kind":"load_stress", "loadScale":1.45, "capacityScale":0.70, "arrivalScale":0.60},
+      {"id":"unannounced_joint_shift", "kind":"joint_unannounced", "onsetFraction":0.50}
+    ],
+    "calibrationBins": 10,
+    "materialHarmThreshold": -0.001,
+    "minimumSignAccuracy": 0.55,
+    "maximumHarmfulAcceptanceRate": 0.10,
+    "maximumMaterialHarmfulAcceptanceRate": 0.03
+  },
+  "governance": {
+    "forbiddenSeeds": [41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,801,802,803,804,805,806,807,808,809,810,811,812,813,814,815,816,817,818,819,820,831,832,833,834,835,836,837,838,839,840],
+    "postFinalDevelopmentDiagnosticOnly": true,
+    "noRetuningFromResults": true,
+    "seedRole": "split-conformal-calibration-only"
+  },
+  "output": {
+    "folder": "post-final-centered-five-geometric-safe-gate-ood",
+    "canonicalRunId": "centered-five-geometric-safe-gate-calibration-canonical-01"
+  }
+}

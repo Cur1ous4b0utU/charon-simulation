@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "report": "intrinsic_four_anchor_v2_local_peak_rss",
+  "sourcePublicRun": "intrinsic-four-geometric-median-anchor-v2-testnet-canonical-01",
+  "sourceTensorSha256": "d333b5c6f9fca6b5ccf3c39edefec8c5c879d10832f670c06aa143f8fb175acb",
+  "semantics": "Local no-transaction process RSS sampled every 25 ms while retaining the exact reconstructed transcript and commitments.",
+  "preparationMs": 1022076.574,
+  "preparationPeakRssBytes": 575221760,
+  "profiles": [
+    {
+      "kind": "initial",
+      "provingMs": 14442.0825,
+      "peakRssBytes": 4242563072,
+      "verified": true,
+      "publicSignals": 4
+    },
+    {
+      "kind": "distance",
+      "provingMs": 12317.5605,
+      "peakRssBytes": 3895488512,
+      "verified": true,
+      "publicSignals": 7
+    },
+    {
+      "kind": "inverse",
+      "provingMs": 786.9766,
+      "peakRssBytes": 3661668352,
+      "verified": true,
+      "publicSignals": 5
+    },
+    {
+      "kind": "coordinate",
+      "provingMs": 15178.4922,
+      "peakRssBytes": 4332650496,
+      "verified": true,
+      "publicSignals": 7
+    }
+  ],
+  "decision": "ANCHOR_V2_LOCAL_MEMORY_PROFILE_COMPLETE"
+}

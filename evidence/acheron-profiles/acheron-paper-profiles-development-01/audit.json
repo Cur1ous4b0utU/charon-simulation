@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "scope": "routing-selection abstraction under the common CHARON simulator",
+  "source": {
+    "title": "Acheron: a market-based multi-relay architecture for adaptive and secure cross-chain communication",
+    "section": "8.6 Sensitivity analysis of MAUT routing policies",
+    "reportedConstraints": [
+      "security-priority fixes w_security=0.7",
+      "cost-priority fixes w_cost=0.7"
+    ],
+    "residualWeightAssumption": "The paper does not report the other four coordinates. This benchmark splits the residual 0.3 equally, assigning 0.075 to each non-priority objective."
+  },
+  "limitations": [
+    "Implements eligible-relay filtering and static MAUT top-1 selection only.",
+    "Does not reproduce ACHERON's retry/fallback lifecycle, nonlinear utility kernels, DAO, Watchtower attestation, market, staking, slashing, or proof system.",
+    "All profiles must be reported together; the benchmark must not select only the weakest profile."
+  ],
+  "profileSummary": [
+    {
+      "policy": "acheron_paper_security_priority",
+      "label": "ACHERON-MAUT (paper security-priority)",
+      "runs": 140,
+      "mean_reward": 0.7849487325061905,
+      "mean_failed_request_rate": 0.00666428571428572,
+      "mean_p95_e2e_ms": 388.19285714285735,
+      "mean_cost_gwei": 23.25282902142856
+    },
+    {
+      "policy": "acheron_paper_cost_priority",
+      "label": "ACHERON-MAUT (paper cost-priority)",
+      "runs": 140,
+      "mean_reward": 0.6499186777552373,
+      "mean_failed_request_rate": 0.00790714285714286,
+      "mean_p95_e2e_ms": 1832.7024999999983,
+      "mean_cost_gwei": 16.30769784285715
+    },
+    {
+      "policy": "acheron_dev_tuned",
+      "label": "ACHERON-MAUT (development-tuned)",
+      "runs": 140,
+      "mean_reward": 0.7961767268404762,
+      "mean_failed_request_rate": 0.006085714285714291,
+      "mean_p95_e2e_ms": 281.3678571428571,
+      "mean_cost_gwei": 26.162126457142854
+    }
+  ],
+  "comparison": {
+    "available": true,
+    "models": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "rows": [
+      {
+        "disturbance_cell": "nominal",
+        "comparator": "acheron_paper_security_priority",
+        "comparator_label": "ACHERON-MAUT (paper security-priority)",
+        "crossed_cells": 400,
+        "mean_reward_delta_charon_minus_acheron": -0.0023897612958331976,
+        "ci95_low": -0.005007237394866534,
+        "ci95_high": 0.00007194682503770624,
+        "charon_cell_win_rate": 0.325
+      },
+      {
+        "disturbance_cell": "latency",
+        "comparator": "acheron_paper_security_priority",
+        "comparator_label": "ACHERON-MAUT (paper security-priority)",
+        "crossed_cells": 400,
+        "mean_reward_delta_charon_minus_acheron": -0.0022392639313332414,
+        "ci95_low": -0.004808112005629034,
+        "ci95_high": 0.0002883312108915926,
+        "charon_cell_win_rate": 0.3475
+      },
+      {
+        "disturbance_cell": "capacity",
+        "comparator": "acheron_paper_security_priority",
+        "comparator_label": "ACHERON-MAUT (paper security-priority)",
+        "crossed_cells": 400,
+        "mean_reward_delta_charon_minus_acheron": -0.002139021696166691,
+        "ci95_low": -0.0046221820280416565,
+        "ci95_high": 0.00028807513014160756,
+        "charon_cell_win_rate": 0.335
+      },
+      {
+        "disturbance_cell": "reliability",
+        "comparator": "acheron_paper_security_priority",
+        "comparator_label": "ACHERON-MAUT (paper security-priority)",
+        "crossed_cells": 400,
+        "mean_reward_delta_charon_minus_acheron": -0.0038728476114998868,
+        "ci95_low": -0.00643127594071669,
+        "ci95_high": -0.0013793129030332365,
+        "charon_cell_win_rate": 0.2675
+      },
+      {
+        "disturbance_cell": "cost",
+        "comparator": "acheron_paper_security_priority",
+        "comparator_label": "ACHERON-MAUT (paper security-priority)",
+        "crossed_cells": 400,
+        "mean_reward_delta_charon_minus_acheron": -0.0017615608303332446,
+        "ci95_low": -0.004375955715641592,
+        "ci95_high": 0.0008107161664127016,
+        "charon_cell_win_rate": 0.36
+      },
+      {
+        "disturbance_cell": "eligibility",
+        "comparator": "acheron_paper_security_priority",
+        "comparator_label": "ACHERON-MAUT (paper security-priority)",
+        "crossed_cells": 400,
+        "mean_reward_delta_charon_minus_acheron": -0.0020560516523332427,
+        "ci95_low": -0.0045331724741250095,
+        "ci95_high": 0.00039061979195855346,
+        "charon_cell_win_rate": 0.3225
+      },
+      {
+        "disturbance_cell": "security",
+        "comparator": "acheron_paper_security_priority",
+        "comparator_label": "ACHERON-MAUT (paper security-priority)",
+        "crossed_cells": 400,
+        "mean_reward_delta_charon_minus_acheron": -0.0018848172929999455,
+        "ci95_low": -0.004501379807429086,
+        "ci95_high": 0.0006838458677500519,
+        "charon_cell_win_rate": 0.385
+      },
+      {
+        "disturbance_cell": "nominal",
+        "comparator": "acheron_paper_cost_priority",
+        "comparator_label": "ACHERON-MAUT (paper cost-priority)",
+        "crossed_cells": 400,
+        "mean_reward_delta_charon_minus_acheron": 0.13806115302750016,
+        "ci95_low": 0.13222585502137515,
+        "ci95_high": 0.14414201041955435,
+        "charon_cell_win_rate": 1
+      },
+      {
+        "disturbance_cell": "latency",
+        "comparator": "acheron_paper_cost_priority",
+        "comparator_label": "ACHERON-MAUT (paper cost-priority)",
+        "crossed_cells": 400,
+        "mean_reward_delta_charon_minus_acheron": 0.13535499735200002,
+        "ci95_low": 0.1295093305913419,
+        "ci95_high": 0.14134076297506673,
+        "charon_cell_win_rate": 1
+      },
+      {
+        "disturbance_cell": "capacity",
+        "comparator": "acheron_paper_cost_priority",
+        "comparator_label": "ACHERON-MAUT (paper cost-priority)",
+        "crossed_cells": 400,
+        "mean_reward_delta_charon_minus_acheron": 0.13517077729383356,
+        "ci95_low": 0.12956034570992542,
+        "ci95_high": 0.1409536578713005,
+        "charon_cell_win_rate": 1
+      },
+      {
+        "disturbance_cell": "reliability",
+        "comparator": "acheron_paper_cost_priority",
+        "comparator_label": "ACHERON-MAUT (paper cost-priority)",
+        "crossed_cells": 400,
+        "mean_reward_delta_charon_minus_acheron": 0.1222087224118335,
+        "ci95_low": 0.1168103005093086,
+        "ci95_high": 0.12764602341826714,
+        "charon_cell_win_rate": 1
+      },
+      {
+        "disturbance_cell": "cost",
+        "comparator": "acheron_paper_cost_priority",
+        "comparator_label": "ACHERON-MAUT (paper cost-priority)",
+        "crossed_cells": 400,
+        "mean_reward_delta_charon_minus_acheron": 0.13131472687966692,
+        "ci95_low": 0.12585793278298352,
+        "ci95_high": 0.13683875752810035,
+        "charon_cell_win_rate": 1
+      },
+      {
+        "disturbance_cell": "eligibility",
+        "comparator": "acheron_paper_cost_priority",
+        "comparator_label": "ACHERON-MAUT (paper cost-priority)",
+        "crossed_cells": 400,
+        "mean_reward_delta_charon_minus_acheron": 0.13070990403100027,
+        "ci95_low": 0.125334425951279,
+        "ci95_high": 0.13629611955947085,
+        "charon_cell_win_rate": 1
+      },
+      {
+        "disturbance_cell": "security",
+        "comparator": "acheron_paper_cost_priority",
+        "comparator_label": "ACHERON-MAUT (paper cost-priority)",
+        "crossed_cells": 400,
+        "mean_reward_delta_charon_minus_acheron": 0.13604677795033354,
+        "ci95_low": 0.13025605215611646,
+        "ci95_high": 0.14216947251003778,
+        "charon_cell_win_rate": 1
+      },
+      {
+        "disturbance_cell": "nominal",
+        "comparator": "acheron_dev_tuned",
+        "comparator_label": "ACHERON-MAUT (development-tuned)",
+        "crossed_cells": 400,
+        "mean_reward_delta_charon_minus_acheron": -0.012251134959166559,
+        "ci95_low": -0.014969023290866555,
+        "ci95_high": -0.009718350885254023,
+        "charon_cell_win_rate": 0.015
+      },
+      {
+        "disturbance_cell": "latency",
+        "comparator": "acheron_dev_tuned",
+        "comparator_label": "ACHERON-MAUT (development-tuned)",
+        "crossed_cells": 400,
+        "mean_reward_delta_charon_minus_acheron": -0.013405679281333249,
+        "ci95_low": -0.01612244249936663,
+        "ci95_high": -0.010797442038220768,
+        "charon_cell_win_rate": 0.0175
+      },
+      {
+        "disturbance_cell": "capacity",
+        "comparator": "acheron_dev_tuned",
+        "comparator_label": "ACHERON-MAUT (development-tuned)",
+        "crossed_cells": 400,
+        "mean_reward_delta_charon_minus_acheron": -0.01267223932949997,
+        "ci95_low": -0.015276048846933406,
+        "ci95_high": -0.010126279749899941,
+        "charon_cell_win_rate": 0.015
+      },
+      {
+        "disturbance_cell": "reliability",
+        "comparator": "acheron_dev_tuned",
+        "comparator_label": "ACHERON-MAUT (development-tuned)",
+        "crossed_cells": 400,
+        "mean_reward_delta_charon_minus_acheron": -0.015973434991499957,
+        "ci95_low": -0.018697328033754013,
+        "ci95_high": -0.013345990802404053,
+        "charon_cell_win_rate": 0.0075
+      },
+      {
+        "disturbance_cell": "cost",
+        "comparator": "acheron_dev_tuned",
+        "comparator_label": "ACHERON-MAUT (development-tuned)",
+        "crossed_cells": 400,
+        "mean_reward_delta_charon_minus_acheron": -0.014140398383666515,
+        "ci95_low": -0.01691739450662479,
+        "ci95_high": -0.011439826445433125,
+        "charon_cell_win_rate": 0.0075
+      },
+      {
+        "disturbance_cell": "eligibility",
+        "comparator": "acheron_dev_tuned",
+        "comparator_label": "ACHERON-MAUT (development-tuned)",
+        "crossed_cells": 400,
+        "mean_reward_delta_charon_minus_acheron": -0.013913548892333247,
+        "ci95_low": -0.016591767297720807,
+        "ci95_high": -0.011317237310383137,
+        "charon_cell_win_rate": 0.0075
+      },
+      {
+        "disturbance_cell": "security",
+        "comparator": "acheron_dev_tuned",
+        "comparator_label": "ACHERON-MAUT (development-tuned)",
+        "crossed_cells": 400,
+        "mean_reward_delta_charon_minus_acheron": -0.012582848812999923,
+        "ci95_low": -0.01539870382289995,
+        "ci95_high": -0.009916378993258326,
+        "charon_cell_win_rate": 0.015
+      }
+    ]
+  },
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Offline-first interactive demonstrator for the CHARON adaptive cross-chain routing controller." />
+  <title>CHARON Control Room</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1118'/%3E%3Cpath d='M17 18h30M17 32h20M17 46h30' stroke='%2367e8c4' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='45' cy='32' r='7' fill='%23ffb85c'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div>
+          <p class="eyebrow">Adaptive cross-chain control</p>
+          <h1>CHARON <span>Control Room</span></h1>
+        </div>
+      </div>
+      <div class="run-meta" aria-label="Replay metadata">
+        <div><span class="status-pulse"></span><strong>OFFLINE REPLAY</strong></div>
+        <code>actor 7031 · helmert-4 · fixed trace</code>
+      </div>
+    </header>
+
+    <section class="scenario-bar" aria-label="Demo scenario">
+      <div class="scenario-copy">
+        <p class="section-kicker">Scenario</p>
+        <h2 id="scenario-title">Adaptive route switch</h2>
+        <p id="scenario-summary">A competitive provider window becomes visible after a latency shock.</p>
+      </div>
+      <div class="scenario-tabs" role="tablist" aria-label="Scenario selection">
+        <button class="scenario-tab active" role="tab" aria-selected="true" data-scenario="adaptive">
+          <span>01</span> Route switch
+        </button>
+        <button class="scenario-tab" role="tab" aria-selected="false" data-scenario="projection">
+          <span>02</span> Projection guard
+        </button>
+        <button class="scenario-tab" role="tab" aria-selected="false" data-scenario="byzantine">
+          <span>03</span> Byzantine round
+        </button>
+      </div>
+      <div class="transport">
+        <button id="play-button" class="play-button" aria-label="Play replay">
+          <span class="play-icon"></span><span id="play-label">Play</span>
+        </button>
+        <button id="reset-button" class="icon-button" aria-label="Reset replay">↺</button>
+      </div>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="panel telemetry-panel">
+        <div class="panel-heading">
+          <div><p class="section-kicker">01 · Signal</p><h3>Workload telemetry</h3></div>
+          <span class="epoch-chip">epoch <b id="epoch-number">01</b>/12</span>
+        </div>
+        <div class="shock-card" id="shock-card">
+          <div class="shock-icon">!</div>
+          <div><strong id="shock-label">Steady state</strong><span id="shock-detail">No injected perturbation</span></div>
+        </div>
+        <div class="telemetry-list" id="telemetry-list"></div>
+        <div class="timeline-control">
+          <div class="timeline-labels"><span>Replay position</span><span id="epoch-time">t + 00s</span></div>
+          <input id="epoch-slider" type="range" min="0" max="11" value="0" aria-label="Replay epoch" />
+          <div class="timeline-ticks"><span>01</span><span>04</span><span>08</span><span>12</span></div>
+        </div>
+      </article>
+
+      <article class="panel controller-panel">
+        <div class="panel-heading">
+          <div><p class="section-kicker">02 · Decide</p><h3>Bounded controller path</h3></div>
+          <span class="latency-chip"><i></i><b>5.58 ms</b> median</span>
+        </div>
+
+        <div class="pipeline" aria-label="Controller pipeline">
+          <div class="stage active"><span>1</span><div><b>State</b><small>26 features</small></div></div>
+          <i></i>
+          <div class="stage"><span>2</span><div><b>Actor</b><small>z ∈ ℝ⁴</small></div></div>
+          <i></i>
+          <div class="stage"><span>3</span><div><b>Map</b><small>Helmert Bz</small></div></div>
+          <i></i>
+          <div class="stage"><span>4</span><div><b>Project</b><small>simplex + box</small></div></div>
+          <i></i>
+          <div class="stage"><span>5</span><div><b>Gate</b><small id="gate-stage-label">accept</small></div></div>
+        </div>
+
+        <div class="controller-content">
+          <div class="intrinsic-card">
+            <div class="subheading"><span>Intrinsic action</span><code id="basis-id">BᵀB = I₄</code></div>
+            <div id="intrinsic-bars" class="intrinsic-bars"></div>
+            <div class="hash-row"><span>action commitment</span><code id="action-hash">0x7f2c…9a13</code></div>
+          </div>
+
+          <div class="weights-card">
+            <div class="subheading"><span>Accepted MAUT weights</span><b id="weight-sum">Σ 100.00</b></div>
+            <div class="weight-legend"><span><i class="dot previous"></i>previous</span><span><i class="dot proposed"></i>proposal</span><span><i class="dot accepted"></i>accepted</span></div>
+            <div id="weight-bars" class="weight-bars"></div>
+          </div>
+        </div>
+
+        <div class="constraint-strip">
+          <div><span>Σ weights</span><strong id="constraint-sum">100.00</strong><small>exact</small></div>
+          <div><span>Coordinate box</span><strong id="constraint-box">12–38</strong><small id="box-status">satisfied</small></div>
+          <div><span>Movement ∥·∥∞</span><strong id="constraint-move">0.00</strong><small>limit 4.00</small></div>
+          <div class="gate-result accepted" id="gate-result"><span>Gate</span><strong id="gate-result-text">ACCEPT</strong><small id="gate-reason">admissible update</small></div>
+        </div>
+      </article>
+
+      <article class="panel ranking-panel">
+        <div class="panel-heading">
+          <div><p class="section-kicker">03 · Route</p><h3>Provider ranking</h3></div>
+          <span class="margin-chip">ΔV <b id="score-margin">0.031</b></span>
+        </div>
+        <div class="route-hero">
+          <div>
+            <span>Selected provider</span>
+            <h4 id="selected-provider">Relay C</h4>
+            <p id="route-reason">Cost and load headroom dominate this window.</p>
+          </div>
+          <div class="route-badge" id="route-badge">C</div>
+        </div>
+        <div class="ranking-table" id="ranking-table"></div>
+        <div class="policy-compare">
+          <div><span>Refined static</span><strong id="static-choice">Relay C</strong></div>
+          <div><span>CHARON</span><strong id="charon-choice">Relay C</strong></div>
+          <span class="match-pill" id="choice-pill">same route</span>
+        </div>
+      </article>
+
+      <article class="panel evidence-panel">
+        <div class="panel-heading">
+          <div><p class="section-kicker">04 · Evidence</p><h3>Why the decision changed</h3></div>
+          <button id="challenge-button" class="text-button">Simulate challenge</button>
+        </div>
+        <div class="evidence-layout">
+          <div class="chart-wrap">
+            <div class="chart-head"><span>Top-1 / top-2 score margin</span><b id="chart-current">0.031</b></div>
+            <svg id="margin-chart" viewBox="0 0 560 170" role="img" aria-label="Score margin across replay epochs"></svg>
+          </div>
+          <div class="lifecycle">
+            <div class="lifecycle-head"><span>Optimistic lifecycle</span><b id="lifecycle-mode">normal path</b></div>
+            <ol id="lifecycle-steps"></ol>
+            <div class="proof-card">
+              <span>Binding check</span><strong>model ↔ action ↔ route</strong><code id="binding-hash">0xa41e…c09b</code>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel transaction-panel">
+        <div class="panel-heading transaction-heading">
+          <div><p class="section-kicker">05 · Execute</p><h3>Route transaction lifecycle</h3></div>
+          <div class="chain-status loading" id="chain-status"><i></i><span>Starting local chain…</span></div>
+        </div>
+        <div class="transaction-layout">
+          <form id="transaction-form" class="transaction-form">
+            <div class="mode-switch" role="radiogroup" aria-label="Transaction network">
+              <button type="button" class="mode-button active" data-mode="local" aria-pressed="true"><span>Local</span><small>Hardhat · actual tx</small></button>
+              <button type="button" class="mode-button" data-mode="testnet" aria-pressed="false"><span>Public testnet</span><small id="testnet-mode-label">not configured</small></button>
+            </div>
+            <div class="chain-fields">
+              <label><span>Source domain</span><select id="tx-source"><option>Local Source</option><option>Base Sepolia</option><option>Arbitrum Sepolia</option></select></label>
+              <div class="route-direction" aria-hidden="true">→</div>
+              <label><span>Destination domain</span><select id="tx-destination"><option>Local Destination</option><option>Ethereum Sepolia</option><option>Base Sepolia</option></select></label>
+            </div>
+            <label class="payload-field"><span>Message payload</span><input id="tx-payload" maxlength="280" value="route: transfer demo payload" autocomplete="off" /></label>
+            <div class="bound-decision">
+              <div><span>Bound provider</span><strong id="tx-provider">Relay C</strong></div>
+              <div><span>MAUT snapshot</span><code id="tx-weights">12.0 · 36.0 · 24.0 · 12.0 · 16.0</code></div>
+            </div>
+            <button id="submit-transaction" class="submit-transaction" type="submit" disabled>
+              <span class="submit-icon">◇</span><span><b>Submit route transaction</b><small id="submit-mode-copy">Local contract lifecycle</small></span>
+            </button>
+            <p class="transaction-disclaimer" id="transaction-disclaimer">This deploys and calls a demo-only lifecycle contract on a local Hardhat chain.</p>
+          </form>
+
+          <div class="transaction-console">
+            <div class="console-head">
+              <div><span>Execution trace</span><strong id="tx-final-status">READY</strong></div>
+              <code id="tx-route-id">route —</code>
+            </div>
+            <div class="tx-rail" id="tx-rail">
+              <div class="tx-stage"><i></i><span>Bind decision</span><small>provider + weights</small></div>
+              <div class="tx-stage"><i></i><span>Propose</span><small>awaiting submission</small></div>
+              <div class="tx-stage"><i></i><span>Finalize</span><small>awaiting proposal</small></div>
+              <div class="tx-stage"><i></i><span>Acknowledge</span><small>awaiting delivery</small></div>
+            </div>
+            <div class="receipt-list" id="receipt-list">
+              <div class="receipt-empty"><span>◇</span><strong>No transaction yet</strong><p>Submit the current CHARON route decision to create an auditable lifecycle.</p></div>
+            </div>
+            <div class="contract-strip">
+              <div><span>Chain ID</span><code id="tx-chain-id">—</code></div>
+              <div><span>Contract</span><code id="tx-contract">—</code></div>
+              <div><span>Total gas</span><code id="tx-total-gas">—</code></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      <div><span class="status-pulse"></span> Deterministic demonstrator</div>
+      <p>Controller-path visualization only. Values are replay fixtures and are not a replacement for canonical evaluation evidence.</p>
+      <code>offline replay · local RPC · no retraining</code>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

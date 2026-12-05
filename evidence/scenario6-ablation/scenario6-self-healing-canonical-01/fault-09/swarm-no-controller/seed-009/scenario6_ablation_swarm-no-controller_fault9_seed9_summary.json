@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 2,
+  "seed": "9",
+  "arm": "swarm-no-controller",
+  "provenance": "SYNTHETIC_NON_IID_30_DQN_CONTROLLED_ABLATION",
+  "design": {
+    "workers": 30,
+    "faultyWorkers": 9,
+    "faultyWorkerIds": [
+      21,
+      2,
+      15,
+      22,
+      1,
+      8,
+      25,
+      13,
+      30
+    ],
+    "faultProfiles": [
+      {
+        "workerId": 1,
+        "rank": 4,
+        "weights": [
+          10,
+          30,
+          10,
+          10,
+          40
+        ]
+      },
+      {
+        "workerId": 2,
+        "rank": 1,
+        "weights": [
+          10,
+          40,
+          10,
+          30,
+          10
+        ]
+      },
+      {
+        "workerId": 8,
+        "rank": 5,
+        "weights": [
+          40,
+          10,
+          30,
+          10,
+          10
+        ]
+      },
+      {
+        "workerId": 13,
+        "rank": 7,
+        "weights": [
+          10,
+          10,
+          40,
+          10,
+          30
+        ]
+      },
+      {
+        "workerId": 15,
+        "rank": 2,
+        "weights": [
+          10,
+          10,
+          40,
+          10,
+          30
+        ]
+      },
+      {
+        "workerId": 21,
+        "rank": 0,
+        "weights": [
+          40,
+          10,
+          30,
+          10,
+          10
+        ]
+      },
+      {
+        "workerId": 22,
+        "rank": 3,
+        "weights": [
+          30,
+          10,
+          10,
+          40,
+          10
+        ]
+      },
+      {
+        "workerId": 25,
+        "rank": 6,
+        "weights": [
+          10,
+          40,
+          10,
+          30,
+          10
+        ]
+      },
+      {
+        "workerId": 30,
+        "rank": 8,
+        "weights": [
+          30,
+          10,
+          10,
+          40,
+          10
+        ]
+      }
+    ],
+    "steps": 250,
+    "federationRounds": 125,
+    "federation": true,
+    "aggregation": "coordinate_median_full_DQN_tensor_and_MAUT",
+    "federationTau": 0.3,
+    "controller": false,
+    "controllerActivation": "disabled",
+    "controllerAlpha": 0,
+    "localActionAlpha": 0.1,
+    "recoveryThreshold": 5,
+    "recoveryWindow": 20,
+    "relapseThreshold": 7,
+    "commonRandomNumbers": true,
+    "nestedFaultSetsAcrossFaultCounts": true
+  },
+  "outcome": {
+    "finalHealthyConsensus": [
+      18.2,
+      28.4,
+      17.8,
+      17.7,
+      17.9
+    ],
+    "finalFaultyMeanTargetDeviation": 9.390337207457787,
+    "finalFaultyP95TargetDeviation": 9.538959070980901,
+    "finalFaultyMeanConsensusGap": 0.22958867153030185,
+    "finalFaultyP95ConsensusGap": 0.3940907178925944,
+    "recoveredFaultyWorkers": 9,
+    "sustainedRecoveredFaultyWorkers": 9,
+    "faultyWorkers": [
+      {
+        "workerId": 1,
+        "finalTargetDeviation": 9.218949088434169,
+        "finalConsensusGap": 0.202586318077368,
+        "firstRecoveryStep": 10,
+        "sustainedRecoveryStep": 29,
+        "firstSustainedRecoveryStep": 29,
+        "currentlyStable": true,
+        "relapses": 0
+      },
+      {
+        "workerId": 2,
+        "finalTargetDeviation": 9.498223601792585,
+        "finalConsensusGap": 0.191103816737955,
+        "firstRecoveryStep": 10,
+        "sustainedRecoveryStep": 29,
+        "firstSustainedRecoveryStep": 29,
+        "currentlyStable": true,
+        "relapses": 0
+      },
+      {
+        "workerId": 8,
+        "finalTargetDeviation": 9.55422645110247,
+        "finalConsensusGap": 0.41914486262156714,
+        "firstRecoveryStep": 10,
+        "sustainedRecoveryStep": 29,
+        "firstSustainedRecoveryStep": 29,
+        "currentlyStable": true,
+        "relapses": 0
+      },
+      {
+        "workerId": 13,
+        "finalTargetDeviation": 9.412424706049379,
+        "finalConsensusGap": 0.16668381906018317,
+        "firstRecoveryStep": 10,
+        "sustainedRecoveryStep": 29,
+        "firstSustainedRecoveryStep": 29,
+        "currentlyStable": true,
+        "relapses": 0
+      },
+      {
+        "workerId": 15,
+        "finalTargetDeviation": 9.096540112175198,
+        "finalConsensusGap": 0.35650950079913546,
+        "firstRecoveryStep": 10,
+        "sustainedRecoveryStep": 29,
+        "firstSustainedRecoveryStep": 29,
+        "currentlyStable": true,
+        "relapses": 0
+      },
+      {
+        "workerId": 21,
+        "finalTargetDeviation": 9.458783614793619,
+        "finalConsensusGap": 0.2630323731978749,
+        "firstRecoveryStep": 10,
+        "sustainedRecoveryStep": 29,
+        "firstSustainedRecoveryStep": 29,
+        "currentlyStable": true,
+        "relapses": 0
+      },
+      {
+        "workerId": 22,
+        "finalTargetDeviation": 9.516058000798546,
+        "finalConsensusGap": 0.1869288108611476,
+        "firstRecoveryStep": 10,
+        "sustainedRecoveryStep": 29,
+        "firstSustainedRecoveryStep": 29,
+        "currentlyStable": true,
+        "relapses": 0
+      },
+      {
+        "workerId": 25,
+        "finalTargetDeviation": 9.331507433966108,
+        "finalConsensusGap": 0.17701710495287595,
+        "firstRecoveryStep": 10,
+        "sustainedRecoveryStep": 29,
+        "firstSustainedRecoveryStep": 29,
+        "currentlyStable": true,
+        "relapses": 0
+      },
+      {
+        "workerId": 30,
+        "finalTargetDeviation": 9.426321858008004,
+        "finalConsensusGap": 0.10329143746460988,
+        "firstRecoveryStep": 10,
+        "sustainedRecoveryStep": 29,
+        "firstSustainedRecoveryStep": 29,
+        "currentlyStable": true,
+        "relapses": 0
+      }
+    ]
+  },
+  "runtime": {
+    "elapsedSeconds": 69.6848413,
+    "clock": "process.hrtime.bigint",
+    "excludesExternalServiceWaits": true
+  },
+  "primaryEndpoint": "L2 distance from each faulty client's MAUT vector to the coordinate-wise median of labeled healthy clients",
+  "secondaryEndpoint": "L2 distance to the configured balanced vector [20,20,20,20,20]",
+  "claimScope": "Controlled synthetic configuration-recovery ablation; healthy labels are available only to analysis; no public-chain, physical-latency, Byzantine-client, or production-E2E claim"
+}

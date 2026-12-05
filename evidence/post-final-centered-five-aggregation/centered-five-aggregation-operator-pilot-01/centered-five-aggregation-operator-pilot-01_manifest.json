@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "runId": "centered-five-aggregation-operator-pilot-01",
+  "scenario": "post_final_centered_five_federated_aggregation_operator_diagnostic",
+  "seed": "701",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-09T08:07:28.978Z",
+  "config": {
+    "runId": "centered-five-aggregation-operator-pilot-01",
+    "protocolVersion": "post-final-centered-five-aggregation-operator-diagnostic-v1",
+    "smoke": false,
+    "diagnosticSeeds": [
+      701
+    ],
+    "workers": 30,
+    "rounds": 20,
+    "transactions": 1600,
+    "candidates": [
+      "coordinate_median",
+      "clipped_fedavg",
+      "trimmed_mean_20",
+      "geometric_median"
+    ],
+    "commonLocalModelsAcrossCandidates": true,
+    "commonLocalModelsAcrossConditions": false,
+    "candidateBroadcastDisabled": true,
+    "attackFeedbackDisabled": false,
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false,
+    "proofStackTouched": false
+  },
+  "files": [
+    "diagnostic-index.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

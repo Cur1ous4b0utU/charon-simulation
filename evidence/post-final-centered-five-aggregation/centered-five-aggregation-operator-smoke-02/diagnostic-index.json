@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "post-final-centered-five-aggregation-operator-diagnostic-v1",
+  "canonical": false,
+  "smoke": true,
+  "diagnosticSeeds": [
+    701
+  ],
+  "completedDiagnostics": 1,
+  "decisions": [
+    {
+      "diagnosticSeed": 701,
+      "decision": "ADVANCE_TO_V289_TRIMMED_MEAN_20_FEDERATED_PILOT",
+      "selectedCandidate": "trimmed_mean_20"
+    }
+  ],
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

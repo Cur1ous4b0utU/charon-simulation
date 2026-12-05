@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "runId": "e4b-hyperlane-explicit-gas-clean-pilot-01",
+  "createdAtUtc": "2026-08-08T09:48:20.885Z",
+  "profile": "hyperlane_bidirectional_ack_explicit_gas_v2",
+  "claimScope": "Operational CHARON route transported bidirectionally by Hyperlane Mailboxes with explicit 400,000-gas delivery metadata and a provider-authenticated return acknowledgement.",
+  "trustStatement": "Delivery uses the destination recipient's configured Hyperlane ISM and relayer path. This adapter does not reuse CHARON's fixed 2-of-3 reporter quorum. Provider configuration and default testnet ISM remain external trust assumptions.",
+  "sources": {
+    "config": "configs/e4b-hyperlane-base-ethereum-sepolia-explicit-gas.json",
+    "configSha256": "fcebb8a91d8385dde5d52718a10b71e547c4c805ae3fcaa6cf407f22e3eb156b",
+    "deployment": "deployments/e4b/baseSepolia-ethereumSepolia-hyperlane-explicit-gas.json",
+    "deploymentSha256": "c7f90ae7b853b44e97f55bdd18db9ba6bec35d40100aa5de947de1e0acedf8f8",
+    "actor": "evidence/e2e-e0/e0-fixed-actor-decision-equivalence-canonical-01/models/algorithm-seed-351.fixed.json",
+    "actorSha256": "8c6263db2ceb287998825eaf41ceea350fa20d989d5fd08cab2f07fdd2781a85",
+    "rpc": {
+      "source": "https://base-sepolia.g.alchemy.com/<redacted>",
+      "destination": "https://eth-sepolia.g.alchemy.com/<redacted>"
+    }
+  },
+  "chains": {
+    "source": {
+      "network": "baseSepolia",
+      "chainId": 84532,
+      "domain": 84532,
+      "mailbox": "0x6966b0E55883d49BFB24539356a2f8A673E02039"
+    },
+    "destination": {
+      "network": "ethereumSepolia",
+      "chainId": 11155111,
+      "domain": 11155111,
+      "mailbox": "0xfFAEF09B3cd11D9b20d1a19bECca54EEC2884766"
+    }
+  },
+  "contracts": {
+    "registry": "0x3a2c7984d7AB04DF2FF5BEFF32b5470ABD6FC830",
+    "router": "0x83019E3f42C8615dE57B4f9eD53be9A372Ed3da9",
+    "adapter": "0x4f680764f871Bc9cC7C2dFbAF8eD0Ba8eF984773",
+    "destination": "0xAed6148536e41f1f483c51A2C1e64cA6D5426DbF"
+  },
+  "bindings": {
+    "routerRegistry": "0x3a2c7984d7AB04DF2FF5BEFF32b5470ABD6FC830",
+    "authorizedAdapter": "0x4f680764f871Bc9cC7C2dFbAF8eD0Ba8eF984773",
+    "authorizedModelRoot": "0x6e3980abb27c1466b145c4cc95ea06229aa0703da186e8633bde55da1815fd1a",
+    "adapterRouter": "0x83019E3f42C8615dE57B4f9eD53be9A372Ed3da9",
+    "adapterMailbox": "0x6966b0E55883d49BFB24539356a2f8A673E02039",
+    "adapterDestinationDomain": 11155111,
+    "adapterDestinationReceiver": "0x000000000000000000000000aed6148536e41f1f483c51a2c1e64ca6d5426dbf",
+    "destinationMailbox": "0xfFAEF09B3cd11D9b20d1a19bECca54EEC2884766",
+    "destinationSourceDomain": 84532,
+    "destinationSourceAdapter": "0x0000000000000000000000004f680764f871bc9cc7c2dfbaf8ed0ba8ef984773"
+  },
+  "actor": {
+    "seed": 351,
+    "parameterCount": 21000,
+    "modelCommitment": "0x769cd8951ad92e0ded16be64f6ff21efee0a7643cecaf3b8281e08ee5dcc2ebb"
+  },
+  "inference": {
+    "proposalId": "0x2b2b9eff30667f82b11633aa370c006126c3a51ce4e3cd5ce7f467558ae9c645",
+    "currentWeights": [
+      "20000000000",
+      "28000000000",
+      "28000000000",
+      "12000000000",
+      "12000000000"
+    ],
+    "projectedWeights": [
+      "21534979680",
+      "27447678024",
+      "26209069948",
+      "12565135356",
+      "12243136992"
+    ],
+    "acceptedWeights": [
+      "21534979680",
+      "27447678024",
+      "26209069948",
+      "12565135356",
+      "12243136992"
+    ],
+    "holdScore": "929452000",
+    "proposedScore": "928893579",
+    "degradation": "5000000",
+    "accepted": true
+  },
+  "route": {
+    "snapshotId": "0x542982b195d5fc2ad9fef28e9e1b644d9b614dd1a80935101a581f1bcf9d118e",
+    "routeDecisionHash": "0x00b9e36292cd442551340af426936c7e69452d864da1da085c6680c76d1ab29c",
+    "relayId": "0xf4b9bfb1dc29064477f349b56154237015602795a2fabaf00e82e54edfd1ece6",
+    "adapterId": "0x1dc89dc07f12031bdbedd64801f3e7193b429a82742927a024e6e12331606972",
+    "selectedScore": "928893579",
+    "messageId": "0xa1f59d9ece1d9c41e002c864dbf82ba926cff440969dff99ca55a1a003ac09d1",
+    "payloadHash": "0x047da92941df2b650d6877382617753b80708b5107cdf14d03cb0f55e2529380",
+    "finalStatus": 5
+  },
+  "provider": {
+    "name": "Hyperlane",
+    "forwardProviderMessageId": "0xe48977681ef2945a483c6483aea31151558411a249a5e870a07b0fdc7b013751",
+    "acknowledgementProviderMessageId": "0xbe84f356a41217c33d2ab9eab29aace6aa666ed33fc2b7911c90124d951f53b0",
+    "adapterStatus": 3,
+    "destinationReceiptHash": "0x93385637a6e2dbc5715eb0571351b62b4fac6faeeb8006c42d90e065aa211675",
+    "destinationStateMatched": true
+  },
+  "transactions": [
+    {
+      "operation": "authorize_snapshot",
+      "snapshotId": "0x542982b195d5fc2ad9fef28e9e1b644d9b614dd1a80935101a581f1bcf9d118e",
+      "chainId": 84532,
+      "transactionHash": "0xa29e920f904435822cdf54232e8db5dbb318e2cac8affc5b425a68d6d8ef0cc4",
+      "explorerUrl": "https://sepolia.basescan.org/tx/0xa29e920f904435822cdf54232e8db5dbb318e2cac8affc5b425a68d6d8ef0cc4",
+      "status": 1,
+      "blockNumber": 45206086,
+      "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "blockTimestampUtc": "2026-08-08T09:14:20.000Z",
+      "gasUsed": "117190",
+      "gasPriceWei": "6000000",
+      "costWei": "703140000000"
+    },
+    {
+      "operation": "propose_inference",
+      "proposalId": "0x2b2b9eff30667f82b11633aa370c006126c3a51ce4e3cd5ce7f467558ae9c645",
+      "chainId": 84532,
+      "transactionHash": "0x7a7689ab20702ee87e92da6058aefcff10cea426420c9616d5a1063b2ebb0ad3",
+      "explorerUrl": "https://sepolia.basescan.org/tx/0x7a7689ab20702ee87e92da6058aefcff10cea426420c9616d5a1063b2ebb0ad3",
+      "status": 1,
+      "blockNumber": 45206088,
+      "blockHash": "0x64a2c91a3fac4808cec2b3ed08c2c3307fa832585691046e7e08e8934dc68f87",
+      "blockTimestampUtc": "2026-08-08T09:14:24.000Z",
+      "gasUsed": "549821",
+      "gasPriceWei": "6000000",
+      "costWei": "3298926000000"
+    },
+    {
+      "operation": "finalize_inference",
+      "chainId": 84532,
+      "transactionHash": "0x619ba18badc9f6b1bd6bdc1d91910374336172c70ba11b0b0d52fdf00ee4a166",
+      "explorerUrl": "https://sepolia.basescan.org/tx/0x619ba18badc9f6b1bd6bdc1d91910374336172c70ba11b0b0d52fdf00ee4a166",
+      "status": 1,
+      "blockNumber": 45206390,
+      "blockHash": "0x2fb4b63675d1ce9cc5b07a067cee796d97e8d925937e4bebe809cbbc858e4691",
+      "blockTimestampUtc": "2026-08-08T09:24:28.000Z",
+      "gasUsed": "57857",
+      "gasPriceWei": "6000000",
+      "costWei": "347142000000"
+    },
+    {
+      "operation": "withdraw_proposer_bond",
+      "refundedWei": "10000000000000000",
+      "chainId": 84532,
+      "transactionHash": "0xb78e4121f914a39201df24b4c7b58c0d42e578c8ec24bb79eca6747d6a87e912",
+      "explorerUrl": "https://sepolia.basescan.org/tx/0xb78e4121f914a39201df24b4c7b58c0d42e578c8ec24bb79eca6747d6a87e912",
+      "status": 1,
+      "blockNumber": 45206393,
+      "blockHash": "0x3a7ef2bd9f3642d16ba28f35b56828b39b0c8708f58fbd0c4d7434a980ec2b71",
+      "blockTimestampUtc": "2026-08-08T09:24:34.000Z",
+      "gasUsed": "30090",
+      "gasPriceWei": "6000000",
+      "costWei": "180540000000"
+    },
+    {
+      "operation": "select_route",
+      "routeDecisionHash": "0x00b9e36292cd442551340af426936c7e69452d864da1da085c6680c76d1ab29c",
+      "relayId": "0xf4b9bfb1dc29064477f349b56154237015602795a2fabaf00e82e54edfd1ece6",
+      "chainId": 84532,
+      "transactionHash": "0x12a7d1fe76a7948033afaa147fccecc25dd157a9b8bfaa3925e4ad51026ce9d3",
+      "explorerUrl": "https://sepolia.basescan.org/tx/0x12a7d1fe76a7948033afaa147fccecc25dd157a9b8bfaa3925e4ad51026ce9d3",
+      "status": 1,
+      "blockNumber": 45206395,
+      "blockHash": "0x0615cfbb46b0e45a589faeb23177925d288f0a2a63a4921abbe1a3ec12d8389b",
+      "blockTimestampUtc": "2026-08-08T09:24:38.000Z",
+      "gasUsed": "501922",
+      "gasPriceWei": "6000000",
+      "costWei": "3011532000000"
+    },
+    {
+      "operation": "dispatch_hyperlane",
+      "messageId": "0xa1f59d9ece1d9c41e002c864dbf82ba926cff440969dff99ca55a1a003ac09d1",
+      "providerMessageId": "0xe48977681ef2945a483c6483aea31151558411a249a5e870a07b0fdc7b013751",
+      "quoteWei": "41397450000000",
+      "recoveredFromChain": true,
+      "chainId": 84532,
+      "transactionHash": "0x4caf2b6c0a861ff99f6b42a32ae0b5618e984a9037e666ffee9d77e2afac31fe",
+      "explorerUrl": "https://sepolia.basescan.org/tx/0x4caf2b6c0a861ff99f6b42a32ae0b5618e984a9037e666ffee9d77e2afac31fe",
+      "status": 1,
+      "blockNumber": 45206398,
+      "blockHash": "0x139c9e75ee230bb06a12f3ec4e36ebb1399498f2270b3bdc422ed4a386cfbf3d",
+      "blockTimestampUtc": "2026-08-08T09:24:44.000Z",
+      "gasUsed": "411388",
+      "gasPriceWei": "6000000",
+      "costWei": "2468328000000"
+    },
+    {
+      "operation": "confirm_provider_dispatch",
+      "chainId": 84532,
+      "transactionHash": "0x9ae22fb463b365dc1434d6b88247189e4a80f93a415127e8e2e20fb8dcf96c96",
+      "explorerUrl": "https://sepolia.basescan.org/tx/0x9ae22fb463b365dc1434d6b88247189e4a80f93a415127e8e2e20fb8dcf96c96",
+      "status": 1,
+      "blockNumber": 45207054,
+      "blockHash": "0xe23c92b488b495b3fd5a0ef3a4274e28599baee479b41db24c4ef8864db59432",
+      "blockTimestampUtc": "2026-08-08T09:46:36.000Z",
+      "gasUsed": "72113",
+      "gasPriceWei": "6000000",
+      "costWei": "432678000000"
+    },
+    {
+      "operation": "hyperlane_destination_delivery",
+      "destinationReceiptHash": "0x93385637a6e2dbc5715eb0571351b62b4fac6faeeb8006c42d90e065aa211675",
+      "acknowledgementProviderMessageId": "0xbe84f356a41217c33d2ab9eab29aace6aa666ed33fc2b7911c90124d951f53b0",
+      "chainId": 11155111,
+      "transactionHash": "0x1c74886ea3ea06a3cfb04f4e41f900be05407d2570da4a2e9754c51eaab9212e",
+      "explorerUrl": "https://sepolia.etherscan.io/tx/0x1c74886ea3ea06a3cfb04f4e41f900be05407d2570da4a2e9754c51eaab9212e",
+      "status": 1,
+      "blockNumber": 11444358,
+      "blockHash": "0xff6e8ac73fb6c9a7b9f28b878291b8aa268f0d480468d11db019cb1e11f3ae10",
+      "blockTimestampUtc": "2026-08-08T09:25:00.000Z",
+      "gasUsed": "439494",
+      "gasPriceWei": "1038297733",
+      "costWei": "456325623867102"
+    },
+    {
+      "operation": "hyperlane_acknowledgement_delivery",
+      "acknowledgementProviderMessageId": "0xbe84f356a41217c33d2ab9eab29aace6aa666ed33fc2b7911c90124d951f53b0",
+      "chainId": 84532,
+      "transactionHash": "0xfc154cbc987840e91f5f717a0117859bb61f0f1b12942b301923d1b4e0795b29",
+      "explorerUrl": "https://sepolia.basescan.org/tx/0xfc154cbc987840e91f5f717a0117859bb61f0f1b12942b301923d1b4e0795b29",
+      "status": 1,
+      "blockNumber": 45207105,
+      "blockHash": "0xaef131313bf7a39c116d80d7102c441a56d87bc87fb4ffb0035c4a5e1cc6561d",
+      "blockTimestampUtc": "2026-08-08T09:48:18.000Z",
+      "gasUsed": "220665",
+      "gasPriceWei": "6000000",
+      "costWei": "1323990000000"
+    }
+  ],
+  "summary": {
+    "transactionCount": 9,
+    "totalGas": "2400540",
+    "totalLifecycleSeconds": 2034,
+    "routeToDestinationSeconds": 16
+  },
+  "checks": {
+    "complete": true,
+    "routerDestinationFinalized": true,
+    "adapterAcknowledged": true,
+    "destinationStateMatched": true,
+    "independentFromCharonReporterQuorum": true
+  },
+  "decision": "E4B_PUBLIC_HYPERLANE_VERTICAL_SLICE_PASS"
+}

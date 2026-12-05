@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "runId": "intrinsic-four-action-comparison-pilot-01",
+  "scenario": "review_intrinsic_four_action_pilot",
+  "seed": "1101-1102-1103-1104-1105_1111-1112-1113-1114-1115",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-13T14:26:00.174Z",
+  "config": {
+    "runId": "intrinsic-four-action-comparison-pilot-01",
+    "protocolVersion": "review-intrinsic-four-sac-pilot-v1",
+    "smoke": false,
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false,
+    "commonRandomNumbers": true
+  },
+  "files": [
+    "endpoint-cells.csv",
+    "decision-trace.csv",
+    "paired-deltas.csv",
+    "gate.json"
+  ],
+  "git": {
+    "commit": "2a2ffcbc92bd4549ce315aa06e5a311efbd3cdda",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "runId": "action-coordinate-symmetry-centered-five-smoke-01",
+  "scenario": "post_final_action_coordinate_symmetry",
+  "canonical": false,
+  "configPath": "configs/post-final-action-coordinate-symmetry-v2.json",
+  "configSha256": "f64ff79adbd24c953290260cfe42627947077e66ff266329d01d7ae4342536ae",
+  "seed": "Charon2026-post-final-action-coordinate-symmetry-v2",
+  "samplesPerCell": 5000,
+  "thresholds": {
+    "maximumLiftConditionNumber": 1.1,
+    "maximumLiftRowNormRatio": 1.1,
+    "maximumCoordinateRmsRatio": 1.1,
+    "maximumPairwiseJensenShannonDivergence": 0.02,
+    "maximumBoundarySaturationSpread": 0.02,
+    "maximumRateSaturationSpread": 0.02
+  },
+  "basisSummary": [
+    {
+      "basis": "dependent_fifth",
+      "cells": 6,
+      "passed_cells": 0,
+      "all_cells_passed": false,
+      "lift_condition_number": 2.23606797749979,
+      "lift_row_norm_ratio": 2,
+      "worst_coordinate_rms_ratio": 1.81074699013625,
+      "worst_pairwise_js_divergence": 0.26322529614640044,
+      "worst_boundary_saturation_spread": 0.03839999999999999,
+      "worst_rate_saturation_spread": 0.3892
+    },
+    {
+      "basis": "helmert_orthonormal",
+      "cells": 6,
+      "passed_cells": 6,
+      "all_cells_passed": true,
+      "lift_condition_number": 1.0000000000000002,
+      "lift_row_norm_ratio": 1.0000000000000002,
+      "worst_coordinate_rms_ratio": 1.042217378909415,
+      "worst_pairwise_js_divergence": 0.008659502861912664,
+      "worst_boundary_saturation_spread": 0.0116,
+      "worst_rate_saturation_spread": 0
+    },
+    {
+      "basis": "centered_five",
+      "cells": 6,
+      "passed_cells": 0,
+      "all_cells_passed": false,
+      "lift_condition_number": 77490641.39082,
+      "lift_row_norm_ratio": 1.0000000000000002,
+      "worst_coordinate_rms_ratio": 1.0322363635474554,
+      "worst_pairwise_js_divergence": 0.00823849671127715,
+      "worst_boundary_saturation_spread": 0.0116,
+      "worst_rate_saturation_spread": 0
+    }
+  ],
+  "decision": "CURRENT_ACTION_LIFT_ASYMMETRIC_ORTHONORMAL_REDESIGN_INDICATED",
+  "interpretationGuardrail": "This diagnostic tests action-coordinate geometry and exchangeability after bounded-simplex projection. Centered-five has one intentional constant null direction and four effective zero-sum dimensions. It does not measure learned-policy utility and does not reopen the locked final evaluation.",
+  "completedAtUtc": "2026-08-09T03:09:00.111Z"
+}

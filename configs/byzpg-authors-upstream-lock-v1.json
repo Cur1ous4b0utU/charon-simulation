@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "repository": "https://github.com/philip-jordan/decentralized-byzantine-RL.git",
+  "commit": "e023935b27ccdeff66ec3b184420da6efde70c5b",
+  "commitDate": "2024-01-11T18:36:06+01:00",
+  "commitSubject": "publish code",
+  "licenseFinding": "No LICENSE file was present at the pinned commit; do not redistribute the upstream source in the CHARON artifact.",
+  "usage": "Fetch into an ignored local directory, verify hashes, reproduce an upstream native experiment, and keep CHARON adapters as separately authored code.",
+  "sha256": {
+    "README.md": "77f62e150457cd606c96147b43c20399919bf9332628c7644aa581fdda20c2ba",
+    "agent.py": "e9be5f1cc6dac07cc6ec13957636f85734d0b1c97c489218401771e96dc90ef4",
+    "aggregation.py": "6cd8b2fbf09f8dc0ea4e207269d5c726e25ed3b4df7e5c3dda1321ae583f171c",
+    "agreement.py": "daf23e1e975896a83eace0232668a8646cc3d9b29fb7fc205353695120b67775",
+    "attacks.py": "0b359bd5c99900c167ca5a3609f169ebffb9209ff0faa31947f358ddcae6ac63",
+    "environments.py": "9743b54413adcb1b44a635ed03a4b27ab914fdd59989c400256f01fa3398f0e4",
+    "models.py": "bd71efada36f0946a1596203ec90e1680a25c21db7d60915d4c1fe20cb988bb8",
+    "options.py": "26944b03cd39c3faa376d58db0bf04cc435736a3dacb53ea0c9d39b40c917ddd",
+    "requirements.txt": "29b90b76751f7b94ea2e9bddb84d56ed87dadf2cb94ee624e3972499de262f92",
+    "run.py": "473e9d5459b166f0bbf41be0dd671984c2fba8c7af9b2e765aba37d5eb74b851",
+    "run_experiments.sh": "bcd8761ee14424ad57fa61a546effcf9b42c9f8427b349d0ffab8cae5e486b5d",
+    "utils.py": "de64917d09a424fcf79efdff015565aeef3f6af16b063ad7f16fe9e52e045db3",
+    "worker.py": "72cf78d7b973f24f682a489956a9ace1d2c9d046f96bfb9fa3ea39607191fdbb"
+  },
+  "upstreamAlgorithmFacts": {
+    "largeBatchN": {"CartPole": 50, "LunarLander": 96},
+    "smallBatchB": {"CartPole": 4, "LunarLander": 32},
+    "largeBatchProbability": 0.2,
+    "rfaIterations": 8,
+    "rfaSmoothingNu": 0.1,
+    "publishedEnvironments": ["CartPole-v1", "LunarLander-v2"],
+    "publishedActionSpaces": "discrete",
+    "charonCompatibilityBoundary": "The public implementation has no continuous-action CHARON environment. Any CHARON-domain implementation is a faithful algorithmic port, not a byte-identical or author-validated reproduction."
+  }
+}

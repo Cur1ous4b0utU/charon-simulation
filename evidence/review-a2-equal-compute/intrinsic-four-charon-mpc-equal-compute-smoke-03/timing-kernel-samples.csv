@@ -1,0 +1,2 @@
+workload_seed,schedule,profile,decision_index,epoch_index,actor_inference_ns,actor_mapping_projection_gate_ns,charon_total_ns,mpc_total_ns,mpc_prototype_ns,mpc_evaluations
+7091,persistent_blocks,trace_grounded,0,0,2582500,2059700,4642200,34977200,759800,38

@@ -16,26 +16,30 @@ const fs = require("fs");
 const csv = require('csv-parser');
 const { DQNAgent } = require("./DQNAgent");
 const { ReclaimClient } = require('@reclaimprotocol/zk-fetch');
+const { modularExponentiation } = require('./lib/sequentialWork');
 
-// === ABSOLUTE PATHS (always write to charon-simulation/metrics/) ===
+// === ABSOLUTE PATHS ===
 const PROJECT_ROOT = path.join(__dirname, '..');
-const METRICS_DIR = path.join(PROJECT_ROOT, 'metrics');
+const METRICS_DIR = process.env.EXPERIMENT_OUTPUT_DIR
+    ? path.resolve(process.env.EXPERIMENT_OUTPUT_DIR)
+    : path.join(PROJECT_ROOT, 'metrics');
 if (!fs.existsSync(METRICS_DIR)) fs.mkdirSync(METRICS_DIR, { recursive: true });
 
-const WEIGHTS_LOG = path.join(METRICS_DIR, "scenario1_charon_weights.csv");
-const BENCH_LOG   = path.join(METRICS_DIR, "node_benchmark.csv");
-const BRAIN_FILE  = path.join(METRICS_DIR, "brain_Main_Watchtower.json");
+const ACTIVE_SEED = getSeed().replace(/[^a-zA-Z0-9_-]/g, "_");
+const WEIGHTS_LOG = path.join(METRICS_DIR, `scenario1_charon_weights_seed${ACTIVE_SEED}.csv`);
+const BENCH_LOG   = path.join(METRICS_DIR, "node_benchmark_v2.csv");
+const BRAIN_FILE  = path.join(METRICS_DIR, `brain_Main_Watchtower_seed${ACTIVE_SEED}.json`);
 
 // === LOGGING ===
 function logWeights(agent, reward, loads) {
     const [a,b,c,d,e] = agent.weights;
-    const line = `${Date.now()},${a},${b},${c},${d},${e},${reward.toFixed(4)},${agent.epsilon.toFixed(4)},${loads.map(l=>l.toFixed(2)).join(",")}\n`;
-    if (!fs.existsSync(WEIGHTS_LOG)) fs.writeFileSync(WEIGHTS_LOG, "timestamp,w_sec,w_lat,w_cost,w_load,w_rel,reward,epsilon,load_rc1,load_rc2,load_rc3,load_rc4,load_rc5,load_rc6,load_rc7,load_rc8,load_rc9,load_rc10\n");
+    const line = `${Date.now()},${ACTIVE_SEED},SYNTHETIC,${a},${b},${c},${d},${e},${reward.toFixed(4)},${agent.epsilon.toFixed(4)},${loads.map(l=>l.toFixed(2)).join(",")}\n`;
+    if (!fs.existsSync(WEIGHTS_LOG)) fs.writeFileSync(WEIGHTS_LOG, "timestamp,seed,provenance,w_sec,w_lat,w_cost,w_load,w_rel,reward,epsilon,load_rc1,load_rc2,load_rc3,load_rc4,load_rc5,load_rc6,load_rc7,load_rc8,load_rc9,load_rc10\n");
     fs.appendFileSync(WEIGHTS_LOG, line);
 }
-function logBench(rid, vdf, zktls, sz, gas) {
-    if (!fs.existsSync(BENCH_LOG)) fs.writeFileSync(BENCH_LOG, "timestamp,relay_id,vdf_time_ms,zktls_gen_time_ms,proof_size_bytes,gas_used\n");
-    fs.appendFileSync(BENCH_LOG, `${Date.now()},${rid},${vdf},${zktls},${sz},${gas}\n`);
+function logBench(rid, workMs, zktls, sz, gas, payloadStatus) {
+    if (!fs.existsSync(BENCH_LOG)) fs.writeFileSync(BENCH_LOG, "timestamp,relay_id,modexp_work_time_ms,zktls_gen_time_ms,payload_status,provenance,proof_size_bytes,gas_used\n");
+    fs.appendFileSync(BENCH_LOG, `${Date.now()},${rid},${workMs},${zktls},${payloadStatus},SYNTHETIC,${sz},${gas}\n`);
 }
 
 // === REACTIVE IN-MEMORY ENVIRONMENT ===
@@ -129,7 +133,8 @@ const CFG = {
     WORKER_ID: "Charon_Sentinel_Main", TELEMETRY_INTERVAL: 8000, VDF_ITER: 1048577,
     LEARN_INTERVAL: 8000, AGG_URL: "http://localhost:3000/submit_model", BATCH: 1,
     RECLAIM_ID: process.env.RECLAIM_ID||"", RECLAIM_SECRET: process.env.RECLAIM_SECRET||"",
-    NGROK: process.env.NGROK_URL||"http://localhost:3001"
+    NGROK: process.env.NGROK_URL||"http://localhost:3001",
+    TELEMETRY_MODE: (process.env.TELEMETRY_MODE || "simulation").toLowerCase()
 };
 const reclaim = new ReclaimClient(CFG.RECLAIM_ID, CFG.RECLAIM_SECRET);
 
@@ -149,9 +154,10 @@ loadBrain(agent);
 let buf=[], lastS=null, lastA=null, loads=new Array(10).fill(0);
 let rewardHistory = [];  // Track reward history for convergence
 
-// === VDF ===
-const N_MOD = BigInt("0xC466184039382218770265147726563336718872288111663044026601");
-function vdf(seed, iter) { let r=BigInt(seed)%N_MOD; for(let i=0;i<iter;i++) r=(r*r)%N_MOD; return r; }
+// === LEGACY-NAMED SEQUENTIAL-WORK STATEMENT ===
+// Matches the prototype verifier relation. This is not a complete Wesolowski proof
+// and is not evidence of wall-clock or physical network latency.
+function computeSequentialWorkStatement(seed, iter) { return modularExponentiation(seed, iter); }
 
 // === METRICS (REACTIVE — derived from in-memory simulation state) ===
 async function getMetrics(relay, curStep, wts) {
@@ -209,34 +215,37 @@ async function telemetryLoop() {
                 if(!log) { console.error(`   ⚠️ ${relay.name}: No challenge event`); continue; }
                 const cn = reg.interface.parseLog(log).args.nonce;
 
-                // Step 2: VDF computation (Proof of Data - measures real latency)
-                const vs=Date.now(); const vo=vdf(cn, CFG.VDF_ITER); const vt=Date.now()-vs;
+                // Step 2: modular-exponentiation statement (not physical-latency proof)
+                const vs=Date.now(); const vo=computeSequentialWorkStatement(cn, CFG.VDF_ITER); const vt=Date.now()-vs;
 
                 // Step 3: ZK-TLS attestation (Reclaim Protocol)
-                let zktlsTime=0, proofSize=0, serializedProof;
+                let zktlsTime=0, proofSize=0, serializedProof, payloadStatus="UNAVAILABLE";
                 try {
                     const url=`${CFG.NGROK}/api/echo?relay=${relay.name}&load=${m.load}&cost=${costGwei}&success=${m.success}&latency=${m.latency}`;
                     const ps=Date.now(); const prf=await reclaim.zkFetch(url,{method:'GET'}); zktlsTime=Date.now()-ps;
                     serializedProof = ethers.hexlify(ethers.toUtf8Bytes(JSON.stringify(prf)));
                     proofSize = (serializedProof.length-2)/2;
+                    payloadStatus = "RECLAIM_FETCHED_NOT_ONCHAIN_VERIFIED";
                 } catch(zkErr) {
-                    // Fallback: create dummy proof if ZK-TLS unavailable (ngrok not running)
+                    if (CFG.TELEMETRY_MODE !== "simulation") throw new Error(`Endpoint attestation unavailable in verified mode: ${zkErr.message}`);
+                    // Explicit simulation payload. It is never labeled as verified provenance.
                     serializedProof = ethers.hexlify(ethers.toUtf8Bytes(JSON.stringify({
-                        relay:relay.name, load:m.load, cost:costGwei.toString(), timestamp:Date.now()
+                        simulationOnly:true, relay:relay.name, load:m.load, cost:costGwei.toString(), timestamp:Date.now()
                     })));
                     proofSize = (serializedProof.length-2)/2;
+                    payloadStatus = "SIMULATION_ONLY";
                 }
 
-                console.log(`   📡 ${relay.name} | Lat:${m.latency}ms | Load:${disp} | Cost:${costGwei} | VDF:${vt}ms`);
+                console.log(`   📡 ${relay.name} | SyntheticLat:${m.latency}ms | Load:${disp} | Cost:${costGwei} | ModExp:${vt}ms | ${payloadStatus}`);
 
-                // Step 4: Submit metrics with ZK-TLS proof (full gas measurement)
+                // Step 4: submit opaque endpoint payload; contract records its hash but does not verify Reclaim.
                 const tx2 = await reg.submitMetricsWithZKTLS(
                     m.load, costGwei, m.latency, m.success,
                     cn, vo, serializedProof,
                     { nonce: nonce++, gasLimit: 3000000 }
                 );
                 const rc2 = await tx2.wait(1);
-                logBench(relay.name, vt, zktlsTime, proofSize, rc2.gasUsed.toString());
+                logBench(relay.name, vt, zktlsTime, proofSize, rc2.gasUsed.toString(), payloadStatus);
 
             }catch(e){
                 console.error(`   ❌ ${relay.name}:`,e.shortMessage||e.message);

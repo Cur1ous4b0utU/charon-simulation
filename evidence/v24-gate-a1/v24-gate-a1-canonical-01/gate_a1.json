@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "status": "development-diagnostic-not-confirmatory-evidence",
+  "protocolVersion": "2.4.0-gate-a-development",
+  "canonical": true,
+  "smoke": false,
+  "sourceGateA": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\v24-gate-a\\v24-gate-a-canonical-01",
+  "seedGovernance": {
+    "gateSeeds": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "validationSeedsUntouched": true,
+    "finalSeedsUntouched": true
+  },
+  "fairInitializationWeights": [
+    12,
+    32,
+    32,
+    12,
+    12
+  ],
+  "hindsightSemantics": "non-causal feasible receding-horizon constant-target witness; lower bound on dynamic optimum, not an upper bound",
+  "aggregate": {
+    "prior_tuned_acheron_reference": {
+      "policy": "prior_tuned_acheron_reference",
+      "cells": 40,
+      "meanConstrainedUtility": 0.6663819884678825,
+      "meanOperationalViolation": 0.45380137559724626,
+      "meanSuccessRate": 0.9958249999999997,
+      "meanCostGwei": 35.516326500000005,
+      "meanP95E2eMs": 258.3024999999999
+    },
+    "retuned_best_static": {
+      "policy": "retuned_best_static",
+      "cells": 40,
+      "meanConstrainedUtility": 0.7329555152194192,
+      "meanOperationalViolation": 0.1216439380401376,
+      "meanSuccessRate": 0.9938499999999998,
+      "meanCostGwei": 26.501247800000005,
+      "meanP95E2eMs": 315.2074999999999
+    },
+    "delay_matched_rule_best_static_init": {
+      "policy": "delay_matched_rule_best_static_init",
+      "cells": 40,
+      "meanConstrainedUtility": 0.698230047543215,
+      "meanOperationalViolation": 0.2869247809236825,
+      "meanSuccessRate": 0.99475,
+      "meanCostGwei": 31.22831295000001,
+      "meanP95E2eMs": 305.01999999999987
+    },
+    "primal_dual_best_static_init": {
+      "policy": "primal_dual_best_static_init",
+      "cells": 40,
+      "meanConstrainedUtility": 0.720611486725639,
+      "meanOperationalViolation": 0.20423763654726113,
+      "meanSuccessRate": 0.9945499999999999,
+      "meanCostGwei": 29.25981330000001,
+      "meanP95E2eMs": 297.38124999999997
+    },
+    "causal_mpc_best_static_init": {
+      "policy": "causal_mpc_best_static_init",
+      "cells": 40,
+      "meanConstrainedUtility": 0.7021107851730605,
+      "meanOperationalViolation": 0.2606020385832568,
+      "meanSuccessRate": 0.9945499999999996,
+      "meanCostGwei": 30.444563,
+      "meanP95E2eMs": 317.20499999999976
+    },
+    "hindsight_feasible_witness": {
+      "policy": "hindsight_feasible_witness",
+      "cells": 40,
+      "meanConstrainedUtility": 0.7429965586126466,
+      "meanOperationalViolation": 0.11627685764763389,
+      "meanSuccessRate": 0.9952749999999998,
+      "meanCostGwei": 26.992221975,
+      "meanP95E2eMs": 318.8649999999998
+    }
+  },
+  "bestSimpleAdaptive": "primal_dual_best_static_init",
+  "gains": {
+    "hindsightOverBestStatic": 0.010041043393227284,
+    "causalMpcOverBestStatic": -0.03084473004635867,
+    "causalMpcOverBestSimpleAdaptive": -0.018500701552578346
+  },
+  "pairedBootstrap95": {
+    "hindsightOverBestStatic": {
+      "low": 0.007386146976259692,
+      "high": 0.012976152012264744
+    },
+    "causalMpcOverBestStatic": {
+      "low": -0.03616777421447859,
+      "high": -0.025684817514083403
+    },
+    "causalMpcOverBestSimpleAdaptive": {
+      "low": -0.0228388690189529,
+      "high": -0.014123960242752882
+    }
+  },
+  "familySummary": [
+    {
+      "family": "cost_budget",
+      "retuned_best_static": 0.7130614561697047,
+      "best_simple_adaptive": 0.6989227431156108,
+      "causal_mpc": 0.6825166349469003,
+      "hindsight_feasible_witness": 0.7177519208779455,
+      "hindsight_minus_best_static": 0.004690464708240749,
+      "causal_mpc_minus_best_static": -0.03054482122280444
+    },
+    {
+      "family": "failure_budget",
+      "retuned_best_static": 0.7578145747637841,
+      "best_simple_adaptive": 0.7557893146492116,
+      "causal_mpc": 0.7367992438100976,
+      "hindsight_feasible_witness": 0.7778914958513703,
+      "hindsight_minus_best_static": 0.020076921087586186,
+      "causal_mpc_minus_best_static": -0.021015330953686462
+    },
+    {
+      "family": "sla_mix",
+      "retuned_best_static": 0.7470249246950397,
+      "best_simple_adaptive": 0.7287953990826814,
+      "causal_mpc": 0.7151500870729197,
+      "hindsight_feasible_witness": 0.7534616494484194,
+      "hindsight_minus_best_static": 0.006436724753379752,
+      "causal_mpc_minus_best_static": -0.031874837622119956
+    },
+    {
+      "family": "joint_constraints",
+      "retuned_best_static": 0.7139211052491484,
+      "best_simple_adaptive": 0.6989384900550519,
+      "causal_mpc": 0.6739771748623248,
+      "hindsight_feasible_witness": 0.7228811682728511,
+      "hindsight_minus_best_static": 0.008960063023702669,
+      "causal_mpc_minus_best_static": -0.039943930386823645
+    }
+  ],
+  "thresholds": {
+    "minimumHindsightWitnessGainOverBestStatic": 0.005,
+    "minimumCausalMpcGainOverBestStatic": 0.005,
+    "minimumCausalMpcGainOverBestSimpleAdaptive": 0.005,
+    "interpretHindsightAsFeasibleLowerBoundNotUpperBound": true
+  },
+  "criteria": {
+    "feasibleDynamicHeadroomWitnessed": true,
+    "causalMpcBeatsBestStatic": false,
+    "causalMpcBeatsBestSimpleAdaptive": false
+  },
+  "decision": "DYNAMIC_HEADROOM_EXISTS_IMPROVE_CAUSAL_CONTROLLER_BEFORE_SAC"
+}

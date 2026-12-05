@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "smoke": false,
+  "reproduction": {
+    "cells": 120,
+    "meanMpcUtility": -0.059709881236839187,
+    "maximumAbsoluteCellUtilityError": 0,
+    "maximumAbsoluteAggregateViolationError": 0,
+    "maximumRelaySequenceDisagreement": 0,
+    "allAppliedWeightSequencesIdentical": true,
+    "charonMinusMpc": {
+      "estimate": -0.01146573460145436,
+      "lower": -0.012050681193482486,
+      "upper": -0.010900814850425062,
+      "confidence": 0.9833333333333333
+    }
+  },
+  "pass": true,
+  "decision": "PHASE11A_D_REPRODUCTION_PASS"
+}

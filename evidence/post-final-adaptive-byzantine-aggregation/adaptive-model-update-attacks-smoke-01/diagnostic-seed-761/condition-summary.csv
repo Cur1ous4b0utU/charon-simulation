@@ -1,0 +1,8 @@
+candidate,attack,byzantine_workers,byzantine_fraction,required_for_gate,observations,mean_constrained_utility,paired_mean_utility_delta_vs_clean,paired_se_utility_delta_vs_clean,paired_lcb95_utility_delta_vs_clean,minimum_cell_mean_utility_delta_vs_clean,mean_parameter_nrmse_vs_clean,mean_parameter_rms_vs_clean,passed_predeclared_gate
+clean,clean,0,0,false,6,-1.8934288975826001,0,0,0,0,0,0,true
+min_max_b1,min_max,1,0.16666666666666666,false,6,-1.8934288975826001,0,0,0,0,0,0,true
+min_max_b2,min_max,2,0.3333333333333333,false,6,-1.8934288975826001,0,0,0,0,19565.88809420745,1.956588809420745e-8,true
+min_max_b3,min_max,3,0.5,true,6,-1.8934288975826001,0,0,0,0,20045252.352539737,0.000020045252352539735,false
+min_sum_b1,min_sum,1,0.16666666666666666,false,6,-1.8934288975826001,0,0,0,0,0,0,true
+min_sum_b2,min_sum,2,0.3333333333333333,false,6,-1.8934288975826001,0,0,0,0,19565.88809420745,1.956588809420745e-8,true
+min_sum_b3,min_sum,3,0.5,true,6,-1.8934288975826001,0,0,0,0,20045256.189580254,0.000020045256189580254,false

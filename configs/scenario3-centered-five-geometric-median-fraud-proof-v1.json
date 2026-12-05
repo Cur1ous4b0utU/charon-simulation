@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "profileId": "centered-five-geometric-median-fraud-proof-v1",
+  "protocolVersion": "post-final-centered-five-geometric-median-fixed-point-deployment-v1",
+  "status": "source-and-preflight-only-artifacts-must-be-rebuilt",
+  "sourcePassedDevelopmentGate": "evidence/scenario1-centered-five-geometric/centered-five-geometric-median-gate-development-01/gate.json",
+  "sourceFrozenActor": "evidence/scenario5-centered-five-geometric/centered-five-geometric-median-training-ensemble-01/algorithm-seed-801/frozen-actor.json",
+  "runtimeAggregation": "ten-step geometric median over the centered-five SAC actor and twin online critics",
+  "proofAggregation": "deterministic uint32 fixed-point optimistic geometric-median trace",
+  "numWorkers": 30,
+  "iterations": 10,
+  "blockSize": 16,
+  "modelTreeDepth": 16,
+  "workerRootTreeDepth": 5,
+  "traceTreeDepth": 12,
+  "jointVector": {
+    "ordering": ["actor", "q1Online", "q2Online"],
+    "actorParameters": 21258,
+    "q1OnlineParameters": 20737,
+    "q2OnlineParameters": 20737,
+    "modelSize": 62732
+  },
+  "numBlocks": 3921,
+  "circuitSourceDirectory": "build/zkp/generated-circuits",
+  "circuits": {
+    "initial": {
+      "circuit": "centered_five_geometric_median_initial",
+      "contract": "CenteredFiveGeometricMedianInitialVerifier"
+    },
+    "distance": {
+      "circuit": "centered_five_geometric_median_distance",
+      "contract": "CenteredFiveGeometricMedianDistanceVerifier"
+    },
+    "inverse": {
+      "circuit": "centered_five_geometric_median_inverse",
+      "contract": "CenteredFiveGeometricMedianInverseVerifier"
+    },
+    "coordinate": {
+      "circuit": "centered_five_geometric_median_coordinate",
+      "contract": "CenteredFiveGeometricMedianCoordinateVerifier"
+    }
+  },
+  "artifactIsolation": {
+    "legacyCircuitPrefix": "geometric_median_",
+    "currentCircuitPrefix": "centered_five_geometric_median_",
+    "allowLegacyArtifacts": false,
+    "reason": "The historical 62,218-parameter actor-plus-critics artifacts do not bind the centered-five 62,732-parameter joint vector."
+  },
+  "claimScope": "Challengeable fixed-point deployment profile under data availability; not a monolithic proof and not bit-identical to JavaScript float64 aggregation."
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-c5-b7-g2-held-evidence-v1",
+  "runId": "held-aggregation-uncertainty-postprocessing-01",
+  "diagnosticSeeds": [
+    1182,
+    1183,
+    1184,
+    1185
+  ],
+  "pilotSeedExcluded": true,
+  "matrixAttacks": [
+    "model_replacement",
+    "normalized",
+    "min_max"
+  ],
+  "matrixOperators": [
+    "fedavg",
+    "weiszfeld_10",
+    "coordinate_median",
+    "trimmed_mean_20",
+    "krum",
+    "multi_krum",
+    "median_l2_clipped_fedavg"
+  ],
+  "corruptionLevel": 9,
+  "bootstrapReplicates": 20000,
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false,
+  "decision": "C5_HELD_ATTACK_OPERATOR_MATRIX_COMPLETE",
+  "interpretation": "A 3-by-7 held matrix is reported because the held Phase-5 protocol crossed three attacks with seven operators; no unmeasured 7-by-7 matrix is implied."
+}

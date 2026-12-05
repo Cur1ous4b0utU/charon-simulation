@@ -1,0 +1,11 @@
+{
+  "capturedAtUtc": "2026-07-22T04:14:05.849Z",
+  "platform": "win32",
+  "architecture": "x64",
+  "nodeVersion": "v20.11.0",
+  "cpuModel": "12th Gen Intel(R) Core(TM) i5-12500H",
+  "logicalCpus": 16,
+  "totalMemoryBytes": 16870006784,
+  "freeMemoryBytesAtStart": 4817686528,
+  "hostnameHash": "6ac460c30c4c3d25"
+}

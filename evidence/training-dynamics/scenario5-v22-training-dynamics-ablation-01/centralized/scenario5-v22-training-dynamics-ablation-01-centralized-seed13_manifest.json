@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "runId": "scenario5-v22-training-dynamics-ablation-01-centralized-seed13",
+  "scenario": "scenario5_convergence_sensitivity_v22",
+  "seed": "13",
+  "provenance": "SYNTHETIC_NON_IID_MULTIWORKER_DQN_AND_CONTROLLED_FULL_TENSOR_ATTACK_REPLAY",
+  "createdAtUtc": "2026-07-28T02:30:44.220Z",
+  "config": {
+    "provenance": "SYNTHETIC_NON_IID_MULTIWORKER_DQN_AND_CONTROLLED_FULL_TENSOR_ATTACK_REPLAY",
+    "steps": 2700,
+    "rounds": 200,
+    "configs": [
+      "reference"
+    ],
+    "attacks": [
+      "clean",
+      "sign_flip",
+      "model_replacement",
+      "little_is_enough",
+      "in_distribution"
+    ],
+    "strategies": [
+      "fedavg",
+      "median",
+      "trimmed_mean",
+      "geometric_median"
+    ],
+    "frlWorkers": 1,
+    "byzantineWorkers": 0,
+    "polyakTau": 0.3,
+    "robustnessEvery": 10,
+    "probeCount": 32,
+    "trainingTopology": "centralized",
+    "skipAuxiliary": true,
+    "protocolVersion": "2.2.0-pre-final-lock",
+    "stateDimension": 15,
+    "tensorParameters": 5899,
+    "controllerCadence": {
+      "updateCadenceRequests": 10,
+      "activationDelayRequests": 1,
+      "decisionRewardAggregation": "mean_after_activation",
+      "actionSpace": "signed-five-plus-hold",
+      "actionDelta": 2,
+      "maskInfeasibleActions": true
+    },
+    "fullTensorFederation": true,
+    "fullSystemRequired": false,
+    "wallClockDelayExcluded": true,
+    "measuredRunDurationSeconds": 1.6229862
+  },
+  "files": [
+    "scenario5_frl_convergence_v22_seed13.csv",
+    "scenario5_worker_trace_v22_seed13.csv",
+    "scenario5_frl_checkpoints_v22_seed13.json",
+    "scenario5_summary_v22_seed13.json",
+    "scenario5_curriculum_v22_seed13.json",
+    "scenario5_decision_trace_v22_seed13.csv",
+    "scenario5_action_response_v22_seed13.csv",
+    "scenario5_regime_jsd_v22_seed13.csv"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

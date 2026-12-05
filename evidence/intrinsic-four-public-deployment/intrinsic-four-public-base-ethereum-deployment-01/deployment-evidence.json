@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "runId": "intrinsic-four-public-base-ethereum-deployment-01",
+  "createdAtUtc": "2026-08-20T18:28:59.380Z",
+  "profile": "intrinsic-four-trust-v1-hyperlane-public-v1",
+  "config": {
+    "path": "configs/intrinsic-four-public-hyperlane-base-ethereum-v1.json",
+    "sha256": "a0877888007cbedbec733a3e6ef9c93bbea8aec6f3603067d163f469cf9dd096"
+  },
+  "actor": {
+    "algorithmSeed": 7031,
+    "parameterCount": 21000,
+    "architecture": [
+      26,
+      128,
+      128,
+      8
+    ],
+    "actionCoordinates": 4,
+    "frozenActor": "evidence/review-phase11-charon-federated-training/intrinsic-four-final-charon-training-20seed-01/algorithm-seed-7031/frozen-actor.json",
+    "frozenActorSha256": "152e4e86a106d02612e8ee2fa6f619eab76ebb089497f3f463a753477e459b6f",
+    "actorSha256": "4959664dd3dbba3f4846c3172655f776121deb0183ebd97f28fb14031ee94b9e",
+    "canonicalModelCommitment": "0x4c61d5524e9b5cea812d8a60add4f6bff829853360ec72b11680e20d066cae58",
+    "modelNeuronRoot": "0x80ba3d98da177709ded826ac4a01d154214fcd3bef7c64e6bfb86624bfe2b45e",
+    "modelBindingHash": "0xb919f773d133251d008ae00a44147af6498f4a950df041acf6998d715faa407d"
+  },
+  "proofMigration": {
+    "jointParameterCount": 62218,
+    "localGate": "evidence/review-phase8-optimistic-verification/intrinsic-four-phase11-proof-migration-local-01/gate.json",
+    "localGateSha256": "e51a9ef335f5ad1a29f6ded8fcd25d3847e9c90a595f3e3c2e08577b0d70ceec",
+    "exactWitnessAudit": "evidence/intrinsic-four-exact-witness-audit/intrinsic-four-phase11-terminal-witness-7031-01/exact-witness-provenance.json",
+    "exactWitnessAuditSha256": "ef040582b79b56b630d792de410d844b07b4c6d889fb44ddd12e4f1e5e9e1eff",
+    "blockCount": 3889
+  },
+  "source": {
+    "network": "baseSepolia",
+    "chainId": 84532,
+    "domain": 84532,
+    "mailbox": "0x6966b0E55883d49BFB24539356a2f8A673E02039",
+    "mailboxCodeHash": "0x6b6980b13ac9d8e45b9de39f5b4f04c4dae2ceaa39a8438ca32ba2c811f8e155",
+    "signer": "0x55D6d835Ac23490885055eB872b6b524Df84A833",
+    "verifier": "0xa5A1070615CDFfB03d159E4938928f446a3F4fbD",
+    "registry": "0x803705185Ab889466EC688f7270Cf8f73Fb67441",
+    "router": "0xaE460103A3D4B8536609246F409Af0714a802578",
+    "adapter": "0x7EA27EadD26a01762F3958f77391E92cd9c5fC48",
+    "adapterId": "0xa01685d2f1d10814b7b03bd18acea78eeb3a0ccac6e2915ef4a6340645727727",
+    "sourceFundingWei": "3000000000000000"
+  },
+  "destination": {
+    "network": "ethereumSepolia",
+    "chainId": 11155111,
+    "domain": 11155111,
+    "mailbox": "0xfFAEF09B3cd11D9b20d1a19bECca54EEC2884766",
+    "mailboxCodeHash": "0xcfec2ed2341d7cc2fbc252f81349da599a78d83020a17486d0e316939f09d695",
+    "receiver": "0x3D4651506E8DF34a5b353a1fc1aC797E3b597dF9",
+    "destinationFundingWei": "3000000000000000"
+  },
+  "trust": {
+    "proposerBondEther": "0.001",
+    "challengerBondEther": "0.0001",
+    "challengeWindowBlocks": 30,
+    "availabilityResponseBlocks": 5,
+    "adapterIdLabel": "CHARON_INTRINSIC_FOUR_V1_HYPERLANE_BASE_TO_ETHEREUM_V1"
+  },
+  "provider": {
+    "forwardGasLimit": 400000,
+    "acknowledgementGasLimit": 400000,
+    "defaultSourceFundingEther": "0.003",
+    "defaultDestinationFundingEther": "0.003"
+  },
+  "governance": {
+    "noRetraining": true,
+    "phase11EvidenceImmutable": true,
+    "publicDeploymentDoesNotRetuneTheFrozenActor": true,
+    "existingEvidenceMayBeOverwritten": false
+  },
+  "claimScope": {
+    "establishes": "A versioned public vertical slice binding the frozen Phase-11 intrinsic-four actor, optimistic inference statement, accepted weights, deterministic candidate route, Hyperlane adapter, and destination acknowledgement.",
+    "doesNotEstablish": [
+      "formal safe-RL guarantees",
+      "permissionless telemetry truth",
+      "source-chain consensus verification by a destination light client",
+      "mainnet economics",
+      "general Hyperlane security beyond the configured testnet ISM and relayer path"
+    ]
+  },
+  "transactions": {
+    "verifierDeployment": {
+      "transactionHash": "0x29ce1d07df7c3169a95bb66280ec2da23c93469c76b4d20d9025efb91fa98edc",
+      "status": 1,
+      "blockNumber": 45741103,
+      "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "blockTimestampUtc": "2026-08-20T18:28:14.000Z",
+      "gasUsed": "1683827",
+      "gasPriceWei": "6000000",
+      "costWei": "10102962000000"
+    },
+    "registryDeployment": {
+      "transactionHash": "0xb0880dfb04dc55ff7349851f506415955acf658b64f25cce2ed23fc38d2a6266",
+      "status": 1,
+      "blockNumber": 45741103,
+      "blockHash": "0x481668a18def6d297de2328d9c69b9a7afd3c791f180b08ae1a8321636050836",
+      "blockTimestampUtc": "2026-08-20T18:28:14.000Z",
+      "gasUsed": "2053825",
+      "gasPriceWei": "6000000",
+      "costWei": "12322950000000"
+    },
+    "routerDeployment": {
+      "transactionHash": "0x442cbebdf228798c27ecdf445759d815e48ae2066aac8f270b4d4a1a51953c2c",
+      "status": 1,
+      "blockNumber": 45741106,
+      "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "blockTimestampUtc": "2026-08-20T18:28:20.000Z",
+      "gasUsed": "1643890",
+      "gasPriceWei": "6000000",
+      "costWei": "9863340000000"
+    },
+    "modelAuthorization": {
+      "transactionHash": "0x92443b2d1ec04a91fffd8ace87221b3fdaab45c8f8f6ce2c5af877c27f4565dd",
+      "status": 1,
+      "blockNumber": 45741106,
+      "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "blockTimestampUtc": "2026-08-20T18:28:20.000Z",
+      "gasUsed": "73564",
+      "gasPriceWei": "6000000",
+      "costWei": "441384000000"
+    },
+    "destinationDeployment": {
+      "transactionHash": "0xb7de4c85c056d24fbe92428ad46d392e0646739c1b5f09069b91f6b34d7ded7a",
+      "status": 1,
+      "blockNumber": 11530766,
+      "blockHash": "0x93c6bc19adac79c0865fcb96b9f6531faae8b97972877390624a70f1e90ca241",
+      "blockTimestampUtc": "2026-08-20T18:28:36.000Z",
+      "gasUsed": "621468",
+      "gasPriceWei": "1079187991",
+      "costWei": "670680802390788"
+    },
+    "adapterDeployment": {
+      "transactionHash": "0x69e67b3909b6fdb2b6f0a49b296c7cea7241288849bde500f4e7cc22b93fcb6e",
+      "status": 1,
+      "blockNumber": 45741115,
+      "blockHash": "0x82bf71b920acf8df9821f97035f120e5c56b146a1331dc0b7cc9154b8f047bdc",
+      "blockTimestampUtc": "2026-08-20T18:28:38.000Z",
+      "gasUsed": "1081289",
+      "gasPriceWei": "6000000",
+      "costWei": "6487734000000"
+    },
+    "destinationBinding": {
+      "transactionHash": "0x8cc975b84a5d91f591e16671dba5758a5ec85dc35c6bd6acbf97d734928f8382",
+      "status": 1,
+      "blockNumber": 11530767,
+      "blockHash": "0xfe7c3e7d9d38dcc76b340fcc15937611fc92d8343f6e24626f76e4c3762fc576",
+      "blockTimestampUtc": "2026-08-20T18:28:48.000Z",
+      "gasUsed": "45187",
+      "gasPriceWei": "1055445250",
+      "costWei": "47692404511750"
+    },
+    "adapterAuthorization": {
+      "transactionHash": "0xcc6ff682636e720d3cf213d0077db7866e3e8709256b3cb61d027274af0582aa",
+      "status": 1,
+      "blockNumber": 45741122,
+      "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "blockTimestampUtc": "2026-08-20T18:28:52.000Z",
+      "gasUsed": "46339",
+      "gasPriceWei": "6000000",
+      "costWei": "278034000000"
+    },
+    "sourceFunding": {
+      "transactionHash": "0xe5e9b9d17aeb8ec96e29c34417d379d4d852cac4e39946cfe28d60c43ed63bfc",
+      "status": 1,
+      "blockNumber": 45741123,
+      "blockHash": "0xdcd67b7992a437b11f0da7e4aeffa8334f312bb4bcad917478d5217fd5a28465",
+      "blockTimestampUtc": "2026-08-20T18:28:54.000Z",
+      "gasUsed": "22490",
+      "gasPriceWei": "6000000",
+      "costWei": "134940000000"
+    },
+    "destinationFunding": {
+      "transactionHash": "0x7ca5cbd2b23fc3b689dee503aa6b02520c6b70b428deaaf71bcb1e0c321dbbdf",
+      "status": 1,
+      "blockNumber": 11530768,
+      "blockHash": "0x700ebd39041748354c3d647357071aa441a599ce0e2ef1f4e36aa930b9047871",
+      "blockTimestampUtc": "2026-08-20T18:29:00.000Z",
+      "gasUsed": "22487",
+      "gasPriceWei": "970157365",
+      "costWei": "21815928666755"
+    }
+  },
+  "checks": {
+    "registryVerifier": true,
+    "routerRegistry": true,
+    "authorizedModelRoot": true,
+    "authorizedAdapter": true,
+    "destinationSourceBinding": true
+  },
+  "status": "INTRINSIC_FOUR_V1_PUBLIC_STACK_DEPLOYED_BOUND_AND_FUNDED"
+}

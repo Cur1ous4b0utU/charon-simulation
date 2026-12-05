@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "charon-centered-five-e0-fixed-runtime-equivalence-v1",
+  "status": "predeclared-before-first-centered-five-fixed-point-audit",
+  "canonicalRuntime": {
+    "modelFormat": "charon.fixed-actor.v1",
+    "architecture": [26, 128, 128, 10],
+    "fixedPointScale": "1000000000",
+    "rounding": "nearest-ties-away-from-zero",
+    "hiddenActivation": "relu",
+    "outputActivation": "canonical-exp-tanh-v1",
+    "deterministicActionCoordinates": 5,
+    "effectiveActionDimension": 4,
+    "actionMapping": "centered_five",
+    "centeredAction": "a_i - mean(a_0..a_4)",
+    "maximumCoordinateDeltaPerEpoch": 4,
+    "minimumWeight": 12,
+    "maximumWeight": 38,
+    "totalWeight": 100
+  },
+  "source": {
+    "evaluationConfig": "configs/post-final-centered-five-geometric-median-federated-ensemble-v1.json",
+    "advancementGate": "evidence/scenario1-centered-five-geometric/centered-five-geometric-median-gate-development-01/gate.json",
+    "requiredAdvancementDecision": "ADVANCE_TO_CENTERED_FIVE_GEOMETRIC_MEDIAN_ENSEMBLE_REVIEW",
+    "trainingDirectory": "evidence/scenario5-centered-five-geometric/centered-five-geometric-median-training-ensemble-01",
+    "algorithmSeeds": [801, 802, 803, 804, 805, 806, 807, 808, 809, 810]
+  },
+  "audit": {
+    "diagnosticSeeds": [881, 882, 883, 884, 885],
+    "scheduleFamilies": ["persistent_blocks", "alternating_blocks", "random_persistent"],
+    "relayProfiles": ["trace_grounded", "pareto_stress"],
+    "transactionsPerCell": 1600,
+    "epochRequests": 100,
+    "thresholds": {
+      "maximumMeanParameterAbsoluteError": 5.1e-10,
+      "maximumParameterAbsoluteError": 5.1e-10,
+      "maximumParameterRmse": 5.1e-10,
+      "maximumMeanAbsoluteActionError": 0.00002,
+      "maximumAbsoluteActionError": 0.0002,
+      "maximumMeanProjectedWeightL1": 0.002,
+      "maximumProjectedWeightL1": 0.02,
+      "maximumMeanAcceptedWeightTrajectoryL1": 0.002,
+      "maximumAcceptedWeightTrajectoryL1": 0.02,
+      "maximumGateDecisionDisagreementRate": 0,
+      "maximumRelaySelectionDisagreementRate": 0,
+      "maximumMeanAbsoluteGateScoreDrift": 1e-12,
+      "maximumCellAbsoluteUtilityDelta": 1e-12,
+      "maximumNonDeterministicStatements": 0
+    }
+  },
+  "governance": {
+    "lockedValidationSeeds": [901, 902, 903, 904, 905, 906, 907, 908, 909, 910, 911, 912, 913, 914, 915, 916, 917, 918, 919, 920],
+    "lockedFinalSeeds": [921, 922, 923, 924, 925, 926, 927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 940],
+    "diagnosticSeedsFreshAndReservedForE0Only": true,
+    "lockedValidationOrFinalSeedsMayBeReused": false,
+    "existingEvidenceMayBeOverwritten": false,
+    "thresholdsMayBeRelaxedAfterObservation": false,
+    "trainingMayRemainFloat64": true,
+    "passingDecisionLevelEquivalenceMayBridgeFloatEvaluationOnlyWithinAuditedCells": true,
+    "passingE0DoesNotAuthorizeTrustClosureOrFormalSafetyClaims": true
+  }
+}

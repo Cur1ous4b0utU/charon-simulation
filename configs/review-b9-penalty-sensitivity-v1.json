@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-b9-frozen-phase11-penalty-sensitivity-v1",
+  "status": "predeclared-before-b9-outcomes-post-review-diagnostic",
+  "researchQuestion": "Do reasonable one-at-a-time half/double changes to the four reported evaluation-objective penalty coefficients reverse the frozen Phase-11/11A policy conclusions?",
+  "scope": "Re-score preserved frozen relay trajectories only; no actor inference, policy optimization, simulator retuning, federation, or training.",
+  "sourceBindings": {
+    "v27Protocol": {
+      "file": "configs/protocol-v2.7-governance-gate0.json",
+      "sha256": "d98620aff65310bbeca8387587386656d82f4a5082a83f08f781567337991f7d"
+    },
+    "phase11Config": {
+      "file": "configs/review-phase11-final-statistical-expansion-v1.json",
+      "sha256": "9a2b72480185b400e61ab8000e05c78900e36efd331f23644c074b93a68501d6"
+    },
+    "phase11Checkpoint": {
+      "file": "evidence/review-phase11-final-statistics/intrinsic-four-final-statistical-expansion-canonical-01/cell-checkpoint.jsonl",
+      "sha256": "8f7a1113dd42ab11a5c6cf857b42666139025c7aee614fb079ee76a6ffb73ee2"
+    },
+    "phase11Gate": {
+      "file": "evidence/review-phase11-final-statistics/intrinsic-four-final-statistical-expansion-canonical-01/gate.json",
+      "sha256": "a8a218c3faa54093b67aee3d06fc0f8351d2718238e59396467541942af95d5e"
+    },
+    "phase11aConfig": {
+      "file": "configs/review-phase11a-mpc-rate-alignment-audit-v1.json",
+      "sha256": "22d4b7a7e6a987e3142a99c2b99a9b8783a4675eb170b191914f042034f9ee5a"
+    },
+    "phase11aCheckpoint": {
+      "file": "evidence/review-phase11-mpc-rate-alignment-audit/intrinsic-four-mpc-rate-init-factorial-01/mpc-checkpoint.jsonl",
+      "sha256": "e26cb54b8add872575aa97a2251bba19e1b1b46e886a9c27503fad1910826b3c"
+    },
+    "phase11aGate": {
+      "file": "evidence/review-phase11-mpc-rate-alignment-audit/intrinsic-four-mpc-rate-init-factorial-01/gate.json",
+      "sha256": "23d9284d71ad9139a4af5ec63f4ed6c75d3b871fd2dfa25c8f86f3094351742c"
+    }
+  },
+  "frozenDomain": {
+    "actorSeeds": [7031,7032,7033,7034,7035,7036,7037,7038,7039,7040,7041,7042,7043,7044,7045,7046,7047,7048,7049,7050],
+    "workloadSeeds": [7091,7092,7093,7094,7095,7096,7097,7098,7099,7100,7101,7102,7103,7104,7105,7106,7107,7108,7109,7110],
+    "scheduleFamilies": ["persistent_blocks", "alternating_blocks", "random_persistent"],
+    "relayProfiles": ["trace_grounded", "pareto_stress"],
+    "transactionsPerCell": 1600,
+    "epochRequests": 100,
+    "phase11aMpcBranch": "B"
+  },
+  "coefficientSemantics": {
+    "lambda_c": "cost-budget overshoot",
+    "lambda_r": "risk-budget excess",
+    "lambda_soft": "shared coefficient on latency, cost, and load violation areas",
+    "lambda_hard": "shared coefficient on reliability and security shortfall areas"
+  },
+  "canonicalCoefficients": {
+    "lambda_c": 0.25,
+    "lambda_r": 3.0,
+    "lambda_soft": 0.35,
+    "lambda_hard": 2.0
+  },
+  "settings": [
+    {"id":"canonical", "lambda_c":0.25, "lambda_r":3.0, "lambda_soft":0.35, "lambda_hard":2.0},
+    {"id":"lambda_c_half", "lambda_c":0.125, "lambda_r":3.0, "lambda_soft":0.35, "lambda_hard":2.0},
+    {"id":"lambda_c_double", "lambda_c":0.5, "lambda_r":3.0, "lambda_soft":0.35, "lambda_hard":2.0},
+    {"id":"lambda_r_half", "lambda_c":0.25, "lambda_r":1.5, "lambda_soft":0.35, "lambda_hard":2.0},
+    {"id":"lambda_r_double", "lambda_c":0.25, "lambda_r":6.0, "lambda_soft":0.35, "lambda_hard":2.0},
+    {"id":"lambda_soft_half", "lambda_c":0.25, "lambda_r":3.0, "lambda_soft":0.175, "lambda_hard":2.0},
+    {"id":"lambda_soft_double", "lambda_c":0.25, "lambda_r":3.0, "lambda_soft":0.7, "lambda_hard":2.0},
+    {"id":"lambda_hard_half", "lambda_c":0.25, "lambda_r":3.0, "lambda_soft":0.35, "lambda_hard":1.0},
+    {"id":"lambda_hard_double", "lambda_c":0.25, "lambda_r":3.0, "lambda_soft":0.35, "lambda_hard":4.0}
+  ],
+  "policies": [
+    "continuous_refined_static",
+    "charon",
+    "finite_mpc_rate4_matched_authority",
+    "finite_mpc_rate8_sensitivity",
+    "objective_equal_transitions",
+    "byzpg_inspired"
+  ],
+  "statistics": {
+    "bootstrap": "same two-way actor and workload-seed bootstrap structure as Phase 11/11A",
+    "replicates": 20000,
+    "descriptiveConfidenceLevel": 0.95,
+    "phase11FamilyConfidenceLevel": 0.9833333333333333,
+    "primarySensitivityContrasts": [
+      "charon_minus_continuous_refined_static",
+      "charon_minus_finite_mpc_rate4_matched_authority"
+    ]
+  },
+  "reproductionGate": {
+    "maximumAbsoluteCanonicalCellError": 1e-12,
+    "expectedPhase11Cells": 120,
+    "expectedPhase11PolicyRows": 2400,
+    "expectedPhase11aBranchBCells": 120
+  },
+  "governance": {
+    "noRetraining": true,
+    "noPolicyRerun": true,
+    "noComparatorSearchRerun": true,
+    "noRetuningAfterOutcomes": true,
+    "lambdaMoveExcluded": true,
+    "lambdaMoveReason": "movementPenaltyPerAcceptedL1 is a training reward regularizer; changing it requires retraining and cannot be inferred by re-scoring frozen trajectories"
+  },
+  "output": {
+    "folder": "review-b9-penalty-sensitivity",
+    "runId": "intrinsic-four-penalty-sensitivity-frozen-phase11-01",
+    "smokeRunId": "intrinsic-four-penalty-sensitivity-smoke-01"
+  }
+}

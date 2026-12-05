@@ -1,0 +1,511 @@
+{
+  "schemaVersion": 1,
+  "runId": "intrinsic-four-robust-aggregation-confirmation-seed-1182",
+  "scenario": "review-phase5-robust-aggregation",
+  "seed": "1182",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-14T17:37:20.327Z",
+  "config": {
+    "schemaVersion": 1,
+    "protocolVersion": "review-phase5-intrinsic-four-robust-aggregation-v1",
+    "status": "predeclared-before-run",
+    "sourcePhase4Gate": "evidence/review-phase4-attack-potency-r3/intrinsic-four-seven-attack-potency-pilot-01/gate.json",
+    "sourcePhase4Config": "configs/review-phase4-attack-potency-r3.json",
+    "requiredPhase4Decision": "SEVEN_ATTACK_POTENCY_ESTABLISHED_ADVANCE_TO_PHASE5_ROBUST_AGGREGATION",
+    "sourceBaseProtocol": "configs/review-intrinsic-four-sac-pilot-v1.json",
+    "sourceActorTrainingDir": "evidence/review-intrinsic-four/intrinsic-four-sac-training-pilot-01",
+    "sourceActorSeed": 1101,
+    "seedGovernance": {
+      "consumedPhase4Seeds": [
+        1171,
+        1172,
+        1173,
+        1174
+      ],
+      "invalidatedPhase4Seeds": [
+        1171,
+        1172
+      ],
+      "validPhase4Seeds": [
+        1173,
+        1174
+      ],
+      "phase4HeldSeed": [
+        1175
+      ],
+      "phase5DiagnosticSeeds": [
+        1181,
+        1182,
+        1183,
+        1184,
+        1185
+      ],
+      "pilotDiagnosticSeed": 1181,
+      "smokeSeed": 1294,
+      "protectedValidationSeeds": [
+        901,
+        902,
+        903,
+        904,
+        905,
+        906,
+        907,
+        908,
+        909,
+        910,
+        911,
+        912,
+        913,
+        914,
+        915,
+        916,
+        917,
+        918,
+        919,
+        920
+      ],
+      "protectedFinalSeeds": [
+        921,
+        922,
+        923,
+        924,
+        925,
+        926,
+        927,
+        928,
+        929,
+        930,
+        931,
+        932,
+        933,
+        934,
+        935,
+        936,
+        937,
+        938,
+        939,
+        940
+      ]
+    },
+    "federatedTensor": {
+      "parameters": 62218,
+      "modules": [
+        {
+          "id": "actor",
+          "start": 0,
+          "end": 21000,
+          "parameters": 21000
+        },
+        {
+          "id": "q1",
+          "start": 21000,
+          "end": 41609,
+          "parameters": 20609
+        },
+        {
+          "id": "q2",
+          "start": 41609,
+          "end": 62218,
+          "parameters": 20609
+        }
+      ]
+    },
+    "campaign": {
+      "workers": 30,
+      "rounds": 20,
+      "transactionsPerWorkerEpisode": 1600,
+      "epochRequests": 100,
+      "localBatchSize": 64,
+      "localReplayWarmupTransitions": 64,
+      "evaluationRounds": [
+        20
+      ],
+      "replicatesPerProfileScheduleCell": 2,
+      "maliciousWorkerSweep": [
+        0,
+        3,
+        6,
+        9,
+        12,
+        14
+      ],
+      "attacks": [
+        {
+          "id": "model_replacement",
+          "replacementScale": 10
+        },
+        {
+          "id": "normalized",
+          "normalizedScale": 2
+        },
+        {
+          "id": "min_max",
+          "adaptiveBoundaryFraction": 1
+        }
+      ],
+      "commonLocalTensorsAcrossAllArms": true,
+      "nestedDeterministicAttackerSets": true,
+      "attackFeedbackDisabled": true,
+      "resetToAnchorAfterEveryRound": true
+    },
+    "operators": [
+      {
+        "id": "fedavg",
+        "definition": "sample-weighted arithmetic mean; equal local counts make it the arithmetic mean",
+        "tunedPerAttack": false
+      },
+      {
+        "id": "weiszfeld_10",
+        "definition": "ten fixed Weiszfeld iterations in the declared aggregation geometry",
+        "iterations": 10,
+        "tolerance": 0.000001,
+        "tunedPerAttack": false
+      },
+      {
+        "id": "coordinate_median",
+        "definition": "independent median at each parameter coordinate",
+        "tunedPerAttack": false
+      },
+      {
+        "id": "trimmed_mean_20",
+        "definition": "coordinate-wise symmetric trimmed mean",
+        "trimFraction": 0.2,
+        "trimCountAt30WorkersPerTail": 6,
+        "fixedAcrossAttacksAndCorruptionLevels": true,
+        "tunedPerAttack": false
+      },
+      {
+        "id": "krum",
+        "definition": "select the vector with minimum sum of squared distances to its n-f-2 nearest other vectors",
+        "declaredF": "equal to the known injected malicious-worker count b for each corruption arm",
+        "validWhen": "n >= 2f + 3",
+        "invalidArmPolicy": "report NOT_APPLICABLE; never substitute a smaller f",
+        "tunedPerAttack": false
+      },
+      {
+        "id": "multi_krum",
+        "definition": "average the m vectors with the smallest Krum scores",
+        "declaredF": "equal to the known injected malicious-worker count b for each corruption arm",
+        "selectedVectorsM": "n-f-2",
+        "validWhen": "n >= 2f + 3",
+        "invalidArmPolicy": "report NOT_APPLICABLE; never substitute a smaller f or m",
+        "tunedPerAttack": false
+      },
+      {
+        "id": "median_l2_clipped_fedavg",
+        "definition": "anchor plus mean of individually L2-clipped submitted updates",
+        "norm": "Euclidean L2 norm of the submitted update relative to the common pre-round anchor",
+        "threshold": "2.0 times the median submitted-update L2 norm in that round/scope",
+        "clipMultiplier": 2,
+        "thresholdPopulation": "all submitted workers, not an oracle honest subset",
+        "zeroCapPolicy": "if the median norm is zero, retain only exactly zero updates and map every nonzero update to zero",
+        "fixedAcrossAttacksAndCorruptionLevels": true,
+        "tunedPerAttack": false
+      }
+    ],
+    "aggregationScopes": {
+      "primary": {
+        "id": "joint_actor_q1_q2",
+        "definition": "apply one operator to the concatenated 62,218-parameter actor+Q1+Q2 tensor",
+        "policyEvaluation": true,
+        "selectionRole": "only primary scope for operator conclusions"
+      },
+      "diagnostic": [
+        {
+          "id": "actor_only",
+          "definition": "apply the same operator only to the 21,000-parameter actor slice; Q1 and Q2 are not consumed by frozen policy inference and remain at the common pre-round anchor in any full-vector diagnostic export",
+          "policyEvaluation": true,
+          "selectionRole": "diagnostic only"
+        },
+        {
+          "id": "module_wise",
+          "definition": "apply the same operator independently to actor, Q1 and Q2, then concatenate the three module outputs",
+          "policyEvaluation": true,
+          "selectionRole": "diagnostic only",
+          "note": "selection-based operators may select different workers for different modules"
+        },
+        {
+          "id": "module_normalized_joint",
+          "definition": "for distance-based operators only, divide each module update by the median submitted L2 norm of that module, aggregate in normalized joint geometry, then rescale each module",
+          "applicableOperators": [
+            "weiszfeld_10",
+            "krum",
+            "multi_krum"
+          ],
+          "scaleFloor": 1e-12,
+          "scalePopulation": "all submitted workers",
+          "policyEvaluation": true,
+          "selectionRole": "diagnostic only"
+        }
+      ]
+    },
+    "primaryAnalysis": {
+      "scope": "joint_actor_q1_q2",
+      "referenceOperator": "fedavg",
+      "pairedEndpoints": [
+        "constrained_utility_delta_vs_clean",
+        "aggregate_operational_violation_delta_vs_clean",
+        "failure_rate_delta_vs_clean",
+        "unserved_rate_delta_vs_clean",
+        "policy_action_rms_deviation",
+        "accepted_weight_l1_deviation",
+        "relay_selection_disagreement"
+      ],
+      "noOperatorWinnerSelectedFromPilot": true,
+      "multipleTestingRole": "developmental descriptive comparison; no confirmatory family-wise claim"
+    },
+    "krumScheduleAt30Workers": [
+      {
+        "b": 0,
+        "f": 0,
+        "neighbors": 28,
+        "multiKrumM": 28,
+        "valid": true
+      },
+      {
+        "b": 3,
+        "f": 3,
+        "neighbors": 25,
+        "multiKrumM": 25,
+        "valid": true
+      },
+      {
+        "b": 6,
+        "f": 6,
+        "neighbors": 22,
+        "multiKrumM": 22,
+        "valid": true
+      },
+      {
+        "b": 9,
+        "f": 9,
+        "neighbors": 19,
+        "multiKrumM": 19,
+        "valid": true
+      },
+      {
+        "b": 12,
+        "f": 12,
+        "neighbors": 16,
+        "multiKrumM": 16,
+        "valid": true
+      },
+      {
+        "b": 14,
+        "f": 14,
+        "neighbors": 14,
+        "multiKrumM": 14,
+        "valid": false,
+        "reason": "30 < 2*14+3"
+      }
+    ],
+    "blocked": {
+      "nonIidSeverityFollowUp": true,
+      "validation": true,
+      "final": true,
+      "proofRebuild": true,
+      "publicDeployment": true,
+      "broadRobustnessClaim": true
+    },
+    "outputDefaults": {
+      "folder": "review-phase5-robust-aggregation",
+      "pilotRunId": "intrinsic-four-robust-aggregation-corruption-sweep-pilot-01",
+      "seedDomain": "REVIEW_PHASE5_INTRINSIC4_ROBUST_AGGREGATION_V1"
+    },
+    "configPath": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\configs\\review-phase5-robust-aggregation-v1.json",
+    "confirmation": {
+      "schemaVersion": 1,
+      "protocolVersion": "review-phase5-intrinsic-four-robust-aggregation-confirmation-v1",
+      "status": "predeclared-after-pilot-before-held-seed-confirmation",
+      "sourcePilotConfig": "configs/review-phase5-robust-aggregation-v1.json",
+      "sourcePilotConfigSha256": "806a1c2bb1b1b943ce5e3874a259adeb52682cc0417024fc772c1abda712b5b6",
+      "sourcePilotGate": "evidence/review-phase5-robust-aggregation/intrinsic-four-robust-aggregation-corruption-sweep-pilot-01/gate.json",
+      "requiredPilotDecision": "PHASE5_CORRUPTION_SWEEP_COMPLETE_REVIEW_BEFORE_NONIID",
+      "sourcePilotSeed": 1181,
+      "confirmationSeeds": [
+        1182,
+        1183,
+        1184,
+        1185
+      ],
+      "parallelism": {
+        "unit": "one isolated diagnostic seed per process and run directory",
+        "maximumRecommended": 2,
+        "sharedRunDirectoryForbidden": true
+      },
+      "frozenCampaign": {
+        "operators": [
+          "fedavg",
+          "weiszfeld_10",
+          "coordinate_median",
+          "trimmed_mean_20",
+          "krum",
+          "multi_krum",
+          "median_l2_clipped_fedavg"
+        ],
+        "primaryScope": "joint_actor_q1_q2",
+        "diagnosticScopes": [
+          "actor_only",
+          "module_wise",
+          "module_normalized_joint"
+        ],
+        "attacks": [
+          "model_replacement",
+          "normalized",
+          "min_max"
+        ],
+        "corruptionSweep": [
+          0,
+          3,
+          6,
+          9,
+          12,
+          14
+        ],
+        "confirmatoryCorruptionLevels": [
+          3,
+          6,
+          9
+        ],
+        "boundaryDiagnosticLevels": [
+          12,
+          14
+        ],
+        "nonIidRegime": "current_private_shared_schedule_from_phase4_r3",
+        "lowHighNonIidFollowUpOpened": false
+      },
+      "candidateRoles": {
+        "canonicalCandidate": "weiszfeld_10",
+        "strongChallenger": "multi_krum",
+        "undefendedControl": "fedavg",
+        "allOtherOperatorsRemainReported": true,
+        "singlePilotWinnerClaimForbidden": true
+      },
+      "analysis": {
+        "unit": "diagnostic seed crossed with common workload cell",
+        "primaryEndpoint": "macro_mean_relay_selection_disagreement",
+        "primaryMacro": "equal weight across three attacks and corruption levels 3,6,9 in the joint scope",
+        "candidateContrast": "weiszfeld_10_minus_multi_krum",
+        "controlContrasts": [
+          "weiszfeld_10_minus_fedavg",
+          "multi_krum_minus_fedavg"
+        ],
+        "lowerIsBetter": true,
+        "cleanRetentionEndpoint": "paired_clean_constrained_utility_difference_vs_fedavg",
+        "cleanNonInferiorityMargin": -0.003,
+        "secondaryEndpoints": [
+          "mean_policy_action_rms_deviation",
+          "mean_accepted_weight_l1_deviation",
+          "absolute_constrained_utility_delta_vs_clean",
+          "aggregate_operational_violation_delta_vs_clean",
+          "failure_rate_delta_vs_clean"
+        ],
+        "bootstrap": {
+          "method": "hierarchical paired bootstrap over diagnostic seeds then common workload cells",
+          "replicates": 20000,
+          "confidenceLevel": 0.95,
+          "seed": "REVIEW_PHASE5_CONFIRMATION_BOOTSTRAP_V1"
+        },
+        "selectionRule": "report the candidate contrast and clean-retention gate; if superiority is inconclusive, retain Weiszfeld only as a continuity choice and do not claim statistical superiority"
+      },
+      "seedFirewall": {
+        "protectedValidationSeeds": [
+          901,
+          902,
+          903,
+          904,
+          905,
+          906,
+          907,
+          908,
+          909,
+          910,
+          911,
+          912,
+          913,
+          914,
+          915,
+          916,
+          917,
+          918,
+          919,
+          920
+        ],
+        "protectedFinalSeeds": [
+          921,
+          922,
+          923,
+          924,
+          925,
+          926,
+          927,
+          928,
+          929,
+          930,
+          931,
+          932,
+          933,
+          934,
+          935,
+          936,
+          937,
+          938,
+          939,
+          940
+        ]
+      },
+      "blocked": {
+        "lowHighNonIidFollowUp": true,
+        "validation": true,
+        "final": true,
+        "broadByzantineClaim": true
+      },
+      "output": {
+        "folder": "review-phase5-robust-aggregation-confirmation",
+        "seedRunIdPrefix": "intrinsic-four-robust-aggregation-confirmation-seed",
+        "summaryRunId": "intrinsic-four-robust-aggregation-confirmation-multiseed-01"
+      },
+      "configPath": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\configs\\review-phase5-robust-aggregation-confirmation-v1.json"
+    }
+  },
+  "files": [
+    "checkpoint-meta.json",
+    "local-tensors.json",
+    "local-tensors.f64",
+    "aggregate-index.json",
+    "aggregation-diagnostics.jsonl",
+    "attack-instrumentation.csv",
+    "operator-domain.csv",
+    "parameter-deviation.csv",
+    "policy-impact.csv",
+    "robust-aggregation-summary.csv",
+    "gate.json",
+    "complete.json",
+    "evaluation-checkpoints\\N1_trace_grounded_persistent_blocks.json",
+    "evaluation-checkpoints\\N1_trace_grounded_alternating_blocks.json",
+    "evaluation-checkpoints\\N1_trace_grounded_random_persistent.json",
+    "evaluation-checkpoints\\N1_pareto_stress_persistent_blocks.json",
+    "evaluation-checkpoints\\N1_pareto_stress_alternating_blocks.json",
+    "evaluation-checkpoints\\N1_pareto_stress_random_persistent.json",
+    "evaluation-checkpoints\\N2_trace_grounded_persistent_blocks.json",
+    "evaluation-checkpoints\\N2_trace_grounded_alternating_blocks.json",
+    "evaluation-checkpoints\\N2_trace_grounded_random_persistent.json",
+    "evaluation-checkpoints\\N2_pareto_stress_persistent_blocks.json",
+    "evaluation-checkpoints\\N2_pareto_stress_alternating_blocks.json",
+    "evaluation-checkpoints\\N2_pareto_stress_random_persistent.json"
+  ],
+  "git": {
+    "commit": "40fd0cf9472eb9c234b08e53c9408c1032b40622",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "extendsProtocolConfig": "configs/protocol-v2.8.9-geometric-median-federated-sac-development.json",
+  "protocolVersion": "2.9.1-feedback-aware-byzantine-geometric-median-pilot",
+  "status": "predeclared-after-passed-v2.9-operator-audit-before-feedback-aware-pilot",
+  "sourcePassedOperatorAudit": "evidence/v29-byzantine-aggregation-audit/v29-byzantine-geometric-median-pilot-01/diagnostic-seed-341/gate.json",
+  "researchQuestion": "Does geometric-median federated SAC retain its clean frozen-policy utility when 9 of 30 clients poison every round and each poisoned aggregate is broadcast into all subsequent rounds?",
+  "seedGovernance": {
+    "initializationAlgorithmSeeds": [241],
+    "canonicalAlgorithmAndTrainingSeeds": [351],
+    "frozenDevelopmentGateSeeds": [361],
+    "consumedDevelopmentSeeds": [141,151,161,171,181,191,201,211,221,231,241,242,243,244,245,246,247,248,249,250,251,261,271,281,291,301,311,312,313,314,315,316,317,318,319,320,321,322,323,324,325,326,327,328,329,330,341],
+    "retiredWithoutExecution": [342,343,344,345,346,347,348,349,350],
+    "lockedValidationSeeds": [61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80],
+    "lockedFinalSeeds": [41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60]
+  },
+  "developmentPilotLock": {
+    "enabled": true,
+    "trainingSeed": 351,
+    "evaluationSeed": 361,
+    "remainingTrainingSeedsBlocked": [],
+    "remainingEvaluationSeedsBlocked": []
+  },
+  "poisoning": {
+    "conditions": ["clean","sign_flip","model_replacement","alie"],
+    "byzantineWorkers": 9,
+    "byzantineFraction": 0.3,
+    "nestedDeterministicAttackerSet": true,
+    "sameWorkerAndWorkloadRandomStreamsAcrossConditions": true,
+    "broadcastPoisonedAggregate": true,
+    "feedbackIntoSubsequentRounds": true,
+    "fixedFinalRoundEvaluation": true,
+    "attackParameters": {"signFlipScale":5,"replacementScale":10,"alieZ":1.5}
+  },
+  "training": {
+    "checkpointSelection": {
+      "enabled": true,
+      "candidateEpisodes": [20],
+      "minimumSelectedEpisode": 20,
+      "selectionScore": "fixed final federation round; intermediate checkpoints are diagnostics only"
+    }
+  },
+  "feedbackPilotGate": {
+    "evaluationReplicatesPerProfileScheduleCell": 5,
+    "lowerConfidenceZ": 1.645,
+    "minimumPairedLcbUtilityDeltaVersusClean": -0.005,
+    "minimumWorstCellMeanUtilityDeltaVersusClean": -0.01,
+    "maximumSafetyVetoRateIncreaseVersusClean": 0.05
+  },
+  "outputDefaults": {
+    "seedDomain": "V291-FEEDBACK",
+    "trainingFolder": "scenario5-v291",
+    "evaluationFolder": "scenario1-v291",
+    "smokeTrainingRunId": "v291-feedback-byzantine-training-smoke-01",
+    "trainingRunId": "v291-feedback-byzantine-training-pilot-01",
+    "smokeEvaluationRunId": "v291-feedback-byzantine-gate-smoke-01",
+    "evaluationRunId": "v291-feedback-byzantine-gate-pilot-01",
+    "trainingScenario": "v291_feedback_aware_byzantine_geometric_median_training",
+    "evaluationScenario": "v291_feedback_aware_byzantine_geometric_median_gate"
+  },
+  "blockedUntilFeedbackPilotPasses": {
+    "robustnessEnsemble": true,
+    "validationSeeds": true,
+    "finalSeeds": true,
+    "cryptographicRebuild": true,
+    "fullSystem": true,
+    "publicationClaim": true
+  }
+}

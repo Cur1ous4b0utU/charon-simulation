@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 2,
+  "address": "0x69DD6F346fF6660ecaFECE53206D661E6b37A8a8",
+  "network": "relayChain5",
+  "chainId": 31337,
+  "deploymentTransactionHash": "0x6d9615407d0b7900af082e882520e1c4adcfd5f9d31f7a00e7d1a360e20340c0",
+  "deployer": "0xdF3e18d64BC6A983f673Ab319CCaE4f1a57C7097",
+  "blockNumber": 30,
+  "blockHash": "0xdeab71160fb21f8f1e5f27f280666afd9c987f5f664fedeff7ddd876f4e1cd23",
+  "blockTimestampUtc": "2026-07-19T21:13:09.000Z",
+  "gasUsed": "448284",
+  "effectiveGasPriceWei": "1018222596",
+  "transactionCostWei": "456452898225264"
+}

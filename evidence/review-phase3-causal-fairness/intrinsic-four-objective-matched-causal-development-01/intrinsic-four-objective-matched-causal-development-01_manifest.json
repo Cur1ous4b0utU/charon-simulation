@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "runId": "intrinsic-four-objective-matched-causal-development-01",
+  "scenario": "review-phase3-causal-fairness",
+  "seed": "1151,1152,1153,1154,1155,1156,1157,1158,1159,1160",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-13T23:39:49.617Z",
+  "config": {
+    "schemaVersion": 1,
+    "protocolVersion": "review-phase3-objective-matched-causal-v1",
+    "status": "predeclared-development-only-objective-matched-causal-optimizer-audit",
+    "researchQuestion": "Does a causal optimizer aligned with the exact locked constrained-utility endpoint improve over the historical finite-search MPC under equal simulated-transition and equal measured wall-clock budgets?",
+    "sourceProtocol": "configs/protocol-v2.7-governance-gate0.json",
+    "sourceFiniteGate": "evidence/v27-gate0/v271-gate0-canonical-01/gate.json",
+    "sourceFiniteGateSha256": "029de8e1fd6f48c6ddbca02151f4132356c070a6099cd8a9ee716b20a730c3bf",
+    "sourceFiniteDirectory": "evidence/v27-gate0/v271-gate0-canonical-01",
+    "sourceStaticFairnessGate": "evidence/review-phase2-static-fairness/intrinsic-four-static-baseline-fairness-development-01/gate.json",
+    "sourceStaticDecision": "STATIC_BASELINE_FAIRNESS_RESULTS_REPORTABLE",
+    "initialWeights": [
+      12,
+      31.6,
+      24.5,
+      12,
+      19.9
+    ],
+    "finiteSearch": {
+      "provenance": "historical_top_32_static_grid_rows_plus_best_static_plus_eight_regime_optima",
+      "expectedUniqueShortlist": 38,
+      "objective": "prototype_mean_reward_minus_mean_constraint_area_penalties",
+      "includesResidualCostBudget": false,
+      "includesResidualRiskBudget": false
+    },
+    "objectiveMatchedSearch": {
+      "method": "deterministic_best_improvement_pairwise_mass_transfer",
+      "stepSchedule": [
+        2,
+        1,
+        0.5,
+        0.25
+      ],
+      "objective": "projected_full_episode_constrained_utility",
+      "usesObservedAccounting": true,
+      "usesAnnouncedNextContext": true,
+      "usesFutureTelemetryOrOutcomeDraws": false,
+      "includesResidualCostBudget": true,
+      "includesResidualRiskBudget": true
+    },
+    "fairness": {
+      "equalTransitionProtocol": "same candidate-evaluation count and same 100-request causal prototype per decision as finite MPC",
+      "equalWallProtocol": "finite MPC measured decision latency is the per-decision deadline for objective-matched search",
+      "wallClockClaim": "hardware-and-runtime-specific engineering comparison",
+      "warmupSeed": 1195
+    },
+    "seedGovernance": {
+      "frozenDevelopmentSeeds": [
+        1151,
+        1152,
+        1153,
+        1154,
+        1155,
+        1156,
+        1157,
+        1158,
+        1159,
+        1160
+      ],
+      "smokeSeed": 1196,
+      "protectedValidationSeeds": [
+        901,
+        902,
+        903,
+        904,
+        905,
+        906,
+        907,
+        908,
+        909,
+        910,
+        911,
+        912,
+        913,
+        914,
+        915,
+        916,
+        917,
+        918,
+        919,
+        920
+      ],
+      "protectedFinalSeeds": [
+        921,
+        922,
+        923,
+        924,
+        925,
+        926,
+        927,
+        928,
+        929,
+        930,
+        931,
+        932,
+        933,
+        934,
+        935,
+        936,
+        937,
+        938,
+        939,
+        940
+      ]
+    },
+    "workload": {
+      "transactions": 1600,
+      "smokeTransactions": 200,
+      "epochRequests": 100,
+      "scheduleFamilies": [
+        "persistent_blocks",
+        "alternating_blocks",
+        "random_persistent"
+      ],
+      "relayProfiles": [
+        "trace_grounded",
+        "pareto_stress"
+      ],
+      "commonRandomNumbers": true
+    },
+    "statistics": {
+      "bootstrapReplicates": 10000,
+      "clusterUnit": "evaluation_seed",
+      "primaryEndpoint": "constrainedUtility",
+      "pairedComparisons": [
+        "objective_equal_transitions_minus_finite_causal_mpc",
+        "objective_equal_wall_minus_finite_causal_mpc"
+      ]
+    },
+    "reporting": {
+      "decision": "OBJECTIVE_MATCHED_CAUSAL_RESULTS_REPORTABLE",
+      "formalOptimalityClaim": false,
+      "causalOptimalityClaim": false,
+      "wallClockPortabilityClaim": false
+    },
+    "blocked": {
+      "federation": true,
+      "validation": true,
+      "final": true,
+      "proofRebuild": true,
+      "publicDeployment": true
+    },
+    "outputDefaults": {
+      "folder": "review-phase3-causal-fairness",
+      "runId": "intrinsic-four-objective-matched-causal-development-01",
+      "smokeRunId": "intrinsic-four-objective-matched-causal-smoke-01"
+    },
+    "configPath": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\configs\\review-phase3-objective-matched-causal-v1.json"
+  },
+  "files": [
+    "gate.json",
+    "endpoint-cells.csv",
+    "decision-trace.csv",
+    "policy-summary.csv",
+    "cell-checkpoint.jsonl",
+    "checkpoint-meta.json"
+  ],
+  "git": {
+    "commit": "b135e2896e3bf6efc34204dcf210901d24bcd2eb",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

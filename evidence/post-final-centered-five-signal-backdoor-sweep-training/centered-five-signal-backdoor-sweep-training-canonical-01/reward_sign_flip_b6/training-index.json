@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "post-final-centered-five-signal-backdoor-sweep-v1",
+  "canonical": false,
+  "smoke": false,
+  "federationSeeds": [
+    1021,
+    1022,
+    1023
+  ],
+  "poisonCondition": "reward_sign_flip_b6",
+  "byzantineWorkers": 6,
+  "broadcastPoisonedAggregate": true,
+  "feedbackIntoSubsequentRounds": true,
+  "initializationAlgorithmSeeds": [
+    801,
+    802,
+    803
+  ],
+  "workers": 30,
+  "rounds": 20,
+  "completedModels": 3,
+  "actorHashes": [
+    {
+      "algorithmSeed": 1021,
+      "initializationAlgorithmSeed": 801,
+      "sha256": "f9af9547a11b5f51d714d6ec67cee03ae216529140f4247f2e28a7b51d10c1e3"
+    },
+    {
+      "algorithmSeed": 1022,
+      "initializationAlgorithmSeed": 802,
+      "sha256": "919e9d3a666199918e7bb39a292571eca69e2f486602c33e73d8157d76d5ac6f"
+    },
+    {
+      "algorithmSeed": 1023,
+      "initializationAlgorithmSeed": 803,
+      "sha256": "393ec3c1989120046bdae97940189a883dcb0e3d75d9bfef72a3ef109bb56c0b"
+    }
+  ],
+  "daoRuntimeActions": false,
+  "mpcRuntimeActions": false,
+  "teacherRuntimeActions": false,
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

@@ -14,6 +14,7 @@ fs.mkdirSync(process.env.LOCALAPPDATA, { recursive: true });
 const argv = process.argv.slice(2);
 const valueOf = flag => { const i = argv.indexOf(flag); return i >= 0 ? argv[i + 1] : null; };
 const run = argv.includes("--run");
+const protocolVersion = valueOf("--protocol-version") || "review-phase8-intrinsic-four-optimistic-verification-v1";
 const outputDir = path.resolve(ROOT, valueOf("--output-dir") ||
     "evidence/review-phase8-optimistic-verification/intrinsic-four-optimistic-verification-audit-01");
 function atomicJson(file, value) {
@@ -46,7 +47,7 @@ async function main() {
     if (!overflowRejected || !nonCanonicalRejected) throw new Error("Solidity harness did not reject invalid input");
     const artifact = await hre.artifacts.readArtifact("ReviewPhase8SignedInt64Harness");
     atomicJson(path.join(outputDir, "contract-agreement.json"), {
-        schemaVersion: 1, protocolVersion: "review-phase8-intrinsic-four-optimistic-verification-v1",
+        schemaVersion: 1, protocolVersion,
         chainId: Number((await hre.ethers.provider.getNetwork()).chainId),
         runtimeBytecodeSha256: crypto.createHash("sha256").update(Buffer.from(artifact.deployedBytecode.slice(2), "hex")).digest("hex"),
         vectorCount: rows.length, overflowRejected, nonCanonicalRejected, rows,

@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "runId": "review-c5-seven-operator-ci-01",
+  "scenario": "review-phase5-robust-aggregation-confirmation",
+  "seed": "REVIEW_PHASE5_CONFIRMATION_BOOTSTRAP_V1",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-09-14T14:59:45.663Z",
+  "config": {
+    "schemaVersion": 1,
+    "protocolVersion": "review-phase5-intrinsic-four-robust-aggregation-confirmation-v1",
+    "status": "predeclared-after-pilot-before-held-seed-confirmation",
+    "sourcePilotConfig": "configs/review-phase5-robust-aggregation-v1.json",
+    "sourcePilotConfigSha256": "806a1c2bb1b1b943ce5e3874a259adeb52682cc0417024fc772c1abda712b5b6",
+    "sourcePilotGate": "evidence/review-phase5-robust-aggregation/intrinsic-four-robust-aggregation-corruption-sweep-pilot-01/gate.json",
+    "requiredPilotDecision": "PHASE5_CORRUPTION_SWEEP_COMPLETE_REVIEW_BEFORE_NONIID",
+    "sourcePilotSeed": 1181,
+    "confirmationSeeds": [
+      1182,
+      1183,
+      1184,
+      1185
+    ],
+    "parallelism": {
+      "unit": "one isolated diagnostic seed per process and run directory",
+      "maximumRecommended": 2,
+      "sharedRunDirectoryForbidden": true
+    },
+    "frozenCampaign": {
+      "operators": [
+        "fedavg",
+        "weiszfeld_10",
+        "coordinate_median",
+        "trimmed_mean_20",
+        "krum",
+        "multi_krum",
+        "median_l2_clipped_fedavg"
+      ],
+      "primaryScope": "joint_actor_q1_q2",
+      "diagnosticScopes": [
+        "actor_only",
+        "module_wise",
+        "module_normalized_joint"
+      ],
+      "attacks": [
+        "model_replacement",
+        "normalized",
+        "min_max"
+      ],
+      "corruptionSweep": [
+        0,
+        3,
+        6,
+        9,
+        12,
+        14
+      ],
+      "confirmatoryCorruptionLevels": [
+        3,
+        6,
+        9
+      ],
+      "boundaryDiagnosticLevels": [
+        12,
+        14
+      ],
+      "nonIidRegime": "current_private_shared_schedule_from_phase4_r3",
+      "lowHighNonIidFollowUpOpened": false
+    },
+    "candidateRoles": {
+      "canonicalCandidate": "weiszfeld_10",
+      "strongChallenger": "multi_krum",
+      "undefendedControl": "fedavg",
+      "allOtherOperatorsRemainReported": true,
+      "singlePilotWinnerClaimForbidden": true
+    },
+    "analysis": {
+      "unit": "diagnostic seed crossed with common workload cell",
+      "primaryEndpoint": "macro_mean_relay_selection_disagreement",
+      "primaryMacro": "equal weight across three attacks and corruption levels 3,6,9 in the joint scope",
+      "candidateContrast": "weiszfeld_10_minus_multi_krum",
+      "controlContrasts": [
+        "weiszfeld_10_minus_fedavg",
+        "multi_krum_minus_fedavg"
+      ],
+      "lowerIsBetter": true,
+      "cleanRetentionEndpoint": "paired_clean_constrained_utility_difference_vs_fedavg",
+      "cleanNonInferiorityMargin": -0.003,
+      "secondaryEndpoints": [
+        "mean_policy_action_rms_deviation",
+        "mean_accepted_weight_l1_deviation",
+        "absolute_constrained_utility_delta_vs_clean",
+        "aggregate_operational_violation_delta_vs_clean",
+        "failure_rate_delta_vs_clean"
+      ],
+      "bootstrap": {
+        "method": "hierarchical paired bootstrap over diagnostic seeds then common workload cells",
+        "replicates": 20000,
+        "confidenceLevel": 0.95,
+        "seed": "REVIEW_PHASE5_CONFIRMATION_BOOTSTRAP_V1"
+      },
+      "selectionRule": "report the candidate contrast and clean-retention gate; if superiority is inconclusive, retain Weiszfeld only as a continuity choice and do not claim statistical superiority"
+    },
+    "seedFirewall": {
+      "protectedValidationSeeds": [
+        901,
+        902,
+        903,
+        904,
+        905,
+        906,
+        907,
+        908,
+        909,
+        910,
+        911,
+        912,
+        913,
+        914,
+        915,
+        916,
+        917,
+        918,
+        919,
+        920
+      ],
+      "protectedFinalSeeds": [
+        921,
+        922,
+        923,
+        924,
+        925,
+        926,
+        927,
+        928,
+        929,
+        930,
+        931,
+        932,
+        933,
+        934,
+        935,
+        936,
+        937,
+        938,
+        939,
+        940
+      ]
+    },
+    "blocked": {
+      "lowHighNonIidFollowUp": true,
+      "validation": true,
+      "final": true,
+      "broadByzantineClaim": true
+    },
+    "output": {
+      "folder": "review-phase5-robust-aggregation-confirmation",
+      "seedRunIdPrefix": "intrinsic-four-robust-aggregation-confirmation-seed",
+      "summaryRunId": "intrinsic-four-robust-aggregation-confirmation-multiseed-01"
+    }
+  },
+  "files": [
+    "operator-primary-relay.csv",
+    "paired-contrasts.csv",
+    "secondary-endpoints.csv",
+    "analysis.json",
+    "gate.json",
+    "complete.json"
+  ],
+  "git": {
+    "commit": "bd7d5843e7b6c6b463d84f00cd7ede2d303f9f6e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

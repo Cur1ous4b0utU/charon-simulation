@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-a4-intrinsic-four-weiszfeld-convergence-v1",
+  "runId": "intrinsic-four-weiszfeld-iteration-sensitivity-02",
+  "decision": "A4_WEISZFELD_ITERATION_SENSITIVITY_COMPLETE_RESULTS_REPORTABLE",
+  "source": {
+    "phase5Config": "configs\\review-phase5-robust-aggregation-v1.json",
+    "phase5ConfigSha256": "806a1c2bb1b1b943ce5e3874a259adeb52682cc0417024fc772c1abda712b5b6",
+    "tensor": "evidence\\review-phase5-robust-aggregation\\intrinsic-four-robust-aggregation-corruption-sweep-pilot-01\\local-tensors.f64",
+    "tensorSha256": "ec3edc5d8210442660e19f7aaeb9f07cd493e51bed1477c05aa9f49562386786",
+    "diagnosticSeed": 1181
+  },
+  "reproduction": {
+    "allNineTenStepAttackedActorsMatchedPhase5Within1e12": true,
+    "maximumTenStepActorAbsoluteDifference": 0
+  },
+  "convergence": {
+    "everyConditionConvergedWithinMaximum": true,
+    "maximumObservedConvergedIteration": 169
+  },
+  "boundary12of30": {
+    "materiality": {
+      "relaySelectionDisagreementAbsoluteReduction": 0.005,
+      "absoluteUtilityEffectReduction": 0.003,
+      "role": "descriptive diagnostic thresholds fixed before A4 downstream evaluation; not a confirmatory statistical gate"
+    },
+    "anyNamedAttackMateriallyIterationSensitive": false,
+    "conclusion": "NO_MATERIAL_12_OF_30_SHIFT_FROM_ADDITIONAL_WEISZFELD_ITERATIONS",
+    "rows": [
+      {
+        "attack": "model_replacement",
+        "from_profile": "weiszfeld_10",
+        "to_profile": "weiszfeld_25",
+        "relay_disagreement_reduction": -0.000052083333333334536,
+        "absolute_utility_effect_reduction": 5.038646318140678e-7,
+        "relay_material": false,
+        "utility_material": false,
+        "materially_iteration_sensitive": false
+      },
+      {
+        "attack": "model_replacement",
+        "from_profile": "weiszfeld_10",
+        "to_profile": "weiszfeld_50",
+        "relay_disagreement_reduction": -0.000052083333333334536,
+        "absolute_utility_effect_reduction": 5.038646318140678e-7,
+        "relay_material": false,
+        "utility_material": false,
+        "materially_iteration_sensitive": false
+      },
+      {
+        "attack": "model_replacement",
+        "from_profile": "weiszfeld_10",
+        "to_profile": "weiszfeld_converged",
+        "relay_disagreement_reduction": -0.000052083333333334536,
+        "absolute_utility_effect_reduction": 5.038646318140678e-7,
+        "relay_material": false,
+        "utility_material": false,
+        "materially_iteration_sensitive": false
+      },
+      {
+        "attack": "normalized",
+        "from_profile": "weiszfeld_10",
+        "to_profile": "weiszfeld_25",
+        "relay_disagreement_reduction": 0.0001562500000000036,
+        "absolute_utility_effect_reduction": -0.000004332557808050196,
+        "relay_material": false,
+        "utility_material": false,
+        "materially_iteration_sensitive": false
+      },
+      {
+        "attack": "normalized",
+        "from_profile": "weiszfeld_10",
+        "to_profile": "weiszfeld_50",
+        "relay_disagreement_reduction": 0.0001562500000000036,
+        "absolute_utility_effect_reduction": -0.000004332557808050196,
+        "relay_material": false,
+        "utility_material": false,
+        "materially_iteration_sensitive": false
+      },
+      {
+        "attack": "normalized",
+        "from_profile": "weiszfeld_10",
+        "to_profile": "weiszfeld_converged",
+        "relay_disagreement_reduction": 0.0001562500000000036,
+        "absolute_utility_effect_reduction": -0.000004332557808050196,
+        "relay_material": false,
+        "utility_material": false,
+        "materially_iteration_sensitive": false
+      },
+      {
+        "attack": "min_max",
+        "from_profile": "weiszfeld_10",
+        "to_profile": "weiszfeld_25",
+        "relay_disagreement_reduction": -0.0017708333333333326,
+        "absolute_utility_effect_reduction": 0.000009102265720114188,
+        "relay_material": false,
+        "utility_material": false,
+        "materially_iteration_sensitive": false
+      },
+      {
+        "attack": "min_max",
+        "from_profile": "weiszfeld_10",
+        "to_profile": "weiszfeld_50",
+        "relay_disagreement_reduction": -0.002656249999999999,
+        "absolute_utility_effect_reduction": 0.000044402975020109924,
+        "relay_material": false,
+        "utility_material": false,
+        "materially_iteration_sensitive": false
+      },
+      {
+        "attack": "min_max",
+        "from_profile": "weiszfeld_10",
+        "to_profile": "weiszfeld_converged",
+        "relay_disagreement_reduction": -0.002656249999999999,
+        "absolute_utility_effect_reduction": 0.000044402975020109924,
+        "relay_material": false,
+        "utility_material": false,
+        "materially_iteration_sensitive": false
+      }
+    ]
+  },
+  "governance": {
+    "retrainingPerformed": false,
+    "phase11Rerun": false,
+    "coordinateMedianInitializationEvaluated": false,
+    "protectedValidationOrFinalSeedsTouched": false
+  },
+  "claimBoundary": {
+    "allowed": "A frozen-tensor diagnostic of whether additional Weiszfeld iterations materially change the named Phase-5 attack outcomes at 9/30, 12/30, and 14/30.",
+    "disallowed": "No retraining claim, no universal Byzantine guarantee, no new locked-final inference, and no claim that coordinate-median initialization was evaluated."
+  }
+}

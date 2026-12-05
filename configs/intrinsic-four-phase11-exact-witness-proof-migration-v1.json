@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "intrinsic-four-phase11-exact-witness-proof-migration-v1",
+  "sourceEvidence": {
+    "sourceLabel": "Phase-11 frozen terminal witness",
+    "phase5Run": "evidence/review-phase11-charon-federated-training/intrinsic-four-final-charon-training-20seed-01/algorithm-seed-7031",
+    "localTensorMetadata": "terminal-local-tensors.json",
+    "localTensorBinary": "terminal-local-tensors.f64",
+    "expectedTensorSha256": "d333b5c6f9fca6b5ccf3c39edefec8c5c879d10832f670c06aa143f8fb175acb",
+    "expectedFrozenActorSha256": "4959664dd3dbba3f4846c3172655f776121deb0183ebd97f28fb14031ee94b9e",
+    "diagnosticSeed": 7031,
+    "workerCount": 30,
+    "exactWitnessAudit": {
+      "file": "evidence/intrinsic-four-exact-witness-audit/intrinsic-four-phase11-terminal-witness-7031-01/exact-witness-provenance.json",
+      "sha256": "ef040582b79b56b630d792de410d844b07b4c6d889fb44ddd12e4f1e5e9e1eff"
+    }
+  },
+  "architecture": {
+    "controller": "intrinsic-four",
+    "actorParameters": 21000,
+    "q1OnlineParameters": 20609,
+    "q2OnlineParameters": 20609,
+    "liveParameters": 62218,
+    "blockSize": 16,
+    "blockCount": 3889,
+    "allocatedSlots": 62224,
+    "paddingCoordinates": 6,
+    "modelTreeDepth": 16,
+    "traceTreeDepth": 12,
+    "weiszfeldIterations": 10
+  },
+  "arithmetic": {
+    "fixedPointScale": 1000000000,
+    "signedWidthBits": 64,
+    "signedMinimum": "-9223372036854775808",
+    "signedMaximum": "9223372036854775807",
+    "bn254ScalarField": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
+    "fieldEncoding": "canonical-signed-residue",
+    "division": "truncation-toward-zero",
+    "remainder": "same-sign-as-dividend",
+    "rounding": "nearest-ties-away-from-zero",
+    "overflow": "reject-before-commit"
+  },
+  "commitmentGraph": {
+    "membership": "ordered-keccak-root-of-worker-addresses",
+    "workerTensor": "signed-q1e9-tensor-root-plus-worker-signature",
+    "aggregationInput": "domain-separated-membership-and-ordered-worker-root-binding",
+    "iterationBlocks": "active-count-bound-block-roots-with-zero-padding",
+    "finalActor": "actor-slice-root-of-final-iteration",
+    "authorizedModel": "domain-separated-model-authorization-hash",
+    "routingBinding": "model-action-weight-candidate-provider-context-binding"
+  },
+  "paddingPolicy": {
+    "indices": [62218, 62219, 62220, 62221, 62222, 62223],
+    "requiredValue": "0",
+    "activeCountInLastBlock": 10,
+    "distanceContribution": "excluded-by-active-mask",
+    "aggregationContribution": "excluded-by-active-mask",
+    "finalModelContribution": "excluded-and-not-addressable"
+  },
+  "acceptance": {
+    "requireAllArithmeticVectors": true,
+    "requireBigIntCircuitInt256Agreement": true,
+    "requireAllWorkerSignatures": true,
+    "requirePaddingMutationRejection": true,
+    "requireFinalActorBinding": true,
+    "requireRoutingBinding": true,
+    "requireExactPhase11SourceWitness": true
+  },
+  "claimScope": {
+    "allowed": "A Q1e9 signed deployment trace sourced from the exact Phase-11 terminal float64 witness and bound to the final intrinsic-four controller.",
+    "notAllowed": "The Q1e9 trace is not a claim of bit-identical JavaScript float64 geometric-median execution, nor a production-finality claim without the later public deployment stage."
+  }
+}

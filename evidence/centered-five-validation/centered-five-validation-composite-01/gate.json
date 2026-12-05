@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "centered-five-composite-validation-v1",
+  "runId": "centered-five-validation-composite-01",
+  "createdAtUtc": "2026-08-11T06:40:17.387Z",
+  "criteria": {
+    "independentBaselinesValid": true,
+    "independentBaselinesNonInferior": true,
+    "calibratedOodThresholdsMet": true,
+    "byzantineFeedbackValidationPassed": true,
+    "validationSeedsTouched": true,
+    "finalSeedsUntouched": true
+  },
+  "sources": {
+    "baselines": {
+      "path": "evidence/centered-five-validation/centered-five-independent-baseline-validation-01/gate.json",
+      "sha256": "d1107827a29916416a2a081eb93ba3fd7e895c53aca6690b509fad0eb6e18116"
+    },
+    "ood": {
+      "path": "evidence/centered-five-validation/centered-five-safe-gate-ood-validation-01/summary.json",
+      "sha256": "5acd71101801f2a929d42efeb1f5efd303f80dd61e596e67801bf3505fa0f2f6"
+    },
+    "byzantine": {
+      "path": "evidence/centered-five-validation/centered-five-geometric-feedback-validation-01/gate.json",
+      "sha256": "8b1b68b6a90c4698ff11a2430e13886b2ab07c352815e04b09ebdf6ec0849dc8"
+    }
+  },
+  "decision": "CENTERED_FIVE_VALIDATION_PASS_AUTHORIZE_LOCKED_FINAL_REVIEW",
+  "validationSeeds": [
+    901,
+    902,
+    903,
+    904,
+    905,
+    906,
+    907,
+    908,
+    909,
+    910,
+    911,
+    912,
+    913,
+    914,
+    915,
+    916,
+    917,
+    918,
+    919,
+    920
+  ],
+  "finalSeeds": [
+    921,
+    922,
+    923,
+    924,
+    925,
+    926,
+    927,
+    928,
+    929,
+    930,
+    931,
+    932,
+    933,
+    934,
+    935,
+    936,
+    937,
+    938,
+    939,
+    940
+  ],
+  "noRetuningAfterValidation": true,
+  "claimBoundaries": [
+    "Validation outcomes are frozen and may not be used to tune the architecture or thresholds.",
+    "Formal safe-RL guarantees are not claimed.",
+    "ByzPG-inspired is an engineering comparator, not an exact reproduction.",
+    "Final seeds remain unavailable until a separate advancement review."
+  ]
+}

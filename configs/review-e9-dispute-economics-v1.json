@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-e9-intrinsic-four-dispute-economics-v1",
+  "status": "post-review-postprocessing-only",
+  "source": {
+    "runId": "intrinsic-four-geometric-median-anchor-v2-testnet-canonical-01",
+    "transactionReceipts": "evidence/scenario3/intrinsic-four-geometric-median-anchor-v2-testnet-canonical-01/transaction_receipts.json",
+    "transactionReceiptsSha256": "6ed24bfe34bc870db88f318274c84517b2d0be08d4cb0a7539190ce2ea441ab6",
+    "verificationScalability": "evidence/scenario3/intrinsic-four-geometric-median-anchor-v2-testnet-canonical-01/verification_scalability.json",
+    "verificationScalabilitySha256": "a0cefba4363d03c79971b894c5d7748c5d5c1a9693235ef840d0b43251f440b9",
+    "manifest": "evidence/scenario3/intrinsic-four-geometric-median-anchor-v2-testnet-canonical-01/manifest.json",
+    "manifestSha256": "f5fc53effac2242b47743c24f9bdc254e66c4363da4bd744a570547ccef4f907",
+    "registryContract": "contracts/GeometricMedianFraudProofRegistry.sol",
+    "registryContractSha256": "b923ccf3ea603b7923946440b418f92353bec64531ea32fa0fc42fbf6e61f252"
+  },
+  "expected": {
+    "network": "baseSepolia",
+    "chainId": 84532,
+    "challengeTypes": ["initial", "distance", "inverse", "coordinate"],
+    "measurementsPerChallengeType": 3,
+    "proposalBondWei": "10000000000000000",
+    "proposalBondEth": 0.01,
+    "successfulReceiptStatus": 1
+  },
+  "sensitivity": {
+    "gasPriceGwei": [0.01, 0.1, 1, 10, 30],
+    "disputeFrequencies": [0, 0.01, 0.05, 0.1, 0.25, 0.5, 1],
+    "allowedExpectedOverheadFractions": [0.01, 0.05, 0.1, 0.25],
+    "challengeMix": "equal_weight_across_four_measured_valid_challenge_classes"
+  },
+  "claimBoundary": {
+    "allowed": "Post-processing of observed Base Sepolia proposal, challenge, valid-resolution, and finalization gas plus measured proving times; algebraic gas-price and dispute-frequency sensitivity.",
+    "disallowed": "No calibrated token economics, permissionless challenger equilibrium, invalid-proof detection probability, response-timeout gas, adversarial censorship, mainnet fee forecast, or deployment gas claim."
+  },
+  "output": {
+    "folder": "review-e9-dispute-economics",
+    "runId": "intrinsic-four-dispute-economics-postprocessing-01"
+  }
+}

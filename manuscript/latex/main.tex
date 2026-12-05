@@ -1,0 +1,559 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{cite}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{balance}
+\usepackage{microtype}
+
+\hypersetup{hidelinks}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.9}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\dblfloatpagefraction}{0.9}
+\setlength{\textfloatsep}{8pt plus 2pt minus 4pt}
+\setlength{\floatsep}{8pt plus 2pt minus 4pt}
+\setlength{\intextsep}{8pt plus 2pt minus 4pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 4pt}
+\setlength{\dblfloatsep}{8pt plus 2pt minus 4pt}
+\setlength{\vfuzz}{2pt}
+
+\newcommand{\system}{\textsc{Charon}}
+\newcommand{\acheron}{\textsc{Acheron}}
+\newcommand{\ie}{i.e.,\ }
+\newcommand{\eg}{e.g.,\ }
+\newcommand{\etal}{et al.}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Wset}{\mathcal{W}}
+\newcommand{\Project}{\operatorname{Proj}}
+\newcommand{\mean}[1]{\overline{#1}}
+\newcommand{\widefig}{0.90\textwidth}
+
+\newcounter{algorithm}
+\newenvironment{charonalgorithm}[2][t]{%
+  \refstepcounter{algorithm}\begin{figure}[#1]\small
+  \noindent\textbf{Algorithm \thealgorithm: #2}\par\smallskip\hrule\smallskip
+}{\smallskip\hrule\end{figure}}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{Charon: Byzantine-Aware Federated Soft Actor-Critic for Autonomous Cross-Chain Relay Control}
+
+% Author names and affiliations are intentionally left for the authors.
+\author{}
+\maketitle
+
+\begin{abstract}
+Applications that can choose among several cross-chain relay providers face a continuous control problem: the preferred trade-off among security, latency, cost, load, and reliability changes with application requirements and relay conditions, whereas governance reconfiguration is delayed and a fixed global weight vector cannot fit every regime. We present \system, an implemented relay-selection control layer that runs above an interoperability substrate. A fast loop ranks eligible relays with multi-attribute utility theory (MAUT). Every 100 requests, an autonomous cumulative Soft Actor-Critic (SAC) controller proposes a bounded residual update to the five MAUT weights; a safety shield either accepts the update or retains the current vector. A slow loop trains 30 non-identically distributed SAC workers and aggregates 62,218 actor and twin-critic parameters by a ten-iteration geometric median. DAO input is limited to bootstrap and emergency policy, rather than routine epoch control.
+
+We freeze five federated actors before opening 20 final workload seeds and cross them with three schedule families and two relay profiles. In this controlled routing simulation, \system improves constrained utility over retuned static \acheron by 0.011571 (two-way bootstrap 95\% CI 0.009550--0.013667), is non-inferior to a causal MPC diagnostic under a predeclared 0.003 margin, and improves over periodic and event-triggered DAO baselines with five-epoch delay by 0.015461 and 0.015288. With 9 of 30 feedback-aware Byzantine workers, paired degradation relative to clean training is at most 0.000092 in magnitude for sign-flip, model-replacement, and ALIE attacks. Complementary evidence includes 114/114 negative zkTLS statement tests, a 120-proof Groth16 benchmark for challengeable fixed-point geometric-median transitions, 12/12 Base Sepolia challenge-resolution chains, and a paired two-timescale sensitivity study. The results support autonomous, Byzantine-aware adaptation in the declared simulator. They do not establish production LayerZero or zkBridge superiority, physical-latency enforcement, complete data availability, or bit-identical proof of JavaScript floating-point training.
+\end{abstract}
+
+\begin{IEEEkeywords}
+cross-chain routing, federated reinforcement learning, soft actor-critic, Byzantine robustness, geometric median, optimistic fraud proofs
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:introduction}
+
+Cross-chain protocols connect otherwise isolated execution domains, but their validity, finality, execution, and trust assumptions vary widely~\cite{lee2023sok,crosschainSurvey2021}. When an application may choose among multiple relay providers, interoperability also induces a routing-control problem. A path that is attractive under one latency, fee, load, security, and reliability profile can become unsuitable after congestion, a provider outage, or a change in the application's service-level objective.
+
+Production interoperability systems address broader lifecycle concerns. LayerZero V2 permits pathway-specific configuration of executors and decentralized verifier networks~\cite{layerzeroV2Docs}; zkBridge verifies remote consensus with succinct proofs~\cite{zkbridge2022}. \system does not replace these mechanisms. It is a control layer above a substrate that already transports and validates messages. The distinction prevents a routing experiment from being misreported as an end-to-end bridge benchmark.
+
+The immediate predecessor, \acheron, introduced a market-based multi-relay architecture and MAUT routing~\cite{acheron2026,keeney1993}. Its operational weight vector is configured rather than learned continuously. A single static vector can be strong when the environment is stationary; indeed, our development audits showed that it leaves little headroom under weak shifts. The motivating regime for \system is different: application constraints and relay trade-offs persist long enough to justify adaptation, yet change faster than delayed governance can respond.
+
+Three design tensions follow. First, the five MAUT weights form a continuous bounded simplex; discrete DQN actions are a poor fit for this geometry. Second, learning must not serialize transaction dispatch. Third, non-IID federated updates can diverge or be poisoned, and a cryptographic statement must match the aggregation operator that actually runs. \system therefore combines cumulative continuous SAC control, two timescales, geometric-median federation, and an optimistic fixed-point transition proof profile.
+
+This paper makes four contributions.
+
+\begin{itemize}
+    \item \textbf{Autonomous continuous MAUT control.} We formulate relay adaptation as a 26-dimensional empirical MDP and implement a cumulative SAC policy. Its four stochastic outputs map to a zero-sum five-weight residual, followed by projection onto a bounded simplex and an epoch rate box. Rejected updates hold the current accepted weights; routine DAO resets are absent.
+    \item \textbf{Byzantine-aware federated SAC.} Thirty workers train locally on non-IID and shared-coverage shards. The server applies a ten-iteration geometric median to all 62,218 online actor, Q1, and Q2 parameters and broadcasts the aggregate into the next round. We evaluate persistent feedback-aware sign-flip, model-replacement, and ALIE attacks at 9/30 workers.
+    \item \textbf{Proof statements aligned with deployment.} Instead of claiming a monolithic proof of floating-point training, we commit a deterministic fixed-point Weiszfeld trace and implement four Groth16 challenge circuits. The design proves challenged transitions under data availability and an honest challenger; it does not prove training-data honesty or bit-identical JavaScript semantics.
+    \item \textbf{Frozen, mechanism-separated evidence.} We distinguish locked-final routing evidence, secondary simulated protocol abstractions, local security tests, local cryptographic profiling, public-testnet receipts, and sensitivity simulations. The confirmatory final crosses five frozen actors with 20 one-time seeds and six workload cells.
+\end{itemize}
+
+The central empirical conclusion is specific: under the frozen controlled workload, autonomous federated SAC outperforms retuned static \acheron and five-epoch-delay DAO reconfiguration while remaining non-inferior to a causal MPC diagnostic. This is not a universal claim over all traffic, attacks, chains, or complete production protocols.
+
+\section{Background and Related Work}
+\label{sec:related}
+
+\subsection{Interoperability and adaptive relay selection}
+
+Bridge surveys identify validator compromise, proof-validation errors, governance, key management, and destination execution as recurring failure surfaces~\cite{lee2023sok,crosschainSurvey2021}. Light-client and succinct-proof systems reduce intermediary trust by verifying remote state or consensus; zkBridge is a representative design~\cite{zkbridge2022}. LayerZero V2 instead composes an immutable messaging endpoint with application-selected verification and execution components~\cite{layerzeroV2Docs}. Intent systems such as UniswapX expose application objectives to competing executors~\cite{uniswapx2023}. These systems are related to routing but do not define the same controller objective.
+
+\acheron is the same-lineage principal baseline. It provides the multi-relay market and five-attribute MAUT abstraction reused here~\cite{acheron2026}. \system changes the policy-control plane: weights become autonomous, continuous, cumulative state rather than recurring governance configuration. Table~\ref{tab:novelty} separates inherited, adapted, and new components.
+
+\subsection{SAC, imitation assistance, and federation}
+
+SAC is an off-policy maximum-entropy actor-critic method for continuous control~\cite{haarnoja2018sac}. It learns a stochastic actor and twin critics while an entropy term discourages premature collapse. This geometry fits bounded continuous MAUT residuals better than the discrete actions of DQN~\cite{mnih2015}. During training only, we initialize the actor with causal-optimizer demonstrations and DAgger labels on actor-visited states~\cite{ross2011dagger}; neither teacher nor MPC supplies runtime actions.
+
+Federated averaging combines locally trained models without centralizing raw data~\cite{fedavg2017}, but non-IID data and poisoning complicate aggregation~\cite{fedprox2020,scaffold2020}. Coordinate median, trimmed mean, Krum, and geometric median offer different robustness-efficiency trade-offs~\cite{krum2017,yin2018,pillutla2022}. Our operator audit selected the geometric median. Model replacement and ALIE demonstrate why attack evaluation must include both large and distribution-shaped perturbations~\cite{bagdasaryan2020,baruch2019}. We report evaluated robustness, not a universal convergence theorem or privacy guarantee.
+
+\subsection{Optimistic and authenticated evidence}
+
+Groth16 provides succinct non-interactive arguments with efficient pairing-based verification~\cite{groth16}. Prior work applies zero knowledge to federated aggregation~\cite{zkfl2025}, while opML advocates optimistic verification of machine learning~\cite{opml2024}. We follow the latter deployment logic: commit a full deterministic trace, then prove only disputed transitions. For external web provenance, DECO~\cite{deco2020} and Reclaim's zkFetch workflow~\cite{reclaimDocs} authenticate statements about TLS responses. Authentication establishes provenance under endpoint assumptions, not independent truth or provider quorum.
+
+\begin{table*}[t]
+\centering
+\caption{Novelty, implementation status, and evidence boundary}
+\label{tab:novelty}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{p{0.18\textwidth}p{0.18\textwidth}p{0.24\textwidth}X}
+\toprule
+Component & Origin & \system implementation & Evidence boundary \\
+\midrule
+Multi-relay market and five-attribute MAUT & Inherited from \acheron~\cite{acheron2026} & Candidate-set and ranking abstraction & Not claimed as new; transport and validity stay with the substrate \\
+Cumulative continuous controller & This work, using SAC~\cite{haarnoja2018sac} & 26-D state; four stochastic outputs; five zero-sum residual weights & Controlled simulation; frozen deterministic inference \\
+Training assistance & DAgger~\cite{ross2011dagger} adapted here & Causal labels and behavior cloning during training only & No teacher, MPC, or DAO action at runtime \\
+Robust federation & Geometric median~\cite{pillutla2022} adapted here & 30 workers; 20 rounds; 62,218 actor/Q1/Q2 parameters & Robustness evaluated for declared non-IID shards and attack classes \\
+Optimistic aggregation proof & This work & Four fixed-point Groth16 transition circuits and registry & Challengeable trace under DA; not proof of local training or float64 equivalence \\
+Authenticated telemetry statement & Reclaim integration~\cite{reclaimDocs} & Signature, binding, freshness, and replay validation & Endpoint truth, reorg policy, and quorum remain assumptions \\
+Production DA, omission challenge, and privacy & -- & Not implemented & Explicit future work; model updates may leak information \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{Scope, Actors, and Threat Model}
+\label{sec:model}
+
+\subsection{Responsibility boundary}
+
+Figure~\ref{fig:architecture} shows the final architecture. The interoperability substrate exposes eligible relay paths and remains responsible for source/destination finality, message validity, ordering, replay protection, execution, liquidity, and rollback. \system observes a subset of relay and application state, selects a relay, and updates the selection policy. A failure in the substrate cannot be repaired solely by a correct controller.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\widefig]{assets/charon_v294_architecture.pdf}
+\caption{Final \system architecture. Operational MAUT weights evolve cumulatively from the latest accepted vector. DAO input is bootstrap/emergency policy only. The proof profile commits the fixed-point geometric-median trace and is separate from the fast routing path.}
+\label{fig:architecture}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{Responsibility boundary}
+\label{tab:scope}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\columnwidth}{p{0.36\columnwidth}XX}
+\toprule
+Property & \system & Substrate \\
+\midrule
+Relay ranking and failover & Yes & Exposes paths \\
+MAUT policy learning & Yes & No assumption \\
+Telemetry statement checks & Bounded & Supplies source \\
+Remote-state validity/finality & No & Yes \\
+Ordering and replay of messages & No & Yes \\
+Execution, liquidity, rollback & No & Yes \\
+Policy hold/emergency fallback & Yes & No \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Actors and failure assumptions}
+
+An application provides the next epoch's declared context, including deadlines, fee and risk budgets, and minimum security/reliability requirements. Candidate relays expose telemetry. Thirty watchtower workers hold local experience and train SAC replicas. A federation service aggregates submitted tensors. A proposer commits the fixed-point deployment trace, and a challenger may dispute it during a window. The on-chain registry verifies the challenged statement and controls acceptance.
+
+We consider: (i) unreliable or strategically poor relays; (ii) stale, malformed, replayed, or misbound telemetry statements; (iii) non-IID honest workers; and (iv) 9/30 workers performing sign flip, model replacement, or ALIE poisoning every federation round. The poisoned aggregate is broadcast, so attacks affect subsequent rounds. The final experiment uses deterministic nested attacker sets and common random numbers across clean and attacked arms.
+
+The following remain assumptions: endpoint honesty beyond authenticated content; source and destination consensus; availability of committed worker tensors and intermediate traces throughout the challenge window; at least one timely honest challenger; and a non-censoring path for challenge transactions. We do not model Sybil enrollment, adaptive key compromise, backdoor triggers, collusion across endpoint and substrate, or 15/30 Byzantine workers in the final claim. Raw data remain local, but shared parameters are not differentially private or securely aggregated.
+
+\section{Autonomous Relay-Control Method}
+\label{sec:method}
+
+\subsection{MAUT relay ranking}
+
+For relay $r$ at request $t$, the controller uses five normalized benefits
+\begin{equation}
+\begin{aligned}
+\mathbf{q}_{r,t}&=[s_{r,t},b^\ell_{r,t},b^c_{r,t},b^\rho_{r,t},p_{r,t}],\\
+b^\ell_{r,t}&=1-\mathrm{clip}((\ell_{r,t}+d^q_{r,t})/1000,0,1),\\
+b^c_{r,t}&=1-\mathrm{clip}(c_{r,t}/75,0,1),\quad
+b^\rho_{r,t}=1-\mathrm{clip}(\rho_{r,t},0,1).
+\end{aligned}
+\label{eq:benefits}
+\end{equation}
+where $s$ is security, $\ell$ service latency in ms, $d^q$ predicted queue delay, $c$ synthetic gas price in gwei, $\rho$ load, and $p$ reliability. Unobservable, inactive, stale, or application-ineligible relays are excluded before ranking. With weights ordered as security, latency, cost, load, and reliability, the selected relay is
+\begin{equation}
+r_t^*=\arg\max_{r\in\mathcal{E}_t} V(r,t;\mathbf{w}_k),\qquad
+V(r,t;\mathbf{w}_k)=\mathbf{w}_k^\top\mathbf{q}_{r,t},
+\label{eq:maut}
+\end{equation}
+where $k$ is the control epoch containing request $t$. Throughput is an output and a causal state variable, not a sixth MAUT objective.
+
+\subsection{Empirical MDP and 26-dimensional state}
+
+We model the implemented simulator as an empirical MDP at the controller-decision timescale. Each episode has 1,600 requests, divided into 16 epochs of 100 requests. The first epoch establishes history; the actor controls the remaining 15 transitions. The observation $\mathbf{x}_k\in\R^{26}$ is:
+
+\begin{enumerate}
+    \item ten aggregate relay features: mean security, mean latency, latency dispersion, mean load, overloaded-relay ratio, mean cost, mean reliability, lagged service capacity, eligible-relay ratio, and best-versus-second utility gap;
+    \item eight announced next-application features: deadline, maximum cost, required reliability/security, maximum load, high-value fraction, payload multiplier, and arrival-spacing multiplier;
+    \item remaining cost budget, remaining risk budget, and episode progress; and
+    \item the five current accepted MAUT weights.
+\end{enumerate}
+
+All continuous fields use fixed predeclared ranges, missing relays are removed from observable aggregates, and eligibility is represented explicitly. The latent regime label is logged for analysis but is not an actor input. Future telemetry and future outcome draws are unavailable. Including $\mathbf{w}_k$ is necessary because both transition and routing depend on the current accepted vector.
+
+\subsection{Continuous residual action and feasibility}
+
+The actor outputs means and log standard deviations for four Gaussian latent variables. During training, reparameterized samples are transformed by $\tanh$; frozen evaluation uses the deterministic means. Let $\mathbf{a}_k\in[-1,1]^4$. We first construct a five-dimensional zero-sum direction
+\begin{equation}
+\tilde{\boldsymbol{\delta}}_k = \left[a_{k,1},a_{k,2},a_{k,3},a_{k,4},-\sum_{j=1}^4 a_{k,j}\right].
+\label{eq:zero-sum}
+\end{equation}
+The feasible set is
+\begin{equation}
+\Wset(\mathbf{w}_k)=\left\{\mathbf{w}:\begin{array}{l}
+\sum_{j=1}^{5}w_j=100,\quad 12\leq w_j\leq38,\\
+|w_j-w_{k,j}|\leq4,\quad j=1,\ldots,5
+\end{array}\right\}.
+\label{eq:feasible}
+\end{equation}
+The proposed cumulative update is the Euclidean projection
+\begin{equation}
+\hat{\mathbf{w}}_{k+1}=\Project_{\Wset(\mathbf{w}_k)}\left(\mathbf{w}_k+4\tilde{\boldsymbol{\delta}}_k\right).
+\label{eq:projection}
+\end{equation}
+Thus weights may move far from bootstrap over multiple epochs, but no coordinate jumps by more than four points in one epoch. A zero action holds. The implementation deterministically resolves projection and rounding residuals while preserving the bounds and sum.
+
+\subsection{Safety shield and cumulative acceptance}
+
+The shield builds the next-epoch prototypes from the most recent observed epoch and the announced next context. Let $\widehat{J}_k(\mathbf{w})$ be their causal expected constrained score. The update rule is
+\begin{equation}
+\mathbf{w}_{k+1}=\begin{cases}
+\hat{\mathbf{w}}_{k+1}, & \widehat{J}_k(\hat{\mathbf{w}}_{k+1})\geq\widehat{J}_k(\mathbf{w}_k)-0.005,\\
+\mathbf{w}_k, & \text{otherwise.}
+\end{cases}
+\label{eq:shield}
+\end{equation}
+The shield cannot substitute an MPC, DAO, or teacher action. A vetoed transition stays in replay. Atomic swap occurs only after the accepted policy is available; a rejected update retains the current policy, not the bootstrap vector.
+
+\begin{charonalgorithm}[t]{Autonomous fast-loop epoch transition}
+\label{alg:runtime}
+\begin{enumerate}
+\item Route the current epoch with accepted $\mathbf{w}_k$ using~\eqref{eq:maut}; update queue and budget accounting.
+\item Encode $\mathbf{x}_k$ from observed history, announced next context, remaining budgets, and $\mathbf{w}_k$.
+\item Evaluate the frozen SAC actor deterministically and map its action by~\eqref{eq:zero-sum}--\eqref{eq:projection}.
+\item Compare candidate and hold with the causal shield~\eqref{eq:shield}.
+\item Atomically accept $\hat{\mathbf{w}}_{k+1}$ or retain $\mathbf{w}_k$; never request a routine DAO/MPC action.
+\end{enumerate}
+\end{charonalgorithm}
+
+\subsection{Reward and SAC objective}
+
+Request utility uses equal evaluation weights over the five application-normalized benefits, then subtracts failure and unserved penalties. At the episode boundary, constrained utility additionally penalizes cost-budget overshoot, risk-budget excess, and the mean areas of latency, cost, load, reliability, and security violations. Formally,
+\begin{align}
+J_c &= \frac{1}{T}\sum_{t=1}^{T}\left(U_t-P_t^{\mathrm{fail}}-P_t^{\mathrm{unserved}}\right)
+-0.25B_c-3B_r \nonumber\\
+&\quad-0.35(A_{\ell}+A_c+A_{\rho})-2(A_p+A_s),
+\label{eq:utility}
+\end{align}
+where $B_c,B_r$ are normalized cost/risk budget violations and $A_\cdot$ are mean violation areas. The epoch reward is the realized request contribution plus the terminal difference $J_c-\mean{U}$ at episode completion, minus $0.00025\lVert\mathbf{w}_{k+1}-\mathbf{w}_k\rVert_1$ for an accepted move, then scaled by ten.
+
+SAC trains twin critics toward
+\begin{equation}
+\begin{aligned}
+y_k=r_k+\gamma\big[&\min_{i\in\{1,2\}}Q_{\bar\theta_i}(\mathbf{x}_{k+1},\mathbf{a}_{k+1})\\
+&-\alpha\log\pi_\phi(\mathbf{a}_{k+1}|\mathbf{x}_{k+1})\big],
+\end{aligned}
+\label{eq:sac-target}
+\end{equation}
+with $\gamma=1$, Polyak coefficient 0.005, automatic temperature tuning from $\alpha=0.1$, and target entropy $-4$. Actor and critic networks have two 128-unit ReLU layers. Actor/critic learning rates are $5\times10^{-5}$ and $3\times10^{-4}$. The centralized initialization uses 1,000 behavior-cloning steps, five DAgger rounds, and a fixed 200-episode SAC budget. Runtime evaluation freezes gradients and uses no teacher.
+
+\section{Byzantine-Aware Federation}
+\label{sec:federation}
+
+\subsection{Coverage-aware non-IID training}
+
+Each federated replica contains 30 workers and 20 rounds. A worker executes one local episode per round, or 300 decision transitions. Eight rounds use private disjoint non-IID shards; twelve rounds rotate shared schedule/profile coverage so valid cell-specific gradients are supported by an honest majority. Replay buffers, optimizer moments, and entropy temperatures are not aggregated. After broadcast, optimizer moments reset and target critics hard-sync to the aggregated online critics.
+
+One actor contains 21,000 parameters: $26\times128+128$, $128\times128+128$, and $128\times8+8$. Each critic contains 20,609 parameters for a 30-dimensional state-action input and two 128-unit layers. Aggregating the actor and two online critics therefore yields
+\begin{equation}
+d=21{,}000+2(20{,}609)=62{,}218.
+\label{eq:paramcount}
+\end{equation}
+
+\subsection{Geometric-median aggregation}
+
+For worker tensors $\boldsymbol{\theta}_1,\ldots,\boldsymbol{\theta}_{30}\in\R^d$, the server approximates
+\begin{equation}
+\boldsymbol{\theta}^{*}=\arg\min_{\boldsymbol{\theta}\in\R^d}\sum_{i=1}^{30}\left\lVert\boldsymbol{\theta}-\boldsymbol{\theta}_i\right\rVert_2
+\label{eq:geommedian}
+\end{equation}
+with ten Weiszfeld iterations~\cite{weiszfeld1937,pillutla2022}:
+\begin{equation}
+\boldsymbol{\theta}^{(h+1)}=
+\frac{\sum_i \boldsymbol{\theta}_i/\max(\epsilon,\lVert\boldsymbol{\theta}^{(h)}-\boldsymbol{\theta}_i\rVert_2)}
+{\sum_i 1/\max(\epsilon,\lVert\boldsymbol{\theta}^{(h)}-\boldsymbol{\theta}_i\rVert_2)}.
+\label{eq:weiszfeld}
+\end{equation}
+The output is broadcast with blend factor one, so an attacked aggregate influences all later local rounds. Geometric median limits the effect of outlying tensors when an honest majority is suitably concentrated, but it does not guarantee convergence for arbitrary heterogeneous or adaptive adversaries.
+
+\begin{charonalgorithm}[t]{Feedback-aware federated SAC round}
+\label{alg:federation}
+\begin{enumerate}
+\item Broadcast global actor and twin online critics to 30 workers.
+\item Assign either a private non-IID shard or a predeclared shared-coverage cell.
+\item Train one local episode; retain raw data and replay locally.
+\item Under the attack arm, poison the same nested set of nine tensors by sign flip, model replacement, or ALIE.
+\item Concatenate actor/Q1/Q2 online tensors and compute ten Weiszfeld iterations.
+\item Broadcast the resulting global tensor; reset local optimizer moments and hard-sync target critics.
+\end{enumerate}
+\end{charonalgorithm}
+
+\section{Cryptographic and Telemetry Evidence}
+\label{sec:crypto}
+
+\subsection{Why an optimistic fixed-point profile}
+
+An exact monolithic Groth16 proof of 30 workers, 62,218 float64 coordinates, and ten geometric-median iterations would require millions of nonlinear operations plus JavaScript floating-point semantics. We instead define the deployment model as a committed signed fixed-point trace. Values are encoded as \texttt{uint32}; inverse-distance weights use scale $2^{64}$. Quantization occurs before the challenge window and before model swap. Consequently, the accepted fixed-point output is authoritative for deployment, while equality with the prior float64 training path is not claimed.
+
+The proposer commits Merkle roots for all worker tensors, iterate vectors, per-iteration distance accumulators, and inverse weights. Any incorrect transition can be challenged using one of four Groth16/BN254 circuits:
+
+\begin{enumerate}
+    \item \emph{Initial}: rounded 30-worker FedAvg initialization for one coordinate;
+    \item \emph{Distance}: one 16-coordinate squared-distance accumulator block;
+    \item \emph{Inverse}: integer square root and $\lfloor2^{64}/\max(1,d_i)\rfloor$ for one worker;
+    \item \emph{Coordinate}: one rounded inverse-distance weighted coordinate update.
+\end{enumerate}
+
+These statements establish consistency of a challenged fixed-point transition with committed inputs. They do not prove that local training data are honest, that every timely worker was included, or that the full trace is available. Sound optimistic acceptance additionally assumes data availability and at least one honest challenger. The benchmark uses a reproducible development Powers-of-Tau plus circuit-specific phase-2 contribution, not a production multiparty ceremony.
+
+\subsection{Authenticated telemetry statement}
+
+The telemetry component validates a Reclaim zkFetch fixture that binds HTTP method and URL, a response predicate, a relay/context message, witness signature, freshness, and a replay identifier. Negative tests cover mismatched context, invalid signatures, stale statements, replay, malformed structures, and fuzzed inputs. The component proves authenticated endpoint content under Reclaim's witness assumptions; it does not bind a source block hash, specify reorganization handling, provide multi-provider quorum, or detect common-mode provider failure. It is therefore component evidence, not a claim that the final SAC loop has a single combined zkTLS-and-aggregation proof.
+
+\section{Security Properties and Limitations}
+\label{sec:security}
+
+\textbf{Weight safety.} Projection gives a deterministic invariant: after every accepted transition, weights sum to 100, lie in $[12,38]$, and move by at most four points per coordinate. The shield can only accept the actor proposal or hold the current vector. This limits abrupt control changes but is not a proof of optimality.
+
+\textbf{Fast-loop availability.} Training, federation, proving, and challenge handling do not sit on the per-request routing path. If a new update is unavailable or vetoed, routing continues with the last accepted vector. A prolonged substrate outage or censorship of all policy transactions remains outside this guarantee.
+
+\textbf{Federation robustness.} We empirically test three feedback-aware attacks at 30\% Byzantine workers. The geometric median has an honest-majority intuition, but honest non-IID dispersion can still degrade it. Fifteen of 30 attackers is a boundary diagnostic, not a supported operating point. Sybil control, backdoors, adaptive low-amplitude collusion, and compromised initialization remain open.
+
+\textbf{Optimistic soundness and liveness.} A valid challenge binds to committed roots and verifies the corresponding fixed-point arithmetic. Acceptance is conditional on data availability, an honest challenger, correct verification keys, and an uncensored submission path. The prototype does not implement omission-resistant canonical membership or a production DA/KZG layer. Unchallenged operation avoids Groth16 challenge proofs; a dispute pays only for the challenged type, not necessarily all four.
+
+\textbf{Telemetry and privacy.} Signature and statement binding stop the tested malformed or replayed artifacts, but they do not make an endpoint truthful. Local raw data are not uploaded, yet actor and critic parameters can leak information~\cite{zhu2019}; \system currently offers neither differential privacy nor secure aggregation.
+
+\section{Experimental Methodology}
+\label{sec:methodology}
+
+\subsection{Research questions and provenance}
+
+We organize results into six scenarios, summarized in Table~\ref{tab:design}. Labels prevent synthetic routing outputs from being conflated with local cryptographic timings or public-chain receipts.
+
+\begin{table*}[t]
+\centering
+\caption{Experimental design and evidentiary role}
+\label{tab:design}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{p{0.07\textwidth}p{0.28\textwidth}p{0.16\textwidth}p{0.20\textwidth}X}
+\toprule
+ID & Research question & Provenance & Replication & Primary endpoint/boundary \\
+\midrule
+S1 & Does frozen autonomous SAC improve routing under dynamic application contexts? & Controlled trace-grounded + synthetic stress simulation & 5 actors $\times$ 20 final seeds $\times$ 6 cells & Paired constrained utility; production protocol lifecycle excluded \\
+S2 & Do invalid zkTLS fixtures fail closed at the implemented boundary? & Controlled local tests & 14 deterministic + 100 fuzz & Stage-correct rejection; endpoint truth/quorum excluded \\
+S3 & Are fixed-point geometric-median transition disputes feasible? & Local real proofs + Base Sepolia receipts & 30/type local; 3/type testnet & Proving time, constraints, challenge-resolution gas \\
+S4 & Does timescale separation prevent aggregation from serializing routing? & Paired discrete-event sensitivity & 20 seeds; eight loads & Sustainable simulated offered load; delay is synthetic \\
+S5 & Are federated SAC checkpoints numerically stable across model seeds and attacks? & Controlled training simulation & 5 seeds, 20 rounds, four arms & Training dynamics; not final performance evidence \\
+S6 & Does the locked model remain non-inferior under feedback-aware poisoning? & Locked final simulation & 5 actors $\times$ 20 seeds $\times$ 6 cells & Attack-minus-clean utility and worst cell \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Seed governance and baselines}
+
+The architecture evolved through development diagnostics; those results are retained but excluded from final claims. Five final federated actors use training seeds 351--355. Validation seeds 61--80 were consumed once after freezing thresholds. Final workload seeds 41--60 were then opened once, with no retuning or rerun. Each actor is crossed with every final seed, the three schedules (persistent blocks, alternating blocks, random persistent), and two profiles (trace-grounded and controlled Pareto stress), giving 600 clean actor-workload cells and 2,400 actor-condition rows.
+
+The principal same-lineage baseline is retuned static \acheron. Dynamic diagnostics include a rate-aligned causal MPC and periodic/event-triggered DAO policies with a five-epoch governance delay. They share the same telemetry history, activation timing, action envelope, and outcome draws. MPC is a comparator only and does not provide runtime \system actions.
+
+After locked-final analysis, a separate secondary simulation uses independent workload seeds 81--100 to compare four routing abstractions: \system, \acheron, LayerZero-inspired reconfigured routing, and zkBridge-inspired fixed-path routing. The latter two are not executions of production LayerZero or zkBridge, so they are excluded from the primary inferential panel.
+
+\subsection{Statistics and gate criteria}
+
+All dynamic-policy contrasts are paired by workload and common random numbers. For the crossed final design, we report mean paired effects and 10,000-replicate two-way bootstrap intervals that resample actor and environment seeds while preserving schedule/profile cells. The predeclared final gates require: positive lower confidence bounds over static \acheron and both delayed DAO baselines; non-inferiority to causal MPC with margin 0.003; attack-minus-clean lower bounds no worse than $-0.003$; worst attack cell no worse than $-0.005$; and safety-veto increase no greater than 0.03. Scenario~3 uses bootstrap 95\% confidence intervals over 30 post-warmup repetitions.
+
+\subsection{Implementation and hardware}
+
+The simulator and SAC implementation use Node.js, TensorFlow.js 4.22, deterministic seeded random streams, and frozen JSON actor artifacts. Circuits use Circom/snarkjs and Groth16 over BN254. Local Scenario~3 runs were executed on the declared experiment host; machine-readable manifests retain runtime, dependency, key, constraint, and hardware records. Base Sepolia evidence records contract addresses, deployment and challenge transaction hashes, blocks, receipts, gas, RPC metadata, and run date. Figures read checksum-recorded canonical outputs only.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Scenario 1: locked-final adaptive routing}
+
+Figure~\ref{fig:s1}a reports the confirmatory paired contrast. \system improves constrained utility over retuned static \acheron by 0.011571 (95\% CI 0.009550--0.013667) and exceeds it in every schedule/profile cell. The contrast with causal MPC is $-0.000290$ (95\% CI $-0.001820$--0.001212), satisfying the 0.003 non-inferiority margin. Gains over periodic and event DAO with delay five are 0.015461 (95\% CI 0.012823--0.018347) and 0.015288 (95\% CI 0.012591--0.018291). Thus automation matters most relative to delayed governance, while a purpose-built causal optimizer remains statistically comparable.
+
+Figure~\ref{fig:s1}b is secondary simulation evidence. Mean constrained utilities are 0.058206 for \system, 0.044715 for \acheron, 0.040890 for the LayerZero-inspired abstraction, and 0.022331 for the zkBridge-inspired abstraction. Corresponding paired \system gains are 0.013492, 0.017316, and 0.035876, with positive 95\% intervals. These results compare routing abstractions under a shared simulator, not complete deployed protocols.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\widefig]{assets/scenario1_four_policy_comparison.pdf}
+\caption{Scenario 1. (a) Primary locked-final two-way bootstrap contrasts over five frozen actors and seeds 41--60. (b) Secondary four-policy routing simulation on seeds 81--100. LZ-inspired and zkB-inspired values are simulator abstractions.}
+\label{fig:s1}
+\end{figure*}
+
+\subsection{Scenario 2: telemetry statement negatives}
+
+All 114 tests pass (Fig.~\ref{fig:s2}): two valid controls are accepted, while every invalid fixture is rejected at the expected signature, binding, freshness, or replay stage. The suite contains 14 deterministic cases and 100 fuzz cases. This supports fail-closed behavior for the encoded statement boundary, not provider honesty, reorg safety, or quorum.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\widefig]{assets/scenario2_negative_security_tests.pdf}
+\caption{Scenario 2 controlled-local zkTLS statement tests. Counts describe acceptance/rejection behavior of the implemented fixture and do not measure endpoint truth.}
+\label{fig:s2}
+\end{figure*}
+
+\subsection{Scenario 3: geometric-median fraud proofs}
+
+The local benchmark verifies 120/120 real proofs: 30 for each challenge type after three warm-ups. Table~\ref{tab:proof} and Fig.~\ref{fig:s3} show that inverse proofs are smallest, whereas coordinate transitions are most expensive to prove. A diagnostic bundle containing all four types takes 48.883~s and 988,697 direct verifier gas; this sum is not the honest-path epoch cost. Challenge plus registry resolution is approximately 259--283k gas per type locally.
+
+On Base Sepolia, five current contracts were deployed and 12/12 challenge-resolution chains completed (three per type) across 25 receipts. Mean resolution gas is 258,679, 281,058, 267,501, and 283,289 for initial, distance, inverse, and coordinate challenges. The registry is \path{0xE20b4fA6F4a11619072Ec361BC35790818f0dFc8}. The proposer and test challenger use the same engineering signer, so these receipts demonstrate execution and gas rather than adversarial economics.
+
+\begin{table}[t]
+\centering
+\caption{Scenario 3 local proof profile (30/type)}
+\label{tab:proof}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{lrrr}
+\toprule
+Challenge & Constraints & Prove (s) & Resolve gas \\
+\midrule
+Initial & 384,844 & 15.691 & 258,681 \\
+Distance & 316,138 & 14.191 & 281,055 \\
+Inverse & 15,224 & 1.082 & 267,491 \\
+Coordinate & 499,306 & 17.918 & 283,291 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\widefig]{assets/scenario3_geometric_median_fraud_proofs.pdf}
+\caption{Scenario 3. Error bars are bootstrap 95\% CIs of mean local proving time. Gas is challenge plus resolution per proof type. Base Sepolia has $n=3$ per type; local has $n=30$.}
+\label{fig:s3}
+\end{figure*}
+
+\subsubsection{Standalone zkTLS and VDF component profile}
+
+Figure~\ref{fig:crypto-components} keeps two historical component benchmarks separate from the final V2.9.4 control path. Across 30 controlled local measurements, Reclaim zkFetch proof generation and signed-proof verification average 0.878~s and 0.116~s. The RSA-2048 Wesolowski construction at $T=65{,}536$ averages 0.953~s for sequential evaluation, 1.478~s for proof generation, and 0.021~s for off-chain verification. Three observed Base Sepolia receipts per component use a mean 189,070 gas for Reclaim attestation verification and 2,700,254 gas for the Wesolowski verifier. These measurements neither combine zkTLS, VDF, and aggregation into one SNARK nor establish physical latency: the VDF supports a sequential-work claim under the benchmarked implementation.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\widefig]{assets/supplement_zktls_vdf_components.pdf}
+\caption{Supplementary standalone component benchmarks. Panel (a) reports controlled local wall-clock time with bootstrap 95\% CIs over $n=30$. Panel (b) reports observed Base Sepolia receipt gas over $n=3$. Neither component is charged to the final V2.9.4 SAC routing path.}
+\label{fig:crypto-components}
+\end{figure*}
+
+\subsection{Scenario 4: timescale separation}
+
+The paired discrete-event experiment varies offered load from 1 to 80 tx/s over 20 seeds. A load is sustainable when at least 80\% of seeds achieve throughput ratio at least 0.95, p95 latency at most 15,000~ms, and deadline success at least 0.99. The dual loop sustains the maximum tested 80 tx/s; the single loop sustains 40 tx/s. At 80 tx/s, dual/single throughput is 79.738/64.826 tx/s and p95 latency is 3,259/36,197~ms. Aggregation delays of 8--15~s and a 30-s window are sensitivity parameters, not measured production proving or federation latency.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\widefig]{assets/scenario4_dual_loop_timescale.pdf}
+\caption{Scenario 4 paired sensitivity. Separating routing from background aggregation prevents the simulated single-loop serialization at high load. Values are not production-chain throughput.}
+\label{fig:s4}
+\end{figure*}
+
+\subsection{Scenario 5: federated SAC training dynamics}
+
+Figure~\ref{fig:s5}a shows deterministic checkpoint utility for five clean global-model seeds over 20 rounds. The mean is stable, but between-seed variation is substantial; we therefore do not claim monotonic convergence. Figure~\ref{fig:s5}b pairs each attacked training arm with its same-seed clean arm. Effects remain small across rounds even though poisoned aggregates are broadcast. This scenario diagnoses training behavior; Scenario~6 supplies the locked-final robustness test.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\widefig]{assets/scenario5_federated_sac_training.pdf}
+\caption{Scenario 5. (a) Clean global actors and their mean across 20 federation rounds. (b) Same-seed attacked-minus-clean checkpoint utility. Curves are diagnostics, not evidence of monotonic convergence.}
+\label{fig:s5}
+\end{figure*}
+
+\subsection{Scenario 6: locked-final Byzantine robustness}
+
+At 9/30 Byzantine workers, sign flip changes constrained utility by $-0.000044$ (95\% CI $-0.000353$--0.000279), model replacement by $-0.000092$ ($-0.000479$--0.000242), and ALIE by $-0.000053$ ($-0.000410$--0.000331). Worst schedule/profile means are $-0.000306$, $-0.000380$, and $-0.000424$, respectively. All are above the predeclared aggregate and worst-cell margins. Figure~\ref{fig:s6} emphasizes that these are non-inferiority results around zero, not improvements caused by attacks.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\widefig]{assets/scenario6_byzantine_robustness.pdf}
+\caption{Scenario 6 locked-final attacked-minus-clean utility. The shaded/predeclared margin is $-0.003$; all aggregate intervals and worst schedule/profile means pass.}
+\label{fig:s6}
+\end{figure*}
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{What the result establishes}
+
+The final evidence answers the motivating governance question. Once environments contain persistent application-regime shifts, a learned cumulative controller can outperform both a globally retuned static vector and governance policies whose decisions activate five epochs later. It does so without receiving MPC or DAO runtime actions. Non-inferiority to causal MPC suggests that the learned actor captures most deployable causal headroom, although it does not dominate a purpose-built optimizer.
+
+The final design also resolves two architectural mismatches exposed by earlier audits. SAC matches the continuous weight simplex, and geometric median matches the Byzantine-aware federation objective. Coverage-aware rounds prevent valid cell-specific gradients from being suppressed merely because workers see disjoint regimes. DAgger is best viewed as training assistance that improves state-distribution coverage, not as hidden runtime control.
+
+\subsection{Operational cost and cadence}
+
+SAC inference and MAUT ranking remain off-chain computation in the prototype. The optimistic proof path is intended for model proposals, not every routed transaction. With no dispute, no Groth16 challenge proof is generated. Under dispute, a challenger selects the faulty transition type; paying the diagnostic four-proof sum for every epoch would be economically inappropriate. A production deployment must additionally price proposal/finalization, DA publication and retrieval, challenge bonds, and censorship-resistant submission. We therefore report measured gas rather than converting it to a universal daily fee claim.
+
+\subsection{Relationship to LayerZero and zkBridge}
+
+The four-policy panel is useful only at the routing-abstraction layer. LayerZero and zkBridge solve protocol-specific verification, messaging, and execution problems outside \system's simulator. The figure can support a controlled algorithm comparison after explicit labeling, but it cannot establish that \system is faster, cheaper, or safer than their production lifecycles. A full protocol comparison would require a shared application, chains, finality policy, security configuration, fee accounting, and end-to-end message semantics.
+
+\section{Threats to Validity}
+\label{sec:threats}
+
+\textbf{Construct validity.} Constrained utility is an engineered scalarization with fixed evaluation coefficients and penalties. A different application may value objectives differently. MAUT weights control relay selection, whereas evaluation utility measures realized service; conflating the two would be circular. We disclose both.
+
+\textbf{Internal validity.} Common random numbers reduce comparison noise, but all policies share simulator code and possible implementation defects. The shield uses one-epoch history prototypes, which may be miscalibrated under abrupt unannounced shifts. Teacher labels are causal and training-only, yet the curriculum is designed rather than naturally collected.
+
+\textbf{External validity.} Trace-grounded relays are combined with controlled synthetic schedules and a Pareto stress profile. Results may not transfer to production fee markets, adversarial relay operators, cross-chain finality, or LayerZero/zkBridge lifecycles. Scenario~4 is discrete-event sensitivity, not measured throughput. Scenario~2 authenticates endpoint content but not truth.
+
+\textbf{Statistical validity.} The primary crossed design uses five model seeds and 20 environment seeds. Two-way bootstrap intervals represent both axes, but five model seeds still limit tail characterization. Final seeds were used once and cannot be rerun without invalidating the lock. Secondary seeds 81--100 are post-lock exploratory evidence.
+
+\textbf{Byzantine validity.} Final attacks cover sign flip, model replacement, and ALIE at 9/30 workers with fixed nested sets. They do not cover Sybil admission, adaptive collusion, backdoor triggers, compromised DAgger teachers, or 50\% corruption. Passing non-inferiority thresholds is not a universal geometric-median theorem.
+
+\textbf{Cryptographic validity.} The fraud proof covers deterministic fixed-point transition predicates under committed roots. It is not bit-identical to JavaScript float64, and it assumes DA, challenger availability, and correct setup. The current setup is developmental. Omission resistance, production KZG/DA, verifier ceremony, and adversarial bond economics remain future work.
+
+\textbf{Reproducibility.} Canonical outputs, configs, lockfiles, circuit sources, keys, receipts, manifests, and plotting scripts are present in the artifact. A public immutable DOI or commit must be inserted before submission. Hardware and RPC availability can affect re-execution time even when deterministic seeds fix simulated values.
+
+\section{Artifact and Reproduction}
+\label{sec:artifact}
+
+The repository separates current canonical evidence from historical design iterations. The publication entry point regenerates six scenario figures; a separate command regenerates the explicitly supplementary zkTLS/VDF component figure from checksum-recorded inputs. Canonical inputs are grouped as follows:
+\begin{itemize}
+\item final routing: \path{evidence/scenario1-v291} (run ID in the manifest);
+\item final training: \path{evidence/scenario5-v291} (run ID in the manifest);
+\item proof evidence: \path{evidence/scenario3}; and
+\item standalone telemetry evidence: \path{evidence/zktls}; and
+\item summaries: \path{metrics/publication_canonical_v294}.
+\end{itemize}
+The authors will replace the following placeholder with an immutable release before submission:
+
+\begin{center}
+\url{https://doi.org/10.5281/zenodo.TBD}
+\end{center}
+
+The main commands are \texttt{npm test}, \texttt{npm run plots:publication}, \texttt{npm run plots:crypto-components-supplement}, and the scenario-specific scripts recorded in run manifests. Reproducing final seeds is for independent artifact verification only; it must not be treated as a new statistical draw or a basis for retuning.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+\system is an autonomous relay-selection control layer, not a replacement for cross-chain validity or finality. Its final architecture uses cumulative bounded SAC updates, a causal accept-or-hold shield, 30-worker coverage-aware federation, and geometric-median aggregation over 62,218 actor and twin-critic parameters. In a frozen controlled simulation, it improves constrained utility over retuned static \acheron and five-epoch-delay DAO policies, remains non-inferior to causal MPC, and preserves utility under the tested 30\% feedback-aware attacks. Separate local and Base Sepolia experiments demonstrate challengeable fixed-point aggregation transitions and statement-bound telemetry checks.
+
+These claims end at the implemented boundary. Production protocol comparison, physical-latency enforcement, complete DA and omission challenges, endpoint quorum, privacy, and universal Byzantine tolerance are not established. The next engineering step is therefore not a broader claim, but a production DA/challenge layer and a shared-lifecycle deployment study that preserves the frozen controller and predeclared evaluation discipline.
+
+\balance
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

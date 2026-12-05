@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "runId": "intrinsic-four-public-base-ethereum-attested-deployment-01",
+  "createdAtUtc": "2026-08-20T18:52:17.789Z",
+  "profile": "intrinsic-four-trust-v1-threshold-attested-public-v1",
+  "config": {
+    "path": "configs/intrinsic-four-public-attested-base-ethereum-v1.json",
+    "sha256": "71c460c1da329123c17bb366ae9db634dd849da2da061a924398bd232ace5f83"
+  },
+  "sourceStack": {
+    "path": "deployments/intrinsic-four-public/baseSepolia-ethereumSepolia-hyperlane-v1.json",
+    "sha256": "b46d1a37803c7a1d9b459d31bb199b3eda53223404fcbb931095e3956e21d57f"
+  },
+  "actor": {
+    "algorithmSeed": 7031,
+    "parameterCount": 21000,
+    "architecture": [
+      26,
+      128,
+      128,
+      8
+    ],
+    "actionCoordinates": 4,
+    "frozenActor": "evidence/review-phase11-charon-federated-training/intrinsic-four-final-charon-training-20seed-01/algorithm-seed-7031/frozen-actor.json",
+    "frozenActorSha256": "152e4e86a106d02612e8ee2fa6f619eab76ebb089497f3f463a753477e459b6f",
+    "actorSha256": "4959664dd3dbba3f4846c3172655f776121deb0183ebd97f28fb14031ee94b9e",
+    "canonicalModelCommitment": "0x4c61d5524e9b5cea812d8a60add4f6bff829853360ec72b11680e20d066cae58",
+    "modelNeuronRoot": "0x80ba3d98da177709ded826ac4a01d154214fcd3bef7c64e6bfb86624bfe2b45e",
+    "modelBindingHash": "0xb919f773d133251d008ae00a44147af6498f4a950df041acf6998d715faa407d"
+  },
+  "proofMigration": {
+    "jointParameterCount": 62218,
+    "localGate": "evidence/review-phase8-optimistic-verification/intrinsic-four-phase11-proof-migration-local-01/gate.json",
+    "localGateSha256": "e51a9ef335f5ad1a29f6ded8fcd25d3847e9c90a595f3e3c2e08577b0d70ceec",
+    "exactWitnessAudit": "evidence/intrinsic-four-exact-witness-audit/intrinsic-four-phase11-terminal-witness-7031-01/exact-witness-provenance.json",
+    "exactWitnessAuditSha256": "ef040582b79b56b630d792de410d844b07b4c6d889fb44ddd12e4f1e5e9e1eff",
+    "blockCount": 3889
+  },
+  "source": {
+    "network": "baseSepolia",
+    "chainId": 84532,
+    "signer": "0x55D6d835Ac23490885055eB872b6b524Df84A833",
+    "verifier": "0xa5A1070615CDFfB03d159E4938928f446a3F4fbD",
+    "registry": "0x803705185Ab889466EC688f7270Cf8f73Fb67441",
+    "router": "0xaE460103A3D4B8536609246F409Af0714a802578",
+    "adapter": "0xb1794cA3775DF60fEc1e864b578dbF3d4C56b620",
+    "adapterId": "0x792e5b7dbb5431aca4db9d0af950a09c1928cae1e5e5fb3a18f08cd62b3cb61b"
+  },
+  "destination": {
+    "network": "ethereumSepolia",
+    "chainId": 11155111,
+    "receiver": "0xc3E9cf81B36d75687c2Be6Eb3a2F6472D564c8d8",
+    "application": "0x9aFd875128E444f53786534a9527d815496ebA31",
+    "revertingTarget": "0xA9103F6c640dF799e6EA233878BB1a3a86852e68"
+  },
+  "attestation": {
+    "reporters": [
+      "0x8c52DEc60F48cF60ed11809649d032B9f590B4a8",
+      "0x457EBacabDe1BB78CbB4F5FbD214B4401fDf43F5",
+      "0xAccC67E8a5fA3440531B20Ae38A0f91cb690F5dd"
+    ],
+    "threshold": 2,
+    "minimumConfirmations": 12
+  },
+  "bindingChecks": {
+    "routerRegistry": true,
+    "modelRoot": true,
+    "modelBinding": true
+  },
+  "transactions": {
+    "receiverDeployment": {
+      "transactionHash": "0x4330384fe22edb548316fdfe7f4cb1dfe662762ad78a1132262f7bc80303ce37",
+      "status": 1,
+      "blockNumber": 11530878,
+      "blockHash": "0x276b705151e62c7aeb4decb06c95abcf5f85cfcbc0f8573633d2c8f9c40a8af0",
+      "blockTimestampUtc": "2026-08-20T18:51:24.000Z",
+      "gasUsed": "734747",
+      "gasPriceWei": "1115608870",
+      "costWei": "819690270405890"
+    },
+    "applicationDeployment": {
+      "transactionHash": "0xf7d07004d34094f41c91cf7f35d4dc8493e03bca4c7ca65fbb744ea87d52a791",
+      "status": 1,
+      "blockNumber": 11530879,
+      "blockHash": "0x0103786815bb9d92895d27fe7125df5592c29074b57f0fc48e0afe26bcbadc93",
+      "blockTimestampUtc": "2026-08-20T18:51:36.000Z",
+      "gasUsed": "199989",
+      "gasPriceWei": "1112762466",
+      "costWei": "222540252812874"
+    },
+    "revertingTargetDeployment": {
+      "transactionHash": "0x291f40a101968d208d2ec0d1b22e950f7aca3cd79bddf99ad63408514573108d",
+      "status": 1,
+      "blockNumber": 11530880,
+      "blockHash": "0xd900a90a0d703c5796bdd0099219cdf734190ed03b3d71bbc2853438bcc88f9a",
+      "blockTimestampUtc": "2026-08-20T18:51:48.000Z",
+      "gasUsed": "69215",
+      "gasPriceWei": "1038906580",
+      "costWei": "71907918934700"
+    },
+    "adapterDeployment": {
+      "transactionHash": "0xdfb1779794fbdfd107f41836fd85d1c6b3a197aa54b4996ea6731a4a0196f686",
+      "status": 1,
+      "blockNumber": 45741813,
+      "blockHash": "0xc502e7480a9ff0674dc033eba24577571ff3a49e0e3b2390c0c734240183239b",
+      "blockTimestampUtc": "2026-08-20T18:51:54.000Z",
+      "gasUsed": "1293746",
+      "gasPriceWei": "6000000",
+      "costWei": "7762476000000"
+    },
+    "receiverBinding": {
+      "transactionHash": "0x658ee11bc4ca34809841243d59629f8844f80e3dc36992a411d564f330c63777",
+      "status": 1,
+      "blockNumber": 11530882,
+      "blockHash": "0xa3fdca13d5d02d569b7435b857af6acc1cd9cdc89b7d955120607ee69f741e95",
+      "blockTimestampUtc": "2026-08-20T18:52:12.000Z",
+      "gasUsed": "44248",
+      "gasPriceWei": "1090991025",
+      "costWei": "48274170874200"
+    },
+    "routerAuthorization": {
+      "transactionHash": "0xc9d03f2d150ccec803fe03529b9b738bcc2c2f3f76192fdeff7d2b0a544c9d89",
+      "status": 1,
+      "blockNumber": 45741824,
+      "blockHash": "0x08a76564ea8afec827570f305e01660eb0788703bd1fc8c256dc2ff01afc6973",
+      "blockTimestampUtc": "2026-08-20T18:52:16.000Z",
+      "gasUsed": "46339",
+      "gasPriceWei": "6000000",
+      "costWei": "278034000000"
+    }
+  },
+  "claimScope": {
+    "positive": "A frozen Phase-11 intrinsic-four actor, Trust V1 decision, selected adapter, destination execution receipt, and finality receipt are bound end to end under a fixed 2-of-3 reporter quorum.",
+    "limitations": [
+      "This provider profile is operationally independent of Hyperlane but is not a destination light client.",
+      "The locally held reporter keys demonstrate threshold enforcement, not organizational independence.",
+      "Testnet evidence is not a mainnet-economic security result."
+    ]
+  },
+  "status": "INTRINSIC_FOUR_V1_THRESHOLD_ATTESTED_PROVIDER_DEPLOYED_AND_BOUND"
+}

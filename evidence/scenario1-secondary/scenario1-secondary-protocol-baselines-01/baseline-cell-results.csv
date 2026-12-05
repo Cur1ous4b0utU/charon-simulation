@@ -1,0 +1,361 @@
+environment_seed,relay_profile,schedule_family,cell_key,policy,constrained_utility,p95_e2e_ms,success_rate,mean_cost_gwei
+81,trace_grounded,persistent_blocks,81|trace_grounded|persistent_blocks,ACHERON,-2.3361989964071292,332.25772400007185,0.8206249999999999,21.989089375000027
+81,trace_grounded,persistent_blocks,81|trace_grounded|persistent_blocks,LayerZero-inspired (simulation),-2.3316950541473904,299.071878999994,0.8225,22.725175000000007
+81,trace_grounded,persistent_blocks,81|trace_grounded|persistent_blocks,zkBridge-inspired (simulation),-2.3411677273734552,407.87478499981285,0.8225,23.792338124999986
+81,trace_grounded,alternating_blocks,81|trace_grounded|alternating_blocks,ACHERON,0.5637635214359076,308.20447800009276,0.99875,32.07363874999998
+81,trace_grounded,alternating_blocks,81|trace_grounded|alternating_blocks,LayerZero-inspired (simulation),0.5640544807936324,314.0266639999987,0.998125,32.03309875000001
+81,trace_grounded,alternating_blocks,81|trace_grounded|alternating_blocks,zkBridge-inspired (simulation),0.5471448607932051,383.29275624993744,0.999375,33.54265750000002
+81,trace_grounded,random_persistent,81|trace_grounded|random_persistent,ACHERON,0.5125494783316362,365.8848620000164,0.9925,22.779936875000008
+81,trace_grounded,random_persistent,81|trace_grounded|random_persistent,LayerZero-inspired (simulation),0.4984312167693651,353.3340500000442,0.99375,24.066483750000025
+81,trace_grounded,random_persistent,81|trace_grounded|random_persistent,zkBridge-inspired (simulation),0.47411574022061165,440.1739279999988,0.995625,25.03321562500003
+81,pareto_stress,persistent_blocks,81|pareto_stress|persistent_blocks,ACHERON,-0.5155502564451813,356.2398500000083,0.934375,33.251070000000105
+81,pareto_stress,persistent_blocks,81|pareto_stress|persistent_blocks,LayerZero-inspired (simulation),-0.5117403135347384,374.11391349986945,0.935625,32.57079562500008
+81,pareto_stress,persistent_blocks,81|pareto_stress|persistent_blocks,zkBridge-inspired (simulation),-0.5476061937459296,427.53183200001,0.933125,34.69484812500002
+81,pareto_stress,alternating_blocks,81|pareto_stress|alternating_blocks,ACHERON,0.3705046446600805,335.38825299986416,0.9925,35.043690625
+81,pareto_stress,alternating_blocks,81|pareto_stress|alternating_blocks,LayerZero-inspired (simulation),0.37049979232354313,356.2105359999972,0.9925,35.09576124999999
+81,pareto_stress,alternating_blocks,81|pareto_stress|alternating_blocks,zkBridge-inspired (simulation),0.3654773293726181,411.40157200000533,0.994375,35.12753750000001
+81,pareto_stress,random_persistent,81|pareto_stress|random_persistent,ACHERON,-1.1114487674448659,410,0.89375,24.255401875000015
+81,pareto_stress,random_persistent,81|pareto_stress|random_persistent,LayerZero-inspired (simulation),-1.1082610734767626,397.04999999999995,0.895,24.634527499999994
+81,pareto_stress,random_persistent,81|pareto_stress|random_persistent,zkBridge-inspired (simulation),-1.1122446445118246,485.9507744999995,0.89625,25.103697500000003
+82,trace_grounded,persistent_blocks,82|trace_grounded|persistent_blocks,ACHERON,0.5741883114538849,316.87582999982175,0.99375,27.545482500000013
+82,trace_grounded,persistent_blocks,82|trace_grounded|persistent_blocks,LayerZero-inspired (simulation),0.5676063272496057,309.982672000023,0.9925,27.859810625000005
+82,trace_grounded,persistent_blocks,82|trace_grounded|persistent_blocks,zkBridge-inspired (simulation),0.5560020997574425,386.42453149997664,0.995625,29.334479999999953
+82,trace_grounded,alternating_blocks,82|trace_grounded|alternating_blocks,ACHERON,0.5054045610869151,306.0090752497213,0.993125,33.692983124999984
+82,trace_grounded,alternating_blocks,82|trace_grounded|alternating_blocks,LayerZero-inspired (simulation),0.5020668643666977,306.4411559999993,0.993125,33.68673687499997
+82,trace_grounded,alternating_blocks,82|trace_grounded|alternating_blocks,zkBridge-inspired (simulation),0.48755246415304765,364.58992999972907,0.993125,34.583153124999995
+82,trace_grounded,random_persistent,82|trace_grounded|random_persistent,ACHERON,0.5193705269971183,309.3824564999996,0.995,28.68463937499999
+82,trace_grounded,random_persistent,82|trace_grounded|random_persistent,LayerZero-inspired (simulation),0.5223466939242363,298.87979724999167,0.995,29.258508749999972
+82,trace_grounded,random_persistent,82|trace_grounded|random_persistent,zkBridge-inspired (simulation),0.4870062226115367,422.9999919999881,0.99625,30.661388749999997
+82,pareto_stress,persistent_blocks,82|pareto_stress|persistent_blocks,ACHERON,-0.41896326646386234,333.10633600004076,0.950625,36.48422812500005
+82,pareto_stress,persistent_blocks,82|pareto_stress|persistent_blocks,LayerZero-inspired (simulation),-0.42782789498466617,327.4410234998897,0.95,37.42348312500003
+82,pareto_stress,persistent_blocks,82|pareto_stress|persistent_blocks,zkBridge-inspired (simulation),-0.4524704047659492,417.87996350005324,0.949375,37.835855625
+82,pareto_stress,alternating_blocks,82|pareto_stress|alternating_blocks,ACHERON,0.4116838775660216,370.04999999999995,0.989375,34.66017250000002
+82,pareto_stress,alternating_blocks,82|pareto_stress|alternating_blocks,LayerZero-inspired (simulation),0.4149473228970143,362.0070749999977,0.99,35.0803225
+82,pareto_stress,alternating_blocks,82|pareto_stress|alternating_blocks,zkBridge-inspired (simulation),0.40217744499517216,440.04999999999995,0.990625,37.04389500000002
+82,pareto_stress,random_persistent,82|pareto_stress|random_persistent,ACHERON,0.4168286813214169,373.0878609999854,0.99375,30.53947500000005
+82,pareto_stress,random_persistent,82|pareto_stress|random_persistent,LayerZero-inspired (simulation),0.4299283537308023,361.305689499901,0.995,31.41534625000005
+82,pareto_stress,random_persistent,82|pareto_stress|random_persistent,zkBridge-inspired (simulation),0.39114763410510056,446.7558910001316,0.995625,31.61054875000003
+83,trace_grounded,persistent_blocks,83|trace_grounded|persistent_blocks,ACHERON,0.5209571418657792,339.08402950011515,0.99375,30.611911875000022
+83,trace_grounded,persistent_blocks,83|trace_grounded|persistent_blocks,LayerZero-inspired (simulation),0.5164711992357931,353.04635624992807,0.994375,30.47831500000002
+83,trace_grounded,persistent_blocks,83|trace_grounded|persistent_blocks,zkBridge-inspired (simulation),0.49933281219544645,423.17024399994045,0.995,32.78378937499999
+83,trace_grounded,alternating_blocks,83|trace_grounded|alternating_blocks,ACHERON,-1.0747002513479338,343.609386500014,0.89625,23.217861250000027
+83,trace_grounded,alternating_blocks,83|trace_grounded|alternating_blocks,LayerZero-inspired (simulation),-1.0786840318823137,337.9150709997018,0.89625,23.433086875000036
+83,trace_grounded,alternating_blocks,83|trace_grounded|alternating_blocks,zkBridge-inspired (simulation),-1.0860883094688587,418.45508999999583,0.896875,25.16527187500003
+83,trace_grounded,random_persistent,83|trace_grounded|random_persistent,ACHERON,0.5395075209517659,334.71419925000737,0.99625,25.347149999999978
+83,trace_grounded,random_persistent,83|trace_grounded|random_persistent,LayerZero-inspired (simulation),0.5401481746576924,326.1262599999092,0.9975,27.338839374999967
+83,trace_grounded,random_persistent,83|trace_grounded|random_persistent,zkBridge-inspired (simulation),0.5029479815112928,468.3287429999567,0.994375,28.831039374999964
+83,pareto_stress,persistent_blocks,83|pareto_stress|persistent_blocks,ACHERON,0.45404801825602326,395,0.99,31.651054374999944
+83,pareto_stress,persistent_blocks,83|pareto_stress|persistent_blocks,LayerZero-inspired (simulation),0.4621112345408317,386.14999999999986,0.99125,34.37009812499997
+83,pareto_stress,persistent_blocks,83|pareto_stress|persistent_blocks,zkBridge-inspired (simulation),0.4466715521249963,461.92390275025167,0.99125,33.18726499999994
+83,pareto_stress,alternating_blocks,83|pareto_stress|alternating_blocks,ACHERON,0.3961960831565077,366.91430650000405,0.990625,35.231889375000016
+83,pareto_stress,alternating_blocks,83|pareto_stress|alternating_blocks,LayerZero-inspired (simulation),0.3978652301267124,354.0082550000001,0.99,36.00323687500004
+83,pareto_stress,alternating_blocks,83|pareto_stress|alternating_blocks,zkBridge-inspired (simulation),0.3829768016420749,446.1470964999454,0.991875,38.034281875000026
+83,pareto_stress,random_persistent,83|pareto_stress|random_persistent,ACHERON,-0.48871076571755034,400,0.936875,30.64898124999995
+83,pareto_stress,random_persistent,83|pareto_stress|random_persistent,LayerZero-inspired (simulation),-0.48915207172612724,394.04999999999995,0.935,32.49447874999993
+83,pareto_stress,random_persistent,83|pareto_stress|random_persistent,zkBridge-inspired (simulation),-0.5117282284968669,496.3691359999895,0.938125,32.07488624999997
+84,trace_grounded,persistent_blocks,84|trace_grounded|persistent_blocks,ACHERON,0.5400693733295395,368.4245855001528,0.993125,27.01833312499998
+84,trace_grounded,persistent_blocks,84|trace_grounded|persistent_blocks,LayerZero-inspired (simulation),0.5355282460978836,377.4637470000671,0.993125,26.846124999999976
+84,trace_grounded,persistent_blocks,84|trace_grounded|persistent_blocks,zkBridge-inspired (simulation),0.5229406432449671,450.0083859999911,0.9925,27.536475624999998
+84,trace_grounded,alternating_blocks,84|trace_grounded|alternating_blocks,ACHERON,0.5446612472609701,300.1290949999936,0.994375,29.012279375000034
+84,trace_grounded,alternating_blocks,84|trace_grounded|alternating_blocks,LayerZero-inspired (simulation),0.544829231986491,300.1290949999936,0.994375,29.03162375000003
+84,trace_grounded,alternating_blocks,84|trace_grounded|alternating_blocks,zkBridge-inspired (simulation),0.5226175401236001,365.6618320002627,0.99375,31.17239875000001
+84,trace_grounded,random_persistent,84|trace_grounded|random_persistent,ACHERON,0.5354873847581636,322.8526159999004,0.995625,30.52951812499997
+84,trace_grounded,random_persistent,84|trace_grounded|random_persistent,LayerZero-inspired (simulation),0.5335537910412165,345.06658750002896,0.995625,30.294488749999967
+84,trace_grounded,random_persistent,84|trace_grounded|random_persistent,zkBridge-inspired (simulation),0.5210682304429418,407.6071432500828,0.99625,33.634699999999974
+84,pareto_stress,persistent_blocks,84|pareto_stress|persistent_blocks,ACHERON,0.5115903591563502,412.0148175000001,0.993125,28.829661874999978
+84,pareto_stress,persistent_blocks,84|pareto_stress|persistent_blocks,LayerZero-inspired (simulation),0.509570933822437,407.6986575000097,0.9925,29.12950187499995
+84,pareto_stress,persistent_blocks,84|pareto_stress|persistent_blocks,zkBridge-inspired (simulation),0.49738906847467756,482.22104200000894,0.9925,28.396564999999995
+84,pareto_stress,alternating_blocks,84|pareto_stress|alternating_blocks,ACHERON,-1.2941584013836085,402.8432992500907,0.88375,27.359374374999998
+84,pareto_stress,alternating_blocks,84|pareto_stress|alternating_blocks,LayerZero-inspired (simulation),-1.2950075997404746,391.0896287500021,0.8831249999999999,28.142692499999995
+84,pareto_stress,alternating_blocks,84|pareto_stress|alternating_blocks,zkBridge-inspired (simulation),-1.3139516126294764,462.0677650000143,0.881875,27.939928750000018
+84,pareto_stress,random_persistent,84|pareto_stress|random_persistent,ACHERON,-0.34277531639948156,357.74562799999075,0.939375,32.193891875000006
+84,pareto_stress,random_persistent,84|pareto_stress|random_persistent,LayerZero-inspired (simulation),-0.3464044895922299,346.84522599996995,0.938125,33.14605687499998
+84,pareto_stress,random_persistent,84|pareto_stress|random_persistent,zkBridge-inspired (simulation),-0.3774606767902804,438.04999999999995,0.93875,33.357343749999956
+85,trace_grounded,persistent_blocks,85|trace_grounded|persistent_blocks,ACHERON,0.5631943235579843,319.81862675006124,0.99375,28.361911249999995
+85,trace_grounded,persistent_blocks,85|trace_grounded|persistent_blocks,LayerZero-inspired (simulation),0.5599209132189886,316.57484450006154,0.994375,28.558361874999996
+85,trace_grounded,persistent_blocks,85|trace_grounded|persistent_blocks,zkBridge-inspired (simulation),0.540900299948573,405.33871224997546,0.995625,30.681680624999995
+85,trace_grounded,alternating_blocks,85|trace_grounded|alternating_blocks,ACHERON,0.5684150954565114,330.5301387500658,0.995,27.725374999999975
+85,trace_grounded,alternating_blocks,85|trace_grounded|alternating_blocks,LayerZero-inspired (simulation),0.5681900435132349,315.0654469999834,0.995625,28.053806249999983
+85,trace_grounded,alternating_blocks,85|trace_grounded|alternating_blocks,zkBridge-inspired (simulation),0.5403614204034213,431.5970769998908,0.99625,29.662516249999975
+85,trace_grounded,random_persistent,85|trace_grounded|random_persistent,ACHERON,-0.1724933443573053,345.788290749921,0.9525,21.105829375000035
+85,trace_grounded,random_persistent,85|trace_grounded|random_persistent,LayerZero-inspired (simulation),-0.18308949243698633,314.02690599999767,0.95125,22.083111875000007
+85,trace_grounded,random_persistent,85|trace_grounded|random_persistent,zkBridge-inspired (simulation),-0.19309033382466928,458.35620225023047,0.951875,23.457571249999987
+85,pareto_stress,persistent_blocks,85|pareto_stress|persistent_blocks,ACHERON,0.4245089307467049,345.92842800002836,0.9925,33.19000249999999
+85,pareto_stress,persistent_blocks,85|pareto_stress|persistent_blocks,LayerZero-inspired (simulation),0.41457202210051636,332.80874049999164,0.991875,34.72066999999997
+85,pareto_stress,persistent_blocks,85|pareto_stress|persistent_blocks,zkBridge-inspired (simulation),0.4017098634830881,430.7040932499483,0.99125,34.549615624999966
+85,pareto_stress,alternating_blocks,85|pareto_stress|alternating_blocks,ACHERON,-0.3887147019134636,328.6997275000013,0.939375,32.66244687500002
+85,pareto_stress,alternating_blocks,85|pareto_stress|alternating_blocks,LayerZero-inspired (simulation),-0.38788873340404095,319.7848260000177,0.94,33.70306937500002
+85,pareto_stress,alternating_blocks,85|pareto_stress|alternating_blocks,zkBridge-inspired (simulation),-0.4006357355131077,402.38616799999716,0.941875,34.33664312500003
+85,pareto_stress,random_persistent,85|pareto_stress|random_persistent,ACHERON,0.43926020165853785,334.6558657500453,0.995625,44.70458874999999
+85,pareto_stress,random_persistent,85|pareto_stress|random_persistent,LayerZero-inspired (simulation),0.4204030242076797,318.2714124999925,0.995625,47.23089937499999
+85,pareto_stress,random_persistent,85|pareto_stress|random_persistent,zkBridge-inspired (simulation),0.40670442898041725,422.8831842500597,0.998125,48.587490625
+86,trace_grounded,persistent_blocks,86|trace_grounded|persistent_blocks,ACHERON,0.5263676136411777,333.4064227498707,0.99625,28.361990000000006
+86,trace_grounded,persistent_blocks,86|trace_grounded|persistent_blocks,LayerZero-inspired (simulation),0.5264545929689474,320.4668455000006,0.994375,29.103007500000025
+86,trace_grounded,persistent_blocks,86|trace_grounded|persistent_blocks,zkBridge-inspired (simulation),0.5006418282951974,450.3816300000091,0.995625,30.121309375000006
+86,trace_grounded,alternating_blocks,86|trace_grounded|alternating_blocks,ACHERON,-0.43105269784410394,323.35348625011824,0.934375,25.974059999999973
+86,trace_grounded,alternating_blocks,86|trace_grounded|alternating_blocks,LayerZero-inspired (simulation),-0.45072492382215695,301.0813079999992,0.934375,27.479444999999952
+86,trace_grounded,alternating_blocks,86|trace_grounded|alternating_blocks,zkBridge-inspired (simulation),-0.4612618565941953,425.11194624997876,0.934375,28.86628749999998
+86,trace_grounded,random_persistent,86|trace_grounded|random_persistent,ACHERON,0.47990514653876704,343.8328219999646,0.994375,34.70825937500001
+86,trace_grounded,random_persistent,86|trace_grounded|random_persistent,LayerZero-inspired (simulation),0.48153240679616216,351.7157379998447,0.995625,34.29985000000002
+86,trace_grounded,random_persistent,86|trace_grounded|random_persistent,zkBridge-inspired (simulation),0.46193350301386116,424.78810349998736,0.994375,36.726924374999996
+86,pareto_stress,persistent_blocks,86|pareto_stress|persistent_blocks,ACHERON,0.4731167747732238,392.0197849999968,0.99375,31.99653062500002
+86,pareto_stress,persistent_blocks,86|pareto_stress|persistent_blocks,LayerZero-inspired (simulation),0.46834520479497843,404,0.995,31.170500624999985
+86,pareto_stress,persistent_blocks,86|pareto_stress|persistent_blocks,zkBridge-inspired (simulation),0.44774105260683833,514.9983279999454,0.994375,33.10729187500003
+86,pareto_stress,alternating_blocks,86|pareto_stress|alternating_blocks,ACHERON,0.4404297713554872,402.04999999999995,0.98875,30.187716249999966
+86,pareto_stress,alternating_blocks,86|pareto_stress|alternating_blocks,LayerZero-inspired (simulation),0.43071087767923666,402,0.989375,32.19441249999993
+86,pareto_stress,alternating_blocks,86|pareto_stress|alternating_blocks,zkBridge-inspired (simulation),0.43022473085351165,509.3682642500316,0.9925,32.81040999999998
+86,pareto_stress,random_persistent,86|pareto_stress|random_persistent,ACHERON,-4.041302493483959,332.25973899997183,0.718125,24.52923312500005
+86,pareto_stress,random_persistent,86|pareto_stress|random_persistent,LayerZero-inspired (simulation),-4.042545347063493,324.7147660001006,0.71875,24.95590187500005
+86,pareto_stress,random_persistent,86|pareto_stress|random_persistent,zkBridge-inspired (simulation),-4.056260814532621,397.6285500002734,0.718125,24.60829312500003
+87,trace_grounded,persistent_blocks,87|trace_grounded|persistent_blocks,ACHERON,0.5654335513898172,327.6476297500025,0.99625,27.562001874999982
+87,trace_grounded,persistent_blocks,87|trace_grounded|persistent_blocks,LayerZero-inspired (simulation),0.5515399318712381,324.3886289999761,0.995625,27.910290625
+87,trace_grounded,persistent_blocks,87|trace_grounded|persistent_blocks,zkBridge-inspired (simulation),0.544784673496707,418.48831999984094,0.99625,30.280545625000027
+87,trace_grounded,alternating_blocks,87|trace_grounded|alternating_blocks,ACHERON,0.5795515704161827,335.14310800002056,0.995,25.67642187499998
+87,trace_grounded,alternating_blocks,87|trace_grounded|alternating_blocks,LayerZero-inspired (simulation),0.5855619210277804,316.1602372499633,0.99625,26.542570624999975
+87,trace_grounded,alternating_blocks,87|trace_grounded|alternating_blocks,zkBridge-inspired (simulation),0.553388816773076,446.0676019999017,0.995625,26.885249999999964
+87,trace_grounded,random_persistent,87|trace_grounded|random_persistent,ACHERON,0.5340447679333102,344.7402760000717,0.9925,21.129856875000016
+87,trace_grounded,random_persistent,87|trace_grounded|random_persistent,LayerZero-inspired (simulation),0.5299615189642417,364.21102300017424,0.990625,20.608871875000045
+87,trace_grounded,random_persistent,87|trace_grounded|random_persistent,zkBridge-inspired (simulation),0.49484614640931,484.1766480000028,0.993125,23.69433812499999
+87,pareto_stress,persistent_blocks,87|pareto_stress|persistent_blocks,ACHERON,0.4868373131154496,352.1349150000104,0.99375,34.255475000000004
+87,pareto_stress,persistent_blocks,87|pareto_stress|persistent_blocks,LayerZero-inspired (simulation),0.48710842429024903,340.59119724999545,0.99375,36.89536562500001
+87,pareto_stress,persistent_blocks,87|pareto_stress|persistent_blocks,zkBridge-inspired (simulation),0.47128305861998954,424.1331295,0.9925,36.48900625000003
+87,pareto_stress,alternating_blocks,87|pareto_stress|alternating_blocks,ACHERON,0.4343352990315805,342.3487650000049,0.99375,36.945254375000005
+87,pareto_stress,alternating_blocks,87|pareto_stress|alternating_blocks,LayerZero-inspired (simulation),0.43057756101913336,334.68150824982945,0.99375,37.42683374999999
+87,pareto_stress,alternating_blocks,87|pareto_stress|alternating_blocks,zkBridge-inspired (simulation),0.4038984354507176,414.9038079999605,0.991875,37.91413937500003
+87,pareto_stress,random_persistent,87|pareto_stress|random_persistent,ACHERON,-0.3283347164397198,377,0.94625,30.26769062500001
+87,pareto_stress,random_persistent,87|pareto_stress|random_persistent,LayerZero-inspired (simulation),-0.3369881129810677,362.18427000000213,0.946875,31.534668125000007
+87,pareto_stress,random_persistent,87|pareto_stress|random_persistent,zkBridge-inspired (simulation),-0.34961316802600767,448.65038699995415,0.946875,31.198469375
+88,trace_grounded,persistent_blocks,88|trace_grounded|persistent_blocks,ACHERON,0.5195677785789126,300.0197737499998,0.995625,30.834611249999952
+88,trace_grounded,persistent_blocks,88|trace_grounded|persistent_blocks,LayerZero-inspired (simulation),0.5132106267688414,272.4892649995905,0.995,31.206521249999952
+88,trace_grounded,persistent_blocks,88|trace_grounded|persistent_blocks,zkBridge-inspired (simulation),0.48977797012074,355.06121199998734,0.995,33.17243999999998
+88,trace_grounded,alternating_blocks,88|trace_grounded|alternating_blocks,ACHERON,-1.1547018751839206,312.81618250018215,0.888125,22.805352500000005
+88,trace_grounded,alternating_blocks,88|trace_grounded|alternating_blocks,LayerZero-inspired (simulation),-1.1684998069911408,284.24576549995686,0.888125,25.48307125000001
+88,trace_grounded,alternating_blocks,88|trace_grounded|alternating_blocks,zkBridge-inspired (simulation),-1.1761561215370562,387.8877832500245,0.89,25.437424999999998
+88,trace_grounded,random_persistent,88|trace_grounded|random_persistent,ACHERON,0.49710612975706214,292.6360479999992,0.991875,40.252352499999986
+88,trace_grounded,random_persistent,88|trace_grounded|random_persistent,LayerZero-inspired (simulation),0.4966376708639003,292.6360479999992,0.991875,40.308965624999985
+88,trace_grounded,random_persistent,88|trace_grounded|random_persistent,zkBridge-inspired (simulation),0.4725655885017971,340.18193499999904,0.993125,42.856701250000015
+88,pareto_stress,persistent_blocks,88|pareto_stress|persistent_blocks,ACHERON,0.3849286383515551,389,0.993125,32.949435000000015
+88,pareto_stress,persistent_blocks,88|pareto_stress|persistent_blocks,LayerZero-inspired (simulation),0.3746585073288889,400,0.994375,32.52128125000001
+88,pareto_stress,persistent_blocks,88|pareto_stress|persistent_blocks,zkBridge-inspired (simulation),0.36069819096778893,486.08073249977207,0.994375,34.09358499999999
+88,pareto_stress,alternating_blocks,88|pareto_stress|alternating_blocks,ACHERON,0.4640358973965758,399.0055540000023,0.99,30.370079375000028
+88,pareto_stress,alternating_blocks,88|pareto_stress|alternating_blocks,LayerZero-inspired (simulation),0.4787410808022423,390.0368500000011,0.991875,31.467530625000038
+88,pareto_stress,alternating_blocks,88|pareto_stress|alternating_blocks,zkBridge-inspired (simulation),0.4322354605914672,514.6918149999583,0.98875,31.243884374999997
+88,pareto_stress,random_persistent,88|pareto_stress|random_persistent,ACHERON,0.4116990610404766,382.02640100000207,0.995,36.613224999999964
+88,pareto_stress,random_persistent,88|pareto_stress|random_persistent,LayerZero-inspired (simulation),0.4120425234267442,380.0048195000098,0.994375,36.93511249999998
+88,pareto_stress,random_persistent,88|pareto_stress|random_persistent,zkBridge-inspired (simulation),0.3910421060685607,426.8082360000653,0.995,37.37205624999997
+89,trace_grounded,persistent_blocks,89|trace_grounded|persistent_blocks,ACHERON,0.5475327794273845,337.72757550027984,0.991875,28.773751249999954
+89,trace_grounded,persistent_blocks,89|trace_grounded|persistent_blocks,LayerZero-inspired (simulation),0.5420343258000497,353.83307400007527,0.9925,28.393961249999965
+89,trace_grounded,persistent_blocks,89|trace_grounded|persistent_blocks,zkBridge-inspired (simulation),0.5180286060623085,402.9229579997365,0.990625,30.505291250000013
+89,trace_grounded,alternating_blocks,89|trace_grounded|alternating_blocks,ACHERON,0.5084492800412471,315.75659299985705,0.995625,30.090241250000016
+89,trace_grounded,alternating_blocks,89|trace_grounded|alternating_blocks,LayerZero-inspired (simulation),0.5068237495485491,347.2301469999322,0.994375,29.63710249999999
+89,trace_grounded,alternating_blocks,89|trace_grounded|alternating_blocks,zkBridge-inspired (simulation),0.47003126658853034,387.6197919999482,0.996875,32.86318937499996
+89,trace_grounded,random_persistent,89|trace_grounded|random_persistent,ACHERON,0.5766264811734448,304.5531937500005,0.995625,32.65332999999999
+89,trace_grounded,random_persistent,89|trace_grounded|random_persistent,LayerZero-inspired (simulation),0.5704921718378233,296.92578875001414,0.995625,33.00468999999999
+89,trace_grounded,random_persistent,89|trace_grounded|random_persistent,zkBridge-inspired (simulation),0.5535314721258935,363.6774477499929,0.9975,34.135782499999934
+89,pareto_stress,persistent_blocks,89|pareto_stress|persistent_blocks,ACHERON,0.4641843706585984,406.4672400000214,0.993125,33.681966250000094
+89,pareto_stress,persistent_blocks,89|pareto_stress|persistent_blocks,LayerZero-inspired (simulation),0.4537727104193902,400.79252000000366,0.9925,34.29852437500009
+89,pareto_stress,persistent_blocks,89|pareto_stress|persistent_blocks,zkBridge-inspired (simulation),0.44150510703477797,453.04999999999995,0.9925,35.54796375000003
+89,pareto_stress,alternating_blocks,89|pareto_stress|alternating_blocks,ACHERON,-0.396560207446325,372.04223249999774,0.9475,35.94062437500001
+89,pareto_stress,alternating_blocks,89|pareto_stress|alternating_blocks,LayerZero-inspired (simulation),-0.3970301620560049,375.00529099999994,0.9475,35.65138374999998
+89,pareto_stress,alternating_blocks,89|pareto_stress|alternating_blocks,zkBridge-inspired (simulation),-0.4385633471305634,453.7074770000116,0.945625,38.87742000000001
+89,pareto_stress,random_persistent,89|pareto_stress|random_persistent,ACHERON,-1.5041507981165965,388,0.874375,21.567662499999972
+89,pareto_stress,random_persistent,89|pareto_stress|random_persistent,LayerZero-inspired (simulation),-1.5071245538293556,386,0.87375,21.878078749999965
+89,pareto_stress,random_persistent,89|pareto_stress|random_persistent,zkBridge-inspired (simulation),-1.5305201479870887,475.4270114999817,0.874375,21.849172499999963
+90,trace_grounded,persistent_blocks,90|trace_grounded|persistent_blocks,ACHERON,0.4906780394461613,327.1086732498486,0.991875,32.478684999999956
+90,trace_grounded,persistent_blocks,90|trace_grounded|persistent_blocks,LayerZero-inspired (simulation),0.48674999464863317,319.9583147499419,0.99375,33.02092312499999
+90,trace_grounded,persistent_blocks,90|trace_grounded|persistent_blocks,zkBridge-inspired (simulation),0.48230643894854686,397.38476224994804,0.995625,33.89247999999997
+90,trace_grounded,alternating_blocks,90|trace_grounded|alternating_blocks,ACHERON,-2.418816072977192,316.83404425015175,0.80625,18.489752499999977
+90,trace_grounded,alternating_blocks,90|trace_grounded|alternating_blocks,LayerZero-inspired (simulation),-2.431429177464753,298.5413170000014,0.80625,20.107185624999996
+90,trace_grounded,alternating_blocks,90|trace_grounded|alternating_blocks,zkBridge-inspired (simulation),-2.4539378616394365,392.4424640001001,0.8049999999999999,21.096206875000004
+90,trace_grounded,random_persistent,90|trace_grounded|random_persistent,ACHERON,-2.9196408831456835,328.1752104999839,0.785625,22.662793750000013
+90,trace_grounded,random_persistent,90|trace_grounded|random_persistent,LayerZero-inspired (simulation),-2.9218421115213284,313.08206425003294,0.785,23.299748750000006
+90,trace_grounded,random_persistent,90|trace_grounded|random_persistent,zkBridge-inspired (simulation),-2.927374282131088,387.1038474999994,0.785625,24.54197312500001
+90,pareto_stress,persistent_blocks,90|pareto_stress|persistent_blocks,ACHERON,0.38386353458056294,391.38052275007936,0.990625,35.04618875000004
+90,pareto_stress,persistent_blocks,90|pareto_stress|persistent_blocks,LayerZero-inspired (simulation),0.38415958086055507,394.709122499801,0.990625,34.687211250000026
+90,pareto_stress,persistent_blocks,90|pareto_stress|persistent_blocks,zkBridge-inspired (simulation),0.3532766678461713,463.54805600002294,0.989375,36.605108125000044
+90,pareto_stress,alternating_blocks,90|pareto_stress|alternating_blocks,ACHERON,-0.5187353101473035,400.023368749996,0.9293750000000001,27.46467125000002
+90,pareto_stress,alternating_blocks,90|pareto_stress|alternating_blocks,LayerZero-inspired (simulation),-0.5302787729378506,395.7304185000743,0.9293750000000001,27.93616937500004
+90,pareto_stress,alternating_blocks,90|pareto_stress|alternating_blocks,zkBridge-inspired (simulation),-0.5233506544859988,440,0.931875,28.954868125000008
+90,pareto_stress,random_persistent,90|pareto_stress|random_persistent,ACHERON,-0.3706135971643744,340.2508434999676,0.949375,36.01576062500003
+90,pareto_stress,random_persistent,90|pareto_stress|random_persistent,LayerZero-inspired (simulation),-0.3703797699766817,370.0177887499769,0.949375,35.50373062500003
+90,pareto_stress,random_persistent,90|pareto_stress|random_persistent,zkBridge-inspired (simulation),-0.3845362914781282,439.8773150003661,0.949375,37.098188125
+91,trace_grounded,persistent_blocks,91|trace_grounded|persistent_blocks,ACHERON,0.5556317236110505,325.7592807498018,0.998125,28.20739812500005
+91,trace_grounded,persistent_blocks,91|trace_grounded|persistent_blocks,LayerZero-inspired (simulation),0.5475356101192481,321.08068049969586,0.998125,29.207540625000043
+91,trace_grounded,persistent_blocks,91|trace_grounded|persistent_blocks,zkBridge-inspired (simulation),0.5423634607551393,411.84386250049425,0.998125,29.744162500000012
+91,trace_grounded,alternating_blocks,91|trace_grounded|alternating_blocks,ACHERON,-1.2123763097431386,326.97317499987975,0.88625,20.123506249999977
+91,trace_grounded,alternating_blocks,91|trace_grounded|alternating_blocks,LayerZero-inspired (simulation),-1.2138058171742696,330.21435399993203,0.88625,20.020058124999988
+91,trace_grounded,alternating_blocks,91|trace_grounded|alternating_blocks,zkBridge-inspired (simulation),-1.2391064299453438,443.5600389999943,0.8875,22.967863749999992
+91,trace_grounded,random_persistent,91|trace_grounded|random_persistent,ACHERON,0.526706597249434,308.0486395000909,0.995,25.426863125000036
+91,trace_grounded,random_persistent,91|trace_grounded|random_persistent,LayerZero-inspired (simulation),0.5175589742234171,351.6725694999833,0.995625,24.932581875000025
+91,trace_grounded,random_persistent,91|trace_grounded|random_persistent,zkBridge-inspired (simulation),0.509160653155545,384.7188319999549,0.99625,26.814951874999984
+91,pareto_stress,persistent_blocks,91|pareto_stress|persistent_blocks,ACHERON,0.5031302300163318,403.28833125003945,0.991875,27.15858500000002
+91,pareto_stress,persistent_blocks,91|pareto_stress|persistent_blocks,LayerZero-inspired (simulation),0.5023136006315481,399.0999999999999,0.9925,29.152490625000045
+91,pareto_stress,persistent_blocks,91|pareto_stress|persistent_blocks,zkBridge-inspired (simulation),0.4752208001291856,459.0072360000049,0.991875,28.20477687500004
+91,pareto_stress,alternating_blocks,91|pareto_stress|alternating_blocks,ACHERON,0.4801887040359342,367.00991200000277,0.98875,33.09083999999997
+91,pareto_stress,alternating_blocks,91|pareto_stress|alternating_blocks,LayerZero-inspired (simulation),0.4963854191718273,345.04999999999995,0.990625,34.01160374999997
+91,pareto_stress,alternating_blocks,91|pareto_stress|alternating_blocks,zkBridge-inspired (simulation),0.4517844917372208,454.6135200000455,0.99,34.09046062499995
+91,pareto_stress,random_persistent,91|pareto_stress|random_persistent,ACHERON,0.44513307368615396,408.04999999999995,0.985625,29.93301999999997
+91,pareto_stress,random_persistent,91|pareto_stress|random_persistent,LayerZero-inspired (simulation),0.43896968415514587,400.04999999999995,0.986875,31.001306875000004
+91,pareto_stress,random_persistent,91|pareto_stress|random_persistent,zkBridge-inspired (simulation),0.4407423433068939,492.2135910000054,0.9875,30.61887624999999
+92,trace_grounded,persistent_blocks,92|trace_grounded|persistent_blocks,ACHERON,0.5101622690401973,362.04695799981124,0.99,28.797803125
+92,trace_grounded,persistent_blocks,92|trace_grounded|persistent_blocks,LayerZero-inspired (simulation),0.5123181059019224,351.90714650013905,0.991875,29.261027500000008
+92,trace_grounded,persistent_blocks,92|trace_grounded|persistent_blocks,zkBridge-inspired (simulation),0.4716560879652832,433.42136600006336,0.98875,31.181769375000012
+92,trace_grounded,alternating_blocks,92|trace_grounded|alternating_blocks,ACHERON,0.5556246642795782,331.7274685001932,0.996875,26.712510625000082
+92,trace_grounded,alternating_blocks,92|trace_grounded|alternating_blocks,LayerZero-inspired (simulation),0.5563502146690024,333.7458099999414,0.99625,26.822130000000065
+92,trace_grounded,alternating_blocks,92|trace_grounded|alternating_blocks,zkBridge-inspired (simulation),0.5256780789096402,428.8909549999835,0.998125,28.819651875000044
+92,trace_grounded,random_persistent,92|trace_grounded|random_persistent,ACHERON,0.5776516394314096,318.2045822500848,0.99125,28.378986250000025
+92,trace_grounded,random_persistent,92|trace_grounded|random_persistent,LayerZero-inspired (simulation),0.5684972123986831,314.38509299996946,0.99125,28.756243750000024
+92,trace_grounded,random_persistent,92|trace_grounded|random_persistent,zkBridge-inspired (simulation),0.5540204566315183,376.1830910001241,0.99125,29.5314775
+92,pareto_stress,persistent_blocks,92|pareto_stress|persistent_blocks,ACHERON,0.4096115134036068,411,0.993125,31.800852499999976
+92,pareto_stress,persistent_blocks,92|pareto_stress|persistent_blocks,LayerZero-inspired (simulation),0.41130866209913963,415,0.993125,31.785636874999955
+92,pareto_stress,persistent_blocks,92|pareto_stress|persistent_blocks,zkBridge-inspired (simulation),0.3787810244376637,485.28572400003026,0.991875,34.83275875000001
+92,pareto_stress,alternating_blocks,92|pareto_stress|alternating_blocks,ACHERON,0.4723704371190818,360.0280562499989,0.993125,33.014160000000054
+92,pareto_stress,alternating_blocks,92|pareto_stress|alternating_blocks,LayerZero-inspired (simulation),0.457504663468733,355.32945800000925,0.99125,34.20439125000006
+92,pareto_stress,alternating_blocks,92|pareto_stress|alternating_blocks,zkBridge-inspired (simulation),0.44970759480894007,414.63109499999047,0.994375,33.845364375000024
+92,pareto_stress,random_persistent,92|pareto_stress|random_persistent,ACHERON,0.4522563679630397,408.3572299999941,0.99625,30.230960624999963
+92,pareto_stress,random_persistent,92|pareto_stress|random_persistent,LayerZero-inspired (simulation),0.43839654457185395,423.34297524986175,0.995625,30.22651687499998
+92,pareto_stress,random_persistent,92|pareto_stress|random_persistent,zkBridge-inspired (simulation),0.4260020877543934,477.8060290000478,0.995625,31.482208125000042
+93,trace_grounded,persistent_blocks,93|trace_grounded|persistent_blocks,ACHERON,0.5512532679340814,316.15261650009046,0.99375,27.591696874999982
+93,trace_grounded,persistent_blocks,93|trace_grounded|persistent_blocks,LayerZero-inspired (simulation),0.547378894513146,333.2542547499892,0.994375,27.431662499999973
+93,trace_grounded,persistent_blocks,93|trace_grounded|persistent_blocks,zkBridge-inspired (simulation),0.5251071990955959,427.81988299994117,0.994375,30.960338750000002
+93,trace_grounded,alternating_blocks,93|trace_grounded|alternating_blocks,ACHERON,-2.0684137397743108,323.0145329999947,0.836875,21.52922687500004
+93,trace_grounded,alternating_blocks,93|trace_grounded|alternating_blocks,LayerZero-inspired (simulation),-2.069420474230891,366.4275980003076,0.836875,20.85667375000003
+93,trace_grounded,alternating_blocks,93|trace_grounded|alternating_blocks,zkBridge-inspired (simulation),-2.0789147432376986,413.30624849999725,0.838125,24.07702000000003
+93,trace_grounded,random_persistent,93|trace_grounded|random_persistent,ACHERON,0.5069309131879748,354.2009227500204,0.995,30.31377687500001
+93,trace_grounded,random_persistent,93|trace_grounded|random_persistent,LayerZero-inspired (simulation),0.5063530679699954,354.47783624999755,0.994375,30.460816249999993
+93,trace_grounded,random_persistent,93|trace_grounded|random_persistent,zkBridge-inspired (simulation),0.4627615349707369,471.3562319999907,0.996875,34.876245625000045
+93,pareto_stress,persistent_blocks,93|pareto_stress|persistent_blocks,ACHERON,0.49705006576266014,386.05322874999615,0.995,30.393733749999956
+93,pareto_stress,persistent_blocks,93|pareto_stress|persistent_blocks,LayerZero-inspired (simulation),0.49350887080348965,382.3627440002092,0.995,30.55685374999997
+93,pareto_stress,persistent_blocks,93|pareto_stress|persistent_blocks,zkBridge-inspired (simulation),0.4806186780882798,503.1712370000874,0.99625,30.06418937499994
+93,pareto_stress,alternating_blocks,93|pareto_stress|alternating_blocks,ACHERON,0.49510811015059564,419.03070000000406,0.99,29.988343125000064
+93,pareto_stress,alternating_blocks,93|pareto_stress|alternating_blocks,LayerZero-inspired (simulation),0.4978114755840776,413,0.9925,31.61365187500004
+93,pareto_stress,alternating_blocks,93|pareto_stress|alternating_blocks,zkBridge-inspired (simulation),0.4875431348691548,451.30796450002373,0.99125,31.250320000000052
+93,pareto_stress,random_persistent,93|pareto_stress|random_persistent,ACHERON,0.4092157439203837,398.2537300000775,0.99375,31.963489999999975
+93,pareto_stress,random_persistent,93|pareto_stress|random_persistent,LayerZero-inspired (simulation),0.4005144381821901,390.04999999999995,0.993125,35.588169999999984
+93,pareto_stress,random_persistent,93|pareto_stress|random_persistent,zkBridge-inspired (simulation),0.38088467659232894,498.0816375000583,0.994375,32.404626875000005
+94,trace_grounded,persistent_blocks,94|trace_grounded|persistent_blocks,ACHERON,-1.0136989656208384,323.5728557502501,0.9025,26.35644437499998
+94,trace_grounded,persistent_blocks,94|trace_grounded|persistent_blocks,LayerZero-inspired (simulation),-1.0136635311106854,314.55126950000266,0.903125,26.63288687499999
+94,trace_grounded,persistent_blocks,94|trace_grounded|persistent_blocks,zkBridge-inspired (simulation),-1.0415791434924149,388.5859399999316,0.901875,28.290758125000004
+94,trace_grounded,alternating_blocks,94|trace_grounded|alternating_blocks,ACHERON,0.5519628088258939,371.0579295000061,0.99625,26.927991875000007
+94,trace_grounded,alternating_blocks,94|trace_grounded|alternating_blocks,LayerZero-inspired (simulation),0.5540214466878087,395.87077374996136,0.9975,26.595636250000013
+94,trace_grounded,alternating_blocks,94|trace_grounded|alternating_blocks,zkBridge-inspired (simulation),0.5276744188941245,504.6060747501062,0.9975,28.11979812499999
+94,trace_grounded,random_persistent,94|trace_grounded|random_persistent,ACHERON,0.5164293488542303,389.72557374985973,0.995,40.22109750000004
+94,trace_grounded,random_persistent,94|trace_grounded|random_persistent,LayerZero-inspired (simulation),0.515002057486116,390.9978017497748,0.995,40.05529875000005
+94,trace_grounded,random_persistent,94|trace_grounded|random_persistent,zkBridge-inspired (simulation),0.49198540946056435,449.5887000000307,0.99625,41.85216937500006
+94,pareto_stress,persistent_blocks,94|pareto_stress|persistent_blocks,ACHERON,-2.4507863457422303,365.0999999999999,0.815625,26.49619812500003
+94,pareto_stress,persistent_blocks,94|pareto_stress|persistent_blocks,LayerZero-inspired (simulation),-2.4396790965734256,350.57947974991316,0.81625,28.252067500000006
+94,pareto_stress,persistent_blocks,94|pareto_stress|persistent_blocks,zkBridge-inspired (simulation),-2.460119803792537,425.02515599991,0.816875,29.029273125000003
+94,pareto_stress,alternating_blocks,94|pareto_stress|alternating_blocks,ACHERON,0.4063317990572084,377.6997999998974,0.994375,32.45818062499996
+94,pareto_stress,alternating_blocks,94|pareto_stress|alternating_blocks,LayerZero-inspired (simulation),0.4059871837847329,347.8420685000011,0.99625,33.73152499999994
+94,pareto_stress,alternating_blocks,94|pareto_stress|alternating_blocks,zkBridge-inspired (simulation),0.38719963093800236,434.54572500002683,0.996875,32.84463062499996
+94,pareto_stress,random_persistent,94|pareto_stress|random_persistent,ACHERON,0.38493141806308084,399,0.994375,25.766861874999964
+94,pareto_stress,random_persistent,94|pareto_stress|random_persistent,LayerZero-inspired (simulation),0.37976630961760244,422.16751799995825,0.995,24.73138312500004
+94,pareto_stress,random_persistent,94|pareto_stress|random_persistent,zkBridge-inspired (simulation),0.35540307709564056,495.6497775000185,0.994375,26.68134499999996
+95,trace_grounded,persistent_blocks,95|trace_grounded|persistent_blocks,ACHERON,0.5204993577719279,377.7971860000717,0.996875,27.636101250000074
+95,trace_grounded,persistent_blocks,95|trace_grounded|persistent_blocks,LayerZero-inspired (simulation),0.5125032722405742,364.76215250000274,0.996875,27.97894750000007
+95,trace_grounded,persistent_blocks,95|trace_grounded|persistent_blocks,zkBridge-inspired (simulation),0.4933756525837762,446.17991174984707,0.99625,28.762510000000038
+95,trace_grounded,alternating_blocks,95|trace_grounded|alternating_blocks,ACHERON,0.5498003369174478,350.7698420000088,0.996875,26.870045625
+95,trace_grounded,alternating_blocks,95|trace_grounded|alternating_blocks,LayerZero-inspired (simulation),0.5481244256680939,342.20593300004055,0.996875,27.092193125000023
+95,trace_grounded,alternating_blocks,95|trace_grounded|alternating_blocks,zkBridge-inspired (simulation),0.5102277289989521,474.9590477499047,0.995,28.751073125000016
+95,trace_grounded,random_persistent,95|trace_grounded|random_persistent,ACHERON,0.5804356054456395,341.29246550033275,0.994375,21.912623124999996
+95,trace_grounded,random_persistent,95|trace_grounded|random_persistent,LayerZero-inspired (simulation),0.5772791372962519,350.2219437499872,0.994375,21.71599374999999
+95,trace_grounded,random_persistent,95|trace_grounded|random_persistent,zkBridge-inspired (simulation),0.5587854134797205,454.93849800000385,0.998125,24.21175937500002
+95,pareto_stress,persistent_blocks,95|pareto_stress|persistent_blocks,ACHERON,0.5207765401416706,354.45258099976627,0.995,28.468862499999986
+95,pareto_stress,persistent_blocks,95|pareto_stress|persistent_blocks,LayerZero-inspired (simulation),0.5085438443672423,334.19196799999406,0.995,32.88094875000001
+95,pareto_stress,persistent_blocks,95|pareto_stress|persistent_blocks,zkBridge-inspired (simulation),0.4964673390543175,448.0013362500002,0.995,30.46285812500002
+95,pareto_stress,alternating_blocks,95|pareto_stress|alternating_blocks,ACHERON,-0.4484609376110216,406.04999999999995,0.93125,26.958436875000004
+95,pareto_stress,alternating_blocks,95|pareto_stress|alternating_blocks,LayerZero-inspired (simulation),-0.44430566796330817,419.97865024986527,0.933125,26.37883750000001
+95,pareto_stress,alternating_blocks,95|pareto_stress|alternating_blocks,zkBridge-inspired (simulation),-0.46205278753163864,520.0054730000032,0.93375,27.76325562500001
+95,pareto_stress,random_persistent,95|pareto_stress|random_persistent,ACHERON,-0.3949974672926451,350.3258319999826,0.940625,31.350808749999963
+95,pareto_stress,random_persistent,95|pareto_stress|random_persistent,LayerZero-inspired (simulation),-0.4192302786959368,330.96074000000044,0.94,33.37698312499997
+95,pareto_stress,random_persistent,95|pareto_stress|random_persistent,zkBridge-inspired (simulation),-0.41161157892979616,417.10343200000045,0.940625,33.203527499999964
+96,trace_grounded,persistent_blocks,96|trace_grounded|persistent_blocks,ACHERON,0.5426693440354062,317.25803150007124,0.99125,25.494904375000022
+96,trace_grounded,persistent_blocks,96|trace_grounded|persistent_blocks,LayerZero-inspired (simulation),0.5420886987464764,323.84151000015265,0.99125,25.19816000000002
+96,trace_grounded,persistent_blocks,96|trace_grounded|persistent_blocks,zkBridge-inspired (simulation),0.5101822154173733,427.81043150000625,0.990625,27.164430000000035
+96,trace_grounded,alternating_blocks,96|trace_grounded|alternating_blocks,ACHERON,0.5383534310790118,343.67968599968736,0.99375,27.674893749999946
+96,trace_grounded,alternating_blocks,96|trace_grounded|alternating_blocks,LayerZero-inspired (simulation),0.5064228541433844,329.74899750000327,0.993125,29.73962812499997
+96,trace_grounded,alternating_blocks,96|trace_grounded|alternating_blocks,zkBridge-inspired (simulation),0.5122230673977448,443.7777640000828,0.991875,30.026138124999967
+96,trace_grounded,random_persistent,96|trace_grounded|random_persistent,ACHERON,0.5283795777902096,322.9776152501217,0.989375,24.914672499999966
+96,trace_grounded,random_persistent,96|trace_grounded|random_persistent,LayerZero-inspired (simulation),0.5236749104811252,337.02282624987316,0.989375,24.730389374999987
+96,trace_grounded,random_persistent,96|trace_grounded|random_persistent,zkBridge-inspired (simulation),0.5211235579632228,396.93306750001204,0.9925,27.785389375000005
+96,pareto_stress,persistent_blocks,96|pareto_stress|persistent_blocks,ACHERON,0.4696446318004126,381.0999999999999,0.989375,31.74937125000002
+96,pareto_stress,persistent_blocks,96|pareto_stress|persistent_blocks,LayerZero-inspired (simulation),0.45629255893791576,404.76347800007784,0.98875,31.270924999999988
+96,pareto_stress,persistent_blocks,96|pareto_stress|persistent_blocks,zkBridge-inspired (simulation),0.45073119874760303,463.5891084999886,0.99,31.631556250000017
+96,pareto_stress,alternating_blocks,96|pareto_stress|alternating_blocks,ACHERON,0.504589783293023,359.2757162500755,0.991875,32.016599375
+96,pareto_stress,alternating_blocks,96|pareto_stress|alternating_blocks,LayerZero-inspired (simulation),0.49231909745652636,346.04999999999995,0.9925,32.728195624999984
+96,pareto_stress,alternating_blocks,96|pareto_stress|alternating_blocks,zkBridge-inspired (simulation),0.4932901464913769,401.14999999999986,0.991875,33.25740937500003
+96,pareto_stress,random_persistent,96|pareto_stress|random_persistent,ACHERON,0.5000647133985219,440,0.989375,21.414022500000033
+96,pareto_stress,random_persistent,96|pareto_stress|random_persistent,LayerZero-inspired (simulation),0.4924184844561368,416,0.99375,24.051797500000003
+96,pareto_stress,random_persistent,96|pareto_stress|random_persistent,zkBridge-inspired (simulation),0.48579071563679493,494.2690932500409,0.99,22.260417500000003
+97,trace_grounded,persistent_blocks,97|trace_grounded|persistent_blocks,ACHERON,0.5376383666743744,338.20449374999885,0.99375,26.43484375
+97,trace_grounded,persistent_blocks,97|trace_grounded|persistent_blocks,LayerZero-inspired (simulation),0.5402320090202224,333.40452350000396,0.994375,26.88616687500002
+97,trace_grounded,persistent_blocks,97|trace_grounded|persistent_blocks,zkBridge-inspired (simulation),0.5096375210427255,441.5022622499873,0.995,28.724951250000004
+97,trace_grounded,alternating_blocks,97|trace_grounded|alternating_blocks,ACHERON,0.5484278873037283,310.1224034999729,0.995,30.124053750000034
+97,trace_grounded,alternating_blocks,97|trace_grounded|alternating_blocks,LayerZero-inspired (simulation),0.5384277260054214,353.686727999972,0.99375,29.442687500000055
+97,trace_grounded,alternating_blocks,97|trace_grounded|alternating_blocks,zkBridge-inspired (simulation),0.5241460223419192,371.6043687500149,0.996875,32.5883275
+97,trace_grounded,random_persistent,97|trace_grounded|random_persistent,ACHERON,0.5341860595055968,331.00056800006996,0.996875,35.892731249999954
+97,trace_grounded,random_persistent,97|trace_grounded|random_persistent,LayerZero-inspired (simulation),0.5299830613254389,388.06184600001126,0.996875,35.09862812499994
+97,trace_grounded,random_persistent,97|trace_grounded|random_persistent,zkBridge-inspired (simulation),0.516229791453807,402.8384045000275,0.998125,37.64923812499996
+97,pareto_stress,persistent_blocks,97|pareto_stress|persistent_blocks,ACHERON,0.523029558188848,414,0.99125,29.523610000000033
+97,pareto_stress,persistent_blocks,97|pareto_stress|persistent_blocks,LayerZero-inspired (simulation),0.5315807209451858,402.33036400002305,0.990625,30.837269999999993
+97,pareto_stress,persistent_blocks,97|pareto_stress|persistent_blocks,zkBridge-inspired (simulation),0.49998803983524986,483.6624729999906,0.990625,29.46021562500001
+97,pareto_stress,alternating_blocks,97|pareto_stress|alternating_blocks,ACHERON,0.48734345996206296,375.00953600000065,0.994375,32.26149500000003
+97,pareto_stress,alternating_blocks,97|pareto_stress|alternating_blocks,LayerZero-inspired (simulation),0.48824158116729727,371.2016184999651,0.994375,33.33409062500003
+97,pareto_stress,alternating_blocks,97|pareto_stress|alternating_blocks,zkBridge-inspired (simulation),0.46669536703779957,484.6714400000473,0.995,33.01320125000003
+97,pareto_stress,random_persistent,97|pareto_stress|random_persistent,ACHERON,-0.5421649979825984,328.1184210000006,0.939375,39.128989999999966
+97,pareto_stress,random_persistent,97|pareto_stress|random_persistent,LayerZero-inspired (simulation),-0.5473219873265875,335.01851975000756,0.93875,38.98678749999997
+97,pareto_stress,random_persistent,97|pareto_stress|random_persistent,zkBridge-inspired (simulation),-0.5786174702799625,392.93742500010995,0.938125,41.669283125000014
+98,trace_grounded,persistent_blocks,98|trace_grounded|persistent_blocks,ACHERON,0.5620353076852627,328.5345219999261,0.99375,24.9732675
+98,trace_grounded,persistent_blocks,98|trace_grounded|persistent_blocks,LayerZero-inspired (simulation),0.5569656861501329,349.4881759999844,0.9925,24.724851250000025
+98,trace_grounded,persistent_blocks,98|trace_grounded|persistent_blocks,zkBridge-inspired (simulation),0.5444522297620867,410.3949350003648,0.9925,25.746966875000002
+98,trace_grounded,alternating_blocks,98|trace_grounded|alternating_blocks,ACHERON,0.5715329443466399,311.0539720000021,0.994375,27.278178750000034
+98,trace_grounded,alternating_blocks,98|trace_grounded|alternating_blocks,LayerZero-inspired (simulation),0.5463581246119962,291.882892499907,0.99375,30.075800625000014
+98,trace_grounded,alternating_blocks,98|trace_grounded|alternating_blocks,zkBridge-inspired (simulation),0.5341135078890245,391.66176400028996,0.990625,29.854878750000026
+98,trace_grounded,random_persistent,98|trace_grounded|random_persistent,ACHERON,-0.379365699024615,318.9333734999774,0.934375,27.806981250000014
+98,trace_grounded,random_persistent,98|trace_grounded|random_persistent,LayerZero-inspired (simulation),-0.39008346340209554,304.83867299995615,0.935,28.859251874999973
+98,trace_grounded,random_persistent,98|trace_grounded|random_persistent,zkBridge-inspired (simulation),-0.390386768276872,397.6344159999991,0.936875,29.221021250000003
+98,pareto_stress,persistent_blocks,98|pareto_stress|persistent_blocks,ACHERON,-1.996328387889072,364.5290440000128,0.8512500000000001,28.03230687500002
+98,pareto_stress,persistent_blocks,98|pareto_stress|persistent_blocks,LayerZero-inspired (simulation),-2.0033405971894056,334.94588774999306,0.8512500000000001,28.988868125000025
+98,pareto_stress,persistent_blocks,98|pareto_stress|persistent_blocks,zkBridge-inspired (simulation),-2.0113136788883437,427.3873305000092,0.8518749999999999,29.222563125000026
+98,pareto_stress,alternating_blocks,98|pareto_stress|alternating_blocks,ACHERON,0.4750465681393154,399.732100000215,0.994375,31.614853749999988
+98,pareto_stress,alternating_blocks,98|pareto_stress|alternating_blocks,LayerZero-inspired (simulation),0.45974069535818274,393,0.99375,32.21688812499999
+98,pareto_stress,alternating_blocks,98|pareto_stress|alternating_blocks,zkBridge-inspired (simulation),0.4506201578491215,467.25181400013236,0.99125,33.087315
+98,pareto_stress,random_persistent,98|pareto_stress|random_persistent,ACHERON,-1.3553166342122882,380,0.89,30.96665062500002
+98,pareto_stress,random_persistent,98|pareto_stress|random_persistent,LayerZero-inspired (simulation),-1.3563767021380622,387.04999999999995,0.89,30.39346312500002
+98,pareto_stress,random_persistent,98|pareto_stress|random_persistent,zkBridge-inspired (simulation),-1.3754221071580546,471.5007520000048,0.890625,33.50631125000004
+99,trace_grounded,persistent_blocks,99|trace_grounded|persistent_blocks,ACHERON,0.5450406316702219,339.76793774985987,0.9975,33.15785374999995
+99,trace_grounded,persistent_blocks,99|trace_grounded|persistent_blocks,LayerZero-inspired (simulation),0.5423587097995413,346.69840150010276,0.996875,32.91149812499992
+99,trace_grounded,persistent_blocks,99|trace_grounded|persistent_blocks,zkBridge-inspired (simulation),0.5281239412757887,401.0516255000228,0.996875,34.720074374999946
+99,trace_grounded,alternating_blocks,99|trace_grounded|alternating_blocks,ACHERON,-3.1683821065482034,316.42421649999153,0.77,18.36177000000002
+99,trace_grounded,alternating_blocks,99|trace_grounded|alternating_blocks,LayerZero-inspired (simulation),-3.1665592594030967,331.67780600019165,0.77,17.503498750000006
+99,trace_grounded,alternating_blocks,99|trace_grounded|alternating_blocks,zkBridge-inspired (simulation),-3.1759876418562194,385.5297660000767,0.770625,19.806785625000018
+99,trace_grounded,random_persistent,99|trace_grounded|random_persistent,ACHERON,0.48205169986810587,318.04616024997523,0.994375,31.432633749999933
+99,trace_grounded,random_persistent,99|trace_grounded|random_persistent,LayerZero-inspired (simulation),0.4827658457083185,308.5410424999918,0.995625,31.92381624999996
+99,trace_grounded,random_persistent,99|trace_grounded|random_persistent,zkBridge-inspired (simulation),0.4238880167091321,380.7370700002894,0.993125,34.60072687499997
+99,pareto_stress,persistent_blocks,99|pareto_stress|persistent_blocks,ACHERON,0.4780102753919794,393.0468920000013,0.99375,35.85505374999996
+99,pareto_stress,persistent_blocks,99|pareto_stress|persistent_blocks,LayerZero-inspired (simulation),0.4770188345814602,400.58898400003375,0.995,34.512319999999974
+99,pareto_stress,persistent_blocks,99|pareto_stress|persistent_blocks,zkBridge-inspired (simulation),0.444307920001205,471.5911975002149,0.990625,37.286614374999964
+99,pareto_stress,alternating_blocks,99|pareto_stress|alternating_blocks,ACHERON,0.4395964538939471,409.41778299995053,0.99125,28.93362750000004
+99,pareto_stress,alternating_blocks,99|pareto_stress|alternating_blocks,LayerZero-inspired (simulation),0.4319263748306163,409.0193569999974,0.990625,29.693254375000027
+99,pareto_stress,alternating_blocks,99|pareto_stress|alternating_blocks,zkBridge-inspired (simulation),0.4184058126466942,462.1487674999981,0.99125,29.51032437500005
+99,pareto_stress,random_persistent,99|pareto_stress|random_persistent,ACHERON,0.41624671294412174,414,0.98875,29.731174375000002
+99,pareto_stress,random_persistent,99|pareto_stress|random_persistent,LayerZero-inspired (simulation),0.4150453453620462,397.5031975001257,0.988125,31.38084687500001
+99,pareto_stress,random_persistent,99|pareto_stress|random_persistent,zkBridge-inspired (simulation),0.39639624930429146,484.393455750012,0.99,30.392751874999977
+100,trace_grounded,persistent_blocks,100|trace_grounded|persistent_blocks,ACHERON,0.5537235986295443,356.2837324999767,0.99625,33.03795812500004
+100,trace_grounded,persistent_blocks,100|trace_grounded|persistent_blocks,LayerZero-inspired (simulation),0.5518745765535021,356.2837324999767,0.995625,32.87246625000003
+100,trace_grounded,persistent_blocks,100|trace_grounded|persistent_blocks,zkBridge-inspired (simulation),0.5254700595777207,442.3232737500472,0.995,35.26711562499998
+100,trace_grounded,alternating_blocks,100|trace_grounded|alternating_blocks,ACHERON,0.5333433667047992,304.3098284999895,0.993125,29.232903750000045
+100,trace_grounded,alternating_blocks,100|trace_grounded|alternating_blocks,LayerZero-inspired (simulation),0.528114029351731,338.0236570002407,0.9925,28.776916875000055
+100,trace_grounded,alternating_blocks,100|trace_grounded|alternating_blocks,zkBridge-inspired (simulation),0.5038253190691672,367.034985999974,0.99375,31.944033125000054
+100,trace_grounded,random_persistent,100|trace_grounded|random_persistent,ACHERON,0.5244833118775063,337.9241452500078,0.99125,24.445936250000003
+100,trace_grounded,random_persistent,100|trace_grounded|random_persistent,LayerZero-inspired (simulation),0.5120706659231488,347.5304839999866,0.98875,24.26752812500001
+100,trace_grounded,random_persistent,100|trace_grounded|random_persistent,zkBridge-inspired (simulation),0.4994976528290319,446.9563719998972,0.991875,26.41511187499998
+100,pareto_stress,persistent_blocks,100|pareto_stress|persistent_blocks,ACHERON,0.49613039312939466,389.04999999999995,0.988125,28.629095625000037
+100,pareto_stress,persistent_blocks,100|pareto_stress|persistent_blocks,LayerZero-inspired (simulation),0.49561979546302787,386.04999999999995,0.988125,29.769770000000015
+100,pareto_stress,persistent_blocks,100|pareto_stress|persistent_blocks,zkBridge-inspired (simulation),0.49585674152552817,473.8120420000093,0.990625,29.803819374999993
+100,pareto_stress,alternating_blocks,100|pareto_stress|alternating_blocks,ACHERON,-1.2635870523979449,408.0253437499996,0.8875,27.92500812500002
+100,pareto_stress,alternating_blocks,100|pareto_stress|alternating_blocks,LayerZero-inspired (simulation),-1.2652115788227354,414.04999999999995,0.888125,27.430835000000013
+100,pareto_stress,alternating_blocks,100|pareto_stress|alternating_blocks,zkBridge-inspired (simulation),-1.2815552234883054,460.1558349999985,0.888125,28.419847500000017
+100,pareto_stress,random_persistent,100|pareto_stress|random_persistent,ACHERON,0.4356206710138336,344.39506599999584,0.993125,36.75461437500005
+100,pareto_stress,random_persistent,100|pareto_stress|random_persistent,LayerZero-inspired (simulation),0.4327713389311494,357.01876699984126,0.993125,36.657205625000046
+100,pareto_stress,random_persistent,100|pareto_stress|random_persistent,zkBridge-inspired (simulation),0.4162350532685726,443.61124324998724,0.991875,37.713795000000104

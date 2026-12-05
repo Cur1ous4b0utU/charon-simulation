@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-phase11-intrinsic-four-final-v1",
+  "canonical": true,
+  "smoke": false,
+  "federationSeeds": [
+    7031,
+    7032,
+    7033,
+    7034,
+    7035,
+    7036,
+    7037,
+    7038,
+    7039,
+    7040,
+    7041,
+    7042,
+    7043,
+    7044,
+    7045,
+    7046,
+    7047,
+    7048,
+    7049,
+    7050
+  ],
+  "initializationAlgorithmSeeds": [
+    7001,
+    7002,
+    7003,
+    7004,
+    7005,
+    7006,
+    7007,
+    7008,
+    7009,
+    7010,
+    7011,
+    7012,
+    7013,
+    7014,
+    7015,
+    7016,
+    7017,
+    7018,
+    7019,
+    7020
+  ],
+  "workers": 30,
+  "rounds": 20,
+  "completedModels": 20,
+  "actorHashes": [
+    {
+      "algorithmSeed": 7031,
+      "initializationAlgorithmSeed": 7001,
+      "sha256": "4959664dd3dbba3f4846c3172655f776121deb0183ebd97f28fb14031ee94b9e"
+    },
+    {
+      "algorithmSeed": 7032,
+      "initializationAlgorithmSeed": 7002,
+      "sha256": "d21e99d9b549ee112254e80f2f28c57f22b644e6a21a5881c2b911b74394eaad"
+    },
+    {
+      "algorithmSeed": 7033,
+      "initializationAlgorithmSeed": 7003,
+      "sha256": "01f12829148d5494e006c79da820ea8edbe31aa21ba332e6aaa7d65582a87812"
+    },
+    {
+      "algorithmSeed": 7034,
+      "initializationAlgorithmSeed": 7004,
+      "sha256": "fbc898a2372e625e067c380ecc53d3805fcac50b990c3239bd71b37ad4ac1d95"
+    },
+    {
+      "algorithmSeed": 7035,
+      "initializationAlgorithmSeed": 7005,
+      "sha256": "47ec2b904143f13cb7c74e2e9a2fc2e1326beaa5ecbd3d782815fa76242e6b28"
+    },
+    {
+      "algorithmSeed": 7036,
+      "initializationAlgorithmSeed": 7006,
+      "sha256": "2152cf46cdd33b5db6060916baddd7e171d4b26ae652164f9403d6a12629228c"
+    },
+    {
+      "algorithmSeed": 7037,
+      "initializationAlgorithmSeed": 7007,
+      "sha256": "90914d7718fc2a6d7173ec800c25501b1b9e0197ad06a06ffc67bf267d2ae01b"
+    },
+    {
+      "algorithmSeed": 7038,
+      "initializationAlgorithmSeed": 7008,
+      "sha256": "418190c36540b6ed42ae2c3b2cbf1e933c8f272ae620acb88337e779e9840218"
+    },
+    {
+      "algorithmSeed": 7039,
+      "initializationAlgorithmSeed": 7009,
+      "sha256": "501f9772b07c64e6c861be9d4725758acbf750dae3c7030c1f1123cad5973a0a"
+    },
+    {
+      "algorithmSeed": 7040,
+      "initializationAlgorithmSeed": 7010,
+      "sha256": "0824980a280ba394f987d040cb48add8b16fac3f04665e936bf5329e2d4adc86"
+    },
+    {
+      "algorithmSeed": 7041,
+      "initializationAlgorithmSeed": 7011,
+      "sha256": "cd913ea22d50a29a4edb0a7dcf80977bb2ef07449e09a5752c308118edc192d6"
+    },
+    {
+      "algorithmSeed": 7042,
+      "initializationAlgorithmSeed": 7012,
+      "sha256": "970874f536f59fff11faff0864664af0be26b0fc1c0c5d252c226f6a84cb6ef4"
+    },
+    {
+      "algorithmSeed": 7043,
+      "initializationAlgorithmSeed": 7013,
+      "sha256": "34c4f7d2dc917c491fb70d098cb2fe51e418ff232098395fce7fb758eeceaa7d"
+    },
+    {
+      "algorithmSeed": 7044,
+      "initializationAlgorithmSeed": 7014,
+      "sha256": "bcae0b10e1dbc8dd50f286d9c6c31621f3eb762c96fd626a6542b41c427a21ef"
+    },
+    {
+      "algorithmSeed": 7045,
+      "initializationAlgorithmSeed": 7015,
+      "sha256": "2e44ea1564bc7d6086be40ac06959bdda716b8a94080c6805cda2321bfc3f134"
+    },
+    {
+      "algorithmSeed": 7046,
+      "initializationAlgorithmSeed": 7016,
+      "sha256": "2d4eb62cf28ca286b33fb5ba8aaddc016da32b847ca115f8c92fa6362d010cb8"
+    },
+    {
+      "algorithmSeed": 7047,
+      "initializationAlgorithmSeed": 7017,
+      "sha256": "55b66c5994608e5b750aed86f0afeadaa8822f680233ce1d78c6cd27010acdc1"
+    },
+    {
+      "algorithmSeed": 7048,
+      "initializationAlgorithmSeed": 7018,
+      "sha256": "f63c4be2ea7a6c218e22e4242340fda8b90f42eab4dd6c712fde13b37f8e5164"
+    },
+    {
+      "algorithmSeed": 7049,
+      "initializationAlgorithmSeed": 7019,
+      "sha256": "ad833dfaa9cc8320b41f95690f1c74f66b3aae94026ec1d9a0099edc41258b27"
+    },
+    {
+      "algorithmSeed": 7050,
+      "initializationAlgorithmSeed": 7020,
+      "sha256": "bdf80c50d5f03f628ff088a2ca4e95929da944c16041eaec3b965f6e11694c82"
+    }
+  ],
+  "daoRuntimeActions": false,
+  "mpcRuntimeActions": false,
+  "teacherRuntimeActions": false,
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

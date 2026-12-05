@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "runId": "v294_locked_final_clean_and_byzantine_evaluation_351-352-353-354-355_41-42-43-44-45-46-47-48-49-50-51-52-53-54-55-56-57-58-59-60",
+  "scenario": "v294_locked_final_clean_and_byzantine_evaluation",
+  "seed": "351-352-353-354-355_41-42-43-44-45-46-47-48-49-50-51-52-53-54-55-56-57-58-59-60",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-02T00:38:23.357Z",
+  "config": {
+    "runId": "v294-locked-final-evaluation-01",
+    "protocolVersion": "2.9.1-feedback-aware-byzantine-geometric-median-pilot",
+    "oneTimeValidation": false,
+    "oneTimeFinalEvaluation": true,
+    "architectureAndThresholdsFrozen": true,
+    "validationSeedsTouched": true,
+    "finalSeedsTouched": true,
+    "proofStackTouched": false
+  },
+  "files": [
+    "final-seed-41.json",
+    "final-seed-42.json",
+    "final-seed-43.json",
+    "final-seed-44.json",
+    "final-seed-45.json",
+    "final-seed-46.json",
+    "final-seed-47.json",
+    "final-seed-48.json",
+    "final-seed-49.json",
+    "final-seed-50.json",
+    "final-seed-51.json",
+    "final-seed-52.json",
+    "final-seed-53.json",
+    "final-seed-54.json",
+    "final-seed-55.json",
+    "final-seed-56.json",
+    "final-seed-57.json",
+    "final-seed-58.json",
+    "final-seed-59.json",
+    "final-seed-60.json",
+    "paired-cell-results.csv",
+    "comparator-cell-results.csv",
+    "profile-schedule-summary.csv",
+    "gate.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.9.1-feedback-aware-byzantine-geometric-median-pilot",
+  "canonical": false,
+  "smoke": false,
+  "federationSeeds": [
+    351
+  ],
+  "poisonCondition": "alie",
+  "byzantineWorkers": 9,
+  "broadcastPoisonedAggregate": true,
+  "feedbackIntoSubsequentRounds": true,
+  "initializationAlgorithmSeeds": [
+    241
+  ],
+  "workers": 30,
+  "rounds": 20,
+  "completedModels": 1,
+  "actorHashes": [
+    {
+      "algorithmSeed": 351,
+      "initializationAlgorithmSeed": 241,
+      "sha256": "6bbdfca10adf8e7157973180dec4567bd3b0f1a905170db1673c28536d783c44"
+    }
+  ],
+  "daoRuntimeActions": false,
+  "mpcRuntimeActions": false,
+  "teacherRuntimeActions": false,
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

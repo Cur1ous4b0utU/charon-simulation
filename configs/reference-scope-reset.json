@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "scope": "adaptive relay-selection/control-layer prototype",
+  "provenance": "SYNTHETIC",
+  "dqn": {
+    "state": ["avg_latency", "avg_load", "avg_cost", "avg_reliability", "throughput_proxy"],
+    "actions": "five actions; action i increases MAUT dimension i",
+    "hiddenUnits": [64, 64],
+    "learningRate": 0.0005,
+    "discountFactor": 0.95,
+    "epsilonStart": 1.0,
+    "epsilonMin": 0.01,
+    "epsilonDecay": 0.998,
+    "batchSize": 32,
+    "replaySize": 10000,
+    "targetUpdateFrequency": 50,
+    "mautBounds": { "min": 12, "max": 38, "sum": 100 }
+  },
+  "aggregation": {
+    "reference": "median",
+    "baselines": ["fedavg", "median", "trimmed_mean", "geometric_median"]
+  },
+  "singleLoop": {
+    "delayMinMs": 8000,
+    "delayMaxMs": 15000,
+    "delayInterpretation": "parameterized synthetic sensitivity variable"
+  },
+  "publication": {
+    "headlineSeedsByScenario": {
+      "scenario1": 10,
+      "scenario4": 20,
+      "scenario6": 10
+    },
+    "cryptoWarmRepetitions": 30,
+    "confidenceLevel": 0.95
+  }
+}

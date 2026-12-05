@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "centered-five-aamas24-byzpg-inspired-rfa-sac-v1",
+  "status": "isolated-published-method-inspired-comparator-not-exact-byzpg-or-decbyzpg",
+  "baselineMetadata": {
+    "baselineId": "byzpg_inspired_robust_frl",
+    "trainingSemantics": "independent_robust_frl_no_charon_initialization",
+    "independentTraining": true,
+    "charonInitializationUsed": false,
+    "teacherUsedAtRuntime": false,
+    "runtimeActionSource": "frozen_actor_only"
+  },
+  "sourceRuntimeConfig": "configs/post-final-centered-five-geometric-median-federated-ensemble-v1.json",
+  "sourceRuntimeConfigSha256": "70112933d5063952c389e09bd16aa3b707689842bd4056fea0d0ea9533183e9e",
+  "trainingSeeds": [946,947,948,949,950],
+  "evaluationSeeds": [951,952,953,954,955,956,957,958,959,960],
+  "smokeTrainingSeed": 9991,
+  "smokeEvaluationSeed": 9992,
+  "initialization": {
+    "independentFreshSeededNetworks": true,
+    "sharedWithinTrainingReplicaOnly": true,
+    "charonCheckpointUsed": false,
+    "teacherOrDaggerUsed": false,
+    "initializationDomain": "AAMAS24-BYZPG-INSPIRED-RFA-SAC:<training-seed>:FRESH-COMMON-NETWORK"
+  },
+  "federation": {
+    "workers": 30,
+    "rounds": 20,
+    "localEpisodesPerRound": 1,
+    "byzantineWorkers": 6,
+    "actorOnlyFederation": true,
+    "aggregation": "rfa_on_actor_updates",
+    "rfaIterations": 8,
+    "rfaNu": 0.1,
+    "attackCurriculum": ["clean", "large_noise", "avg_zero"],
+    "largeNoiseMultiplier": 20,
+    "resetActorOptimizerAfterBroadcast": true
+  },
+  "environment": {
+    "transactions": 1600,
+    "epochRequests": 100,
+    "commonRandomNumbers": true,
+    "sameState": "26-dimensional centered-five runtime state",
+    "sameAction": "five-dimensional centered-five residual action with cumulative accepted weights",
+    "sameTiming": "one-epoch activation and maximum coordinate delta four"
+  },
+  "evaluation": {
+    "bootstrapReplicates": 10000,
+    "comparators": ["CHARON", "retuned_static", "causal_mpc", "online_mirror_descent", "periodic_dao_delay_5", "event_dao_delay_5"]
+  },
+  "paperProvenance": {
+    "title": "Decentralized Federated Policy Gradient with Byzantine Fault-Tolerance and Provably Fast Convergence",
+    "venue": "AAMAS 2024",
+    "doi": "10.5555/3635637.3662951",
+    "paperUrl": "https://www.ifaamas.org/Proceedings/aamas2024/pdfs/p964.pdf",
+    "officialCodeUrl": "https://github.com/philip-jordan/decentralized-byzantine-RL",
+    "officialCodeCommit": "e023935b27ccdeff66ec3b184420da6efde70c5b",
+    "adaptedPrimitive": "RFA robust aggregation with T=8 and nu=0.1, applied to actor parameter updates"
+  },
+  "scope": {
+    "comparatorLabel": "AAMAS24-ByzPG-inspired RFA-SAC",
+    "exactByzPG": false,
+    "exactDecByzPG": false,
+    "retained": ["robust RFA aggregation", "federated local policy learning", "Byzantine update curriculum", "independent fresh policy initialization"],
+    "notRetained": ["on-policy PAGE-PG estimator", "importance-sampled variance reduction", "per-agent decentralized parameter state", "iterated Byzantine averaging agreement", "paper convergence guarantee"],
+    "claimBoundary": "Engineering comparator inspired by the published aggregation path; results must not be attributed to exact ByzPG or DecByzPG."
+  },
+  "outputDefaults": {
+    "trainingFolder": "scenario5-byzpg-inspired-rfa-sac",
+    "trainingRunId": "centered-five-byzpg-inspired-rfa-sac-training-canonical-01",
+    "smokeTrainingRunId": "centered-five-byzpg-inspired-rfa-sac-training-smoke-01",
+    "evaluationFolder": "scenario1-byzpg-inspired-rfa-sac",
+    "evaluationRunId": "centered-five-byzpg-inspired-rfa-sac-evaluation-canonical-01",
+    "smokeEvaluationRunId": "centered-five-byzpg-inspired-rfa-sac-evaluation-smoke-01"
+  },
+  "governance": {
+    "isolated": true,
+    "noRetuningAfterEvaluation": true,
+    "lockedValidationSeeds": [901,902,903,904,905,906,907,908,909,910,911,912,913,914,915,916,917,918,919,920],
+    "lockedFinalSeeds": [921,922,923,924,925,926,927,928,929,930,931,932,933,934,935,936,937,938,939,940],
+    "smokeSeedsOutsideGovernedRanges": true,
+    "oldEvidenceModified": false
+  }
+}

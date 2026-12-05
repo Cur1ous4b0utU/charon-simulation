@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "runId": "normalized-low-norm-weiszfeld-canonical-01",
+  "scenario": "post_final_normalized_low_norm_weiszfeld",
+  "seed": "641-642-643-644-645",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-08T18:46:33.095Z",
+  "config": {
+    "runId": "normalized-low-norm-weiszfeld-canonical-01",
+    "protocolVersion": "charon-post-final-normalized-low-norm-aggregation-v1",
+    "smoke": false,
+    "diagnosticSeeds": [
+      641,
+      642,
+      643,
+      644,
+      645
+    ],
+    "workers": 30,
+    "rounds": 20,
+    "transactions": 1600,
+    "candidates": [
+      "clean",
+      "normalized_b1",
+      "normalized_b3",
+      "normalized_b6",
+      "normalized_b9",
+      "normalized_b12",
+      "normalized_b15",
+      "low_norm_collusion_b1",
+      "low_norm_collusion_b3",
+      "low_norm_collusion_b6",
+      "low_norm_collusion_b9",
+      "low_norm_collusion_b12",
+      "low_norm_collusion_b15"
+    ],
+    "commonLocalModelsAcrossCandidates": false,
+    "commonLocalModelsAcrossConditions": true,
+    "candidateBroadcastDisabled": true,
+    "attackFeedbackDisabled": true,
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false,
+    "proofStackTouched": false
+  },
+  "files": [
+    "diagnostic-index.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

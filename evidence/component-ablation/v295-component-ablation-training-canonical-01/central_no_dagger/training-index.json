@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.8.5-component-ablation-no-dagger",
+  "canonical": true,
+  "smoke": false,
+  "bcOnly": false,
+  "algorithmSeeds": [
+    241,
+    242,
+    243,
+    244,
+    245
+  ],
+  "episodes": 200,
+  "transactions": 1600,
+  "completedModels": 5,
+  "actorHashes": [
+    {
+      "algorithmSeed": 241,
+      "sha256": "8e049fa92b23cfedc45551c530d84015b480374df20fbd522cc628d5ea22bc9e"
+    },
+    {
+      "algorithmSeed": 242,
+      "sha256": "eac1489b1ee658bf19463366ddd90a2e4384ad112f1e75c86efc99e41ee6b85d"
+    },
+    {
+      "algorithmSeed": 243,
+      "sha256": "e71634963f5a7f4e9fd781fc00679a6c7c0b7c260dadb7e5212b8aabfa4191a0"
+    },
+    {
+      "algorithmSeed": 244,
+      "sha256": "0d2ce76b93feb548349ada6d8c92b8efcfeeca7fecda1920c86f5f6c103aaad7"
+    },
+    {
+      "algorithmSeed": 245,
+      "sha256": "fd3cd3f3792ab7a8c934518926884854013219d21ca7b04c5ef7d634da70b8e8"
+    }
+  ],
+  "daoRuntimeActions": false,
+  "mpcRuntimeActions": false,
+  "teacherRuntimeActions": false,
+  "trainingOnlyTeacher": true,
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

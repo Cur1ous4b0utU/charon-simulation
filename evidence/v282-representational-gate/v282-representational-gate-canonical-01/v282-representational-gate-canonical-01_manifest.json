@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "runId": "v282-representational-gate-canonical-01",
+  "scenario": "v282_representational_gate",
+  "seed": "181_191",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-07-31T07:19:17.900Z",
+  "config": {
+    "runId": "v282-representational-gate-canonical-01",
+    "canonical": false,
+    "smoke": false,
+    "protocolVersion": "2.8.2-relay-aware-representational-gate-development",
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false,
+    "teacherAvailableToFrozenActor": false,
+    "sacTrainingPerformed": false
+  },
+  "files": [
+    "evaluation-seed-191.json",
+    "training-summary.csv",
+    "evaluation-endpoints.csv",
+    "gate.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

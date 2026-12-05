@@ -1,0 +1,5 @@
+byzantine_workers,condition,endpoint,estimate,ci95Low,ci95High,replicates,maximum_delta_outside_support,all_submissions_finite
+9,targeted_actor_bias,malicious_submission_delta_l2,14.654246584518578,14.654246584518578,14.654246584518578,20000,0,true
+9,projection_boundary,malicious_submission_delta_l2,14.654246584518543,14.654246584518543,14.654246584518543,20000,0,true
+12,targeted_actor_bias,malicious_submission_delta_l2,14.654246584518576,14.654246584518576,14.654246584518576,20000,0,true
+12,projection_boundary,malicious_submission_delta_l2,14.654246584518544,14.654246584518544,14.654246584518544,20000,0,true

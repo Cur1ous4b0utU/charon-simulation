@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "charon-post-final-normalized-low-norm-aggregation-v1",
+  "canonical": false,
+  "smoke": true,
+  "diagnosticSeeds": [
+    641
+  ],
+  "completedDiagnostics": 1,
+  "decisions": [
+    {
+      "diagnosticSeed": 641,
+      "decision": "POST_FINAL_NORMALIZED_LOW_NORM_SWEEP_REPORTED_WITH_FAILURES"
+    }
+  ],
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "runId": "v23-relay-aware-topk-canonical-01",
+  "scenario": "v23_relay_aware_topk_ceiling",
+  "seed": "21-22-23-24-25-26-27-28-29-30-31-32-33-34-35-36-37-38-39-40",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-07-28T10:46:18.053Z",
+  "config": {
+    "runId": "v23-relay-aware-topk-canonical-01",
+    "seeds": [
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "transactions": 1000,
+    "cells": [
+      "nominal",
+      "latency",
+      "capacity",
+      "reliability",
+      "cost",
+      "eligibility",
+      "security"
+    ],
+    "topK": [
+      1,
+      2,
+      3,
+      10
+    ],
+    "baseWeights": [
+      14.666666666666666,
+      28,
+      14.666666666666666,
+      14.666666666666666,
+      28
+    ],
+    "reservedValidationSeedsUntouched": true,
+    "finalSeedsUntouched": true
+  },
+  "files": [
+    "relay_aware_seed_summary.csv",
+    "relay_aware_cell_summary.csv",
+    "audit.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

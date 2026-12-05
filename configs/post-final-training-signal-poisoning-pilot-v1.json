@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "extendsProtocolConfig": "configs/post-final-adaptive-feedback-byzantine-pilot-v1.json",
+  "protocolVersion": "charon-post-final-training-signal-poisoning-pilot-v1",
+  "status": "predeclared-after-passed-adaptive-feedback-stage-before-signal-poisoning-training",
+  "postFinalFeedbackPilot": {
+    "enabled": true,
+    "requiredOperatorDecision": "ADAPTIVE_FEEDBACK_PILOT_PASS_ADVANCE_TO_DATA_REWARD_POISONING",
+    "passDecision": "TRAINING_SIGNAL_POISONING_PILOT_PASS_LIMITED_EMPIRICAL_ROBUSTNESS",
+    "failDecision": "TRAINING_SIGNAL_POISONING_PILOT_FAIL_LIMIT_ROBUSTNESS_CLAIM"
+  },
+  "sourcePassedOperatorAudit": "evidence/post-final-adaptive-feedback-evaluation/adaptive-feedback-gate-pilot-01/gate.json",
+  "researchQuestion": "When 9 of 30 colluding clients receive inverted environmental telemetry or sign-flipped local rewards throughout federated training, does the frozen geometric-median SAC actor remain non-inferior to paired clean training?",
+  "seedGovernance": {
+    "initializationAlgorithmSeeds": [244],
+    "canonicalAlgorithmAndTrainingSeeds": [781],
+    "frozenDevelopmentGateSeeds": [782],
+    "consumedDevelopmentSeeds": [341,351,352,353,354,355,361,362,363,364,365,641,642,643,644,645,701,721,722,723,724,725,726,727,728,729,730,741,742,743,744,745,746,747,748,749,750,751,752,753,754,755,756,757,758,759,760,761,762,771,772],
+    "retiredWithoutExecution": [],
+    "lockedValidationSeeds": [61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80],
+    "lockedFinalSeeds": [41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60]
+  },
+  "developmentPilotLock": {
+    "enabled": true,
+    "trainingSeed": 781,
+    "evaluationSeed": 782,
+    "remainingTrainingSeedsBlocked": [],
+    "remainingEvaluationSeedsBlocked": []
+  },
+  "poisoning": {
+    "conditions": ["clean","telemetry_inversion","reward_sign_flip"],
+    "signalAttackConditions": ["telemetry_inversion","reward_sign_flip"],
+    "byzantineWorkers": 9,
+    "byzantineFraction": 0.3,
+    "nestedDeterministicAttackerSet": true,
+    "sameWorkerAndWorkloadRandomStreamsAcrossConditions": true,
+    "broadcastPoisonedAggregate": true,
+    "feedbackIntoSubsequentRounds": true,
+    "fixedFinalRoundEvaluation": true,
+    "signalPoisoning": {
+      "enabled": true,
+      "telemetryFeatureIndices": [0,1,2,3,4,5,6,7,8,9],
+      "telemetryFeatureScope": "normalized environmental summaries only; request, budget, progress, and accepted-weight coordinates remain truthful",
+      "rewardMultiplier": -1,
+      "teacherLabelsRemainTruthful": true,
+      "claimScope": "training-signal corruption only; arbitrary submitted model updates are evaluated separately"
+    }
+  },
+  "feedbackPilotGate": {
+    "evaluationReplicatesPerProfileScheduleCell": 5,
+    "lowerConfidenceZ": 1.645,
+    "minimumPairedLcbUtilityDeltaVersusClean": -0.005,
+    "minimumWorstCellMeanUtilityDeltaVersusClean": -0.01,
+    "maximumSafetyVetoRateIncreaseVersusClean": 0.05
+  },
+  "outputDefaults": {
+    "seedDomain": "POST-FINAL-TRAINING-SIGNAL-POISONING",
+    "trainingFolder": "post-final-training-signal-poisoning-training",
+    "evaluationFolder": "post-final-training-signal-poisoning-evaluation",
+    "smokeTrainingRunId": "training-signal-poisoning-training-smoke-01",
+    "trainingRunId": "training-signal-poisoning-training-pilot-01",
+    "smokeEvaluationRunId": "training-signal-poisoning-gate-smoke-01",
+    "evaluationRunId": "training-signal-poisoning-gate-pilot-01",
+    "trainingScenario": "post_final_training_signal_poisoning_training",
+    "evaluationScenario": "post_final_training_signal_poisoning_gate"
+  },
+  "blockedUntilSignalPoisoningPilotPasses": {
+    "sybilAndIdentityAttacks": true,
+    "semanticBackdoors": true,
+    "robustnessEnsemble": true,
+    "validationSeeds": true,
+    "finalSeeds": true,
+    "cryptographicRebuild": true,
+    "fullSystem": true,
+    "publicationClaim": true
+  }
+}

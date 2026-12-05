@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "generatedAtUtc": "2026-07-23T08:37:55.696336+00:00",
+  "semantics": {
+    "integratedFastLoop": "atomic common-statement composition of independently verified proofs; not a combined SNARK",
+    "integratedSampleSize": "n=3 descriptive Base Sepolia feasibility evidence; no inferential confidence interval",
+    "vdfClaim": "sequential work only; no physical latency or geographic-distance claim",
+    "gasAccounting": "total epoch gas equals requestMetricUpdate plus submitIntegratedMetrics"
+  },
+  "inputs": {
+    "robust_trials": {
+      "path": "evidence/scenario3/scenario3-robust-aggregation-canonical-01/trials.csv",
+      "sha256": "df3408b99ed78b6a5fbb61bbf15c0444bf254d50bf4a8613df7c1cb8a9bf5d56"
+    },
+    "robust_summary": {
+      "path": "evidence/scenario3/scenario3-robust-aggregation-canonical-01/summary.json",
+      "sha256": "99b48e6ef46beb253da0c57cc3d230f0c575184acb521f91411b683f5c238451"
+    },
+    "vdf_trials": {
+      "path": "evidence/scenario3/scenario3-vdfv2-optimized-canonical-01/vdf_trials.csv",
+      "sha256": "149ada4016450d37d9b22007e68e223bf090b0a67783535f1f4dc18dc95f4eb8"
+    },
+    "vdf_summary": {
+      "path": "evidence/scenario3/scenario3-vdfv2-optimized-canonical-01/vdf_publication_summary.json",
+      "sha256": "c8d9f8bc1f21fd2c7d5c961ef7edf30bde399b36997b0764467c36b6bc8b80f5"
+    },
+    "testnet_gas": {
+      "path": "evidence/scenario3/scenario3-testnet-vdfv2-gas-01/testnet_gas_receipts.csv",
+      "sha256": "f75195e4f0c0748e1c1a4a1f2cffa8a031e2af7f68cf3a0533468629f0643533"
+    },
+    "zktls_trials": {
+      "path": "evidence/zktls/reclaim-zktls-canonical-02/trials.csv",
+      "sha256": "6c9359b100bdce777c81e502d57cf9c78f8e807563389655d5c35e38b9771482"
+    },
+    "zktls_summary": {
+      "path": "evidence/zktls/reclaim-zktls-canonical-02/summary.json",
+      "sha256": "cb9ef8ceb0934a418f29a985679c36fac17b548040e77b309d5e62be37523d65"
+    },
+    "zktls_testnet": {
+      "path": "evidence/zktls/reclaim-zktls-testnet-01/trials.csv",
+      "sha256": "ea292956ca944e519e3ac6c582926a26109875bbecf5247ddd8ead71b0afc44b"
+    },
+    "integrated_trials": {
+      "path": "evidence/scenario3/scenario3-integrated-fast-loop-canonical-01/trials.json",
+      "sha256": "d3b6fb7e2a0809d81b9dc76b596caac974ec6ecf9344b9a316d802f5bf2694bc"
+    },
+    "integrated_summary": {
+      "path": "evidence/scenario3/scenario3-integrated-fast-loop-canonical-01/summary.json",
+      "sha256": "e16f86f47190cac6148fbc67e2799386b576d3c62734f939f63b833a3835f364"
+    }
+  },
+  "rows": [
+    {
+      "component": "Robust median Groth16",
+      "metric": "proving_time",
+      "scope": "controlled local",
+      "runId": "scenario3-robust-aggregation-canonical-01",
+      "n": 30,
+      "mean": 16747.033363333336,
+      "median": 16675.5089,
+      "sampleStandardDeviation": 2138.218108355473,
+      "min": 12953.7398,
+      "max": 20218.1481,
+      "unit": "ms",
+      "inference": "distribution_summary"
+    },
+    {
+      "component": "Robust median Groth16",
+      "metric": "verification_gas",
+      "scope": "controlled local EVM",
+      "runId": "scenario3-robust-aggregation-canonical-01",
+      "n": 30,
+      "mean": 275938.0,
+      "median": 275940.0,
+      "sampleStandardDeviation": 10.954451150103322,
+      "min": 275916.0,
+      "max": 275952.0,
+      "unit": "gas",
+      "inference": "distribution_summary"
+    },
+    {
+      "component": "Reclaim zkTLS",
+      "metric": "proof_generation_time",
+      "scope": "public HTTPS endpoint",
+      "runId": "reclaim-zktls-canonical-02",
+      "n": 30,
+      "mean": 877.6231866666666,
+      "median": 873.21435,
+      "sampleStandardDeviation": 53.10218654061524,
+      "min": 745.3953,
+      "max": 1008.8006,
+      "unit": "ms",
+      "inference": "distribution_summary"
+    },
+    {
+      "component": "Reclaim zkTLS",
+      "metric": "verification_gas",
+      "scope": "Base Sepolia",
+      "runId": "reclaim-zktls-testnet-01",
+      "n": 3,
+      "mean": 189070.0,
+      "median": 189066.0,
+      "sampleStandardDeviation": 6.928203230275509,
+      "min": 189066.0,
+      "max": 189078.0,
+      "unit": "gas",
+      "inference": "descriptive_feasibility"
+    },
+    {
+      "component": "Wesolowski VDF",
+      "metric": "evaluation_time",
+      "scope": "controlled local",
+      "runId": "scenario3-vdfv2-optimized-canonical-01",
+      "n": 30,
+      "mean": 952.6416633333332,
+      "median": 939.4934000000001,
+      "sampleStandardDeviation": 41.7585103699047,
+      "min": 910.4148,
+      "max": 1069.3178,
+      "unit": "ms",
+      "inference": "distribution_summary"
+    },
+    {
+      "component": "Wesolowski VDF",
+      "metric": "proof_generation_time",
+      "scope": "controlled local",
+      "runId": "scenario3-vdfv2-optimized-canonical-01",
+      "n": 30,
+      "mean": 1477.6313066666667,
+      "median": 1464.21105,
+      "sampleStandardDeviation": 84.21329285097099,
+      "min": 1390.6364,
+      "max": 1808.4401,
+      "unit": "ms",
+      "inference": "distribution_summary"
+    },
+    {
+      "component": "Wesolowski VDF",
+      "metric": "verification_gas",
+      "scope": "controlled local EVM",
+      "runId": "scenario3-vdfv2-optimized-canonical-01",
+      "n": 30,
+      "mean": 2652259.933333333,
+      "median": 2539753.5,
+      "sampleStandardDeviation": 412779.0417338966,
+      "min": 2281205.0,
+      "max": 4266396.0,
+      "unit": "gas",
+      "inference": "distribution_summary"
+    },
+    {
+      "component": "Metrics Groth16",
+      "metric": "verification_gas",
+      "scope": "Base Sepolia",
+      "runId": "scenario3-testnet-vdfv2-gas-01",
+      "n": 3,
+      "mean": 214068.0,
+      "median": 214068.0,
+      "sampleStandardDeviation": 0.0,
+      "min": 214068.0,
+      "max": 214068.0,
+      "unit": "gas",
+      "inference": "descriptive_feasibility"
+    },
+    {
+      "component": "Wesolowski VDF",
+      "metric": "verification_gas",
+      "scope": "Base Sepolia",
+      "runId": "scenario3-testnet-vdfv2-gas-01",
+      "n": 3,
+      "mean": 2700254.0,
+      "median": 2700254.0,
+      "sampleStandardDeviation": 0.0,
+      "min": 2700254.0,
+      "max": 2700254.0,
+      "unit": "gas",
+      "inference": "descriptive_feasibility"
+    },
+    {
+      "component": "Integrated Fast Loop",
+      "metric": "reclaim_generation_time",
+      "scope": "Base Sepolia client",
+      "runId": "scenario3-integrated-fast-loop-canonical-01",
+      "n": 3,
+      "mean": 1920.0426666666665,
+      "median": 2056.8662,
+      "sampleStandardDeviation": 570.6879081042135,
+      "min": 1293.3799,
+      "max": 2409.8819,
+      "unit": "ms",
+      "inference": "descriptive_feasibility"
+    },
+    {
+      "component": "Integrated Fast Loop",
+      "metric": "metrics_groth16_proving_time",
+      "scope": "Base Sepolia client",
+      "runId": "scenario3-integrated-fast-loop-canonical-01",
+      "n": 3,
+      "mean": 906.8338666666667,
+      "median": 811.4188,
+      "sampleStandardDeviation": 309.7025190574067,
+      "min": 656.0659,
+      "max": 1253.0169,
+      "unit": "ms",
+      "inference": "descriptive_feasibility"
+    },
+    {
+      "component": "Integrated Fast Loop",
+      "metric": "vdf_evaluation_time",
+      "scope": "Base Sepolia client",
+      "runId": "scenario3-integrated-fast-loop-canonical-01",
+      "n": 3,
+      "mean": 193.82433333333333,
+      "median": 192.6709,
+      "sampleStandardDeviation": 7.397106039751858,
+      "min": 187.0717,
+      "max": 201.7304,
+      "unit": "ms",
+      "inference": "descriptive_feasibility"
+    },
+    {
+      "component": "Integrated Fast Loop",
+      "metric": "vdf_proof_generation_time",
+      "scope": "Base Sepolia client",
+      "runId": "scenario3-integrated-fast-loop-canonical-01",
+      "n": 3,
+      "mean": 337.88893333333334,
+      "median": 338.0419,
+      "sampleStandardDeviation": 4.949922981555704,
+      "min": 332.8643,
+      "max": 342.7606,
+      "unit": "ms",
+      "inference": "descriptive_feasibility"
+    },
+    {
+      "component": "Integrated Fast Loop",
+      "metric": "atomic_submission_gas",
+      "scope": "Base Sepolia",
+      "runId": "scenario3-integrated-fast-loop-canonical-01",
+      "n": 3,
+      "mean": 3570333.0,
+      "median": 3385492.0,
+      "sampleStandardDeviation": 470423.8634582646,
+      "min": 3220403.0,
+      "max": 4105104.0,
+      "unit": "gas",
+      "inference": "descriptive_feasibility"
+    },
+    {
+      "component": "Integrated Fast Loop",
+      "metric": "total_epoch_gas",
+      "scope": "Base Sepolia",
+      "runId": "scenario3-integrated-fast-loop-canonical-01",
+      "n": 3,
+      "mean": 3684415.3333333335,
+      "median": 3529941.0,
+      "sampleStandardDeviation": 418745.001814151,
+      "min": 3364852.0,
+      "max": 4158453.0,
+      "unit": "gas",
+      "inference": "descriptive_feasibility"
+    }
+  ],
+  "figures": [
+    "fig_s3a_component_latency.png",
+    "fig_s3b_verification_gas.png",
+    "fig_s3c_integrated_breakdown.png"
+  ]
+}

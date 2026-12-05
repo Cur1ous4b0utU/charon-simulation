@@ -1,0 +1,7 @@
+operator,endpoint,contrast,lowerIsBetter,estimate,ci95Low,ci95High,replicates
+fedavg,macro_relay_disagreement,low_minus_current,true,-0.0022106481481481486,-0.010182327835648148,0.006535047743055553,20000
+fedavg,macro_relay_disagreement,high_minus_current,true,-0.004519675925925926,-0.011854853877314817,0.0011458695023148099,20000
+weiszfeld_10,macro_relay_disagreement,low_minus_current,true,0.0018981481481481486,-0.012168800636574075,0.012510235821759249,20000
+weiszfeld_10,macro_relay_disagreement,high_minus_current,true,-0.004651331018518518,-0.012122468171296297,0.0007856264467592562,20000
+multi_krum,macro_relay_disagreement,low_minus_current,true,0.007466724537037037,0.0022424768518518523,0.012121057581018509,20000
+multi_krum,macro_relay_disagreement,high_minus_current,true,0.0014554398148148141,-0.001928566261574074,0.004612377025462952,20000

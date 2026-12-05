@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "operation": "plot-only regeneration from frozen evidence",
+  "figure8": {
+    "source": "evidence\\review-phase7-external-trace-replay\\intrinsic-four-external-trace-replay-heldout-r3-01\\summary.json",
+    "sha256": "388999b38f201d3483167d04b09b96c686496203b3b87846c44c9e25a12eef2d",
+    "conditions": [
+      "latency_cost_understatement",
+      "reliability_inflation",
+      "load_understatement",
+      "delayed_telemetry",
+      "collusion",
+      "candidate_omission"
+    ],
+    "utilityDelta": [
+      -0.0004482526069976289,
+      0.0,
+      1.3234287554855321e-05,
+      0.0,
+      -0.0389876217671449,
+      -0.2627698926558848
+    ],
+    "choiceChangePercent": [
+      12.5,
+      0.0,
+      7.916666666666666,
+      0.0,
+      30.833333333333336,
+      100.0
+    ]
+  },
+  "figure9": {
+    "config": "configs\\review-c5-b7-g2-v1.json",
+    "configSha256": "918f37e3c1661544aa9bfa43b89dc63e3287470fd862513a1714608668a12d1e",
+    "matrixSource": "evidence\\review-c5-b7-g2\\held-aggregation-uncertainty-postprocessing-01\\attack-operator-b9.csv",
+    "matrixSha256": "72575ab8c7e172b3c5262036dc985c956ec514775912f27a11b605422da2d983",
+    "macroSource": "evidence\\review-phase5-robust-aggregation-confirmation\\review-c5-seven-operator-ci-01\\operator-primary-relay.csv",
+    "macroSha256": "b9f63c5977bcf8505e236dde777e97f9e853e6a7f747d4e226dfc41b17aab02d",
+    "nonIidSource": "evidence\\review-phase5-noniid-sensitivity\\review-b7-noniid-ci-definition-01\\regime-operator-primary-relay.csv",
+    "nonIidSha256": "4304c0924735cb33de0bef778c801fd1d91af4b02ca2c0548feb83697218ccca"
+  }
+}

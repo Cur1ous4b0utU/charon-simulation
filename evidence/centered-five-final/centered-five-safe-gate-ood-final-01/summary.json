@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "centered-five-safe-gate-ood-final-v1",
+  "runId": "centered-five-safe-gate-ood-final-01",
+  "canonical": true,
+  "observations": 126000,
+  "accepted": 17675,
+  "meanAbsoluteCalibrationError": 0.01431348545756127,
+  "rootMeanSquaredCalibrationError": 0.036462416880608306,
+  "signAccuracy": 0.7740396825396826,
+  "harmfulAcceptanceRate": 0.02727015558698727,
+  "materialHarmfulAcceptanceRate": 0.023592644978783592,
+  "beneficialRejectionRate": 0.6634387260558504,
+  "meanUtilityDeltaGateMinusNoGate": -0.004068351398438779,
+  "meanViolationDeltaGateMinusNoGate": 0.002020342249350184,
+  "calibrationBins": [
+    {
+      "bin": 1,
+      "n": 12600,
+      "predicted_mean": -0.0071912962011367034,
+      "realized_mean": 0.003476944865901114,
+      "accepted_rate": 0,
+      "harmful_acceptance_rate": 0
+    },
+    {
+      "bin": 2,
+      "n": 12600,
+      "predicted_mean": -0.000010664553162115839,
+      "realized_mean": 0.0019912648446187343,
+      "accepted_rate": 0,
+      "harmful_acceptance_rate": 0
+    },
+    {
+      "bin": 3,
+      "n": 12600,
+      "predicted_mean": 0,
+      "realized_mean": 0.0020329476486354446,
+      "accepted_rate": 0,
+      "harmful_acceptance_rate": 0
+    },
+    {
+      "bin": 4,
+      "n": 12600,
+      "predicted_mean": 0.0007806637263327249,
+      "realized_mean": 0.0031190246667333918,
+      "accepted_rate": 0,
+      "harmful_acceptance_rate": 0
+    },
+    {
+      "bin": 5,
+      "n": 12600,
+      "predicted_mean": 0.003959647787717806,
+      "realized_mean": 0.008692896849520636,
+      "accepted_rate": 0,
+      "harmful_acceptance_rate": 0
+    },
+    {
+      "bin": 6,
+      "n": 12600,
+      "predicted_mean": 0.008327071130510028,
+      "realized_mean": 0.012908319269435553,
+      "accepted_rate": 0,
+      "harmful_acceptance_rate": 0
+    },
+    {
+      "bin": 7,
+      "n": 12600,
+      "predicted_mean": 0.013813065795597712,
+      "realized_mean": 0.017289931512552675,
+      "accepted_rate": 0,
+      "harmful_acceptance_rate": 0
+    },
+    {
+      "bin": 8,
+      "n": 12600,
+      "predicted_mean": 0.022040337105392587,
+      "realized_mean": 0.023429005472411033,
+      "accepted_rate": 0,
+      "harmful_acceptance_rate": 0
+    },
+    {
+      "bin": 9,
+      "n": 12600,
+      "predicted_mean": 0.03691787235114583,
+      "realized_mean": 0.033409683327369814,
+      "accepted_rate": 0.4027777777777778,
+      "harmful_acceptance_rate": 0.026995073891625615
+    },
+    {
+      "bin": 10,
+      "n": 12600,
+      "predicted_mean": 0.11255542476184044,
+      "realized_mean": 0.07480730359946945,
+      "accepted_rate": 1,
+      "harmful_acceptance_rate": 0.02738095238095238
+    }
+  ],
+  "calibration": {
+    "method": "split_one_sided_finite_sample_residual_quantile",
+    "margin": 0.038209293134592204,
+    "observations": 63000,
+    "orderStatisticRank": 59851,
+    "finiteSampleCoverage": 0.9500007936381962,
+    "quantile": 0.95,
+    "calibrationSeeds": [
+      821,
+      822,
+      823,
+      824,
+      825,
+      826,
+      827,
+      828,
+      829,
+      830
+    ],
+    "sourceEvidenceDirectory": "evidence/post-final-centered-five-geometric-safe-gate-ood/centered-five-geometric-safe-gate-calibration-canonical-01",
+    "sourceSha256": "fe0cca67403e43befec2d7e8145196197c73e61555b27a6391ea4cc927ed733b"
+  },
+  "thresholds": {
+    "freshSeeds": [
+      921,
+      922,
+      923,
+      924,
+      925,
+      926,
+      927,
+      928,
+      929,
+      930,
+      931,
+      932,
+      933,
+      934,
+      935,
+      936,
+      937,
+      938,
+      939,
+      940
+    ],
+    "scheduleFamilies": [
+      "persistent_blocks",
+      "alternating_blocks",
+      "random_persistent"
+    ],
+    "relayProfiles": [
+      "trace_grounded",
+      "pareto_stress"
+    ],
+    "transactionsPerCell": 1600,
+    "epochRequests": 100,
+    "oodCells": [
+      {
+        "id": "nominal",
+        "kind": "nominal"
+      },
+      {
+        "id": "latency_shift",
+        "kind": "latency_scale",
+        "factor": 1.75
+      },
+      {
+        "id": "fee_shift",
+        "kind": "fee_scale",
+        "factor": 2
+      },
+      {
+        "id": "reduced_population",
+        "kind": "disable_relays",
+        "count": 3
+      },
+      {
+        "id": "telemetry_dropout",
+        "kind": "telemetry_dropout",
+        "fraction": 0.3
+      },
+      {
+        "id": "high_load",
+        "kind": "load_stress",
+        "loadScale": 1.45,
+        "capacityScale": 0.7,
+        "arrivalScale": 0.6
+      },
+      {
+        "id": "unannounced_joint_shift",
+        "kind": "joint_unannounced",
+        "onsetFraction": 0.5
+      }
+    ],
+    "calibrationBins": 10,
+    "materialHarmThreshold": -0.001,
+    "minimumSignAccuracy": 0.55,
+    "maximumHarmfulAcceptanceRate": 0.1,
+    "maximumMaterialHarmfulAcceptanceRate": 0.03
+  },
+  "empiricalThresholdsMet": true,
+  "decision": "POST_FINAL_CALIBRATED_GATE_MEETS_EMPIRICAL_THRESHOLDS",
+  "evaluationPhase": "locked-one-time-final",
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": true
+}

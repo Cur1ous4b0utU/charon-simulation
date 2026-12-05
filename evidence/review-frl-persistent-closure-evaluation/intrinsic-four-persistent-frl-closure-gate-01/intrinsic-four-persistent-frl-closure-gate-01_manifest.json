@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "runId": "intrinsic-four-persistent-frl-closure-gate-01",
+  "scenario": "review-frl-persistent-merged-held-evaluation",
+  "seed": "7201-7211-7212-7213-7214|7251-7252-7253-7254-7255-7256-7257-7258-7259-7260",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-26T02:16:18.600Z",
+  "config": {
+    "configPath": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\configs\\review-frl-baseline-persistent-closure-v1.json",
+    "shardRunIds": [
+      "intrinsic-four-persistent-frl-closure-held-shard-1-of-4",
+      "intrinsic-four-persistent-frl-closure-held-shard-2-of-4",
+      "intrinsic-four-persistent-frl-closure-held-shard-3-of-4",
+      "intrinsic-four-persistent-frl-closure-held-shard-4-of-4"
+    ],
+    "commonWorkloadNamespace": "REVIEW_FRL_CLOSURE_V1:HELD"
+  },
+  "files": [
+    "paired-held-evaluation.csv",
+    "condition-summary.csv",
+    "gate.json",
+    "complete.json"
+  ],
+  "git": {
+    "commit": "bd7d5843e7b6c6b463d84f00cd7ede2d303f9f6e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

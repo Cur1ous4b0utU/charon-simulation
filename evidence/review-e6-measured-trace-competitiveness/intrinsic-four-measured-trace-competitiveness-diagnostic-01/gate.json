@@ -1,0 +1,8 @@
+{
+  "protocolVersion": "review-e6-measured-trace-competitiveness-v1",
+  "decision": "E6_MEASURED_TRACE_COMPETITIVENESS_DIAGNOSTIC_COMPLETE",
+  "complete": true,
+  "descriptiveOnly": true,
+  "sourcePhase7Reproduced": true,
+  "conclusion": "COMPETITIVE_WINDOWS_OBSERVED_WITHOUT_POLICY_DIVERGENCE"
+}

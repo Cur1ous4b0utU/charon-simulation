@@ -1,0 +1,7 @@
+item,workload,result,scope
+Arithmetic vectors,9 circuit / 9 contract,Rows identical,Local deterministic audit
+Live proof vector,"62,218 parameters","3,889 blocks + 6 padding coordinates",Intrinsic-four actor + Q1 + Q2
+Invalid arithmetic,Witness/overflow/non-canonical,Rejected,No public-finality claim
+Worker authorization,All signatures,Verified,Authorized graph only
+Independent challenger,11/11 cases,Invalid cancelled; honest finalized,Distinct local processes/addresses
+Binding ablation,120 invalid attempts/arm,Bound 0 accepted; unbound 120 accepted,"Property ablation, not ACHERON reproduction"

@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "status": "development-gate-not-confirmatory-evidence",
+  "protocolVersion": "2.5.0-gate-a-development",
+  "canonical": true,
+  "smoke": false,
+  "seedGovernance": {
+    "tuningSeeds": [
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90
+    ],
+    "gateSeeds": [
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100
+    ],
+    "validationSeedsUntouched": true,
+    "finalSeedsUntouched": true,
+    "historicalDevelopmentSeedsBlocked": true
+  },
+  "bestStatic": {
+    "candidateId": 518,
+    "weights": [
+      20,
+      28,
+      28,
+      12,
+      12
+    ],
+    "cells": 40,
+    "meanConstrainedUtility": 0.6544301899281856
+  },
+  "selectedComparators": {
+    "rule": {
+      "configId": 0,
+      "type": "rule",
+      "config": {
+        "ruleResponseGain": 0.5
+      },
+      "cells": 40,
+      "meanConstrainedUtility": 0.6442278036515717
+    },
+    "primal_dual": {
+      "configId": 4,
+      "type": "primal_dual",
+      "config": {
+        "stepSize": 8,
+        "decay": 0.85
+      },
+      "cells": 40,
+      "meanConstrainedUtility": 0.6534076233691923
+    },
+    "causal_mpc": {
+      "configId": 6,
+      "type": "causal_mpc",
+      "config": {
+        "windowRequests": 100,
+        "riskPenalty": 0.5,
+        "improvementMargin": 0.001
+      },
+      "cells": 40,
+      "meanConstrainedUtility": 0.6536296151522911
+    }
+  },
+  "aggregate": {
+    "retuned_best_static": {
+      "policy": "retuned_best_static",
+      "cells": 40,
+      "meanConstrainedUtility": 0.6533119762985792,
+      "meanOperationalViolation": 0.13974226277923987,
+      "meanSuccessRate": 0.9943750000000001,
+      "meanCostGwei": 28.687656899999997,
+      "meanP95E2eMs": 339.9487499999998
+    },
+    "continuous_sla_rule": {
+      "policy": "continuous_sla_rule",
+      "cells": 40,
+      "meanConstrainedUtility": 0.6429140253485228,
+      "meanOperationalViolation": 0.23139784565045476,
+      "meanSuccessRate": 0.9954750000000001,
+      "meanCostGwei": 32.687482124999995,
+      "meanP95E2eMs": 346.00249999999977
+    },
+    "primal_dual": {
+      "policy": "primal_dual",
+      "cells": 40,
+      "meanConstrainedUtility": 0.6526179271998175,
+      "meanOperationalViolation": 0.13445184016772438,
+      "meanSuccessRate": 0.9943499999999998,
+      "meanCostGwei": 28.37041614999999,
+      "meanP95E2eMs": 355.4037499999998
+    },
+    "causal_mpc": {
+      "policy": "causal_mpc",
+      "cells": 40,
+      "meanConstrainedUtility": 0.6549294458403675,
+      "meanOperationalViolation": 0.16182791533286425,
+      "meanSuccessRate": 0.9948500000000001,
+      "meanCostGwei": 29.994279724999995,
+      "meanP95E2eMs": 297.55124999999987
+    },
+    "expected_dynamic_witness": {
+      "policy": "expected_dynamic_witness",
+      "cells": 40,
+      "meanConstrainedUtility": 0.6563926131821985,
+      "meanOperationalViolation": 0.14729980152127808,
+      "meanSuccessRate": 0.9946999999999999,
+      "meanCostGwei": 29.456439174999993,
+      "meanP95E2eMs": 305.4912499999999
+    }
+  },
+  "bestSimpleAdaptive": "causal_mpc",
+  "gains": {
+    "witnessOverBestStatic": 0.0030806368836190172,
+    "witnessOverBestSimpleAdaptive": 0.001463167341831015
+  },
+  "pairedBootstrap95WitnessOverStatic": {
+    "low": 0.001082683247457017,
+    "high": 0.005226390278834739
+  },
+  "positiveFamilies": 4,
+  "familySummary": [
+    {
+      "family": "smooth_tradeoff",
+      "best_static": 0.6357789896017068,
+      "best_simple_adaptive": 0.6345918460779284,
+      "expected_dynamic_witness": 0.6360857340103692,
+      "witness_minus_static": 0.00030674440866240715,
+      "witness_minus_simple": 0.0014938879324407628
+    },
+    {
+      "family": "risk_ramp",
+      "best_static": 0.6706302580064409,
+      "best_simple_adaptive": 0.6725109563035028,
+      "expected_dynamic_witness": 0.6740239875780516,
+      "witness_minus_static": 0.0033937295716106597,
+      "witness_minus_simple": 0.0015130312745488261
+    },
+    {
+      "family": "budget_tightening",
+      "best_static": 0.6856268527075765,
+      "best_simple_adaptive": 0.6901121298773172,
+      "expected_dynamic_witness": 0.6906349413492583,
+      "witness_minus_static": 0.005008088641681785,
+      "witness_minus_simple": 0.0005228114719411092
+    },
+    {
+      "family": "compound_cycle",
+      "best_static": 0.6212118048785933,
+      "best_simple_adaptive": 0.622502851102721,
+      "expected_dynamic_witness": 0.6248257897911145,
+      "witness_minus_static": 0.0036139849125211843,
+      "witness_minus_simple": 0.0023229386883935055
+    }
+  ],
+  "thresholds": {
+    "minimumExpectedWitnessGainOverBestStatic": 0.005,
+    "minimumExpectedWitnessGainOverBestSimpleAdaptive": 0.005,
+    "minimumFamiliesWithPositiveGain": 3,
+    "requirePositivePairedBootstrapLowerBound": true,
+    "advanceOnlyIfAllCriteriaPass": true
+  },
+  "criteria": {
+    "beatsBestStatic": false,
+    "beatsBestSimpleAdaptive": false,
+    "positiveFamilyCoverage": true,
+    "positivePairedBootstrapLowerBound": true
+  },
+  "decision": "STOP_BEFORE_SAC",
+  "interpretation": "The V2.5 action space does not retain sufficient headroom beyond fair static and simple adaptive comparators."
+}

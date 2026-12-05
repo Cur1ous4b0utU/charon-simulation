@@ -9,8 +9,14 @@ const snarkjs = require("snarkjs");
 const { default: PQueue } = require('p-queue');
 const { buildPoseidon } = require("circomlibjs");
 const { logCost } = require("./cost-logger");
+const { createStageLogger, messageCorrelationKey } = require("./lib/pipeline-stage-log");
 
-const BATCH_SIZE = 10, BATCH_TIMEOUT = 10000;
+const BATCH_SIZE = 10;
+const BATCH_TIMEOUT = Number(process.env.RC2DC_BATCH_TIMEOUT_MS || 10000);
+const DESTINATION_SEND_MAX_ATTEMPTS = Number(process.env.DESTINATION_SEND_MAX_ATTEMPTS || 3);
+const DESTINATION_RETRY_DELAY_MS = Number(process.env.DESTINATION_RETRY_DELAY_MS || 2000);
+const DESTINATION_RECOVERY_POLLS = Number(process.env.DESTINATION_RECOVERY_POLLS || 5);
+const DESTINATION_EVENT_LOOKBACK_BLOCKS = Number(process.env.DESTINATION_EVENT_LOOKBACK_BLOCKS || 2000);
 const wasmPath = path.join(__dirname, "../build/zkp/proof_js/proof.wasm");
 const zkeyPath = path.join(__dirname, "../build/zkp/proof_final.zkey");
 
@@ -18,12 +24,23 @@ const RelayABI = require("../artifacts/contracts/RelayRegistry.sol/RelayRegistry
 const TargetABI = require("../artifacts/contracts/TargetReceiver.sol/TargetReceiver.json").abi;
 
 // === DESTINATION CHAIN ===
-const dcProv = new ethers.JsonRpcProvider(process.env.ETHEREUM_SEPOLIA_RPC_URL);
-const dcSigner = new ethers.Wallet(process.env.MY_PRIVATE_KEY, dcProv);
+const destinationRpc = process.env.CHARON_DESTINATION_RPC_URL || process.env.ETHEREUM_SEPOLIA_RPC_URL;
+const dcProv = new ethers.JsonRpcProvider(destinationRpc);
+let dcSigner = null;
 let targetAddr;
-try { targetAddr = require("../deployments/ethereumSepolia/TargetReceiver.json").address; }
-catch { targetAddr = process.env.DC_TARGET_RECEIVER_ADDRESS || process.env.TARGET_RECEIVER_ADDRESS; }
-const receiver = new ethers.Contract(targetAddr, TargetABI, dcSigner);
+if (process.env.DC_TARGET_RECEIVER_ADDRESS || process.env.TARGET_RECEIVER_ADDRESS) {
+    targetAddr = process.env.DC_TARGET_RECEIVER_ADDRESS || process.env.TARGET_RECEIVER_ADDRESS;
+} else {
+    try { targetAddr = require("../deployments/ethereumSepolia/TargetReceiver.json").address; }
+    catch { targetAddr = null; }
+}
+let receiver = null;
+
+const METRICS_DIR = process.env.EXPERIMENT_OUTPUT_DIR
+    ? path.resolve(process.env.EXPERIMENT_OUTPUT_DIR)
+    : path.join(__dirname, "../metrics");
+const ACTIVE_RUN = (process.env.EXPERIMENT_RUN_ID || process.env.EXPERIMENT_SEED || "untracked").replace(/[^a-zA-Z0-9_-]/g, "_");
+const STAGE_LOGGER = createStageLogger("prover_rc2dc", METRICS_DIR, ACTIVE_RUN);
 
 // === RELAY CHAIN CONFIG ===
 const PORT_MAP = {
@@ -37,14 +54,56 @@ for(let i=1;i<=10;i++){
 }
 const CHAIN_NAMES = Object.keys(regAddrs);
 
-let txBuffer = [], poseidon = null, globalNonce = null;
+let txBuffer = [], poseidon = null, globalNonce = null, batchSequence = 0;
 const sendQueue = new PQueue({concurrency:1});
+
+const FIELD_SIZE = BigInt("21888242871839275222246405745257275088548364400416034343698204186575808495617");
+
+function delay(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function findConfirmedDestinationBatch(correlationKeys) {
+    const expected = new Set(correlationKeys);
+    const latest = await dcProv.getBlockNumber();
+    const fromBlock = Math.max(0, latest - DESTINATION_EVENT_LOOKBACK_BLOCKS);
+    const events = await receiver.queryFilter("MessageReceived", fromBlock, latest);
+    const matched = new Map();
+    for (const event of events) {
+        const key = messageCorrelationKey(event.args.data, event.args.nonce);
+        if (expected.has(key)) matched.set(key, event);
+    }
+    if (matched.size !== expected.size) return null;
+    const transactionHashes = [...new Set([...matched.values()].map(event => event.transactionHash))];
+    if (transactionHashes.length !== 1) {
+        throw new Error(`Destination batch appeared in ${transactionHashes.length} transactions; possible duplicate delivery`);
+    }
+    const receipt = await dcProv.getTransactionReceipt(transactionHashes[0]);
+    if (!receipt || Number(receipt.status) !== 1) return null;
+    return receipt;
+}
+
+async function recoverAmbiguousDestinationSubmission(correlationKeys) {
+    for (let poll = 0; poll < DESTINATION_RECOVERY_POLLS; poll++) {
+        await delay(DESTINATION_RETRY_DELAY_MS);
+        try {
+            const receipt = await findConfirmedDestinationBatch(correlationKeys);
+            if (receipt) return receipt;
+        } catch (error) {
+            if (/possible duplicate delivery/.test(error.message)) throw error;
+        }
+    }
+    return null;
+}
 
 // === ZKP ===
 async function genProof(batch) {
     if(!poseidon) poseidon=await buildPoseidon();
     const F=poseidon.F, D=20;
-    const leaves=batch.map(tx=>{const dh=BigInt(ethers.keccak256(tx.data));return poseidon([BigInt(tx.source),BigInt(tx.target),dh,BigInt(tx.nonce)]);});
+    const leaves=batch.map(tx=>{
+        const dh=BigInt(ethers.keccak256(tx.data)) % FIELD_SIZE;
+        return poseidon([BigInt(tx.source),BigInt(tx.target),dh,BigInt(tx.nonce)]);
+    });
     const pad=[...leaves];while(pad.length<16)pad.push(poseidon([0,0,0,0]));
     const zeros=[poseidon([0,0,0,0])];for(let i=1;i<D;i++)zeros.push(poseidon([zeros[i-1],zeros[i-1]]));
     const layers=[pad];
@@ -68,28 +127,85 @@ async function genProof(batch) {
     };
 }
 
+// === PAD BATCH TO FIXED CIRCUIT SIZE ===
+function padBatch(rawBatch) {
+    const padded = [...rawBatch];
+    while (padded.length < BATCH_SIZE) {
+        padded.push({
+            source: ethers.ZeroAddress,
+            target: targetAddr || ethers.ZeroAddress,
+            data: "0x",
+            nonce: 0
+        });
+    }
+    return padded;
+}
+
+async function submitDestinationBatchWithRetry({
+    zk, sources, datas, nonces, batchId, correlationKeys, messageCount, destinationNonce
+}) {
+    for (let attempt = 1; attempt <= DESTINATION_SEND_MAX_ATTEMPTS; attempt++) {
+        try {
+            STAGE_LOGGER.write("destination_submission_started", {
+                batchId, messageCount, correlationKeys, attempt, destinationNonce
+            });
+            const tx = await receiver.receiveBatchRelayWithZKP(
+                zk.pA, zk.pB, zk.pC, [zk.publicSignals[0]], sources, datas, nonces,
+                { nonce: destinationNonce, gasLimit: 8000000 }
+            );
+            const rc = await tx.wait();
+            return { tx, rc, recoveredAfterRpcError: false };
+        } catch (error) {
+            const reason = error.reason || (error.info && error.info.error && error.info.error.message) || error.shortMessage || error.message;
+            STAGE_LOGGER.write("destination_submission_failed", {
+                batchId, messageCount, correlationKeys, attempt, destinationNonce, reason
+            });
+            const recovered = await recoverAmbiguousDestinationSubmission(correlationKeys);
+            if (recovered) {
+                return { tx: { hash: recovered.hash }, rc: recovered, recoveredAfterRpcError: true };
+            }
+            if (attempt === DESTINATION_SEND_MAX_ATTEMPTS) throw error;
+            console.warn(`Destination RPC attempt ${attempt}/${DESTINATION_SEND_MAX_ATTEMPTS} failed; retrying nonce ${destinationNonce}: ${reason}`);
+        }
+    }
+    throw new Error(`Destination batch ${batchId} exhausted retries`);
+}
+
 // === PROCESS BATCH ===
 async function processBatch() {
     if(!txBuffer.length)return;
-    const batch = txBuffer.splice(0, BATCH_SIZE);
-    console.log(`\n📦 [Prover 2] Batch ${batch.length} txs → DC`);
+    const rawBatch = txBuffer.splice(0, BATCH_SIZE);
+    const batch = padBatch(rawBatch);
+    const batchId = `rc2dc_${ACTIVE_RUN}_${++batchSequence}`;
+    const correlationKeys = rawBatch.map(tx => messageCorrelationKey(tx.data, tx.nonce));
+    console.log(`\n📦 [Prover 2] Batch ${rawBatch.length} txs (padded to ${batch.length}) → DC`);
     try {
+        const proofStartedAt = Date.now();
+        STAGE_LOGGER.write("proof_started", { batchId, messageCount: rawBatch.length, correlationKeys });
         const zk = await genProof(batch);
+        STAGE_LOGGER.write("proof_completed", { batchId, messageCount: rawBatch.length, correlationKeys, durationMs: Date.now() - proofStartedAt });
         sendQueue.add(async()=>{
             try {
                 if(globalNonce===null) globalNonce=await dcProv.getTransactionCount(dcSigner.address,"pending");
                 const sources=batch.map(t=>t.source),datas=batch.map(t=>t.data),nonces=batch.map(t=>t.nonce);
-                const tx=await receiver.receiveBatchRelayWithZKP(zk.pA,zk.pB,zk.pC,[zk.publicSignals[0]],sources,datas,nonces,{nonce:globalNonce++,gasLimit:8000000});
-                const rc=await tx.wait();
-                console.log(`   ✅ DC Hash:${tx.hash} Gas:${rc.gasUsed}`);
+                const destinationNonce = globalNonce++;
+                const { tx, rc, recoveredAfterRpcError } = await submitDestinationBatchWithRetry({
+                    zk, sources, datas, nonces, batchId, correlationKeys,
+                    messageCount: rawBatch.length,
+                    destinationNonce
+                });
+                const tConf = Date.now();
+                STAGE_LOGGER.write("destination_confirmed", { batchId, messageCount: rawBatch.length, correlationKeys, transactionHash: tx.hash, blockNumber: rc.blockNumber, gasUsed: rc.gasUsed.toString(), recoveredAfterRpcError });
+                console.log(`   ✅ DC Confirmed Hash:${tx.hash} Gas:${rc.gasUsed}`);
                 logCost({txId:`batch_${Date.now()}`,component:'destination_chain',costWei:(rc.gasUsed*rc.gasPrice).toString(),gasUsed:rc.gasUsed.toString(),gasPriceWei:rc.gasPrice.toString()});
             }catch(e){
-                console.error("❌ DC send:",e.shortMessage||e.message);
+                const detailedReason = e.reason || (e.info && e.info.error && e.info.error.message) || e.shortMessage || e.message;
+                console.error("❌ DC send:", detailedReason, e.data ? `Data: ${e.data}` : "");
                 // Reset nonce from chain after any failure
                 globalNonce = await dcProv.getTransactionCount(dcSigner.address,"pending");
             }
         });
-    }catch(e){console.error("❌ ZKP gen:",e.message);txBuffer.unshift(...batch);}
+    }catch(e){console.error("❌ ZKP gen:",e.message);txBuffer.unshift(...rawBatch);}
 }
 
 let isProcessing = false;
@@ -107,6 +223,16 @@ async function drainBuffer(forceAll = false) {
 
 // === MAIN ===
 async function main() {
+    if (!destinationRpc) throw new Error("Missing destination RPC URL");
+    if (!targetAddr) throw new Error("Missing destination TargetReceiver address");
+    if (process.env.LOCAL_E2E_MODE === "1") {
+        dcSigner = await dcProv.getSigner(Number(process.env.LOCAL_DESTINATION_SIGNER_INDEX || 1));
+    } else {
+        const key = process.env.CHARON_DESTINATION_PRIVATE_KEY || process.env.MY_PRIVATE_KEY;
+        if (!key) throw new Error("Missing destination signer key");
+        dcSigner = new ethers.Wallet(key, dcProv);
+    }
+    receiver = new ethers.Contract(targetAddr, TargetABI, dcSigner);
     console.log("🔍 [Prover 2] Listening to all local relays → DC");
     poseidon = await buildPoseidon();
     setInterval(()=>{if(txBuffer.length>0){console.log("⏰ Timeout");drainBuffer(true);}}, BATCH_TIMEOUT);
@@ -119,6 +245,11 @@ async function main() {
             await prov.getNetwork();
             const reg=new ethers.Contract(addr,RelayABI,prov);
             reg.on("RelayedFromSource",(source,target,data,nonce)=>{
+                // Padding is identified by its zero source. Nonce 0 is a valid
+                // first SourceApp message and must continue through the pipeline.
+                if (source === ethers.ZeroAddress) return;
+                const key = messageCorrelationKey(data, nonce);
+                STAGE_LOGGER.write("relay_event_observed", { correlationKey: key, sourceNonce: nonce.toString(), relay: name });
                 console.log(`📥 [P2] ${name} Nonce:${Number(nonce)}`);
                 txBuffer.push({source,target,data,nonce:Number(nonce)});
                 drainBuffer(false);

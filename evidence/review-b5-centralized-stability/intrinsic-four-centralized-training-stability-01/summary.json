@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-b5-centralized-training-stability-v1",
+  "runId": "intrinsic-four-centralized-training-stability-01",
+  "decision": "B5_RETAINED_CENTRALIZED_TRAINING_NUMERICALLY_STABLE",
+  "provenance": {
+    "seeds": [
+      7001,
+      7002,
+      7003,
+      7004,
+      7005,
+      7006,
+      7007,
+      7008,
+      7009,
+      7010,
+      7011,
+      7012,
+      7013,
+      7014,
+      7015,
+      7016,
+      7017,
+      7018,
+      7019,
+      7020
+    ],
+    "episodeRows": 4000,
+    "learningRows": 50020,
+    "firstUpdateEpisodes": [
+      34
+    ],
+    "retrainingPerformed": false
+  },
+  "finiteAudit": {
+    "allFinite": true,
+    "nonFiniteCount": 0,
+    "learningMetrics": {
+      "q1Loss": {
+        "count": 50020,
+        "nonFinite": 0,
+        "minimum": 0.0811492279171943,
+        "median": 1.507325828075409,
+        "maximum": 17.59894371032715
+      },
+      "q2Loss": {
+        "count": 50020,
+        "nonFinite": 0,
+        "minimum": 0.0838661342859268,
+        "median": 1.5046920776367188,
+        "maximum": 17.40620231628418
+      },
+      "tdErrorMean": {
+        "count": 50020,
+        "nonFinite": 0,
+        "minimum": 0.2010289132595062,
+        "median": 0.6455914080142975,
+        "maximum": 1.6031759977340698
+      },
+      "tdErrorMaximum": {
+        "count": 50020,
+        "nonFinite": 0,
+        "minimum": 1.1495665311813354,
+        "median": 7.863982200622559,
+        "maximum": 27.79728889465332
+      },
+      "actorLoss": {
+        "count": 50020,
+        "nonFinite": 0,
+        "minimum": -0.6331377029418945,
+        "median": 0.7172166705131531,
+        "maximum": 3.141545295715332
+      },
+      "alphaLoss": {
+        "count": 50020,
+        "nonFinite": 0,
+        "minimum": -18.869462966918945,
+        "median": -15.668673515319824,
+        "maximum": -9.683948516845703
+      },
+      "alpha": {
+        "count": 50020,
+        "nonFinite": 0,
+        "minimum": 0.0471732682054843,
+        "median": 0.068538862671345,
+        "maximum": 0.099970008243632
+      }
+    },
+    "episodeMetrics": {
+      "constrained_utility": {
+        "count": 4000,
+        "nonFinite": 0,
+        "minimum": -3.48096066307886,
+        "median": 0.48138861661882243,
+        "maximum": 0.6252419870602274
+      },
+      "mean_base_utility": {
+        "count": 4000,
+        "nonFinite": 0,
+        "minimum": -0.7324830767329928,
+        "median": 0.6263223308449284,
+        "maximum": 0.6652916244068995
+      },
+      "aggregate_operational_violation": {
+        "count": 4000,
+        "nonFinite": 0,
+        "minimum": 0.1029086532175056,
+        "median": 0.41199416141745937,
+        "maximum": 2.079553993613658
+      },
+      "alpha": {
+        "count": 4000,
+        "nonFinite": 0,
+        "minimum": 0.0471732682054843,
+        "median": 0.0736424876161679,
+        "maximum": 0.0999999968024563
+      }
+    }
+  },
+  "criticDynamics": {
+    "earlyEpisodes": [
+      35,
+      84
+    ],
+    "lateEpisodes": [
+      151,
+      200
+    ],
+    "earlyMeanTdErrorAcrossSeeds": {
+      "minimum": 0.38292888504266737,
+      "median": 0.583281458636125,
+      "maximum": 0.8200626707077027,
+      "mean": 0.5835850378910701
+    },
+    "lateMeanTdErrorAcrossSeeds": {
+      "minimum": 0.5948579539060593,
+      "median": 0.7300405635237694,
+      "maximum": 0.8810730545520784,
+      "mean": 0.7283990670084954
+    },
+    "lateToEarlyTdRatioAcrossSeeds": {
+      "minimum": 0.8811609529750606,
+      "median": 1.2586453380221838,
+      "maximum": 1.626899121127386,
+      "mean": 1.2762810538169442
+    },
+    "earlyMeanQLossAcrossSeeds": {
+      "minimum": 0.8532397846231856,
+      "median": 1.9139045557503898,
+      "maximum": 3.4651924428145096,
+      "mean": 1.9498740658951301
+    },
+    "lateMeanQLossAcrossSeeds": {
+      "minimum": 1.300173017700513,
+      "median": 1.881869109640519,
+      "maximum": 2.640946166892846,
+      "mean": 1.8633048229535423
+    }
+  },
+  "temperature": {
+    "configuredBounds": [
+      0.0001,
+      10
+    ],
+    "initialAlpha": 0.1,
+    "observed": {
+      "minimum": 0.0471732682054843,
+      "median": 0.0736424876161679,
+      "maximum": 0.0999999968024563,
+      "mean": 0.07508332314640931
+    },
+    "finalAcrossSeeds": {
+      "minimum": 0.04717326820548438,
+      "median": 0.04771347955829766,
+      "maximum": 0.04865713369326818,
+      "mean": 0.04772590592689036
+    },
+    "boundaryHits": 0,
+    "boundaryHitRate": 0.0
+  },
+  "actorDiversity": {
+    "uniqueSelectedActorHashes": 20,
+    "expectedActors": 20,
+    "minimumActionCovarianceEigenvalueAcrossSeeds": 0.14753640524692527,
+    "sampledEntropyAcrossSeeds": {
+      "minimum": 1.306037136418124,
+      "median": 1.6704877433006962,
+      "maximum": 1.8358755107882123,
+      "mean": 1.6504844543287842
+    },
+    "selectedEpisodes": {
+      "100": 1,
+      "150": 2,
+      "175": 6,
+      "200": 11
+    }
+  },
+  "utilityDynamics": {
+    "earlyMeanAcrossSeeds": {
+      "minimum": -0.14239561309808954,
+      "median": 0.06736888607918114,
+      "maximum": 0.22446076911704324,
+      "mean": 0.04838398802316383
+    },
+    "lateMeanAcrossSeeds": {
+      "minimum": -0.05288206550373448,
+      "median": 0.1241115951156168,
+      "maximum": 0.27920864334854223,
+      "mean": 0.11838777229920858
+    }
+  },
+  "claimBoundary": {
+    "allowed": "Numerical stability characterization of the retained 20 centralized runs, including observed finite metrics, bounded critic/TD-error traces, alpha dynamics, and retained actor diversity.",
+    "disallowed": "No theoretical SAC convergence claim, no guarantee outside these seeds/workloads/hyperparameters, and no causal attribution that gamma=1 is uniquely optimal."
+  }
+}

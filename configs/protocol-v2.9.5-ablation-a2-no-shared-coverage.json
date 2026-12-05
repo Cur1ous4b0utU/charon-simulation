@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "extendsProtocolConfig": "configs/protocol-v2.9.1-feedback-aware-byzantine-pilot.json",
+  "protocolVersion": "2.9.5-component-ablation-a2-no-shared-coverage",
+  "experimentStage": "2.9.5-secondary-component-ablation",
+  "status": "post-final-secondary-explanatory-evidence",
+  "seedGovernance": {
+    "initializationAlgorithmSeeds": [241,242,243,244,245],
+    "canonicalAlgorithmAndTrainingSeeds": [351,352,353,354,355],
+    "frozenDevelopmentGateSeeds": [421,422,423,424,425,426,427,428,429,430,431,432,433,434,435,436,437,438,439,440],
+    "lockedValidationSeeds": [61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80],
+    "lockedFinalSeeds": [41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60]
+  },
+  "developmentPilotLock": {"enabled": false},
+  "federation": {
+    "workerDataPartition": "all twenty rounds use private non-IID allocation",
+    "coverageAware": false,
+    "privateRounds": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],
+    "sharedCoverageRounds": [],
+    "sharedCoverageCellIndices": [],
+    "sharedCoverageReplicatesPerCell": 0
+  },
+  "componentAblation": {
+    "enabled": true,
+    "variant": "a2_no_shared_coverage",
+    "singleFactorChange": "replace shared-coverage rounds with private non-IID allocation while preserving worker and round budgets",
+    "sourceCentralizedActorProtocolPrefix": "2.8.5",
+    "secondaryExplanatoryEvidence": true
+  },
+  "outputDefaults": {
+    "seedDomain": "V291-FEEDBACK",
+    "trainingFolder": "component-ablation/v295-component-ablation-training-canonical-01",
+    "smokeTrainingRunId": "a2_no_shared_coverage_smoke",
+    "trainingRunId": "a2_no_shared_coverage",
+    "trainingScenario": "v295_component_ablation_a2_no_shared_coverage"
+  }
+}

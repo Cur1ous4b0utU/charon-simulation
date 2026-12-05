@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "extendsProtocolConfig": "configs/post-final-centered-five-geometric-feedback-byzantine-pilot-v1.json",
+  "protocolVersion": "post-final-centered-five-geometric-feedback-development-multiseed-v1",
+  "status": "predeclared-canonical-development-multiseed-review-after-passed-feedback-pilot",
+  "sourcePassedFeedbackPilot": "evidence/post-final-centered-five-geometric-feedback-evaluation/centered-five-geometric-feedback-gate-pilot-01/gate.json",
+  "researchQuestion": "Across five fresh feedback-aware federated SAC training roles crossed with ten fresh development evaluation roles, does centered-five joint actor/Q1/Q2 geometric-median aggregation remain non-inferior to paired clean federation under seven 9/30 Byzantine model-update attacks?",
+  "postFinalFeedbackPilot": {
+    "enabled": true,
+    "architecture": "centered_five_geometric_median",
+    "requiredOperatorDecision": "CENTERED_FIVE_GEOMETRIC_BYZANTINE_WEISZFELD_PILOT_PASS_REVIEW_BEFORE_FEEDBACK",
+    "trainingSeeds": [861,862,863,864,865],
+    "evaluationSeeds": [871,872,873,874,875,876,877,878,879,880],
+    "passDecision": "CENTERED_FIVE_GEOMETRIC_FEEDBACK_MULTI_SEED_PASS_REVIEW_BEFORE_VALIDATION",
+    "failDecision": "CENTERED_FIVE_GEOMETRIC_FEEDBACK_MULTI_SEED_FAIL_LIMIT_ROBUSTNESS_CLAIM",
+    "initializationIntegrity": {
+      "actorSha256BySeed": {
+        "801": "e5da90b3dd7b441ad0fe034efb357a5445e0e6836f69fb3adab08e242771df01",
+        "802": "2a4600c59911a300088c5639ed37ff671c085c45369c9c73331969a66ec2abe6",
+        "803": "45bc7f0e3683875d1c639d86831c49e57c13caf84dd0e5f017375e67d3f8e9b1",
+        "804": "0569ee6779beb1d4490e7bb9ff2f8c49bc80e3f9b4b1b826a2435667103da94e",
+        "805": "4604cd2828edb02d3dfe003821a6ad3a1a7407b921271f2c68f5464b52fd2fe5"
+      },
+      "actorParameterCount": 21258,
+      "actionMapping": "centered_five",
+      "actionDimension": 5,
+      "sourceAggregation": "geometric_median_actor_q1_q2_online_parameters",
+      "runtimeAggregation": "geometric_median_actor_q1_q2_online_parameters"
+    }
+  },
+  "postFinalFeedbackDevelopmentReview": {
+    "enabled": true,
+    "canonicalDevelopment": true,
+    "requiredPilotDecision": "CENTERED_FIVE_GEOMETRIC_FEEDBACK_PILOT_PASS_ADVANCE_TO_MULTI_SEED_REVIEW",
+    "requiredPilotTrainingSeeds": [851],
+    "requiredPilotEvaluationSeeds": [852],
+    "trainingSeeds": [861,862,863,864,865],
+    "evaluationSeeds": [871,872,873,874,875,876,877,878,879,880],
+    "crossAllFrozenActorsOverAllEvaluationSeeds": true,
+    "commonRandomNumbersAcrossConditions": true,
+    "fixedPointSeedsRemainLocked": [881,882,883,884,885]
+  },
+  "seedGovernance": {
+    "initializationAlgorithmSeeds": [801,802,803,804,805],
+    "canonicalAlgorithmAndTrainingSeeds": [861,862,863,864,865],
+    "frozenDevelopmentGateSeeds": [871,872,873,874,875,876,877,878,879,880],
+    "priorFeedbackPilotSeeds": [851,852],
+    "retiredUnusedFeedbackPilotReservationSeeds": [853,854,855,856,857,858,859,860],
+    "lockedFixedPointSeeds": [881,882,883,884,885],
+    "lockedValidationSeeds": [901,902,903,904,905,906,907,908,909,910,911,912,913,914,915,916,917,918,919,920],
+    "lockedFinalSeeds": [921,922,923,924,925,926,927,928,929,930,931,932,933,934,935,936,937,938,939,940]
+  },
+  "developmentPilotLock": {
+    "enabled": false,
+    "trainingSeed": 851,
+    "evaluationSeed": 852,
+    "remainingTrainingSeedsBlocked": [],
+    "remainingEvaluationSeedsBlocked": []
+  },
+  "ensemblePromotion": {
+    "enabled": false
+  },
+  "feedbackPilotGate": {
+    "evaluationReplicatesPerProfileScheduleCell": 5,
+    "lowerConfidenceZ": 1.645,
+    "minimumPairedLcbUtilityDeltaVersusClean": -0.005,
+    "minimumWorstCellMeanUtilityDeltaVersusClean": -0.01,
+    "maximumSafetyVetoRateIncreaseVersusClean": 0.05
+  },
+  "outputDefaults": {
+    "seedDomain": "CENTERED5-GEOM-FEEDBACK-MULTISEED-V1",
+    "trainingFolder": "post-final-centered-five-geometric-feedback-development-training",
+    "evaluationFolder": "post-final-centered-five-geometric-feedback-development-evaluation",
+    "smokeTrainingRunId": "centered-five-geometric-feedback-development-training-smoke-01",
+    "trainingRunId": "centered-five-geometric-feedback-development-training-canonical-01",
+    "smokeEvaluationRunId": "centered-five-geometric-feedback-development-gate-smoke-01",
+    "evaluationRunId": "centered-five-geometric-feedback-development-gate-canonical-01",
+    "trainingScenario": "post_final_centered_five_geometric_feedback_multiseed_development_training",
+    "evaluationScenario": "post_final_centered_five_geometric_feedback_multiseed_crossed_development_gate"
+  },
+  "blockedUntilDevelopmentReviewPasses": {
+    "fixedPointSeeds881To885": true,
+    "validationSeeds901To920": true,
+    "finalSeeds921To940": true,
+    "cryptographicRebuild": true,
+    "fullSystem": true,
+    "publicationClaim": true
+  }
+}

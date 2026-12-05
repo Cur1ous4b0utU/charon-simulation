@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "extendsProtocolConfig": "configs/post-final-centered-five-dagger-sac-development-v1.json",
+  "protocolVersion": "post-final-centered-five-mechanism-ablation-no-dagger-v1",
+  "experimentStage": "post-final-centered-five-mechanism-ablation",
+  "status": "predeclared-development-only-single-factor-ablation",
+  "seedGovernance": {
+    "canonicalAlgorithmAndTrainingSeeds": [1051, 1052, 1053, 1054, 1055],
+    "freshAblationEvaluationSeeds": [1061, 1062, 1063, 1064, 1065, 1066, 1067, 1068, 1069, 1070],
+    "lockedValidationSeeds": [901, 902, 903, 904, 905, 906, 907, 908, 909, 910, 911, 912, 913, 914, 915, 916, 917, 918, 919, 920],
+    "lockedFinalSeeds": [921, 922, 923, 924, 925, 926, 927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 940]
+  },
+  "trainingAssistance": {
+    "dagger": {
+      "enabled": false
+    }
+  },
+  "developmentPilotLock": {
+    "enabled": false,
+    "noEnsembleBeforePilotReview": false
+  },
+  "componentAblation": {
+    "enabled": true,
+    "variant": "centered_five_no_dagger",
+    "singleFactorChange": "remove DAgger actor-visited-state relabeling while retaining the same causal demonstrations, behavior cloning, SAC budget, action mapping, safety gate and network architecture",
+    "teacherDemonstrationsRetained": true,
+    "teacherAvailableAtRuntime": false,
+    "keepCanonicalNetworkShapeInSmoke": true,
+    "secondaryMechanismEvidence": true
+  },
+  "outputDefaults": {
+    "seedDomain": "CENTERED5_ABLATION_NO_DAGGER_V1",
+    "trainingFolder": "centered-five-mechanism-ablation-training",
+    "smokeTrainingRunId": "centered-five-no-dagger-training-smoke-01",
+    "trainingRunId": "centered-five-no-dagger-training-canonical-01",
+    "trainingScenario": "centered_five_no_dagger_single_factor_training"
+  },
+  "blockedUntilAblationComplete": {
+    "validationSeeds": true,
+    "finalSeeds": true,
+    "publicDeployment": true,
+    "retuning": true
+  }
+}

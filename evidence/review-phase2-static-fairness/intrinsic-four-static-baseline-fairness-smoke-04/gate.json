@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-phase2-static-baseline-fairness-v1",
+  "status": "smoke-not-evidence",
+  "runId": "intrinsic-four-static-baseline-fairness-smoke-04",
+  "smoke": true,
+  "sourceIntrinsicFourDecision": "INTRINSIC_FOUR_PILOT_PASS_REVIEW_BEFORE_FEDERATION",
+  "seedGovernance": {
+    "tuningSeeds": [
+      1193
+    ],
+    "assessmentSeeds": [
+      1194
+    ],
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false
+  },
+  "feasibleSet": {
+    "dimensions": 5,
+    "min": 12,
+    "max": 38,
+    "total": 100
+  },
+  "selectionProtocol": {
+    "gridExhaustive": true,
+    "commonTuningWorkloads": true,
+    "tuningTransactions": 200,
+    "tuningCells": 2,
+    "continuous": {
+      "method": "deterministic_best_improvement_pairwise_mass_transfer",
+      "initialStarts": [
+        "equal_weights",
+        "grid_step_4_winner",
+        "grid_step_2_winner",
+        "grid_step_1_winner"
+      ],
+      "stepSchedule": [
+        1
+      ],
+      "maximumUniqueObjectiveEvaluations": 40,
+      "improvementTolerance": 1e-10,
+      "feasibilityTolerance": 1e-9,
+      "gradientUsed": false,
+      "randomRestarts": 0
+    }
+  },
+  "resolution": [
+    {
+      "method": "grid_step_4",
+      "gridStep": 4,
+      "searchSize": 16,
+      "selectedWeights": [
+        12,
+        12,
+        12,
+        36,
+        28
+      ],
+      "tuningMeanConstrainedUtility": 0.5567086490033525,
+      "tuningCells": 2,
+      "simulatorTransitionsPerCandidate": 400,
+      "totalSimulatorTransitions": 6400,
+      "measuredComputeMs": 76,
+      "assessmentMeanConstrainedUtility": 0.2355002126951498
+    },
+    {
+      "method": "grid_step_2",
+      "gridStep": 2,
+      "searchSize": 16,
+      "selectedWeights": [
+        12,
+        12,
+        12,
+        38,
+        26
+      ],
+      "tuningMeanConstrainedUtility": 0.5572724502349317,
+      "tuningCells": 2,
+      "simulatorTransitionsPerCandidate": 400,
+      "totalSimulatorTransitions": 6400,
+      "measuredComputeMs": 80,
+      "assessmentMeanConstrainedUtility": 0.22672066985463518
+    },
+    {
+      "method": "grid_step_1",
+      "gridStep": 1,
+      "searchSize": 16,
+      "selectedWeights": [
+        12,
+        12,
+        12,
+        38,
+        26
+      ],
+      "tuningMeanConstrainedUtility": 0.5572724502349317,
+      "tuningCells": 2,
+      "simulatorTransitionsPerCandidate": 400,
+      "totalSimulatorTransitions": 6400,
+      "measuredComputeMs": 95,
+      "assessmentMeanConstrainedUtility": 0.22672066985463518
+    },
+    {
+      "method": "continuous_pairwise_transfer",
+      "gridStep": null,
+      "searchSize": 40,
+      "selectedWeights": [
+        20,
+        21,
+        18,
+        20,
+        21
+      ],
+      "tuningMeanConstrainedUtility": 0.5644227419050444,
+      "tuningCells": 2,
+      "simulatorTransitionsPerCandidate": 400,
+      "totalSimulatorTransitions": 16000,
+      "measuredComputeMs": 170,
+      "assessmentMeanConstrainedUtility": 0.44905487110867653
+    }
+  ],
+  "assessment": [
+    {
+      "policy": "grid_step_4",
+      "weights": [
+        12,
+        12,
+        12,
+        36,
+        28
+      ],
+      "cells": 2,
+      "constrainedUtility": 0.2355002126951498,
+      "meanBaseUtility": 0.6142589647891102,
+      "meanSecurityScore": 1,
+      "meanLatencyScore": 0.5909059349785016,
+      "meanCostScore": 0.1198421598629977,
+      "meanLoadScore": 0.36093085625736887,
+      "meanReliabilityScore": 0.9996158728466821,
+      "aggregateOperationalViolation": 1.2257819063860154,
+      "costBudgetOvershoot": 0.5089271951614496,
+      "riskBudgetExcess": 0,
+      "meanLatencyViolation": 0.07528788729464941,
+      "meanCostViolation": 0.6300987259289794,
+      "meanLoadViolation": 0.011087610500936996,
+      "meanReliabilityShortfall": 0.00038048750000000103,
+      "meanSecurityShortfall": 0,
+      "latencyViolationRate": 0.1525,
+      "costViolationRate": 0.6325000000000001,
+      "loadViolationRate": 0.0925,
+      "reliabilityShortfallRate": 0.0375,
+      "securityShortfallRate": 0,
+      "successRate": 1,
+      "failureRate": 0,
+      "failureCount": 0,
+      "unservedRate": 0,
+      "unservedCount": 0,
+      "meanCostGwei": 44.26288000000001,
+      "meanE2eMs": 181.06724342500067,
+      "p50E2eMs": 119,
+      "p95E2eMs": 575.5606295000031,
+      "p99E2eMs": 899.4381932000064,
+      "maxE2eMs": 1011.5011475000056,
+      "meanConstrainedUtility": 0.2355002126951498
+    },
+    {
+      "policy": "grid_step_2",
+      "weights": [
+        12,
+        12,
+        12,
+        38,
+        26
+      ],
+      "cells": 2,
+      "constrainedUtility": 0.22672066985463518,
+      "meanBaseUtility": 0.6148806543631672,
+      "meanSecurityScore": 1,
+      "meanLatencyScore": 0.5927390042112635,
+      "meanCostScore": 0.11800975240027126,
+      "meanLoadScore": 0.36403864235761796,
+      "meanReliabilityScore": 0.9996158728466821,
+      "aggregateOperationalViolation": 1.2575764588407128,
+      "costBudgetOvershoot": 0.5261958046071746,
+      "riskBudgetExcess": 0,
+      "meanLatencyViolation": 0.07480709857328127,
+      "meanCostViolation": 0.6463135597400678,
+      "meanLoadViolation": 0.009879508420189108,
+      "meanReliabilityShortfall": 0.00038048750000000103,
+      "meanSecurityShortfall": 0,
+      "latencyViolationRate": 0.155,
+      "costViolationRate": 0.64,
+      "loadViolationRate": 0.0875,
+      "reliabilityShortfallRate": 0.0375,
+      "securityShortfallRate": 0,
+      "successRate": 1,
+      "failureRate": 0,
+      "failureCount": 0,
+      "unservedRate": 0,
+      "unservedCount": 0,
+      "meanCostGwei": 44.769437500000016,
+      "meanE2eMs": 180.27066815000066,
+      "p50E2eMs": 115.8968887500007,
+      "p95E2eMs": 580.5037740000026,
+      "p99E2eMs": 887.1870130750044,
+      "maxE2eMs": 1021.5011475000056,
+      "meanConstrainedUtility": 0.22672066985463518
+    },
+    {
+      "policy": "grid_step_1",
+      "weights": [
+        12,
+        12,
+        12,
+        38,
+        26
+      ],
+      "cells": 2,
+      "constrainedUtility": 0.22672066985463518,
+      "meanBaseUtility": 0.6148806543631672,
+      "meanSecurityScore": 1,
+      "meanLatencyScore": 0.5927390042112635,
+      "meanCostScore": 0.11800975240027126,
+      "meanLoadScore": 0.36403864235761796,
+      "meanReliabilityScore": 0.9996158728466821,
+      "aggregateOperationalViolation": 1.2575764588407128,
+      "costBudgetOvershoot": 0.5261958046071746,
+      "riskBudgetExcess": 0,
+      "meanLatencyViolation": 0.07480709857328127,
+      "meanCostViolation": 0.6463135597400678,
+      "meanLoadViolation": 0.009879508420189108,
+      "meanReliabilityShortfall": 0.00038048750000000103,
+      "meanSecurityShortfall": 0,
+      "latencyViolationRate": 0.155,
+      "costViolationRate": 0.64,
+      "loadViolationRate": 0.0875,
+      "reliabilityShortfallRate": 0.0375,
+      "securityShortfallRate": 0,
+      "successRate": 1,
+      "failureRate": 0,
+      "failureCount": 0,
+      "unservedRate": 0,
+      "unservedCount": 0,
+      "meanCostGwei": 44.769437500000016,
+      "meanE2eMs": 180.27066815000066,
+      "p50E2eMs": 115.8968887500007,
+      "p95E2eMs": 580.5037740000026,
+      "p99E2eMs": 887.1870130750044,
+      "maxE2eMs": 1021.5011475000056,
+      "meanConstrainedUtility": 0.22672066985463518
+    },
+    {
+      "policy": "continuous",
+      "weights": [
+        20,
+        21,
+        18,
+        20,
+        21
+      ],
+      "cells": 2,
+      "constrainedUtility": 0.44905487110867653,
+      "meanBaseUtility": 0.5942567900564912,
+      "meanSecurityScore": 1,
+      "meanLatencyScore": 0.5575852810055688,
+      "meanCostScore": 0.1998641241394699,
+      "meanLoadScore": 0.2519841549878678,
+      "meanReliabilityScore": 0.9993503901495502,
+      "aggregateOperationalViolation": 0.4380368433380979,
+      "costBudgetOvershoot": 0.09172738845519583,
+      "riskBudgetExcess": 0,
+      "meanLatencyViolation": 0.03437115789714436,
+      "meanCostViolation": 0.28297215260170483,
+      "meanLoadViolation": 0.028322651884052946,
+      "meanReliabilityShortfall": 0.0006434925000000006,
+      "meanSecurityShortfall": 0,
+      "latencyViolationRate": 0.1075,
+      "costViolationRate": 0.3925,
+      "loadViolationRate": 0.15,
+      "reliabilityShortfallRate": 0.055,
+      "securityShortfallRate": 0,
+      "successRate": 0.9975,
+      "failureRate": 0.0025,
+      "failureCount": 0.5,
+      "unservedRate": 0,
+      "unservedCount": 0,
+      "meanCostGwei": 31.713177500000008,
+      "meanE2eMs": 178.5456005000005,
+      "p50E2eMs": 135.6807287500003,
+      "p95E2eMs": 466.1920726250024,
+      "p99E2eMs": 667.375118075005,
+      "maxE2eMs": 722.1499700000049,
+      "meanConstrainedUtility": 0.44905487110867653
+    }
+  ],
+  "pairedComparisons": {
+    "grid_step_2_minus_grid_step_4": {
+      "mean": -0.008779542840514631,
+      "low": -0.012242885759134459,
+      "high": -0.005316199921894804,
+      "n": 2,
+      "iterations": 1000
+    },
+    "grid_step_1_minus_grid_step_4": {
+      "mean": -0.008779542840514631,
+      "low": -0.012242885759134459,
+      "high": -0.005316199921894804,
+      "n": 2,
+      "iterations": 1000
+    },
+    "continuous_minus_grid_step_4": {
+      "mean": 0.21355465841352672,
+      "low": 0.18377820934791778,
+      "high": 0.24333110747913567,
+      "n": 2,
+      "iterations": 1000
+    }
+  },
+  "decision": "PHASE2_STATIC_FAIRNESS_SMOKE_COMPLETE_NOT_A_GATE",
+  "interpretation": "All static weights were selected on development-only workloads and assessed once on disjoint frozen development seeds. Continuous search is budgeted and derivative-free; it is not claimed to prove a global optimum."
+}

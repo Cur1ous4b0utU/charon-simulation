@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "runId": "scenario2-negative-canonical-01",
+  "provenance": "CONTROLLED_LOCAL_REPLAY_OF_PREVIOUSLY_VALIDATED_SIGNED_ZKTLS_FIXTURE",
+  "fixturePath": "evidence\\zktls\\reclaim-zktls-canonical-01\\proofs\\measured_001.json",
+  "fixtureSha256": "2b4af0a570d35d5b72f88695ecc6f20915a33b78f6e1371f534d103ed78f21d8",
+  "deterministicCases": 14,
+  "fuzzCases": 100,
+  "total": 114,
+  "passed": 114,
+  "failed": 0,
+  "statementBoundary": {
+    "bound": [
+      "HTTPS URL",
+      "method",
+      "response predicate",
+      "context address",
+      "context message",
+      "packaged witness signature",
+      "freshness window",
+      "replay identifier"
+    ],
+    "notBound": [
+      "block hash",
+      "chain reorg policy",
+      "provider quorum",
+      "common-mode provider failure"
+    ]
+  },
+  "hardware": {
+    "capturedAtUtc": "2026-07-20T10:39:09.748Z",
+    "platform": "win32",
+    "architecture": "x64",
+    "nodeVersion": "v20.11.0",
+    "cpuModel": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalMemoryBytes": 16870006784,
+    "freeMemoryBytesAtStart": 1029169152,
+    "hostnameHash": "6ac460c30c4c3d25"
+  }
+}

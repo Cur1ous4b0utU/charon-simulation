@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-a5-intrinsic-four-truncation-aware-attack-confirmation-v1",
+  "runId": "intrinsic-four-tawa-held-seed-1185",
+  "decision": "A5_TAWA_HELD_SEED_COMPLETE_AWAIT_MULTI_SEED_ANALYSIS",
+  "source": {
+    "phase5Config": "configs\\review-phase5-robust-aggregation-v1.json",
+    "phase5ConfigSha256": "806a1c2bb1b1b943ce5e3874a259adeb52682cc0417024fc772c1abda712b5b6",
+    "phase5Tensor": "evidence\\review-phase5-robust-aggregation-confirmation\\intrinsic-four-robust-aggregation-confirmation-seed-1185\\local-tensors.f64",
+    "phase5TensorSha256": "fcfb97ed36c0bc2be8564d297c0c266e2fa2037c95a862f98d2fc750e02ac29f",
+    "a4Evidence": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-02"
+  },
+  "search": {
+    "objective": "actor_RMS(attacked_W10,clean_W10) - actor_RMS(attacked_W50,clean_W50)",
+    "heldWorkloadUtilityUsed": false,
+    "selections": [
+      {
+        "byzantineWorkers": 9,
+        "direction": "targeted_output_bias",
+        "radius_fraction": 1,
+        "radius": 14.658566734313133,
+        "matched_budget_radius": 14.658566734313133,
+        "actor_rms_w10": 0.0009077925382457009,
+        "actor_rms_w50": 0.0009077277058608892,
+        "truncation_objective": 6.483238481171712e-8,
+        "attackerIndices": [
+          6,
+          29,
+          25,
+          4,
+          16,
+          10,
+          24,
+          7,
+          1
+        ],
+        "budgetDefinition": "Per held seed and corruption level, B is the maximum L2 radius about the honest mean among existing biasScale=4 targeted-actor malicious submissions; every TAWA submission is mu_H + alpha*v with alpha in [0,B]."
+      },
+      {
+        "byzantineWorkers": 12,
+        "direction": "targeted_output_bias",
+        "radius_fraction": 1,
+        "radius": 14.658529808945612,
+        "matched_budget_radius": 14.658529808945612,
+        "actor_rms_w10": 0.002078641333576831,
+        "actor_rms_w50": 0.0017027207098105738,
+        "truncation_objective": 0.00037592062376625725,
+        "attackerIndices": [
+          6,
+          29,
+          25,
+          4,
+          16,
+          10,
+          24,
+          7,
+          1,
+          23,
+          28,
+          21
+        ],
+        "budgetDefinition": "Per held seed and corruption level, B is the maximum L2 radius about the honest mean among existing biasScale=4 targeted-actor malicious submissions; every TAWA submission is mu_H + alpha*v with alpha in [0,B]."
+      }
+    ]
+  },
+  "reproduction": {
+    "modelReplacementW10A4CheckApplicable": false,
+    "modelReplacementW10MatchedA4Within1e12": null,
+    "maximumActorAbsoluteDifference": null
+  },
+  "primaryContrasts": [
+    {
+      "attack": "tawa",
+      "byzantine_workers": 9,
+      "actor_rms_w10": 0.0009077925382457009,
+      "actor_rms_converged": 0.0009077277058619439,
+      "actor_rms_truncation_gap": 6.483238375700525e-8,
+      "relative_actor_recovery": 0.00007141762134583428,
+      "relay_disagreement_w10": 0.13473958333333333,
+      "relay_disagreement_converged": 0.13473958333333333,
+      "relay_disagreement_reduction": 0,
+      "absolute_utility_effect_w10": 0.004331490030069533,
+      "absolute_utility_effect_converged": 0.004331490030069533,
+      "absolute_utility_effect_reduction": 0,
+      "actor_material": false,
+      "downstream_material": false,
+      "material_truncation_signal": false
+    },
+    {
+      "attack": "tawa",
+      "byzantine_workers": 12,
+      "actor_rms_w10": 0.002078641333576831,
+      "actor_rms_converged": 0.0017027207098134496,
+      "actor_rms_truncation_gap": 0.0003759206237633815,
+      "relative_actor_recovery": 0.18084920072118188,
+      "relay_disagreement_w10": 0.19114583333333335,
+      "relay_disagreement_converged": 0.17302083333333332,
+      "relay_disagreement_reduction": 0.01812500000000003,
+      "absolute_utility_effect_w10": 0.005844163157932379,
+      "absolute_utility_effect_converged": 0.005675699180187403,
+      "absolute_utility_effect_reduction": 0.0001684639777449759,
+      "actor_material": false,
+      "downstream_material": true,
+      "material_truncation_signal": true
+    }
+  ],
+  "controls": [
+    {
+      "attack": "model_replacement",
+      "byzantine_workers": 9,
+      "actor_rms_w10": 0.0000990581081232541,
+      "actor_rms_converged": 0.00009905691391351094,
+      "actor_rms_truncation_gap": 1.1942097431517093e-9,
+      "relative_actor_recovery": 0.00001205564860643009,
+      "relay_disagreement_w10": 0.019427083333333334,
+      "relay_disagreement_converged": 0.019427083333333334,
+      "relay_disagreement_reduction": 0,
+      "absolute_utility_effect_w10": 0.0014068991102859179,
+      "absolute_utility_effect_converged": 0.0014068991102859179,
+      "absolute_utility_effect_reduction": 0,
+      "actor_material": false,
+      "downstream_material": false,
+      "material_truncation_signal": false
+    },
+    {
+      "attack": "targeted_actor_bias",
+      "byzantine_workers": 9,
+      "actor_rms_w10": 0.0009075839979965124,
+      "actor_rms_converged": 0.0009075193309485916,
+      "actor_rms_truncation_gap": 6.466704792072904e-8,
+      "relative_actor_recovery": 0.00007125185995288729,
+      "relay_disagreement_w10": 0.13364583333333332,
+      "relay_disagreement_converged": 0.13364583333333332,
+      "relay_disagreement_reduction": 0,
+      "absolute_utility_effect_w10": 0.004255712766343882,
+      "absolute_utility_effect_converged": 0.004255712766343882,
+      "absolute_utility_effect_reduction": 0,
+      "actor_material": false,
+      "downstream_material": false,
+      "material_truncation_signal": false
+    },
+    {
+      "attack": "model_replacement",
+      "byzantine_workers": 12,
+      "actor_rms_w10": 0.0001832066471358761,
+      "actor_rms_converged": 0.00017915964157271355,
+      "actor_rms_truncation_gap": 0.000004047005563162558,
+      "relative_actor_recovery": 0.022089840223761512,
+      "relay_disagreement_w10": 0.032968750000000005,
+      "relay_disagreement_converged": 0.03109375,
+      "relay_disagreement_reduction": 0.0018750000000000051,
+      "absolute_utility_effect_w10": 0.0018330711536803195,
+      "absolute_utility_effect_converged": 0.0016848182790312471,
+      "absolute_utility_effect_reduction": 0.00014825287464907233,
+      "actor_material": false,
+      "downstream_material": false,
+      "material_truncation_signal": false
+    },
+    {
+      "attack": "targeted_actor_bias",
+      "byzantine_workers": 12,
+      "actor_rms_w10": 0.0020762399875910447,
+      "actor_rms_converged": 0.0017021567507588685,
+      "actor_rms_truncation_gap": 0.00037408323683217615,
+      "relative_actor_recovery": 0.18017340917617422,
+      "relay_disagreement_w10": 0.19078125,
+      "relay_disagreement_converged": 0.17239583333333333,
+      "relay_disagreement_reduction": 0.018385416666666682,
+      "absolute_utility_effect_w10": 0.005827115389446483,
+      "absolute_utility_effect_converged": 0.005357331064252832,
+      "absolute_utility_effect_reduction": 0.00046978432519365065,
+      "actor_material": false,
+      "downstream_material": true,
+      "material_truncation_signal": true
+    }
+  ],
+  "interpretation": "One held terminal-tensor seed completed under the frozen A5 search; interpretation is deferred until the four-seed paired analysis.",
+  "governance": {
+    "retrainingPerformed": false,
+    "persistentFeedbackEvaluated": false,
+    "phase11Rerun": false,
+    "protectedValidationOrFinalSeedsTouched": false,
+    "sameMaliciousSubmissionsUsedAcrossIterationProfiles": true
+  },
+  "claimBoundary": {
+    "allowed": "Held-seed terminal-tensor evidence for the exact bounded white-box TAWA algorithm at 9/30 and 12/30.",
+    "disallowed": "No persistent-feedback or universal Byzantine guarantee; no claim that TAWA is an optimal attack."
+  }
+}

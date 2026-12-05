@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "runId": "centered-five-signal-backdoor-sweep-gate-canonical-01",
+  "scenario": "post_final_centered_five_signal_backdoor_sweep_gate",
+  "seed": "1021-1022-1023_1031-1032-1033-1034-1035-1036-1037-1038-1039-1040",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-12T02:38:59.488Z",
+  "config": {
+    "runId": "centered-five-signal-backdoor-sweep-gate-canonical-01",
+    "protocolVersion": "post-final-centered-five-signal-backdoor-sweep-v1",
+    "conditions": [
+      "clean",
+      "telemetry_inversion_b3",
+      "telemetry_inversion_b6",
+      "telemetry_inversion_b9",
+      "reward_sign_flip_b3",
+      "reward_sign_flip_b6",
+      "reward_sign_flip_b9",
+      "targeted_backdoor_b3",
+      "targeted_backdoor_b6",
+      "targeted_backdoor_b9"
+    ],
+    "byzantineWorkers": 9,
+    "feedbackIntoSubsequentRounds": true,
+    "fixedFinalRoundEvaluation": true,
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false,
+    "proofStackTouched": false
+  },
+  "files": [
+    "development-seed-1031.json",
+    "development-seed-1032.json",
+    "development-seed-1033.json",
+    "development-seed-1034.json",
+    "development-seed-1035.json",
+    "development-seed-1036.json",
+    "development-seed-1037.json",
+    "development-seed-1038.json",
+    "development-seed-1039.json",
+    "development-seed-1040.json",
+    "paired-cell-results.csv",
+    "condition-summary.csv",
+    "gate.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

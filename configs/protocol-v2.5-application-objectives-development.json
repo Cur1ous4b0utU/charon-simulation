@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.5.0-gate-a-development",
+  "status": "predeclared-headroom-audit-no-learning",
+  "researchQuestion": "Can dynamic global MAUT weights improve routing under causally announced, slowly varying application constraints?",
+  "seedGovernance": {
+    "developmentTuningSeeds": [81, 82, 83, 84, 85, 86, 87, 88, 89, 90],
+    "frozenDevelopmentGateSeeds": [91, 92, 93, 94, 95, 96, 97, 98, 99, 100],
+    "lockedFinalSeeds": [41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60],
+    "lockedValidationSeeds": [61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80],
+    "historicalDevelopmentSeedsBlocked": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]
+  },
+  "workload": {
+    "transactions": 1000,
+    "epochRequests": 100,
+    "contextPersistenceEpochs": 2,
+    "families": ["smooth_tradeoff", "risk_ramp", "budget_tightening", "compound_cycle"],
+    "contextRanges": {
+      "deadlineMs": [230, 700],
+      "maxCostGwei": [18, 48],
+      "requiredReliability": [0.987, 0.999],
+      "requiredSecurity": [0.987, 0.9985],
+      "highValueFraction": [0.05, 0.9],
+      "payloadMultiplier": [0.8, 1.6]
+    }
+  },
+  "timing": {
+    "decisionAtEpochBoundary": true,
+    "activationDelayEpochs": 1,
+    "nextEpochApplicationContractAnnounced": true,
+    "fastLoopBlocksOnController": false,
+    "futureRelayTelemetryVisible": false,
+    "futureOutcomeDrawsVisible": false
+  },
+  "weightSpace": {"min": 12, "max": 38, "total": 100, "gridStep": 4, "maxCoordinateDeltaPerEpoch": 8},
+  "routing": {"latencyScaleMs": 1000, "costScaleGwei": 75},
+  "evaluation": {
+    "componentWeights": {"security": 0.2, "latency": 0.2, "cost": 0.2, "load": 0.2, "reliability": 0.2},
+    "failurePenaltyBase": 1.0,
+    "failurePenaltyRiskMultiplier": 2.0,
+    "unservedPenalty": 2.0,
+    "terminalPenalties": {
+      "costBudgetOvershoot": 0.25,
+      "riskBudgetExcess": 3.0,
+      "latencyViolationArea": 0.25,
+      "costViolationArea": 0.25,
+      "reliabilityShortfallArea": 2.0,
+      "securityShortfallArea": 2.0
+    }
+  },
+  "comparatorTuning": {
+    "ruleResponseGain": [0.5, 1.0, 1.5],
+    "primalDual": [
+      {"stepSize": 4, "decay": 0.75},
+      {"stepSize": 8, "decay": 0.85},
+      {"stepSize": 12, "decay": 0.9}
+    ],
+    "causalMpcCandidateShortlist": 32,
+    "causalMpc": [
+      {"windowRequests": 100, "riskPenalty": 0.5, "improvementMargin": 0.001},
+      {"windowRequests": 200, "riskPenalty": 0.5, "improvementMargin": 0.001}
+    ]
+  },
+  "gateA": {
+    "minimumExpectedWitnessGainOverBestStatic": 0.005,
+    "minimumExpectedWitnessGainOverBestSimpleAdaptive": 0.005,
+    "minimumFamiliesWithPositiveGain": 3,
+    "requirePositivePairedBootstrapLowerBound": true,
+    "advanceOnlyIfAllCriteriaPass": true
+  }
+}

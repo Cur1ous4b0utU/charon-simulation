@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "charon-post-final-action-coordinate-symmetry-v2",
+  "status": "predeclared-post-final-representational-diagnostic",
+  "sourceRuntime": "configs/e2e-canonical-runtime-r2.json",
+  "governance": {
+    "usesSyntheticStructuralSamplesOnly": true,
+    "retrainingAllowed": false,
+    "retuningAllowed": false,
+    "lockedValidationSeedsTouched": false,
+    "lockedFinalSeedsTouched": false
+  },
+  "actionSpace": {
+    "objectives": ["security", "latency", "cost", "load", "reliability"],
+    "effectiveDimension": 4,
+    "weightDimension": 5,
+    "bounds": {"min": 12, "max": 38, "total": 100},
+    "maximumCoordinateDeltaPerEpoch": 4,
+    "candidates": ["dependent_fifth", "helmert_orthonormal", "centered_five"]
+  },
+  "audit": {
+    "seed": "Charon2026-post-final-action-coordinate-symmetry-v2",
+    "samplesPerCell": 200000,
+    "smokeSamplesPerCell": 5000,
+    "latentDistributions": ["uniform_ball", "uniform_sphere"],
+    "stateClasses": ["center", "permuted_boundary", "bounded_random"],
+    "histogramBins": 81,
+    "thresholds": {
+      "maximumLiftConditionNumber": 1.1,
+      "maximumLiftRowNormRatio": 1.1,
+      "maximumCoordinateRmsRatio": 1.1,
+      "maximumPairwiseJensenShannonDivergence": 0.02,
+      "maximumBoundarySaturationSpread": 0.02,
+      "maximumRateSaturationSpread": 0.02
+    }
+  },
+  "outputDefaults": {
+    "folder": "post-final-action-symmetry",
+    "runId": "action-coordinate-symmetry-centered-five-canonical-01",
+    "scenario": "post_final_action_coordinate_symmetry"
+  },
+  "interpretationGuardrail": "This diagnostic tests action-coordinate geometry and exchangeability after bounded-simplex projection. Centered-five has one intentional constant null direction and four effective zero-sum dimensions. It does not measure learned-policy utility and does not reopen the locked final evaluation."
+}

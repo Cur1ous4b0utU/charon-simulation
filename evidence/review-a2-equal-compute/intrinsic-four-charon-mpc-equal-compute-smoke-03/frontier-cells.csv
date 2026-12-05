@@ -1,0 +1,4 @@
+key,frontier_type,budget_label,workload_seed,schedule,profile,replicate,constrained_utility,aggregate_operational_violation,decision_latencies_ns,decision_evaluations,budget_overruns_ns
+count|4|7091|persistent_blocks|trace_grounded,candidate_count,4,7091,persistent_blocks,trace_grounded,0,0.4755396524672625,0.41763808751622594,[5702700],[4],[0]
+count|full|7091|persistent_blocks|trace_grounded,candidate_count,full,7091,persistent_blocks,trace_grounded,0,0.5155482674147306,0.34842706552751235,[33604500],[39],[0]
+wall|1x|0|7091|persistent_blocks|trace_grounded,wall_clock,1x,7091,persistent_blocks,trace_grounded,0,0.4755396524672625,0.41763808751622594,[4159100],[6],[0]

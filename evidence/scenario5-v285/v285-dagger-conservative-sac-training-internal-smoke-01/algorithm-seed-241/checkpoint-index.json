@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "algorithmSeed": 241,
+  "checkpointRows": [
+    {
+      "episode": 0,
+      "meanDeterministicTrainingUtility": 0.4776077172539868,
+      "deterministicTrainingUtilityStandardError": 0.018943637517759234,
+      "checkpointSelectionScore": 0.4464454335372729,
+      "selectionWorkloads": 6,
+      "selectionReplicatesPerProfileScheduleCell": 1,
+      "file": "checkpoint-dagger-actor.json",
+      "actorSha256": "bc29d68640845696cf076af02f710fd3d6dc3b648a8752071c877c75d653b077"
+    },
+    {
+      "episode": 6,
+      "meanDeterministicTrainingUtility": 0.47786490161036593,
+      "deterministicTrainingUtilityStandardError": 0.018984100964969924,
+      "checkpointSelectionScore": 0.4466360555229904,
+      "selectionWorkloads": 6,
+      "selectionReplicatesPerProfileScheduleCell": 1,
+      "file": "checkpoint-episode-6-actor.json",
+      "actorSha256": "a640d33f023ee85a81a65522a0b69db485fa6d64f441ae71280494a4de6cab5b"
+    }
+  ],
+  "modelSelection": {
+    "method": "one-sided 95% lower confidence bound of mean deterministic constrained utility over 60 fixed training-only workloads",
+    "minimumSelectedEpisode": 1,
+    "selectedEpisode": 6,
+    "selectedUtility": 0.47786490161036593,
+    "selectedUtilityStandardError": 0.018984100964969924,
+    "selectedCheckpointScore": 0.4466360555229904,
+    "selectionWorkloads": 6,
+    "selectedFile": "checkpoint-episode-6-actor.json",
+    "bcCheckpointFile": "checkpoint-bc-actor.json",
+    "assistanceCheckpointFile": "checkpoint-dagger-actor.json",
+    "assistanceCheckpointKind": "dagger_only",
+    "finalSacActorFile": "final-sac-actor.json",
+    "evaluationSeedRoleTouched": false
+  }
+}

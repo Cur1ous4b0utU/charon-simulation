@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.6.0-centralized-sac-characterization",
+  "canonical": false,
+  "smoke": true,
+  "algorithmSeeds": [
+    1
+  ],
+  "episodes": 8,
+  "environmentSeeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110
+  ],
+  "families": [
+    "smooth_tradeoff",
+    "risk_ramp",
+    "budget_tightening",
+    "compound_cycle"
+  ],
+  "completedModels": 1,
+  "actorHashes": [
+    {
+      "algorithmSeed": 1,
+      "sha256": "675095d5c46f4b979deb16726468b6e89cf314ff7e8c7b8f59d401042bbe4fde"
+    }
+  ],
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "post-final-centered-five-coordinate-median-federated-pilot-v1",
+  "canonical": false,
+  "smoke": false,
+  "federationSeeds": [
+    721
+  ],
+  "initializationAlgorithmSeeds": [
+    661
+  ],
+  "workers": 30,
+  "rounds": 20,
+  "completedModels": 1,
+  "actorHashes": [
+    {
+      "algorithmSeed": 721,
+      "initializationAlgorithmSeed": 661,
+      "sha256": "fe99fa2d35dd3c2a6eba2576d3f6e7f48edb63e96b1c0c9d8bce8cde2dec425f"
+    }
+  ],
+  "daoRuntimeActions": false,
+  "mpcRuntimeActions": false,
+  "teacherRuntimeActions": false,
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

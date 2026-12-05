@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "runId": "centered-five-geometric-feedback-development-gate-canonical-01",
+  "scenario": "post_final_centered_five_geometric_feedback_multiseed_crossed_development_gate",
+  "seed": "861-862-863-864-865_871-872-873-874-875-876-877-878-879-880",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-10T23:44:00.560Z",
+  "config": {
+    "runId": "centered-five-geometric-feedback-development-gate-canonical-01",
+    "protocolVersion": "post-final-centered-five-geometric-feedback-development-multiseed-v1",
+    "conditions": [
+      "clean",
+      "sign_flip",
+      "model_replacement",
+      "alie",
+      "normalized",
+      "low_norm_collusion",
+      "min_max",
+      "min_sum"
+    ],
+    "byzantineWorkers": 9,
+    "feedbackIntoSubsequentRounds": true,
+    "fixedFinalRoundEvaluation": true,
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false,
+    "proofStackTouched": false
+  },
+  "files": [
+    "development-seed-871.json",
+    "development-seed-872.json",
+    "development-seed-873.json",
+    "development-seed-874.json",
+    "development-seed-875.json",
+    "development-seed-876.json",
+    "development-seed-877.json",
+    "development-seed-878.json",
+    "development-seed-879.json",
+    "development-seed-880.json",
+    "paired-cell-results.csv",
+    "condition-summary.csv",
+    "gate.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

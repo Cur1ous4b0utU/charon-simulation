@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.8.4-conservative-teacher-anchored-sac-development",
+  "status": "diagnostic-on-consumed-pilot-seed-not-model-selection-or-gate-evidence",
+  "governance": {
+    "algorithmSeed": 221,
+    "consumedEnvironmentSeed": 231,
+    "newDevelopmentSeedsTouched": false,
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false,
+    "diagnosticMaySelectReplacementCheckpoint": false
+  },
+  "sourcePilotDecision": "PILOT_FAIL_REVIEW_BEFORE_FULL_ENSEMBLE",
+  "checkpointSelectionAudit": {
+    "selectedCheckpoint": {
+      "episode": 450,
+      "checkpoint_file": "checkpoint-episode-450-actor.json",
+      "selected_by_training_only_rule": true,
+      "training_only_utility": 0.07066771226541817,
+      "consumed_seed_231_utility": 0.5076859632446983,
+      "minus_static": 0.005569209400639874,
+      "minus_causal_mpc": -0.00934580298472576
+    },
+    "diagnosticBestCheckpointDoNotSelect": {
+      "episode": 150,
+      "checkpoint_file": "checkpoint-episode-150-actor.json",
+      "selected_by_training_only_rule": false,
+      "training_only_utility": 0.06535277857011233,
+      "consumed_seed_231_utility": 0.5111262217059914,
+      "minus_static": 0.009009467861933018,
+      "minus_causal_mpc": -0.005905544523432615
+    },
+    "diagnosticBestMinusSelected": 0.003440258461293144,
+    "trainingVsConsumedPilotPearson": 0.2045502203921938,
+    "checkpointCount": 13
+  },
+  "actionAlignment": {
+    "selectedSac": {
+      "policy": "selected_sac",
+      "decisions": 90,
+      "vetoRate": 0.011111111111111112,
+      "meanActorTeacherActionL2": 0.9395773112681378,
+      "meanProposedTeacherWeightL1": 7.71174821913693,
+      "meanAcceptedTeacherWeightL1": 7.6951021836511355,
+      "meanDeltaCosine": 0.4678088872111172,
+      "meanSignAgreement": 0.62,
+      "meanTeacherMinusActorExpectedScore": 0.005355800452411448
+    },
+    "bcOnly": {
+      "policy": "bc_only",
+      "decisions": 90,
+      "vetoRate": 0,
+      "meanActorTeacherActionL2": 0.8209587446483466,
+      "meanProposedTeacherWeightL1": 6.534667418402257,
+      "meanAcceptedTeacherWeightL1": 6.534667418402257,
+      "meanDeltaCosine": 0.5243870991161962,
+      "meanSignAgreement": 0.6644444444444443,
+      "meanTeacherMinusActorExpectedScore": 0.00526062809597774
+    }
+  },
+  "endpointMeans": {
+    "selectedSacMinusStatic": 0.00556920940063992,
+    "selectedSacMinusCausalMpc": -0.00934580298472574,
+    "selectedSacMinusBcOnly": -0.00015567724955931062
+  },
+  "finding": "TRAINING_ONLY_CHECKPOINT_SELECTION_MISMATCH",
+  "interpretation": "This audit explains the failed V2.8.4 pilot using only already consumed seed 231. It cannot be used to replace the frozen actor or relax the predeclared gate."
+}

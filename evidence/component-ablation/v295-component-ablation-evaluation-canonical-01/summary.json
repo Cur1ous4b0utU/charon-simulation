@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "runId": "v295-component-ablation-evaluation-canonical-01",
+  "pilot": false,
+  "interpretation": "post-final secondary explanatory evidence; V2.9.4 final claims remain frozen",
+  "cleanPrimaryEstimand": "J_variant - J_full",
+  "attackPrimaryEstimand": "J_attack - J_clean within each variant",
+  "robustnessContrast": "(J_attack-J_clean)_variant - (J_attack-J_clean)_full",
+  "cleanSummary": [
+    {
+      "variant": "a1_no_dagger",
+      "label": "w/o DAgger",
+      "mean": -0.0017736789277213723,
+      "ci95Low": -0.0025915600044383053,
+      "ci95High": -0.0010317520177102425,
+      "modelSeeds": 5,
+      "workloadCells": 120,
+      "bootstrapReplicates": 10000
+    },
+    {
+      "variant": "a2_no_shared_coverage",
+      "label": "w/o shared coverage",
+      "mean": -0.000029618112994803472,
+      "ci95Low": -0.0003531005946840501,
+      "ci95High": 0.00030571069158465147,
+      "modelSeeds": 5,
+      "workloadCells": 120,
+      "bootstrapReplicates": 10000
+    },
+    {
+      "variant": "a3_fedavg",
+      "label": "FedAvg",
+      "mean": 0.000015153910563203052,
+      "ci95Low": -0.00009074234840395462,
+      "ci95High": 0.00012902802431392107,
+      "modelSeeds": 5,
+      "workloadCells": 120,
+      "bootstrapReplicates": 10000
+    },
+    {
+      "variant": "a4_no_runtime_shield",
+      "label": "w/o runtime shield",
+      "mean": -0.00006632987931448277,
+      "ci95Low": -0.00025605774623856955,
+      "ci95High": 0.00008323082106972468,
+      "modelSeeds": 5,
+      "workloadCells": 120,
+      "bootstrapReplicates": 10000
+    }
+  ],
+  "attackSummary": [
+    {
+      "variant": "a0_full",
+      "condition": "sign_flip",
+      "mean": -0.000147138834434766,
+      "ci95Low": -0.0005073685805790218,
+      "ci95High": 0.00019171514622769577,
+      "modelSeeds": 5,
+      "workloadCells": 120,
+      "bootstrapReplicates": 10000
+    },
+    {
+      "variant": "a0_full",
+      "condition": "model_replacement",
+      "mean": -0.0002839835205344335,
+      "ci95Low": -0.000628616341332616,
+      "ci95High": 0.00006282535285317753,
+      "modelSeeds": 5,
+      "workloadCells": 120,
+      "bootstrapReplicates": 10000
+    },
+    {
+      "variant": "a0_full",
+      "condition": "alie",
+      "mean": -0.0002822522767919425,
+      "ci95Low": -0.0006207448220580459,
+      "ci95High": 0.000060202841763117296,
+      "modelSeeds": 5,
+      "workloadCells": 120,
+      "bootstrapReplicates": 10000
+    },
+    {
+      "variant": "a2_no_shared_coverage",
+      "condition": "sign_flip",
+      "mean": -0.00019117937289300262,
+      "ci95Low": -0.000564118901837217,
+      "ci95High": 0.0001664996272629876,
+      "modelSeeds": 5,
+      "workloadCells": 120,
+      "bootstrapReplicates": 10000
+    },
+    {
+      "variant": "a2_no_shared_coverage",
+      "condition": "model_replacement",
+      "mean": -0.000382539430211606,
+      "ci95Low": -0.0007262530031084079,
+      "ci95High": -0.00004627611371842103,
+      "modelSeeds": 5,
+      "workloadCells": 120,
+      "bootstrapReplicates": 10000
+    },
+    {
+      "variant": "a2_no_shared_coverage",
+      "condition": "alie",
+      "mean": -0.0003518262679435393,
+      "ci95Low": -0.0008065691204500587,
+      "ci95High": 0.00007843559581857155,
+      "modelSeeds": 5,
+      "workloadCells": 120,
+      "bootstrapReplicates": 10000
+    },
+    {
+      "variant": "a3_fedavg",
+      "condition": "sign_flip",
+      "mean": -0.07480501976733162,
+      "ci95Low": -0.08684871255322131,
+      "ci95High": -0.06129530852552841,
+      "modelSeeds": 5,
+      "workloadCells": 120,
+      "bootstrapReplicates": 10000
+    },
+    {
+      "variant": "a3_fedavg",
+      "condition": "model_replacement",
+      "mean": -0.07248205954200565,
+      "ci95Low": -0.0892027620061123,
+      "ci95High": -0.05595100161280137,
+      "modelSeeds": 5,
+      "workloadCells": 120,
+      "bootstrapReplicates": 10000
+    },
+    {
+      "variant": "a3_fedavg",
+      "condition": "alie",
+      "mean": -0.00028888948561932147,
+      "ci95Low": -0.0005999310700806167,
+      "ci95High": 0.000016335884398547183,
+      "modelSeeds": 5,
+      "workloadCells": 120,
+      "bootstrapReplicates": 10000
+    }
+  ],
+  "contrastSummary": [
+    {
+      "variant": "a2_no_shared_coverage",
+      "condition": "sign_flip",
+      "mean": -0.000044040538458236615,
+      "ci95Low": -0.000524180310895073,
+      "ci95High": 0.00042479077363212795,
+      "modelSeeds": 5,
+      "workloadCells": 120,
+      "bootstrapReplicates": 10000
+    },
+    {
+      "variant": "a2_no_shared_coverage",
+      "condition": "model_replacement",
+      "mean": -0.0000985559096771725,
+      "ci95Low": -0.0005086958221805966,
+      "ci95High": 0.00031630226962271995,
+      "modelSeeds": 5,
+      "workloadCells": 120,
+      "bootstrapReplicates": 10000
+    },
+    {
+      "variant": "a2_no_shared_coverage",
+      "condition": "alie",
+      "mean": -0.00006957399115159681,
+      "ci95Low": -0.0005659134882216906,
+      "ci95High": 0.00039516017479149094,
+      "modelSeeds": 5,
+      "workloadCells": 120,
+      "bootstrapReplicates": 10000
+    },
+    {
+      "variant": "a3_fedavg",
+      "condition": "sign_flip",
+      "mean": -0.07465788093289684,
+      "ci95Low": -0.08646353935962448,
+      "ci95High": -0.06128170198971676,
+      "modelSeeds": 5,
+      "workloadCells": 120,
+      "bootstrapReplicates": 10000
+    },
+    {
+      "variant": "a3_fedavg",
+      "condition": "model_replacement",
+      "mean": -0.07219807602147126,
+      "ci95Low": -0.08866614064285974,
+      "ci95High": -0.05499277546200323,
+      "modelSeeds": 5,
+      "workloadCells": 120,
+      "bootstrapReplicates": 10000
+    },
+    {
+      "variant": "a3_fedavg",
+      "condition": "alie",
+      "mean": -0.000006637208827378986,
+      "ci95Low": -0.00023900170416934902,
+      "ci95High": 0.00022323443721368786,
+      "modelSeeds": 5,
+      "workloadCells": 120,
+      "bootstrapReplicates": 10000
+    }
+  ]
+}

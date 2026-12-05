@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 1,
+  "status": "development-relay-selection-ceiling-not-learned-policy",
+  "seeds": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40
+  ],
+  "transactions": 1000,
+  "cells": [
+    "nominal",
+    "latency",
+    "capacity",
+    "reliability",
+    "cost",
+    "eligibility",
+    "security"
+  ],
+  "topK": [
+    1,
+    2,
+    3,
+    10
+  ],
+  "baseWeights": [
+    14.666666666666666,
+    28,
+    14.666666666666666,
+    14.666666666666666,
+    28
+  ],
+  "top1Semantics": "exact tuned ACHERON ranking",
+  "selectorSemantics": "causal one-step expected reward among ACHERON top-k using own queue state",
+  "decisions": [
+    {
+      "disturbanceCell": "nominal",
+      "topK": 2,
+      "rewardGainOverAcheronTop1": 0.002945074553333371,
+      "failureExposureReductionPercentagePoints": -0.055000000000000014,
+      "p95LatencyReductionFraction": 0.03723277583395909,
+      "costIncreaseFraction": -0.09475846313418541,
+      "passesRewardGate": false,
+      "passesSecondaryGate": false
+    },
+    {
+      "disturbanceCell": "nominal",
+      "topK": 3,
+      "rewardGainOverAcheronTop1": 0.0036918672866663726,
+      "failureExposureReductionPercentagePoints": -0.050000000000000044,
+      "p95LatencyReductionFraction": 0.037086226162780046,
+      "costIncreaseFraction": -0.1210000382662449,
+      "passesRewardGate": false,
+      "passesSecondaryGate": false
+    },
+    {
+      "disturbanceCell": "nominal",
+      "topK": 10,
+      "rewardGainOverAcheronTop1": 0.004128262633333435,
+      "failureExposureReductionPercentagePoints": -0.03499999999999996,
+      "p95LatencyReductionFraction": 0.03413691403029954,
+      "costIncreaseFraction": -0.1260300220314641,
+      "passesRewardGate": false,
+      "passesSecondaryGate": false
+    },
+    {
+      "disturbanceCell": "latency",
+      "topK": 2,
+      "rewardGainOverAcheronTop1": 0.0032863996100001014,
+      "failureExposureReductionPercentagePoints": -0.029999999999999992,
+      "p95LatencyReductionFraction": 0.05692943844204347,
+      "costIncreaseFraction": -0.06040393495281177,
+      "passesRewardGate": false,
+      "passesSecondaryGate": true
+    },
+    {
+      "disturbanceCell": "latency",
+      "topK": 3,
+      "rewardGainOverAcheronTop1": 0.0040867418000000155,
+      "failureExposureReductionPercentagePoints": -0.019999999999999966,
+      "p95LatencyReductionFraction": 0.06099328620336997,
+      "costIncreaseFraction": -0.07824950815277737,
+      "passesRewardGate": false,
+      "passesSecondaryGate": true
+    },
+    {
+      "disturbanceCell": "latency",
+      "topK": 10,
+      "rewardGainOverAcheronTop1": 0.004322609233333385,
+      "failureExposureReductionPercentagePoints": -0.014999999999999996,
+      "p95LatencyReductionFraction": 0.05839669201013745,
+      "costIncreaseFraction": -0.080992962421203,
+      "passesRewardGate": false,
+      "passesSecondaryGate": true
+    },
+    {
+      "disturbanceCell": "capacity",
+      "topK": 2,
+      "rewardGainOverAcheronTop1": 0.0037967046166664797,
+      "failureExposureReductionPercentagePoints": -0.06000000000000007,
+      "p95LatencyReductionFraction": 0.04672888768655048,
+      "costIncreaseFraction": -0.10503953304858357,
+      "passesRewardGate": false,
+      "passesSecondaryGate": false
+    },
+    {
+      "disturbanceCell": "capacity",
+      "topK": 3,
+      "rewardGainOverAcheronTop1": 0.004618288786666702,
+      "failureExposureReductionPercentagePoints": -0.06000000000000007,
+      "p95LatencyReductionFraction": 0.048343027187880735,
+      "costIncreaseFraction": -0.1360322980436293,
+      "passesRewardGate": false,
+      "passesSecondaryGate": false
+    },
+    {
+      "disturbanceCell": "capacity",
+      "topK": 10,
+      "rewardGainOverAcheronTop1": 0.00513216612666656,
+      "failureExposureReductionPercentagePoints": -0.045000000000000075,
+      "p95LatencyReductionFraction": 0.044952432481176204,
+      "costIncreaseFraction": -0.14168956919935904,
+      "passesRewardGate": true,
+      "passesSecondaryGate": false
+    },
+    {
+      "disturbanceCell": "reliability",
+      "topK": 2,
+      "rewardGainOverAcheronTop1": 0.00790461099999995,
+      "failureExposureReductionPercentagePoints": 0.2950000000000005,
+      "p95LatencyReductionFraction": 0.04299011104164276,
+      "costIncreaseFraction": -0.08561423837088145,
+      "passesRewardGate": true,
+      "passesSecondaryGate": false
+    },
+    {
+      "disturbanceCell": "reliability",
+      "topK": 3,
+      "rewardGainOverAcheronTop1": 0.010475595846666685,
+      "failureExposureReductionPercentagePoints": 0.43500000000000033,
+      "p95LatencyReductionFraction": 0.04865226618293232,
+      "costIncreaseFraction": -0.11118676619133291,
+      "passesRewardGate": true,
+      "passesSecondaryGate": false
+    },
+    {
+      "disturbanceCell": "reliability",
+      "topK": 10,
+      "rewardGainOverAcheronTop1": 0.011539533513333367,
+      "failureExposureReductionPercentagePoints": 0.4650000000000003,
+      "p95LatencyReductionFraction": 0.05517739364746688,
+      "costIncreaseFraction": -0.11176969090368054,
+      "passesRewardGate": true,
+      "passesSecondaryGate": true
+    },
+    {
+      "disturbanceCell": "cost",
+      "topK": 2,
+      "rewardGainOverAcheronTop1": 0.003557903153333375,
+      "failureExposureReductionPercentagePoints": -0.03499999999999996,
+      "p95LatencyReductionFraction": 0.07181286549707591,
+      "costIncreaseFraction": -0.021264360207813467,
+      "passesRewardGate": false,
+      "passesSecondaryGate": true
+    },
+    {
+      "disturbanceCell": "cost",
+      "topK": 3,
+      "rewardGainOverAcheronTop1": 0.004731436316666726,
+      "failureExposureReductionPercentagePoints": -0.00999999999999994,
+      "p95LatencyReductionFraction": 0.07580680095299978,
+      "costIncreaseFraction": -0.028895714362710816,
+      "passesRewardGate": false,
+      "passesSecondaryGate": true
+    },
+    {
+      "disturbanceCell": "cost",
+      "topK": 10,
+      "rewardGainOverAcheronTop1": 0.004962439443333633,
+      "failureExposureReductionPercentagePoints": -0.00499999999999997,
+      "p95LatencyReductionFraction": 0.07478449209443376,
+      "costIncreaseFraction": -0.020603606113056033,
+      "passesRewardGate": false,
+      "passesSecondaryGate": true
+    },
+    {
+      "disturbanceCell": "eligibility",
+      "topK": 2,
+      "rewardGainOverAcheronTop1": 0.0034639776166666136,
+      "failureExposureReductionPercentagePoints": -0.03499999999999996,
+      "p95LatencyReductionFraction": 0.0698347178805201,
+      "costIncreaseFraction": -0.05557337857903313,
+      "passesRewardGate": false,
+      "passesSecondaryGate": true
+    },
+    {
+      "disturbanceCell": "eligibility",
+      "topK": 3,
+      "rewardGainOverAcheronTop1": 0.00479605954666662,
+      "failureExposureReductionPercentagePoints": 0,
+      "p95LatencyReductionFraction": 0.0729348370494465,
+      "costIncreaseFraction": -0.07031399524199392,
+      "passesRewardGate": false,
+      "passesSecondaryGate": true
+    },
+    {
+      "disturbanceCell": "eligibility",
+      "topK": 10,
+      "rewardGainOverAcheronTop1": 0.004963002676666606,
+      "failureExposureReductionPercentagePoints": 0.0050000000000000565,
+      "p95LatencyReductionFraction": 0.07239080499473233,
+      "costIncreaseFraction": -0.07268386688976303,
+      "passesRewardGate": false,
+      "passesSecondaryGate": true
+    },
+    {
+      "disturbanceCell": "security",
+      "topK": 2,
+      "rewardGainOverAcheronTop1": 0.0036161703400000578,
+      "failureExposureReductionPercentagePoints": -0.020000000000000052,
+      "p95LatencyReductionFraction": 0.04684474365238751,
+      "costIncreaseFraction": -0.08409732573673448,
+      "passesRewardGate": false,
+      "passesSecondaryGate": false
+    },
+    {
+      "disturbanceCell": "security",
+      "topK": 3,
+      "rewardGainOverAcheronTop1": 0.003859904896666766,
+      "failureExposureReductionPercentagePoints": -0.035000000000000045,
+      "p95LatencyReductionFraction": 0.046899035416327284,
+      "costIncreaseFraction": -0.10524157737927087,
+      "passesRewardGate": false,
+      "passesSecondaryGate": false
+    },
+    {
+      "disturbanceCell": "security",
+      "topK": 10,
+      "rewardGainOverAcheronTop1": 0.004288375963333424,
+      "failureExposureReductionPercentagePoints": -0.020000000000000052,
+      "p95LatencyReductionFraction": 0.04381345349910405,
+      "costIncreaseFraction": -0.10936172455420037,
+      "passesRewardGate": false,
+      "passesSecondaryGate": false
+    }
+  ],
+  "aggregate": [
+    {
+      "topK": 1,
+      "meanRewardAcrossCells": 0.7961767268404761,
+      "meanFailedRequestRateAcrossCells": 0.006085714285714287,
+      "meanP95E2eMsAcrossCells": 281.36785714285713,
+      "meanCostGweiAcrossCells": 26.162126457142858,
+      "rewardGainOverAcheronTop1": 0
+    },
+    {
+      "topK": 2,
+      "meanRewardAcrossCells": 0.8002582755390476,
+      "meanFailedRequestRateAcrossCells": 0.006000000000000001,
+      "meanP95E2eMsAcrossCells": 266.33785714285716,
+      "meanCostGweiAcrossCells": 24.24471415,
+      "rewardGainOverAcheronTop1": 0.004081548698571469
+    },
+    {
+      "topK": 3,
+      "meanRewardAcrossCells": 0.8013567117661905,
+      "meanFailedRequestRateAcrossCells": 0.005714285714285715,
+      "meanP95E2eMsAcrossCells": 265.5917857142857,
+      "meanCostGweiAcrossCells": 23.69942623571428,
+      "rewardGainOverAcheronTop1": 0.005179984925714365
+    },
+    {
+      "topK": 10,
+      "meanRewardAcrossCells": 0.8017962110676191,
+      "meanFailedRequestRateAcrossCells": 0.005585714285714287,
+      "meanP95E2eMsAcrossCells": 265.8671428571428,
+      "meanCostGweiAcrossCells": 23.65073817857143,
+      "rewardGainOverAcheronTop1": 0.005619484227142979
+    }
+  ],
+  "practicalEffect": {
+    "minimumMeanRewardGain": 0.005,
+    "minimumFailureExposureReductionPercentagePoints": 1,
+    "minimumP95LatencyReductionFraction": 0.05,
+    "maximumCostIncreaseFraction": 0.05
+  },
+  "anyCellPassesBothGates": true,
+  "reservedValidationSeedsUntouched": true,
+  "finalSeedsUntouched": true
+}

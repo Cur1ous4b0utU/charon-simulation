@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "charon-e2-local-vertical-slice-v1",
+  "runId": "e2-vertical-slice-local-canonical-01",
+  "createdAtUtc": "2026-08-04T09:29:16.151Z",
+  "execution": {
+    "network": "hardhat",
+    "chainId": 31337,
+    "sourceChainId": 84532,
+    "destinationChainId": 11155111,
+    "diagnosticWorkloadSeed": 501
+  },
+  "source": {
+    "actorFile": "evidence\\e2e-e0\\e0-fixed-actor-canonical-01\\models\\algorithm-seed-351.fixed.json",
+    "actorFileSha256": "8c6263db2ceb287998825eaf41ceea350fa20d989d5fd08cab2f07fdd2781a85",
+    "configFile": "configs\\protocol-v2.9.4-locked-final-evaluation.json",
+    "configFileSha256": "6ede7278aee600426ae2a79a3361294c6fc506fffa81d45a48daf26fbc4e6b5d"
+  },
+  "contracts": {
+    "inference": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "policy": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+    "registry": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+    "router": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+    "adapter": "0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9"
+  },
+  "policy": {
+    "proposalId": "0xb5a077373c79db039c4676f4ced397367ee5cc1d654859d7f50c384f36788c5f",
+    "currentWeights": [
+      "20000000000",
+      "28000000000",
+      "28000000000",
+      "12000000000",
+      "12000000000"
+    ],
+    "projectedWeights": [
+      "21534979680",
+      "27447678024",
+      "26209069948",
+      "12565135356",
+      "12243136992"
+    ],
+    "acceptedWeights": [
+      "21534979680",
+      "27447678024",
+      "26209069948",
+      "12565135356",
+      "12243136992"
+    ],
+    "holdScore": "933112000",
+    "proposedScore": "932600216",
+    "degradation": "5000000",
+    "accepted": true
+  },
+  "candidateSnapshot": {
+    "snapshotId": "0x5baa16f4ef2dc3d8cc055a32cd0eeb3491d6dbf451c5de10a321d5920841b7de",
+    "recordRoot": "0xf6c95343f5c714261df8783bfe598237eb2d8033bddada230b0b4b2b37c108cf",
+    "root": "0x46a14dadea4e98dedf283d7d2b7f2e570c407b9774ae1643943b49ca92bf59dd",
+    "substrateAdapterId": "0x7eccf58427664757562f0773aaf38b627d88cec8e6856b7df184d8a85790058a",
+    "version": 1,
+    "sourceChainId": 84532,
+    "destinationChainId": 11155111,
+    "validFrom": 1,
+    "validUntil": 100,
+    "maximumStaleness": 5,
+    "authorized": true,
+    "candidates": [
+      {
+        "relayId": "0x376cd68f318bf7449f3e744f4d2152592096fbbc941f7d01abe5157a26739dfa",
+        "adapterId": "0x7eccf58427664757562f0773aaf38b627d88cec8e6856b7df184d8a85790058a",
+        "securityBps": 9940,
+        "latencyMs": 153,
+        "costGwei": 10,
+        "loadBps": 3558,
+        "reliabilityBps": 9940,
+        "metricEpoch": 9,
+        "eligible": true
+      },
+      {
+        "relayId": "0x41f6f448bcf42e6d2313b841f10761a6493c4120b1f9f2a8e85887e85f42daaf",
+        "adapterId": "0x7eccf58427664757562f0773aaf38b627d88cec8e6856b7df184d8a85790058a",
+        "securityBps": 9950,
+        "latencyMs": 87,
+        "costGwei": 22,
+        "loadBps": 4816,
+        "reliabilityBps": 9950,
+        "metricEpoch": 9,
+        "eligible": true
+      },
+      {
+        "relayId": "0x50645c3c72388c4b59f36c8438ebe9349331ff967bf4f6775798f633149e70e6",
+        "adapterId": "0x7eccf58427664757562f0773aaf38b627d88cec8e6856b7df184d8a85790058a",
+        "securityBps": 9910,
+        "latencyMs": 149,
+        "costGwei": 17,
+        "loadBps": 5629,
+        "reliabilityBps": 9910,
+        "metricEpoch": 9,
+        "eligible": true
+      },
+      {
+        "relayId": "0x50f5baa90eb9d671932643e667d236b9eef0405260c4195c6e34a86004a1134e",
+        "adapterId": "0x7eccf58427664757562f0773aaf38b627d88cec8e6856b7df184d8a85790058a",
+        "securityBps": 9920,
+        "latencyMs": 168,
+        "costGwei": 7,
+        "loadBps": 2584,
+        "reliabilityBps": 9920,
+        "metricEpoch": 9,
+        "eligible": true
+      },
+      {
+        "relayId": "0x59e0aeedd4d9a674c48c9b507c2bf082f7ae22e2a91da5e69ca2f4c78bba083a",
+        "adapterId": "0x7eccf58427664757562f0773aaf38b627d88cec8e6856b7df184d8a85790058a",
+        "securityBps": 9900,
+        "latencyMs": 179,
+        "costGwei": 15,
+        "loadBps": 5225,
+        "reliabilityBps": 9900,
+        "metricEpoch": 9,
+        "eligible": true
+      },
+      {
+        "relayId": "0x672ea8ee5d1653e8e80965683b41d19e91833b5c80439a02f694ab8d6b0642a2",
+        "adapterId": "0x7eccf58427664757562f0773aaf38b627d88cec8e6856b7df184d8a85790058a",
+        "securityBps": 9930,
+        "latencyMs": 104,
+        "costGwei": 27,
+        "loadBps": 6397,
+        "reliabilityBps": 9930,
+        "metricEpoch": 9,
+        "eligible": true
+      },
+      {
+        "relayId": "0x7986f41f6b3de7df2faaa90f5a3e2464b2571afb740237de44c4402f7f4b1433",
+        "adapterId": "0x7eccf58427664757562f0773aaf38b627d88cec8e6856b7df184d8a85790058a",
+        "securityBps": 9960,
+        "latencyMs": 136,
+        "costGwei": 32,
+        "loadBps": 4443,
+        "reliabilityBps": 9960,
+        "metricEpoch": 9,
+        "eligible": true
+      },
+      {
+        "relayId": "0x7a461e0702131f15aced073867101f4e1d5eb98981e4717ce4a4a2df94d4c006",
+        "adapterId": "0x7eccf58427664757562f0773aaf38b627d88cec8e6856b7df184d8a85790058a",
+        "securityBps": 9970,
+        "latencyMs": 129,
+        "costGwei": 41,
+        "loadBps": 6373,
+        "reliabilityBps": 9970,
+        "metricEpoch": 9,
+        "eligible": true
+      },
+      {
+        "relayId": "0x7f2086277307dd9d33219f8cb02214ec657f9497bcf8802b37a47d46bd16bd51",
+        "adapterId": "0x7eccf58427664757562f0773aaf38b627d88cec8e6856b7df184d8a85790058a",
+        "securityBps": 9980,
+        "latencyMs": 71,
+        "costGwei": 48,
+        "loadBps": 4338,
+        "reliabilityBps": 9980,
+        "metricEpoch": 9,
+        "eligible": true
+      },
+      {
+        "relayId": "0x9c5e03f4fabd6ec4371a99269dd9058b9b96e76c5cac101193d62c1772dbef82",
+        "adapterId": "0x7eccf58427664757562f0773aaf38b627d88cec8e6856b7df184d8a85790058a",
+        "securityBps": 9990,
+        "latencyMs": 56,
+        "costGwei": 53,
+        "loadBps": 3985,
+        "reliabilityBps": 9990,
+        "metricEpoch": 9,
+        "eligible": true
+      }
+    ]
+  },
+  "route": {
+    "routeDecisionHash": "0xf759dd196324538ed24969856c082a84494650cc666179d726174c27600ba432",
+    "relayId": "0x50f5baa90eb9d671932643e667d236b9eef0405260c4195c6e34a86004a1134e",
+    "adapterId": "0x7eccf58427664757562f0773aaf38b627d88cec8e6856b7df184d8a85790058a",
+    "score": "932600216",
+    "messageId": "0x337137aa35fda7dc0377d472ca949ee6c1ddbeb05d096003959c7af2137d882d",
+    "finalStatus": 5,
+    "sourceReceiptHash": "0x6848d7db576c44f4e6901355b83fa8bbbd7201775ec74f230f49f9f1dceeeb59",
+    "destinationReceiptHash": "0xc2c5bbcfdb4e2a309b3800b616f5120b06a7cfada507165ea2cabe1cc77da0a5",
+    "finalityReceiptHash": "0x322323f11a74a57c88a204c6e55a4edd737f8a362c7e9bb95acdbc4cbd9988e3"
+  },
+  "receipts": [
+    {
+      "operation": "authorize_model",
+      "gasUsed": "46073",
+      "transactionHash": "0xb291c25bdf57a37dab81b960aa97449ffe827b524e2069b3c3715f08554f5f1d"
+    },
+    {
+      "operation": "authorize_adapter",
+      "gasUsed": "46361",
+      "transactionHash": "0x244c81efebaa8a08d882159dbf679ab634106a4070d6d33b108b2836deee8417"
+    },
+    {
+      "operation": "authorize_candidate_snapshot",
+      "gasUsed": "117118",
+      "transactionHash": "0x67af87b36a82d65d193891d5e239888f51644da8281d37a1c61b338a8ea91b96"
+    },
+    {
+      "operation": "propose_bound_inference",
+      "gasUsed": "566921",
+      "transactionHash": "0xc74068a3a92926ec05aeb965cb3944cda5cdd594840c8fa15e5459a867ba0c4f",
+      "proposalId": "0xb5a077373c79db039c4676f4ced397367ee5cc1d654859d7f50c384f36788c5f"
+    },
+    {
+      "operation": "finalize_bound_inference",
+      "gasUsed": "57869",
+      "transactionHash": "0x87a162ca8f075183d88046f3f99a7e530cae40803f0508edadc2069ead134a5a"
+    },
+    {
+      "operation": "select_deterministic_route",
+      "gasUsed": "501622",
+      "transactionHash": "0xdee63fe37d86ee445ed30d28f2238f96cf4a3a13f9c3e8fcc39f030b97ab2050",
+      "routeDecisionHash": "0xf759dd196324538ed24969856c082a84494650cc666179d726174c27600ba432",
+      "relayId": "0x50f5baa90eb9d671932643e667d236b9eef0405260c4195c6e34a86004a1134e",
+      "adapterId": "0x7eccf58427664757562f0773aaf38b627d88cec8e6856b7df184d8a85790058a",
+      "score": "932600216"
+    },
+    {
+      "operation": "dispatch_adapter",
+      "gasUsed": "125867",
+      "transactionHash": "0xe4cd8f95d772f93974f516a7515d5f766ed5290eda4c44394baa07b0ce2400f7",
+      "messageId": "0x337137aa35fda7dc0377d472ca949ee6c1ddbeb05d096003959c7af2137d882d"
+    },
+    {
+      "operation": "confirm_source",
+      "gasUsed": "63402",
+      "transactionHash": "0xcff9edd84107eb5b6321f08d176e94f974683f88966f6ee8665cc6087c8c9135"
+    },
+    {
+      "operation": "execute_destination",
+      "gasUsed": "63383",
+      "transactionHash": "0x0a1527893b04d38dc2ba297ecff809689dd2ea8af9d8229700d67aa0d10dd80f"
+    },
+    {
+      "operation": "finalize_destination",
+      "gasUsed": "63703",
+      "transactionHash": "0x8ffdfe7ab2f149502b1aea977ded011749f77e0ec7e42e744492753c51357830"
+    }
+  ],
+  "decision": "E2_LOCAL_VERTICAL_SLICE_PASS",
+  "claimBoundary": "Local deterministic adapter interface and lifecycle; not an independent public-provider or chain-finality measurement."
+}

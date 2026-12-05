@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "charon-e5-fixed-runtime-replication-v1",
+  "runId": "e5-fixed-runtime-replication-smoke-01",
+  "createdAtUtc": "2026-08-08T14:22:37.659Z",
+  "canonical": false,
+  "smoke": true,
+  "config": "configs\\e5-fixed-runtime-replication-v1.json",
+  "configSha256": "77e963b998b097404aa7e19b94003d826234a52d4eb03c0311ae47b9b49fadf5",
+  "governance": {
+    "lockedFinalSeedsMayBeReused": false,
+    "consumedValidationSeedsMayBeReused": false,
+    "e0DiagnosticSeedsMayBeReused": false,
+    "freshSeedsWereNotUsedForTrainingTuningValidationOrFinalEvaluation": true,
+    "architectureActorsComparatorsAndThresholdsFrozen": true,
+    "existingEvidenceMayBeOverwritten": false,
+    "postFinalReplicationMayNotBeRelabeledAsUntouchedFinalEvidence": true,
+    "negativeResultsMustBeRetainedWithoutRetuning": true
+  },
+  "algorithmSeeds": [
+    351
+  ],
+  "replicationSeeds": [
+    521
+  ],
+  "schedules": [
+    "persistent_blocks"
+  ],
+  "profiles": [
+    "trace_grounded"
+  ],
+  "transactionsPerCell": 400,
+  "epochRequests": 100,
+  "equivalenceThresholds": {
+    "maximumMeanAbsoluteActionError": 0.00002,
+    "maximumAbsoluteActionError": 0.0002,
+    "maximumMeanProjectedWeightL1": 0.002,
+    "maximumProjectedWeightL1": 0.02,
+    "maximumMeanAcceptedWeightTrajectoryL1": 0.002,
+    "maximumAcceptedWeightTrajectoryL1": 0.02,
+    "maximumGateDecisionDisagreementRate": 0,
+    "maximumRelaySelectionDisagreementRate": 0,
+    "maximumCellAbsoluteUtilityDelta": 1e-12
+  },
+  "equivalenceSummary": {
+    "actors": 1,
+    "replicationSeeds": 1,
+    "workloadCells": 1,
+    "decisions": 3,
+    "routedRequests": 400,
+    "meanAbsoluteActionError": 1.2477897637595362e-8,
+    "maximumAbsoluteActionError": 3.9334655754785786e-8,
+    "meanProjectedWeightL1": 3.3269549485718625e-7,
+    "maximumProjectedWeightL1": 4.97781677211151e-7,
+    "meanAcceptedWeightTrajectoryL1": 3.8460597965676396e-7,
+    "maximumAcceptedWeightTrajectoryL1": 4.97781677211151e-7,
+    "gateDecisionDisagreements": 0,
+    "gateDecisionDisagreementRate": 0,
+    "relaySelectionDisagreements": 0,
+    "relaySelectionDisagreementRate": 0,
+    "meanFixedMinusFloatUtility": 0,
+    "maximumCellAbsoluteUtilityDelta": 0
+  },
+  "equivalenceChecks": {
+    "meanAbsoluteActionError": true,
+    "maximumAbsoluteActionError": true,
+    "meanProjectedWeightL1": true,
+    "maximumProjectedWeightL1": true,
+    "meanAcceptedWeightTrajectoryL1": true,
+    "maximumAcceptedWeightTrajectoryL1": true,
+    "gateDecisionDisagreementRate": true,
+    "relaySelectionDisagreementRate": true,
+    "maximumCellAbsoluteUtilityDelta": true
+  },
+  "performanceThresholds": {
+    "enabled": true,
+    "evaluationSeeds": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60
+    ],
+    "oneTimeEvaluation": true,
+    "architectureAndThresholdsFrozen": true,
+    "comparators": [
+      "retuned_best_static",
+      "causal_mpc",
+      "periodic_dao_delay_5",
+      "event_dao_delay_5",
+      "paired_clean"
+    ],
+    "twoWayBootstrapReplicates": 10000,
+    "minimumCleanGainOverStaticBootstrapLcb95": 0,
+    "cleanNonInferiorityToCausalMpcMargin": 0.003,
+    "minimumCleanGainOverPeriodicDaoBootstrapLcb95": 0,
+    "minimumCleanGainOverEventDaoBootstrapLcb95": 0,
+    "minimumAttackDeltaVsCleanBootstrapLcb95": -0.003,
+    "minimumWorstProfileScheduleAttackDeltaVsClean": -0.005,
+    "maximumAttackSafetyVetoRateIncreaseVsClean": 0.03,
+    "maximumMeanProfileScheduleCleanLossVsStatic": 0,
+    "maximumMeanProfileScheduleCleanLossVsMpc": 0.005,
+    "maximumMeanProfileScheduleCleanLossVsDao": 0.005
+  },
+  "bootstraps": {
+    "retuned_best_static": {
+      "mean": 0.015547144724611384,
+      "low": 0.015547144724611384,
+      "high": 0.015547144724611384,
+      "models": 1,
+      "cells": 1,
+      "replicates": 100
+    },
+    "causal_mpc": {
+      "mean": -0.0024720074732341724,
+      "low": -0.0024720074732341724,
+      "high": -0.0024720074732341724,
+      "models": 1,
+      "cells": 1,
+      "replicates": 100
+    },
+    "periodic_dao_delay_5": {
+      "mean": 0.015547144724611384,
+      "low": 0.015547144724611384,
+      "high": 0.015547144724611384,
+      "models": 1,
+      "cells": 1,
+      "replicates": 100
+    },
+    "event_dao_delay_5": {
+      "mean": 0.015547144724611384,
+      "low": 0.015547144724611384,
+      "high": 0.015547144724611384,
+      "models": 1,
+      "cells": 1,
+      "replicates": 100
+    }
+  },
+  "profileScheduleSummary": [
+    {
+      "relay_profile": "trace_grounded",
+      "schedule_family": "persistent_blocks",
+      "fixed_minus_retuned_static": 0.015547144724611384,
+      "fixed_minus_causal_mpc": -0.0024720074732341724,
+      "fixed_minus_periodic_dao": 0.015547144724611384,
+      "fixed_minus_event_dao": 0.015547144724611384
+    }
+  ],
+  "performanceChecks": {
+    "fixedSuperiorToRetunedStatic": true,
+    "fixedNonInferiorToCausalMpc": true,
+    "fixedSuperiorToPeriodicDao": true,
+    "fixedSuperiorToEventDao": true,
+    "noProfileScheduleLossVsStatic": true,
+    "boundedProfileScheduleLossVsMpc": true,
+    "boundedProfileScheduleLossVsPeriodicDao": true,
+    "boundedProfileScheduleLossVsEventDao": true
+  },
+  "decision": "E5_NONCANONICAL_SMOKE_COMPLETE",
+  "claimBoundary": "Post-final fresh-seed replication of the frozen float/fixed policy and comparators; not a rerun or relabeling of locked-final seeds 41--60."
+}

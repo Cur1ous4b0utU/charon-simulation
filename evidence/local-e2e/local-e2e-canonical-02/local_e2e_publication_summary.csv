@@ -1,0 +1,2 @@
+run_id,independent_trials,completed_transactions,success_rate,destination_batches,throughput_mean_tx_per_s,throughput_median_tx_per_s,throughput_bootstrap95_low,throughput_bootstrap95_high,trial_p50_mean_ms,trial_p50_bootstrap95_low_ms,trial_p50_bootstrap95_high_ms,trial_p95_mean_ms,trial_p95_bootstrap95_low_ms,trial_p95_bootstrap95_high_ms
+local-e2e-canonical-02,10,1000,1,101,1.476385609442577,1.5077726553359816,1.4112793761300488,1.5099030460730878,36197.25,35679.29875,36690.5,54486.45,53185.859375,56992.725249999996

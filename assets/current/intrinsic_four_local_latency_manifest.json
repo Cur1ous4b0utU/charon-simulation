@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Intrinsic-four local request/control-epoch latency figure and table",
+  "visibleVersionLabels": false,
+  "trainingOrRetuningPerformed": false,
+  "canonicalRun": "intrinsic-four-local-latency-canonical-02",
+  "sources": {
+    "evidence/intrinsic-four-local-latency-microbenchmark/intrinsic-four-local-latency-canonical-02/gate.json": "bce01b5b5deb52e260c554166fc7b2891e894e6be96e297ab0de9d95df789836",
+    "evidence/intrinsic-four-local-latency-microbenchmark/intrinsic-four-local-latency-canonical-02/latency_summary.csv": "012f206afb3d02a249012eadf2ae6208f2ec818ead75da6367a32a2596d1b244",
+    "evidence/intrinsic-four-local-latency-microbenchmark/intrinsic-four-local-latency-canonical-02/raw_samples.csv": "ec8cabcc44aa85aba001d17fbb5bf625f4542a5ca7eb70e6c835a207aebea75d",
+    "evidence/intrinsic-four-local-latency-microbenchmark/intrinsic-four-local-latency-canonical-02/environment.json": "1c7e85f9e41eeaf55542a52f15a95a29bc6c871c176b829a1f33d8582e64c8b6",
+    "configs/intrinsic-four-local-latency-microbenchmark-v1.json": "b14ce9aa0dfe296800889bcf8d582d24da584cf2328e8ec7573a9480a95051d5"
+  },
+  "outputs": {
+    "intrinsic_four_local_latency_microbenchmark.png": "1645fabf19c573522e07c6f5061bc1f445a250b946510b93e71b224deedcbb77",
+    "intrinsic_four_local_latency_microbenchmark.pdf": "202188e490bd9a1698edc9a959590cd16164861e97c801f609e50a3609961734",
+    "intrinsic_four_local_latency_table.csv": "9f67575ec8c2b86ca37c0d4ca8b383b228acd67bd5d3a669945d41f02c346b05",
+    "intrinsic_four_local_latency_table.md": "b7e680d79064522c8e3cbf35cb20c70c5622a65ceb0e1e77b6c284ba37840d1d"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "runId": "v282-action-mode-diagnostic-01",
+  "scenario": "v2821_rate_aligned_action_mode_diagnostic",
+  "seed": "181_191",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-07-31T07:57:56.645Z",
+  "config": {
+    "runId": "v282-action-mode-diagnostic-01",
+    "smoke": false,
+    "episodes": 120,
+    "transactions": 1600,
+    "gradientSteps": 1500,
+    "overfitSteps": 2500,
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false,
+    "sacTrainingPerformed": false
+  },
+  "files": [
+    "audit.json",
+    "training-mode-records.jsonl",
+    "evaluation-mode-records.jsonl",
+    "endpoint-records.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "runId": "scenario1-secondary-protocol-baselines-01",
+  "scenario": "scenario1_secondary_protocol_abstractions",
+  "seed": "81-100",
+  "provenance": "SYNTHETIC_COMMON_WORKLOAD_AND_PROTOCOL_ABSTRACTIONS",
+  "createdAtUtc": "2026-08-02T03:00:52.634Z",
+  "config": {
+    "runId": "scenario1-secondary-protocol-baselines-01",
+    "transactions": 1600,
+    "algorithmSeeds": [
+      351,
+      352,
+      353,
+      354,
+      355
+    ],
+    "environmentSeeds": [
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100
+    ],
+    "provenance": "SYNTHETIC_COMMON_WORKLOAD_AND_PROTOCOL_ABSTRACTIONS",
+    "frozenFinalEvidenceModified": false
+  },
+  "files": [
+    "charon-cell-results.csv",
+    "baseline-cell-results.csv",
+    "policy-summary.csv",
+    "report.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

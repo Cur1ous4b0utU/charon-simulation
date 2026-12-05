@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "runId": "scenario1_common_workload_9",
+  "scenario": "scenario1_common_workload",
+  "seed": "9",
+  "provenance": "SYNTHETIC_COMMON_WORKLOAD",
+  "createdAtUtc": "2026-07-19T20:44:04.495Z",
+  "config": {
+    "transactions": 1000,
+    "provenance": "SYNTHETIC_COMMON_WORKLOAD",
+    "clock": "DISCRETE_EVENT",
+    "workloadVersion": 1,
+    "charonPolicy": "DQN-adaptive five-dimensional MAUT",
+    "acheronPolicy": "static balanced five-dimensional MAUT",
+    "fairComparison": "Both policies consume the identical pre-generated request stream and relay snapshots"
+  },
+  "files": [
+    "scenario1_common_workload_seed9.json",
+    "scenario1_charon_routing_seed9.csv",
+    "scenario1_acheron_routing_seed9.csv",
+    "scenario1_charon_weights_seed9.csv",
+    "scenario1_acheron_weights_seed9.csv"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

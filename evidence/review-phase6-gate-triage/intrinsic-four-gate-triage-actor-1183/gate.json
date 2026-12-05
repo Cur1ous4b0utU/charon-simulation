@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-phase6-intrinsic-four-gate-triage-v1",
+  "runId": "intrinsic-four-gate-triage-actor-1183",
+  "status": "frozen-actor-gate-triage",
+  "predeclarationCommit": "d73dbd8",
+  "actorSeed": 1183,
+  "actorSha256": "a890d74ce0937d1d0b60f63d464cf896232316f5cc7c80cf69e1c9b9578446e9",
+  "evaluationSeeds": [
+    1201,
+    1202,
+    1203,
+    1204,
+    1205,
+    1206,
+    1207,
+    1208,
+    1209,
+    1210
+  ],
+  "variants": [
+    {
+      "id": "no_gate",
+      "definition": "always accept the actor's feasible projected proposal",
+      "shieldEnabled": false,
+      "minimumExpectedScoreImprovementVersusHold": null
+    },
+    {
+      "id": "current_gate",
+      "definition": "accept when predicted proposal-minus-hold score is at least -0.005",
+      "shieldEnabled": true,
+      "minimumExpectedScoreImprovementVersusHold": -0.005
+    },
+    {
+      "id": "explicit_hold",
+      "definition": "causal two-action selector over the actor proposal and exact hold; accept proposal only when its predicted score is no worse than hold",
+      "shieldEnabled": true,
+      "minimumExpectedScoreImprovementVersusHold": 0
+    }
+  ],
+  "decisionRows": 18900,
+  "episodeRows": 1260,
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false,
+  "decision": "PHASE6_GATE_TRIAGE_ACTOR_COMPLETE_AWAIT_ANALYSIS"
+}

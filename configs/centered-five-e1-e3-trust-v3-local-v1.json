@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "charon-centered-five-e1-e3-trust-v3-local-v1",
+  "status": "local-engineering-preflight-not-public-deployment-not-canonical-evidence",
+  "architecture": {
+    "actor": [26, 128, 128, 10],
+    "actorParameterCount": 21258,
+    "jointFederationParameterCount": 62732,
+    "actionMapping": "centered_five",
+    "rawActionCoordinates": 5,
+    "centeredActionCoordinates": 5,
+    "fixedPointScale": "1000000000",
+    "modelFormat": "charon.fixed-actor.v1"
+  },
+  "source": {
+    "cleanAdvancementGate": "evidence/scenario1-centered-five-geometric/centered-five-geometric-median-gate-development-01/gate.json",
+    "requiredCleanAdvancementDecision": "ADVANCE_TO_CENTERED_FIVE_GEOMETRIC_MEDIAN_ENSEMBLE_REVIEW",
+    "fixedE0Audit": "evidence/e2e-e0/centered-five-fixed-runtime-equivalence-canonical-01/audit.json",
+    "requiredFixedE0Decision": "CENTERED_FIVE_E0_DECISION_LEVEL_FIXED_POINT_EQUIVALENCE_PASS",
+    "fixedModel": "evidence/e2e-e0/centered-five-fixed-runtime-equivalence-canonical-01/models/algorithm-seed-801.fixed.json",
+    "fixedModelAlgorithmSeed": 801
+  },
+  "contracts": {
+    "verifier": "contracts/CenteredFiveTrustVerifierV3.sol",
+    "registry": "contracts/CenteredFiveTrustRegistryV3.sol",
+    "router": "contracts/CenteredFiveCandidateRouterV3.sol",
+    "proposerBondEther": "0.01",
+    "challengerBondEther": "0.001",
+    "challengeWindowBlocks": 30,
+    "availabilityResponseBlocks": 5,
+    "dataChunkBytes": 1024
+  },
+  "statementBinding": [
+    "canonical_model_commitment",
+    "v3_model_neuron_root_and_binding",
+    "observation_and_three_layer_outputs",
+    "five_raw_tanh_action_coordinates",
+    "five_deterministically_centered_action_coordinates",
+    "current_projected_and_accepted_weights",
+    "accept_hold_scores_and_threshold",
+    "complete_candidate_snapshot_root",
+    "route_epoch",
+    "chain_registry_and_context_nonce"
+  ],
+  "localNegativeCampaign": [
+    "unknown_model",
+    "malformed_canonical_statement",
+    "contextual_replay",
+    "tampered_neuron",
+    "wrong_raw_or_centered_action",
+    "wrong_projected_or_accepted_weights",
+    "candidate_mutation",
+    "candidate_omission",
+    "wrong_selected_relay",
+    "wrong_selected_adapter",
+    "temporarily_unavailable_provider_retry",
+    "selected_adapter_address_immutable_after_selection",
+    "controlled_local_reorg_rollback_and_replay",
+    "valid_data_reveal",
+    "missed_data_reveal_slash"
+  ],
+  "outputDefaults": {
+    "folder": "evidence/e2e-centered-five-trust-v3-local",
+    "runId": "centered-five-e1-e3-trust-v3-local-01"
+  },
+  "governance": {
+    "historicalE1bRevision2AndE3RemainImmutable": true,
+    "publicDeploymentAuthorized": false,
+    "expensiveCanonicalCampaignAuthorized": false,
+    "lockedValidationSeeds": [901,902,903,904,905,906,907,908,909,910,911,912,913,914,915,916,917,918,919,920],
+    "lockedFinalSeeds": [921,922,923,924,925,926,927,928,929,930,931,932,933,934,935,936,937,938,939,940],
+    "lockedSeedsMayBeReadOrRun": false,
+    "existingEvidenceMayBeOverwritten": false
+  },
+  "claimBoundary": {
+    "establishedByLocalCampaign": "Executable local binding and negative-path behavior for the centered-five V3 trust chain.",
+    "notEstablished": [
+      "public-chain deployment or gas",
+      "permissionless completeness of candidate membership",
+      "external telemetry provenance",
+      "off-chain publication or replication of every DA chunk",
+      "economically calibrated proposer/challenger bonds",
+      "Sybil resistance",
+      "destination-chain consensus finality"
+    ]
+  }
+}

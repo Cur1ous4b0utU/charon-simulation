@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "runId": "review_phase11_intrinsic_four_final_charon_federation_7031-7032-7033-7034-7035-7036-7037-7038-7039-7040-7041-7042-7043-7044-7045-7046-7047-7048-7049-7050",
+  "scenario": "review_phase11_intrinsic_four_final_charon_federation",
+  "seed": "7031-7032-7033-7034-7035-7036-7037-7038-7039-7040-7041-7042-7043-7044-7045-7046-7047-7048-7049-7050",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-20T13:10:44.225Z",
+  "config": {
+    "runId": "intrinsic-four-final-charon-training-20seed-01",
+    "protocolVersion": "review-phase11-intrinsic-four-final-v1",
+    "canonical": true,
+    "smoke": false,
+    "federationSeeds": [
+      7031,
+      7032,
+      7033,
+      7034,
+      7035,
+      7036,
+      7037,
+      7038,
+      7039,
+      7040,
+      7041,
+      7042,
+      7043,
+      7044,
+      7045,
+      7046,
+      7047,
+      7048,
+      7049,
+      7050
+    ],
+    "initializationAlgorithmSeeds": [
+      7001,
+      7002,
+      7003,
+      7004,
+      7005,
+      7006,
+      7007,
+      7008,
+      7009,
+      7010,
+      7011,
+      7012,
+      7013,
+      7014,
+      7015,
+      7016,
+      7017,
+      7018,
+      7019,
+      7020
+    ],
+    "workers": 30,
+    "rounds": 20,
+    "transactions": 1600,
+    "aggregation": "geometric_median_actor_q1_q2_online_parameters",
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false,
+    "proofStackTouched": false
+  },
+  "files": [
+    "training-index.json"
+  ],
+  "git": {
+    "commit": "6624c861a94c9174c204c3ebb927720ec1096ad6",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

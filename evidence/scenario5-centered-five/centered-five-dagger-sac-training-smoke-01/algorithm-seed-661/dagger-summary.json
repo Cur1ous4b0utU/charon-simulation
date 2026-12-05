@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "post-final-centered-five-dagger-sac-development-v1",
+  "algorithmSeed": 661,
+  "rounds": [
+    {
+      "round": 1,
+      "rolloutEpisodes": 6,
+      "actorVisitedTransitions": 18,
+      "accumulatedDemonstrations": 24,
+      "precloneActorTeacherMse": 0.27139428804225685,
+      "cloningSteps": 5,
+      "steps": 5,
+      "firstLoss": 0.2840409576892853,
+      "finalLoss": 0.28506210446357727,
+      "meanLoss": 0.2958167612552643
+    }
+  ]
+}

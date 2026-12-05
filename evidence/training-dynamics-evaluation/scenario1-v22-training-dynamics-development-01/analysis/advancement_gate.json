@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "status": "development-diagnostic-not-final-evidence",
+  "rule": "overall disturbed post-shift delta lower CI > 0 and at least four of six disturbed-cell lower CIs > 0",
+  "topologyGate": [
+    {
+      "topology": "centralized",
+      "overallDelta": -13.842443746722202,
+      "overallCi95Low": -18.575717643872984,
+      "overallCi95High": -9.403188059632674,
+      "disturbedCellsWithPositiveLowerBound": 0,
+      "learnableCeilingGatePassed": false
+    },
+    {
+      "topology": "independent_local",
+      "overallDelta": -11.841273124493517,
+      "overallCi95Low": -13.623533478133963,
+      "overallCi95High": -10.16922190435466,
+      "disturbedCellsWithPositiveLowerBound": 0,
+      "learnableCeilingGatePassed": false
+    },
+    {
+      "topology": "fedavg_federated",
+      "overallDelta": -12.65330373455556,
+      "overallCi95Low": -16.257482785044466,
+      "overallCi95High": -9.13061626868825,
+      "disturbedCellsWithPositiveLowerBound": 0,
+      "learnableCeilingGatePassed": false
+    },
+    {
+      "topology": "median_federated",
+      "overallDelta": -12.483152061694424,
+      "overallCi95Low": -16.079354532812488,
+      "overallCi95High": -9.099867984579213,
+      "disturbedCellsWithPositiveLowerBound": 0,
+      "learnableCeilingGatePassed": false
+    }
+  ],
+  "decision": "CURRENT_STATE_ACTION_REWARD_NOT_BROADLY_LEARNABLE_REDESIGN_OR_NARROW_CLAIM",
+  "validationSeedsUntouched": true,
+  "finalSeedsUntouched": true
+}

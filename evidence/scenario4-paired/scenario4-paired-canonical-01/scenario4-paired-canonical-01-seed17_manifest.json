@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "runId": "scenario4-paired-canonical-01-seed17",
+  "scenario": "scenario4_paired_timescale_v1",
+  "seed": "17",
+  "provenance": "SYNTHETIC_PAIRED_DISCRETE_EVENT",
+  "createdAtUtc": "2026-07-26T00:48:07.215Z",
+  "config": {
+    "provenance": "SYNTHETIC_PAIRED_DISCRETE_EVENT",
+    "durationMs": 180000,
+    "aggregationPeriodMs": 30000,
+    "aggregationDelayMinMs": 8000,
+    "aggregationDelayMaxMs": 15000,
+    "dispatchServiceMs": 10,
+    "deadlineMs": 15000,
+    "minThroughputRatio": 0.95,
+    "minDeadlineSuccessRate": 0.99,
+    "relays": 10,
+    "offeredLoads": [
+      1,
+      2,
+      5,
+      10,
+      20,
+      40,
+      60,
+      80
+    ],
+    "writeTransactions": true,
+    "comparison": "paired dual-loop versus single-loop controller availability",
+    "aggregationSemantics": "scheduled synthetic control-plane blocking window; not measured FedAvg or proof latency",
+    "dualLoopSemantics": "routing dispatcher continues with cached model during background aggregation",
+    "singleLoopSemantics": "routing dispatcher is unavailable during the same aggregation windows",
+    "commonRandomNumbers": true
+  },
+  "files": [
+    "scenario4_paired_transactions_seed17.csv",
+    "scenario4_paired_summary_seed17.csv",
+    "scenario4_paired_aggregation_windows_seed17.csv"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

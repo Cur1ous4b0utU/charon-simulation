@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "extendsProtocolConfig": "configs/protocol-v2.8.8-aggregation-operator-diagnostic.json",
+  "protocolVersion": "post-final-centered-five-aggregation-operator-diagnostic-v1",
+  "status": "predeclared-after-centered-five-centralized-gate-before-federated-training",
+  "sourceBaseProtocol": "configs/post-final-centered-five-federated-base-v1.json",
+  "sourcePassedCenteredFiveDevelopmentGate": "evidence/scenario1-centered-five/centered-five-dagger-sac-gate-development-01/gate.json",
+  "sourceCentralizedTrainingDir": "evidence/scenario5-centered-five/centered-five-dagger-sac-training-ensemble-01",
+  "sourceCentralizedActorProtocolPrefix": "post-final-centered-five-dagger-sac-development-v1",
+  "researchQuestion": "Which robust server operator best preserves the centered-five centralized initialization when every operator receives exactly the same coverage-aware five-action local SAC models?",
+  "seedGovernance": {
+    "initializationAlgorithmSeeds": [661,662,663,664,665,666,667,668,669,670],
+    "diagnosticSeeds": [701,702,703,704,705,706,707,708,709,710],
+    "pilotDiagnosticSeed": 701,
+    "consumedDevelopmentSeeds": [641,642,643,644,645,661,662,663,664,665,666,667,668,669,670,671,681,682,683,684,685,686,687,688,689,690],
+    "retiredWithoutExecution": [],
+    "lockedValidationSeeds": [61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80],
+    "lockedFinalSeeds": [41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60]
+  },
+  "diagnostic": {
+    "roundAnchor": "exact paired centered-five centralized actor plus common fresh critics"
+  },
+  "outputDefaults": {
+    "seedDomain": "CENTERED5-AGG-V1",
+    "folder": "post-final-centered-five-aggregation",
+    "smokeRunId": "centered-five-aggregation-operator-smoke-01",
+    "pilotRunId": "centered-five-aggregation-operator-pilot-01",
+    "scenario": "post_final_centered_five_federated_aggregation_operator_diagnostic"
+  }
+}

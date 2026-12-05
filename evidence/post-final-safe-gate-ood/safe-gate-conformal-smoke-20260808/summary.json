@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "charon-post-final-safe-gate-conformal-v1",
+  "runId": "safe-gate-conformal-smoke-20260808",
+  "canonical": false,
+  "observations": 6,
+  "accepted": 2,
+  "meanAbsoluteCalibrationError": 0.007631476044912007,
+  "rootMeanSquaredCalibrationError": 0.009428906220623378,
+  "signAccuracy": 0.6666666666666666,
+  "harmfulAcceptanceRate": 0,
+  "materialHarmfulAcceptanceRate": 0,
+  "beneficialRejectionRate": 1,
+  "meanUtilityDeltaGateMinusNoGate": -0.0015087696261187888,
+  "meanViolationDeltaGateMinusNoGate": -0.0011890803723735022,
+  "calibrationBins": [
+    {
+      "bin": 1,
+      "n": 1,
+      "predicted_mean": -0.004186910806210864,
+      "realized_mean": 0.00387241979344366,
+      "accepted_rate": 0,
+      "harmful_acceptance_rate": 0
+    },
+    {
+      "bin": 2,
+      "n": 1,
+      "predicted_mean": -0.00045097798936677425,
+      "realized_mean": 0.0040343450753859145,
+      "accepted_rate": 0,
+      "harmful_acceptance_rate": 0
+    },
+    {
+      "bin": 3,
+      "n": 1,
+      "predicted_mean": 0.0008028971120294659,
+      "realized_mean": 0.0014204947595093387,
+      "accepted_rate": 0,
+      "harmful_acceptance_rate": 0
+    },
+    {
+      "bin": 4,
+      "n": 1,
+      "predicted_mean": 0.014437995786542368,
+      "realized_mean": 0.0018559438932990169,
+      "accepted_rate": 0,
+      "harmful_acceptance_rate": 0
+    },
+    {
+      "bin": 5,
+      "n": 1,
+      "predicted_mean": 0.043209478043843674,
+      "realized_mean": 0.04656942795834229,
+      "accepted_rate": 1,
+      "harmful_acceptance_rate": 0
+    },
+    {
+      "bin": 6,
+      "n": 1,
+      "predicted_mean": 0.0852206074298596,
+      "realized_mean": 0.0685360042800166,
+      "accepted_rate": 1,
+      "harmful_acceptance_rate": 0
+    }
+  ],
+  "calibration": {
+    "method": "split_one_sided_residual_quantile",
+    "margin": 0.03859706028160742,
+    "observations": 31500,
+    "quantile": 0.95,
+    "calibrationSeeds": [
+      601,
+      602,
+      603,
+      604,
+      605,
+      606,
+      607,
+      608,
+      609,
+      610
+    ],
+    "sourceEvidenceDirectory": "evidence/post-final-safe-gate-ood/safe-gate-ood-calibration-canonical-01",
+    "sourceSha256": "04dd0c906d6a2ef7287f908b925d8aec50846f0138c1b8513bc2123e459397bf"
+  },
+  "thresholds": {
+    "freshSeeds": [
+      611,
+      612,
+      613,
+      614,
+      615,
+      616,
+      617,
+      618,
+      619,
+      620
+    ],
+    "scheduleFamilies": [
+      "persistent_blocks",
+      "alternating_blocks",
+      "random_persistent"
+    ],
+    "relayProfiles": [
+      "trace_grounded",
+      "pareto_stress"
+    ],
+    "transactionsPerCell": 1600,
+    "epochRequests": 100,
+    "oodCells": [
+      {
+        "id": "nominal",
+        "kind": "nominal"
+      },
+      {
+        "id": "latency_shift",
+        "kind": "latency_scale",
+        "factor": 1.75
+      },
+      {
+        "id": "fee_shift",
+        "kind": "fee_scale",
+        "factor": 2
+      },
+      {
+        "id": "reduced_population",
+        "kind": "disable_relays",
+        "count": 3
+      },
+      {
+        "id": "telemetry_dropout",
+        "kind": "telemetry_dropout",
+        "fraction": 0.3
+      },
+      {
+        "id": "high_load",
+        "kind": "load_stress",
+        "loadScale": 1.45,
+        "capacityScale": 0.7,
+        "arrivalScale": 0.6
+      },
+      {
+        "id": "unannounced_joint_shift",
+        "kind": "joint_unannounced",
+        "onsetFraction": 0.5
+      }
+    ],
+    "calibrationBins": 10,
+    "materialHarmThreshold": -0.001,
+    "minimumSignAccuracy": 0.55,
+    "maximumHarmfulAcceptanceRate": 0.1,
+    "maximumMaterialHarmfulAcceptanceRate": 0.03
+  },
+  "empiricalThresholdsMet": true,
+  "decision": "POST_FINAL_CALIBRATED_GATE_MEETS_EMPIRICAL_THRESHOLDS",
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "runId": "safe-gate-conformal-evaluation-canonical-01",
+  "scenario": "post_final_safe_gate_ood",
+  "seed": "611-612-613-614-615-616-617-618-619-620",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-08T16:41:51.665Z",
+  "config": {
+    "runId": "safe-gate-conformal-evaluation-canonical-01",
+    "smoke": false,
+    "configPath": "configs\\post-final-safe-gate-conformal-v1.json",
+    "actors": [
+      351,
+      352,
+      353,
+      354,
+      355
+    ],
+    "seeds": [
+      611,
+      612,
+      613,
+      614,
+      615,
+      616,
+      617,
+      618,
+      619,
+      620
+    ],
+    "schedules": [
+      "persistent_blocks",
+      "alternating_blocks",
+      "random_persistent"
+    ],
+    "profiles": [
+      "trace_grounded",
+      "pareto_stress"
+    ],
+    "oodCells": [
+      "nominal",
+      "latency_shift",
+      "fee_shift",
+      "reduced_population",
+      "telemetry_dropout",
+      "high_load",
+      "unannounced_joint_shift"
+    ],
+    "noRetuning": true
+  },
+  "files": [
+    "decision-calibration.csv",
+    "episode-outcomes.csv",
+    "calibration-bins.csv",
+    "summary.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "status": "development-diagnostic-not-confirmatory-evidence",
+  "protocolVersion": "2.4.0-gate-a-development",
+  "canonical": true,
+  "smoke": false,
+  "sources": {
+    "gateA": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\v24-gate-a\\v24-gate-a-canonical-01",
+    "gateA1": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\v24-gate-a1\\v24-gate-a1-canonical-01",
+    "gateA1HindsightGain": 0.010041043393227284
+  },
+  "seedGovernance": {
+    "tuningSeeds": [
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ],
+    "gateSeeds": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "validationSeedsUntouched": true,
+    "finalSeedsUntouched": true
+  },
+  "fairInitializationWeights": [
+    12,
+    32,
+    32,
+    12,
+    12
+  ],
+  "shortlistSize": 36,
+  "selectedEmpiricalConfig": {
+    "configId": 8,
+    "empiricalConfig": {
+      "windowRequests": 100,
+      "ensembleBlocks": 4,
+      "riskPenalty": 0.5,
+      "improvementMargin": 0
+    },
+    "cells": 40,
+    "meanConstrainedUtility": 0.7305019451763914
+  },
+  "aggregate": {
+    "retuned_best_static": {
+      "policy": "retuned_best_static",
+      "cells": 40,
+      "meanConstrainedUtility": 0.7329555152194192,
+      "meanOperationalViolation": 0.1216439380401376,
+      "meanSuccessRate": 0.9938499999999998,
+      "meanCostGwei": 26.501247800000005,
+      "meanP95E2eMs": 315.2074999999999
+    },
+    "primal_dual_best_static_init": {
+      "policy": "primal_dual_best_static_init",
+      "cells": 40,
+      "meanConstrainedUtility": 0.720611486725639,
+      "meanOperationalViolation": 0.20423763654726113,
+      "meanSuccessRate": 0.9945499999999999,
+      "meanCostGwei": 29.25981330000001,
+      "meanP95E2eMs": 297.38124999999997
+    },
+    "last_snapshot_mpc": {
+      "policy": "last_snapshot_mpc",
+      "cells": 40,
+      "meanConstrainedUtility": 0.7021107851730605,
+      "meanOperationalViolation": 0.2606020385832568,
+      "meanSuccessRate": 0.9945499999999996,
+      "meanCostGwei": 30.444563,
+      "meanP95E2eMs": 317.20499999999976
+    },
+    "safe_empirical_mpc": {
+      "policy": "safe_empirical_mpc",
+      "cells": 40,
+      "meanConstrainedUtility": 0.7241956928886294,
+      "meanOperationalViolation": 0.18352859114086942,
+      "meanSuccessRate": 0.9942499999999999,
+      "meanCostGwei": 28.770223725000005,
+      "meanP95E2eMs": 290.7675
+    },
+    "expected_telemetry_witness": {
+      "policy": "expected_telemetry_witness",
+      "cells": 40,
+      "meanConstrainedUtility": 0.7348897943022041,
+      "meanOperationalViolation": 0.10886597233835012,
+      "meanSuccessRate": 0.9936249999999998,
+      "meanCostGwei": 26.766841425000003,
+      "meanP95E2eMs": 318.57
+    }
+  },
+  "gains": {
+    "expectedTelemetryWitnessOverBestStatic": 0.0019342790827849344,
+    "safeEmpiricalMpcOverBestStatic": -0.008759822330789757,
+    "safeEmpiricalMpcOverBestSimpleAdaptive": 0.0035842061629905607
+  },
+  "pairedBootstrap95": {
+    "expectedTelemetryWitnessOverBestStatic": {
+      "low": -0.00030173668771351915,
+      "high": 0.004465437041021964
+    },
+    "safeEmpiricalMpcOverBestStatic": {
+      "low": -0.012700911422775615,
+      "high": -0.004334949193165541
+    },
+    "safeEmpiricalMpcOverBestSimpleAdaptive": {
+      "low": 0.0004539006265835116,
+      "high": 0.0063804647492777
+    }
+  },
+  "familySummary": [
+    {
+      "family": "cost_budget",
+      "best_static": 0.7130614561697047,
+      "primal_dual": 0.6989227431156108,
+      "last_snapshot_mpc": 0.6825166349469003,
+      "safe_empirical_mpc": 0.7061253032738125,
+      "expected_telemetry_witness": 0.7153615849437743,
+      "expected_witness_minus_static": 0.0023001287740695986,
+      "safe_mpc_minus_static": -0.0069361528958922225
+    },
+    {
+      "family": "failure_budget",
+      "best_static": 0.7578145747637841,
+      "primal_dual": 0.7557893146492116,
+      "last_snapshot_mpc": 0.7367992438100976,
+      "safe_empirical_mpc": 0.757582526509492,
+      "expected_telemetry_witness": 0.7639303873031665,
+      "expected_witness_minus_static": 0.006115812539382426,
+      "safe_mpc_minus_static": -0.0002320482542921276
+    },
+    {
+      "family": "sla_mix",
+      "best_static": 0.7470249246950397,
+      "primal_dual": 0.7287953990826814,
+      "last_snapshot_mpc": 0.7151500870729197,
+      "safe_empirical_mpc": 0.732880665287053,
+      "expected_telemetry_witness": 0.7471234827677665,
+      "expected_witness_minus_static": 0.00009855807272685091,
+      "safe_mpc_minus_static": -0.014144259407986692
+    },
+    {
+      "family": "joint_constraints",
+      "best_static": 0.7139211052491484,
+      "primal_dual": 0.6989384900550519,
+      "last_snapshot_mpc": 0.6739771748623248,
+      "safe_empirical_mpc": 0.7001942764841607,
+      "expected_telemetry_witness": 0.7131437221941093,
+      "expected_witness_minus_static": -0.0007773830550391603,
+      "safe_mpc_minus_static": -0.013726828764987764
+    }
+  ],
+  "thresholds": {
+    "candidateShortlistSize": 32,
+    "empiricalForecastTuningGrid": {
+      "windowRequests": [
+        50,
+        100
+      ],
+      "ensembleBlocks": [
+        4
+      ],
+      "riskPenalty": [
+        0,
+        0.5,
+        1
+      ],
+      "improvementMargin": [
+        0,
+        0.001
+      ]
+    },
+    "minimumExpectedTelemetryWitnessGainOverBestStatic": 0.005,
+    "minimumSafeEmpiricalMpcGainOverBestStatic": 0.005,
+    "minimumSafeEmpiricalMpcGainOverBestSimpleAdaptive": 0.005,
+    "futureSuccessDrawsForbidden": true
+  },
+  "criteria": {
+    "structuralTelemetryHeadroom": false,
+    "safeCausalMpcBeatsStatic": false,
+    "safeCausalMpcBeatsSimple": false
+  },
+  "decision": "HEADROOM_NOT_SEPARABLE_FROM_OUTCOME_RANDOMNESS_OR_FUTURE_TELEMETRY",
+  "interpretation": "The expected-telemetry witness is non-causal in future telemetry but integrates out future outcome draws; safe empirical MPC is fully causal."
+}

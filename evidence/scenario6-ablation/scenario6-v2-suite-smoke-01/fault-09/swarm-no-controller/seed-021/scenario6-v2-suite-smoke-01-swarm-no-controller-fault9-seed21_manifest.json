@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "runId": "scenario6-v2-suite-smoke-01-swarm-no-controller-fault9-seed21",
+  "scenario": "scenario6_self_healing_ablation_v2",
+  "seed": "21",
+  "provenance": "SYNTHETIC_NON_IID_30_DQN_CONTROLLED_ABLATION",
+  "createdAtUtc": "2026-07-27T08:21:51.957Z",
+  "config": {
+    "workers": 30,
+    "faultyWorkers": 9,
+    "faultyWorkerIds": [
+      8,
+      20,
+      13,
+      19,
+      17,
+      30,
+      12,
+      14,
+      6
+    ],
+    "faultProfiles": [
+      {
+        "workerId": 6,
+        "rank": 8,
+        "weights": [
+          30,
+          10,
+          10,
+          40,
+          10
+        ]
+      },
+      {
+        "workerId": 8,
+        "rank": 0,
+        "weights": [
+          40,
+          10,
+          30,
+          10,
+          10
+        ]
+      },
+      {
+        "workerId": 12,
+        "rank": 6,
+        "weights": [
+          10,
+          40,
+          10,
+          30,
+          10
+        ]
+      },
+      {
+        "workerId": 13,
+        "rank": 2,
+        "weights": [
+          10,
+          10,
+          40,
+          10,
+          30
+        ]
+      },
+      {
+        "workerId": 14,
+        "rank": 7,
+        "weights": [
+          10,
+          10,
+          40,
+          10,
+          30
+        ]
+      },
+      {
+        "workerId": 17,
+        "rank": 4,
+        "weights": [
+          10,
+          30,
+          10,
+          10,
+          40
+        ]
+      },
+      {
+        "workerId": 19,
+        "rank": 3,
+        "weights": [
+          30,
+          10,
+          10,
+          40,
+          10
+        ]
+      },
+      {
+        "workerId": 20,
+        "rank": 1,
+        "weights": [
+          10,
+          40,
+          10,
+          30,
+          10
+        ]
+      },
+      {
+        "workerId": 30,
+        "rank": 5,
+        "weights": [
+          40,
+          10,
+          30,
+          10,
+          10
+        ]
+      }
+    ],
+    "steps": 40,
+    "federationRounds": 20,
+    "federation": true,
+    "aggregation": "coordinate_median_full_DQN_tensor_and_MAUT",
+    "federationTau": 0.3,
+    "controller": false,
+    "controllerActivation": "disabled",
+    "controllerAlpha": 0,
+    "localActionAlpha": 0.1,
+    "recoveryThreshold": 5,
+    "recoveryWindow": 20,
+    "relapseThreshold": 7,
+    "commonRandomNumbers": true,
+    "nestedFaultSetsAcrossFaultCounts": true,
+    "arm": "swarm-no-controller",
+    "provenance": "SYNTHETIC_NON_IID_30_DQN_CONTROLLED_ABLATION",
+    "fullSystemRequired": false,
+    "synchronizedWorkers": true,
+    "wallClockDelayExcluded": true,
+    "protocolVersion": "2.0.0-pre-final-lock",
+    "stateDimension": 15,
+    "tensorParameters": 5509,
+    "seedRole": "development"
+  },
+  "files": [
+    "scenario6_ablation_swarm-no-controller_fault9_seed21_v2_steps.csv",
+    "scenario6_ablation_swarm-no-controller_fault9_seed21_v2_workers.csv",
+    "scenario6_ablation_swarm-no-controller_fault9_seed21_v2_summary.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

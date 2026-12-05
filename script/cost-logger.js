@@ -5,7 +5,10 @@
 const fs = require("fs");
 const path = require("path");
 
-const costLogPath = path.join(__dirname, "../metrics/detailed_cost_log.csv");
+const outputDir = process.env.EXPERIMENT_OUTPUT_DIR
+    ? path.resolve(process.env.EXPERIMENT_OUTPUT_DIR)
+    : path.join(__dirname, "../metrics");
+const costLogPath = path.join(outputDir, "detailed_cost_log.csv");
 
 function logCost(entry) {
     if (!fs.existsSync(path.dirname(costLogPath))) {

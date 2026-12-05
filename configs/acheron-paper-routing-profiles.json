@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "scope": "routing-selection abstraction under the common CHARON simulator",
+  "objectiveOrder": ["security", "latency", "cost", "load", "reliability"],
+  "source": {
+    "title": "Acheron: a market-based multi-relay architecture for adaptive and secure cross-chain communication",
+    "section": "8.6 Sensitivity analysis of MAUT routing policies",
+    "reportedConstraints": [
+      "security-priority fixes w_security=0.7",
+      "cost-priority fixes w_cost=0.7"
+    ],
+    "residualWeightAssumption": "The paper does not report the other four coordinates. This benchmark splits the residual 0.3 equally, assigning 0.075 to each non-priority objective."
+  },
+  "profiles": [
+    {
+      "key": "acheron_paper_security_priority",
+      "label": "ACHERON-MAUT (paper security-priority)",
+      "kind": "paper_reported_dominant_coordinate_with_disclosed_equal_residual",
+      "weights": [70, 7.5, 7.5, 7.5, 7.5]
+    },
+    {
+      "key": "acheron_paper_cost_priority",
+      "label": "ACHERON-MAUT (paper cost-priority)",
+      "kind": "paper_reported_dominant_coordinate_with_disclosed_equal_residual",
+      "weights": [7.5, 7.5, 70, 7.5, 7.5]
+    },
+    {
+      "key": "acheron_dev_tuned",
+      "label": "ACHERON-MAUT (development-tuned)",
+      "kind": "charon_development_tuned_static_comparator",
+      "weights": [14.666666666666666, 28, 14.666666666666666, 14.666666666666666, 28]
+    }
+  ],
+  "limitations": [
+    "Implements eligible-relay filtering and static MAUT top-1 selection only.",
+    "Does not reproduce ACHERON's retry/fallback lifecycle, nonlinear utility kernels, DAO, Watchtower attestation, market, staking, slashing, or proof system.",
+    "All profiles must be reported together; the benchmark must not select only the weakest profile."
+  ]
+}

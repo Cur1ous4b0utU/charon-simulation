@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "centered-five-baseline-sensitivity-closure-v1",
+  "status": "predeclared-isolated-post-development-diagnostic-no-retuning",
+  "sourceRuntimeConfig": "configs/post-final-centered-five-geometric-median-federated-ensemble-v1.json",
+  "sourceRuntimeConfigSha256": "70112933d5063952c389e09bd16aa3b707689842bd4056fea0d0ea9533183e9e",
+  "sourceDevelopmentGate": "evidence/scenario1-centered-five-geometric/centered-five-geometric-median-gate-development-01/gate.json",
+  "sourceDevelopmentGateSha256": "2549f0bf79c3822fec90c402299ffbbe74acd4c05ece0cc91350fd4bca52ab57",
+  "trainingDirectory": "evidence/scenario5-centered-five-geometric/centered-five-geometric-median-training-ensemble-01",
+  "trainingIndex": "evidence/scenario5-centered-five-geometric/centered-five-geometric-median-training-ensemble-01/training-index.json",
+  "trainingIndexSha256": "d6d1cf6684924cbdef48613290fb3959ad88b40f85271d8e4acedcbad64119e2",
+  "algorithmSeeds": [801,802,803,804,805,806,807,808,809,810],
+  "pairedInitializationSeeds": [661,662,663,664,665,666,667,668,669,670],
+  "environmentSeeds": [891,892,893,894,895,896,897,898,899,900],
+  "transactions": 1600,
+  "epochRequests": 100,
+  "bootstrapReplicates": 10000,
+  "onlineMirrorDescentEta": 2.0,
+  "objectiveProfiles": [
+    { "id": "reference" },
+    { "id": "penalty_half", "terminalPenaltyScale": 0.5 },
+    { "id": "penalty_one_half", "terminalPenaltyScale": 1.5 },
+    { "id": "security_priority", "componentWeights": { "security": 0.40, "latency": 0.15, "cost": 0.15, "load": 0.15, "reliability": 0.15 } },
+    { "id": "latency_priority", "componentWeights": { "security": 0.15, "latency": 0.40, "cost": 0.15, "load": 0.15, "reliability": 0.15 } },
+    { "id": "cost_priority", "componentWeights": { "security": 0.15, "latency": 0.15, "cost": 0.40, "load": 0.15, "reliability": 0.15 } },
+    { "id": "load_priority", "componentWeights": { "security": 0.15, "latency": 0.15, "cost": 0.15, "load": 0.40, "reliability": 0.15 } },
+    { "id": "reliability_priority", "componentWeights": { "security": 0.15, "latency": 0.15, "cost": 0.15, "load": 0.15, "reliability": 0.40 } }
+  ],
+  "artifactSha256": {
+    "801": { "frozen": "699d2bbf32a3e871e4f49eca63ab01e30538c318f857b810adb818356e61b383", "centralized": "35fc6fd6774d7f3d70ed60d9e0a9cfab835974c704c067a4e6f799f563b66cb2" },
+    "802": { "frozen": "8cbba569a310c8be8bc521dff1415d19e2680a109e773f49b1e06c1cad16cb1c", "centralized": "dc3443bdb0be696432f6bfdc1e053563142a7b5a31fc0136b2e75db5cb8bd88e" },
+    "803": { "frozen": "a864d894c43d3263579c56533b524996eaca793372be97736172d0c5ca970af1", "centralized": "e2d759f4d6418f89b6c3830c223c676fda7cdb394fbbae5b8a0306e1d932c662" },
+    "804": { "frozen": "accd6e92297bac9ef76a56f4e94b57785ed655c25872b951ce26b2a53484d5b9", "centralized": "88d3d8d183d27d012bbabdd70da0deb7e867ede670f4b2b04833013f77f6c79e" },
+    "805": { "frozen": "9c579fd2eff826d0def13ebea9a6b1a2590a186e607f16c49ff6b846756175fc", "centralized": "56a5e0edee66832528f0b4ff5953281c0b3f32c05b7e4175b74f088f4e15a938" },
+    "806": { "frozen": "b0ff6b5a558a281f51353a1393d9e0da72315c00375f8a20f9dafcffacde6d9a", "centralized": "42ef29afe3db8ae2d251b4eadfe239a85a7e68504957cf61f2ad0853e51bd98f" },
+    "807": { "frozen": "9d9cf54fec60f13d5a7828b450e0e9d09f332c7a4e7df8434a65b8001bd3bdc4", "centralized": "a2ca985921ff74f9af5934773423dd0231c2d97b54ad7b8715a5d592142f2976" },
+    "808": { "frozen": "761445c5828da3de1511f688c25c53229806d72af9e460aacc396d6bb95e2f24", "centralized": "567c6d66a51b7871908449d9653dfe0905ae248185098cdc0cdbc7945eb22c1c" },
+    "809": { "frozen": "3972ef139f7e20d82cd5e35e37ddc9152c16c16a1490e2b5c482ca40e874b9c1", "centralized": "0650a31580a088930637149c3dbe3991becdbf9f80fd5da713a4ab69a57d9ae2" },
+    "810": { "frozen": "3ce0f0d32c9ad16a7bc9289772f10613b4bdf00cae0adb09526f2fe6da2e8c51", "centralized": "5635568bad3e27f2ea37c0d8b349b4753582a3321b9f3d4c33d01595286a0f00" }
+  },
+  "comparators": [
+    "retuned_static",
+    "causal_mpc",
+    "online_mirror_descent",
+    "periodic_dao_delay_5",
+    "event_dao_delay_5",
+    "paired_centralized_initialization"
+  ],
+  "knownMissingBaselines": [
+    "safe-RL baseline with an independently trained constrained policy",
+    "robust-FRL baseline with a published Byzantine-robust federated RL method"
+  ],
+  "outputDefaults": {
+    "folder": "centered-five-baseline-sensitivity",
+    "runId": "centered-five-baseline-sensitivity-canonical-01",
+    "smokeRunId": "centered-five-baseline-sensitivity-smoke-01"
+  },
+  "governance": {
+    "diagnosticOnly": true,
+    "postDevelopmentNoRetuning": true,
+    "commonRandomNumbers": true,
+    "sameActivationDelay": "one epoch for CHARON, causal MPC, and online mirror descent; DAO adds its declared five-epoch governance delay",
+    "sameMaximumCoordinateDeltaPerEpoch": 4,
+    "lockedValidationSeeds": [901,902,903,904,905,906,907,908,909,910,911,912,913,914,915,916,917,918,919,920],
+    "lockedFinalSeeds": [921,922,923,924,925,926,927,928,929,930,931,932,933,934,935,936,937,938,939,940],
+    "oldClosureEvidenceModified": false,
+    "canonicalRunMayNotOverwriteExistingEvidence": true
+  }
+}

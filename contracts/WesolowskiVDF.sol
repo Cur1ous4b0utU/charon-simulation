@@ -2,11 +2,12 @@
 pragma solidity ^0.8.24;
 
 /**
- * @title WesolowskiVDF
- * @notice Verifiable Delay Function using ModExp precompile (0x05).
- * @dev Used in Proof of Data: Watchtowers must compute VDF sequentially to prove
- *      they actually measured latency in real-time (cannot pre-compute or fake timestamps).
- *      The VDF output = seed^iterations mod N (repeated squaring).
+ * @title WesolowskiVDF (legacy contract name)
+ * @notice Verifies the relation output = seed^iterations mod N with the ModExp precompile.
+ * @dev This is a modular-exponentiation statement, not a complete Wesolowski VDF proof:
+ *      the proof argument is unused and the contract does not establish wall-clock time,
+ *      physical distance, or network latency. The narrow name and property are documented
+ *      explicitly so experiments cannot treat this verifier as physical-latency evidence.
  */
 interface IVDFVerifier {
     function verify(uint256 seed, uint256 iterations, uint256 output, bytes calldata proof) external view returns (bool);
@@ -20,7 +21,7 @@ contract WesolowskiVDF is IVDFVerifier {
         uint256 seed,
         uint256 iterations,
         uint256 output,
-        bytes calldata /*proof*/
+        bytes calldata /* proof: unsupported by this prototype */
     ) external view override returns (bool) {
         // Prepare input for ModExp precompile (address 0x05)
         // All values encoded as uint256 (32 bytes) for safety

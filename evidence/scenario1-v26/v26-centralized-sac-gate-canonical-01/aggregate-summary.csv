@@ -1,0 +1,7 @@
+policy,observations,mean_constrained_utility
+retuned_best_static,40,0.6497330434495621
+continuous_sla_rule,40,0.6391080304435663
+primal_dual,40,0.650067342776913
+causal_mpc,40,0.650678254635029
+expected_dynamic_witness,40,0.651475211687655
+centralized_sac,800,0.6451191842979577

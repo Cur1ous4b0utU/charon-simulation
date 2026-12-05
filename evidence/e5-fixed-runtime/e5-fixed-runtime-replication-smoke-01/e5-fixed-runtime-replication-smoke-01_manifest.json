@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "runId": "e5-fixed-runtime-replication-smoke-01",
+  "scenario": "e5_post_final_fixed_runtime_replication",
+  "seed": "351_521",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-08T14:22:37.667Z",
+  "config": {
+    "runId": "e5-fixed-runtime-replication-smoke-01",
+    "protocolVersion": "charon-e5-fixed-runtime-replication-v1",
+    "canonical": false,
+    "smoke": true,
+    "finalSeedsTouched": false,
+    "validationSeedsTouched": false,
+    "architectureAndThresholdsFrozen": true
+  },
+  "files": [
+    "replication-seed-521.json",
+    "paired-runtime-cells.csv",
+    "decision-diagnostics.csv",
+    "comparator-cells.csv",
+    "profile-schedule-summary.csv",
+    "audit.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

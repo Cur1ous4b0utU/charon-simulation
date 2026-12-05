@@ -1,7 +1,7 @@
 /**
- * Charon FedAvg Aggregator Server
- * Collects model updates from 30 workers, performs Federated Averaging,
- * and optionally commits to OptimisticModelRegistry.
+ * Charon robust FRL Aggregator Server
+ * Collects model updates from 30 workers, performs coordinate-wise median,
+ * and optionally commits a challengeable model to OptimisticModelRegistry.
  */
 const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, '../.env') });
@@ -10,10 +10,18 @@ const cors = require('cors');
 const fs = require("fs");
 const { ethers } = require("ethers");
 const snarkjs = require("snarkjs");
+const { aggregate } = require("./lib/aggregation");
+const {
+    buildAggregationCommitments,
+    canonicalMautAggregation,
+    makeChallengeWitness,
+    medianTwice,
+    quantizeMautVectors,
+} = require("./lib/robust-aggregation-proof");
 
 // === ZK-ML CIRCUIT CONSTANTS ===
-// Must match circuits/zkml_fedavg.circom: component main = ZKML_FedAvg(10, 4869)
-const CIRCUIT_NUM_WORKERS = 10;
+// Must match circuits/robust_aggregation.circom.
+const CIRCUIT_NUM_WORKERS = 30;
 const CIRCUIT_VECTOR_SIZE = 4869;
 const QUANTIZE_SCALE = 1000;     // Scale float weights → integers (e.g., 0.123 → 123)
 const QUANTIZE_OFFSET = 100000;  // Shift to ensure all values are non-negative in Circom prime field
@@ -22,25 +30,33 @@ const app = express();
 app.use(cors());
 app.use(express.json({ limit: '50mb' }));
 
-const METRICS_DIR = path.join(__dirname, '../metrics');
+const METRICS_DIR = process.env.EXPERIMENT_OUTPUT_DIR
+    ? path.resolve(process.env.EXPERIMENT_OUTPUT_DIR)
+    : path.join(__dirname, '../metrics');
 if (!fs.existsSync(METRICS_DIR)) fs.mkdirSync(METRICS_DIR, { recursive: true });
 
 // === CONFIG ===
-const EXPECTED_WORKERS = 30;
-const MIN_WORKERS_RATIO = 0.8;  // Trigger FedAvg at 80% worker participation
-const ROUND_TIMEOUT_MS = 60000; // Or after 60s from first submission
-const CONVERGE_LOG = path.join(METRICS_DIR, "scenario6_global_convergence.csv");
+const EXPECTED_WORKERS = Number(process.env.EXPECTED_WORKERS || 30);
+const MIN_WORKERS_RATIO = Number(process.env.MIN_WORKERS_RATIO || 0.8);  // Trigger at configured participation
+const ROUND_TIMEOUT_MS = Number(process.env.ROUND_TIMEOUT_MS || 60000);
+const EXPERIMENT_SEED = process.env.EXPERIMENT_SEED || "Charon2026";
+const safeSeed = EXPERIMENT_SEED.replace(/[^a-zA-Z0-9_-]/g, "_");
+const CONVERGE_LOG = path.join(METRICS_DIR, `scenario6_global_convergence_seed${safeSeed}.csv`);
+const AGGREGATION_STRATEGY = (process.env.AGGREGATION_STRATEGY || "median").toLowerCase();
 
 // === ON-CHAIN (OptimisticModelRegistry) ===
 let omrContract = null;
 try {
     const omrABI = require("../artifacts/contracts/OptimisticModelRegistry.sol/OptimisticModelRegistry.json").abi;
     const omrAddr = process.env.OPTIMISTIC_REGISTRY_ADDRESS;
-    if (omrAddr) {
+    const onChainEnabled = process.env.ENABLE_EXPERIMENT_ONCHAIN === "1";
+    if (omrAddr && onChainEnabled) {
         const prov = new ethers.JsonRpcProvider(process.env.LOCAL_RPC_URL || "http://127.0.0.1:8545");
         const signer = new ethers.Wallet(process.env.AGGREGATOR_PRIVATE_KEY || process.env.PRIVATE_KEY_SC3, prov);
         omrContract = new ethers.Contract(omrAddr, omrABI, signer);
         console.log("✅ Connected to OptimisticModelRegistry:", omrAddr);
+    } else if (omrAddr) {
+        console.log("ℹ️  On-chain commitment disabled for this experiment stack.");
     }
 } catch (e) { console.log("⚠️  OptimisticModelRegistry not available:", e.message); }
 
@@ -55,6 +71,9 @@ let roundTimer = null;     // Timeout timer for the round
 // === ROUND TRIGGER ===
 function shouldTriggerFedAvg() {
     const numWorkers = Object.keys(workerUpdates).length;
+    // A commitment-bound proof has a fixed 30-worker statement. Do not consume
+    // a partial round before all openings required by the circuit are present.
+    if (omrContract) return numWorkers >= CIRCUIT_NUM_WORKERS;
     const minRequired = Math.ceil(EXPECTED_WORKERS * MIN_WORKERS_RATIO);
     return numWorkers >= minRequired;
 }
@@ -95,44 +114,30 @@ function flattenAndQuantize(neuralNetwork) {
     return flat.slice(0, CIRCUIT_VECTOR_SIZE).map(v => Math.max(0, v));
 }
 
-/**
- * Compute integer FedAvg matching exactly what the Circom circuit verifies:
- * for each dimension i: result[i] = floor(sum_of_workers[i] / numWorkers)
- */
-function computeQuantizedFedAvg(quantizedWorkers) {
-    const n = quantizedWorkers.length;
-    const result = new Array(CIRCUIT_VECTOR_SIZE).fill(0);
-    quantizedWorkers.forEach(ww => ww.forEach((v, i) => { result[i] += v; }));
-    return result.map(s => Math.floor(s / n));
-}
 
-// === FEDAVG: Deep recursive averaging of neural network weights ===
-function deepAverage(arrays) {
+// === BYZANTINE-ROBUST AGGREGATION: Coordinate-wise Median ===
+function deepAggregate(arrays, strategy) {
     if (!arrays || arrays.length === 0) return null;
-    const n = arrays.length;
-    return arrays[0].map((layer, layerIdx) => {
-        if (Array.isArray(layer)) {
-            const layerArrays = arrays.map(a => a[layerIdx]);
-            return averageLayer(layerArrays);
+    function traverse(coordArrays) {
+        const first = coordArrays[0];
+        if (Array.isArray(first)) {
+            return first.map((_, i) => traverse(coordArrays.map(arr => arr[i])));
         }
-        return arrays.reduce((sum, a) => sum + a[layerIdx], 0) / n;
-    });
+        return aggregate(coordArrays.map(v => [v]), strategy)[0];
+    }
+    return traverse(arrays);
 }
 
-function averageLayer(layerArrays) {
-    const n = layerArrays.length;
-    const first = layerArrays[0];
-    if (!Array.isArray(first)) {
-        return layerArrays.reduce((sum, v) => sum + v, 0) / n;
-    }
-    return first.map((_, i) => averageLayer(layerArrays.map(la => la[i])));
+function computeQuantizedMedianTwice(quantizedWorkers) {
+    return Array.from({ length: CIRCUIT_VECTOR_SIZE }, (_, coordinate) =>
+        medianTwice(quantizedWorkers.map((worker) => worker[coordinate])));
 }
 
 // === CONVERGENCE LOGGING ===
 function logConvergence(weights, numWorkers) {
-    const line = `${Date.now()},${roundCount},${weights.join(",")},${numWorkers}\n`;
+    const line = `${Date.now()},${safeSeed},SYNTHETIC,${roundCount},${weights.join(",")},${numWorkers}\n`;
     if (!fs.existsSync(CONVERGE_LOG)) {
-        fs.writeFileSync(CONVERGE_LOG, "timestamp,round,w_sec,w_lat,w_cost,w_load,w_rel,num_workers\n");
+        fs.writeFileSync(CONVERGE_LOG, "timestamp,seed,provenance,round,w_sec,w_lat,w_cost,w_load,w_rel,num_workers\n");
     }
     fs.appendFileSync(CONVERGE_LOG, line);
 }
@@ -156,83 +161,112 @@ async function executeFedAvg() {
     }
 
     isExecutingFedAvg = true;
-    roundCount++;
-    console.log(`\n🔄 ===== FEDAVG ROUND ${roundCount} (${numWorkers}/${EXPECTED_WORKERS} workers) =====`);
 
-    // 1. Average MAUT weights
-    const allWeights = Object.values(currentUpdates).map(u => u.weights);
-    globalWeights = allWeights[0].map((_, dim) => {
-        const avg = allWeights.reduce((sum, w) => sum + w[dim], 0) / allWeights.length;
-        return Math.round(avg);
-    });
-    // Normalize to sum=100
-    const total = globalWeights.reduce((a, b) => a + b, 0);
-    if (total !== 100) {
-        const diff = 100 - total;
-        globalWeights[0] += diff;
-    }
+    try {
+        roundCount++;
+        console.log(`\n🔄 ===== FEDAVG ROUND ${roundCount} (${numWorkers}/${EXPECTED_WORKERS} workers) =====`);
 
-    // 2. Average neural networks (FedAvg on float weights - used for globalBrain broadcast)
-    const allBrains = Object.values(currentUpdates).filter(u => u.neuralNetwork).map(u => u.neuralNetwork);
-    if (allBrains.length > 0) {
-        globalBrain = deepAverage(allBrains);
-        console.log(`   \uD83E\uDDE0 Averaged ${allBrains.length} neural networks (float FedAvg)`);
-    }
-
-    // 2b. Quantize DQN weights for ZK-ML proof (must match circuit shape EXACTLY)
-    let quantizedWorkers = allBrains.map(b => flattenAndQuantize(b));
-    if (quantizedWorkers.length < CIRCUIT_NUM_WORKERS) {
-        const dummy = new Array(CIRCUIT_VECTOR_SIZE).fill(QUANTIZE_OFFSET);
-        while (quantizedWorkers.length < CIRCUIT_NUM_WORKERS) quantizedWorkers.push([...dummy]);
-    } else {
-        quantizedWorkers = quantizedWorkers.slice(0, CIRCUIT_NUM_WORKERS);
-    }
-    const quantizedGlobal = computeQuantizedFedAvg(quantizedWorkers);
-
-    console.log(`   \uD83D\uDCCA Global MAUT Weights: [${globalWeights.join(", ")}]`);
-    console.log(`   \uD83D\uDD22 Quantized DQN vector (first 5/${CIRCUIT_VECTOR_SIZE}): [${quantizedGlobal.slice(0,5).join(", ")}...]`);
-    logConvergence(globalWeights, numWorkers);
-
-    // 3. On-chain commitment (optional)
-    if (omrContract) {
-        try {
-            // Fetch the absolute latest nonce from the node to avoid "Replacement transaction underpriced" errors
-            const currentNonce = await omrContract.runner.getNonce("latest");
-            
-            const root = ethers.id(JSON.stringify(globalWeights) + roundCount);
-            const tx = await omrContract.proposeModel(
-                globalWeights[0], globalWeights[1], globalWeights[2],
-                globalWeights[3], globalWeights[4], root,
-                { value: ethers.parseEther("0.1"), gasLimit: 500000, nonce: currentNonce }
-            );
-            const receipt = await tx.wait(1);
-            
-            let currentId = 0;
-            for (const log of receipt.logs) {
-                try {
-                    const parsed = omrContract.interface.parseLog(log);
-                    if (parsed && parsed.name === "ModelProposed") {
-                        currentId = Number(parsed.args[0]);
-                    }
-                } catch (e) {}
+        // 1. Aggregate MAUT weights with the configured, explicitly logged strategy.
+        const allWeights = Object.values(currentUpdates).map(u => u.weights);
+        globalWeights = aggregate(allWeights, AGGREGATION_STRATEGY);
+        if (AGGREGATION_STRATEGY === "median" && allWeights.length === CIRCUIT_NUM_WORKERS) {
+            globalWeights = canonicalMautAggregation(quantizeMautVectors(allWeights)).proposed;
+        } else {
+            // Partial/non-median rounds remain simulation-only.
+            const aggregateSum = globalWeights.reduce((sum, value) => sum + value, 0);
+            if (aggregateSum > 0) {
+                globalWeights = globalWeights.map(value => Math.round((value / aggregateSum) * 100));
+                const total = globalWeights.reduce((sum, value) => sum + value, 0);
+                if (total !== 100) globalWeights[0] += 100 - total;
             }
-            
-            console.log(`   \u26D3\uFE0F  Committed to chain. ID: ${currentId}, Hash: ${tx.hash}`);
-            
-            lastProposal = {
-                id: currentId,
-                workerWeights: quantizedWorkers,
-                globalWeights: quantizedGlobal,
-                globalMautWeights: globalWeights
-            };
-        } catch (e) { 
-            // Only print a short error message instead of the full JSON stack trace to avoid terminal spam
-            console.error("   \u26A0\uFE0F On-chain commit skipped (network too fast):", e.shortMessage || "Nonce collision"); 
         }
-    }
 
-    roundStartTime = null;
-    isExecutingFedAvg = false;
+        // 2. Aggregate neural-network coordinates with the same configured strategy.
+        const allBrains = Object.values(currentUpdates).filter(u => u.neuralNetwork).map(u => u.neuralNetwork);
+        if (allBrains.length > 0) {
+            globalBrain = deepAggregate(allBrains, AGGREGATION_STRATEGY);
+            console.log(`   🧠 Aggregated ${allBrains.length} neural networks (${AGGREGATION_STRATEGY})`);
+        }
+
+        // 2b. Quantize DQN weights for ZK-ML proof (must match circuit shape EXACTLY)
+        const quantizedWorkers = allBrains.map(brain => flattenAndQuantize(brain));
+        const quantizedGlobalTwice = quantizedWorkers.length === CIRCUIT_NUM_WORKERS
+            ? computeQuantizedMedianTwice(quantizedWorkers)
+            : [];
+
+        console.log(`   \uD83D\uDCCA Global MAUT Weights: [${globalWeights.join(", ")}]`);
+        if (quantizedGlobalTwice.length) {
+            console.log(`   \uD83D\uDD22 Committed median DQN vector x2 (first 5/${CIRCUIT_VECTOR_SIZE}): [${quantizedGlobalTwice.slice(0,5).join(", ")}...]`);
+        }
+        logConvergence(globalWeights, numWorkers);
+
+        // 3. On-chain commitment (optional)
+        if (omrContract) {
+            try {
+                // Fetch the absolute latest nonce from the node to avoid "Replacement transaction underpriced" errors
+                const currentNonce = await omrContract.runner.getNonce("latest");
+
+                if (
+                    AGGREGATION_STRATEGY !== "median" ||
+                    quantizedWorkers.length !== CIRCUIT_NUM_WORKERS ||
+                    allWeights.length !== CIRCUIT_NUM_WORKERS
+                ) {
+                    throw new Error("Canonical on-chain proposal requires exactly 30 median-aggregated worker updates");
+                }
+                const expectedId = Number(await omrContract.proposalCount());
+                const proofDomain = await omrContract.proofDomainFor(
+                    await omrContract.runner.getAddress(),
+                    expectedId
+                );
+                const commitmentBundle = await buildAggregationCommitments({
+                    workerModelValues: quantizedWorkers,
+                    globalModelTwice: quantizedGlobalTwice,
+                    workerMautBasisPoints: quantizeMautVectors(allWeights),
+                }, proofDomain);
+                const dataCommitment = ethers.keccak256(ethers.toUtf8Bytes(JSON.stringify({
+                    round: roundCount,
+                    seed: safeSeed,
+                    commitmentDigestSha256: commitmentBundle.commitmentDigestSha256,
+                })));
+                const tx = await omrContract.proposeModel(
+                    expectedId,
+                    globalWeights,
+                    commitmentBundle.workerModelRootsRoot,
+                    commitmentBundle.globalModelRoot,
+                    commitmentBundle.workerMautCommitment,
+                    dataCommitment,
+                    { value: ethers.parseEther("0.1"), gasLimit: 800000, nonce: currentNonce }
+                );
+                const receipt = await tx.wait(1);
+
+                let currentId = 0;
+                for (const log of receipt.logs) {
+                    try {
+                        const parsed = omrContract.interface.parseLog(log);
+                        if (parsed && parsed.name === "ModelProposed") {
+                            currentId = Number(parsed.args[0]);
+                        }
+                    } catch (e) {}
+                }
+
+                console.log(`   \u26D3\uFE0F  Committed to chain. ID: ${currentId}, Hash: ${tx.hash}`);
+
+                lastProposal = {
+                    id: currentId,
+                    commitments: commitmentBundle,
+                    globalMautWeights: globalWeights,
+                };
+            } catch (e) {
+                // Only print a short error message instead of the full JSON stack trace to avoid terminal spam
+                console.error("   \u26A0\uFE0F On-chain commit skipped (network too fast):", e.shortMessage || "Nonce collision");
+            }
+        }
+    } catch (error) {
+        console.error("   ❌ [Aggregator] Fatal error during FedAvg execution:", error);
+    } finally {
+        roundStartTime = null;
+        isExecutingFedAvg = false;
+    }
 }
 
 // === API ENDPOINT ===
@@ -255,7 +289,7 @@ app.post('/submit_model', async (req, res) => {
     res.json({ globalWeights, globalNeuralNetwork: globalBrain });
 });
 
-// === ZK-ML LOGIC ===
+// === HISTORICAL FEDAVG PROVER (not called by the canonical median path) ===
 let lastProposal = null; // Store quantized DQN weights for potential ZK challenge response
 
 /**
@@ -266,7 +300,7 @@ let lastProposal = null; // Store quantized DQN weights for potential ZK challen
  * @param {number[]}   quantizedGlobalWeights   - [CIRCUIT_VECTOR_SIZE] integer array (floor FedAvg result)
  * @param {number}     proposalId               - On-chain proposal ID used as the public modelId signal
  */
-async function generateZKMLProof(quantizedWorkerWeights, quantizedGlobalWeights, proposalId) {
+async function generateHistoricalFedAvgProof(quantizedWorkerWeights, quantizedGlobalWeights, proposalId) {
     console.log(`\n⏳ [ZK-ML] Generating Proof of Training (FedAvg over ${CIRCUIT_VECTOR_SIZE} params, ${CIRCUIT_NUM_WORKERS} workers)...`);
     const startTime = Date.now();
     
@@ -318,9 +352,28 @@ async function generateZKMLProof(quantizedWorkerWeights, quantizedGlobalWeights,
     }
 }
 
+async function generateRobustAggregationProof(commitments, challengedCoordinate) {
+    const input = makeChallengeWitness(commitments, Number(challengedCoordinate));
+    const startedAt = Date.now();
+    const { proof, publicSignals } = await snarkjs.groth16.fullProve(
+        input,
+        path.join(__dirname, "../build/zkp/robust_aggregation_js/robust_aggregation.wasm"),
+        path.join(__dirname, "../build/zkp/robust_aggregation_final.zkey")
+    );
+    const duration = Date.now() - startedAt;
+    const pA = [proof.pi_a[0], proof.pi_a[1]];
+    const pB = [
+        [proof.pi_b[0][1], proof.pi_b[0][0]],
+        [proof.pi_b[1][1], proof.pi_b[1][0]],
+    ];
+    const pC = [proof.pi_c[0], proof.pi_c[1]];
+    console.log(`✅ Robust aggregation proof generated in ${duration}ms for coordinate ${challengedCoordinate}`);
+    return { pA, pB, pC, publicSignals };
+}
+
 // === ON-CHAIN LISTENER ===
 if (omrContract) {
-    omrContract.on("ModelChallenged", async (id, challenger) => {
+    omrContract.on("ModelChallenged", async (id, challenger, coordinate) => {
         console.log(`\n🚨 [ALERT] Model #${id} was challenged by ${challenger}!`);
         if (!lastProposal || lastProposal.id !== Number(id)) {
             console.log("   ⚠️ No cached data for this proposal ID.");
@@ -328,15 +381,14 @@ if (omrContract) {
         }
         
         try {
-            const { pA, pB, pC } = await generateZKMLProof(
-                lastProposal.workerWeights,
-                lastProposal.globalWeights,
-                lastProposal.id
+            const { pA, pB, pC } = await generateRobustAggregationProof(
+                lastProposal.commitments,
+                coordinate
             );
             
             let gasUsed = 0;
             console.log(`📡 [ZK-ML] Submitting Proof to OptimisticModelRegistry...`);
-            const tx = await omrContract.resolveChallenge(id, pA, pB, pC, { gasLimit: 2000000 });
+            const tx = await omrContract.resolveChallenge(id, pA, pB, pC, { gasLimit: 2500000 });
             const receipt = await tx.wait();
             gasUsed = receipt.gasUsed;
             
@@ -353,14 +405,14 @@ if (omrContract) {
 // === HEALTH ===
 app.get('/health', (req, res) => res.json({
     status: 'ok', round: roundCount, workers: Object.keys(workerUpdates).length,
-    globalWeights
+    aggregationStrategy: AGGREGATION_STRATEGY, experimentSeed: safeSeed, globalWeights
 }));
 
 // === START ===
 const PORT = 3000;
 app.listen(PORT, () => {
     console.log("==========================================");
-    console.log(`CHARON AGGREGATOR SERVER (FedAvg) :${PORT}`);
+    console.log(`CHARON AGGREGATOR SERVER (${AGGREGATION_STRATEGY}) :${PORT}`);
     console.log(`   Expecting ${EXPECTED_WORKERS} workers per round`);
     console.log(`   ZK-ML Mode: ${process.env.ZKML_MODE || 'sim'}`);
     console.log("==========================================");

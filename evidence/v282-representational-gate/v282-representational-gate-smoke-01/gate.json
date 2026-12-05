@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.8.2-relay-aware-representational-gate-development",
+  "status": "development-representational-gate-not-validation-or-final-evidence",
+  "canonical": false,
+  "smoke": true,
+  "trainingSeeds": [
+    181
+  ],
+  "evaluationSeeds": [
+    191
+  ],
+  "representations": [
+    {
+      "representation": "aggregate26",
+      "observations": 6,
+      "teacherActionMse": 0.28843595192204213,
+      "meanDeltaStatic": -0.0000402501629830169,
+      "meanDeltaMpc": 0.006389613858813953,
+      "worstCellDeltaStatic": -0.00031717935061492675,
+      "cells": [
+        {
+          "schedule": "persistent_blocks",
+          "profile": "trace_grounded",
+          "deltaStatic": -0.00031717935061492675,
+          "deltaMpc": 0.013703314503635822
+        },
+        {
+          "schedule": "persistent_blocks",
+          "profile": "pareto_stress",
+          "deltaStatic": 0,
+          "deltaMpc": 0.00889994659118526
+        },
+        {
+          "schedule": "alternating_blocks",
+          "profile": "trace_grounded",
+          "deltaStatic": -0.000021130035423255755,
+          "deltaMpc": 0.0030989235301962514
+        },
+        {
+          "schedule": "alternating_blocks",
+          "profile": "pareto_stress",
+          "deltaStatic": 0.00009680840814008107,
+          "deltaMpc": 0.005079877407887845
+        },
+        {
+          "schedule": "random_persistent",
+          "profile": "trace_grounded",
+          "deltaStatic": 0,
+          "deltaMpc": -0.014457734700494385
+        },
+        {
+          "schedule": "random_persistent",
+          "profile": "pareto_stress",
+          "deltaStatic": 0,
+          "deltaMpc": 0.022013355820472924
+        }
+      ]
+    },
+    {
+      "representation": "relayAware116",
+      "observations": 6,
+      "teacherActionMse": 0.2701743195947434,
+      "meanDeltaStatic": -0.0001466349157677275,
+      "meanDeltaMpc": 0.006283229106029242,
+      "worstCellDeltaStatic": -0.0009099300117783038,
+      "cells": [
+        {
+          "schedule": "persistent_blocks",
+          "profile": "trace_grounded",
+          "deltaStatic": -0.0006811657376403213,
+          "deltaMpc": 0.013339328116610427
+        },
+        {
+          "schedule": "persistent_blocks",
+          "profile": "pareto_stress",
+          "deltaStatic": 0.0001714451843637943,
+          "deltaMpc": 0.009071391775549054
+        },
+        {
+          "schedule": "alternating_blocks",
+          "profile": "trace_grounded",
+          "deltaStatic": 0.0006394448241830997,
+          "deltaMpc": 0.003759498389802607
+        },
+        {
+          "schedule": "alternating_blocks",
+          "profile": "pareto_stress",
+          "deltaStatic": -0.0009099300117783038,
+          "deltaMpc": 0.00407313898796946
+        },
+        {
+          "schedule": "random_persistent",
+          "profile": "trace_grounded",
+          "deltaStatic": 0,
+          "deltaMpc": -0.014457734700494385
+        },
+        {
+          "schedule": "random_persistent",
+          "profile": "pareto_stress",
+          "deltaStatic": -0.00009960375373463393,
+          "deltaMpc": 0.02191375206673829
+        }
+      ]
+    }
+  ],
+  "relativeMseReduction": 0.06331260789651638,
+  "criteria": {
+    "relayAwareMseAcceptable": false,
+    "relayAwareReducesAliasing": false,
+    "relayAwareBeatsStatic": false,
+    "relayAwareTracksMpc": true,
+    "noSevereCellRegression": true
+  },
+  "decision": "REPRESENTATION_GATE_FAIL_REDESIGN_CONTROLLER_STATE",
+  "governance": {
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false,
+    "teacherAvailableToFrozenActor": false,
+    "sacTrainingPerformed": false
+  }
+}

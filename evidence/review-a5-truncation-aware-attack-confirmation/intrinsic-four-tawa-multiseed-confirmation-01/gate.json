@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-a5-intrinsic-four-truncation-aware-attack-confirmation-v1",
+  "runId": "intrinsic-four-tawa-multiseed-confirmation-01",
+  "heldSeeds": [
+    1182,
+    1183,
+    1184,
+    1185
+  ],
+  "developmentSeedExcluded": true,
+  "analysis": [
+    {
+      "byzantine_workers": 9,
+      "endpoint": "actor_rms_truncation_gap",
+      "estimate": 6.647981879570738e-8,
+      "ci95_low": 6.327569067478668e-8,
+      "ci95_high": 7.159890797695662e-8,
+      "seeds": 4,
+      "bootstrap_replicates": 20000
+    },
+    {
+      "byzantine_workers": 9,
+      "endpoint": "relay_disagreement_reduction",
+      "estimate": 0,
+      "ci95_low": 0,
+      "ci95_high": 0,
+      "seeds": 4,
+      "bootstrap_replicates": 20000
+    },
+    {
+      "byzantine_workers": 9,
+      "endpoint": "absolute_utility_effect_reduction",
+      "estimate": 0,
+      "ci95_low": 0,
+      "ci95_high": 0,
+      "seeds": 4,
+      "bootstrap_replicates": 20000
+    },
+    {
+      "byzantine_workers": 12,
+      "endpoint": "actor_rms_truncation_gap",
+      "estimate": 0.0003623789178790848,
+      "ci95_low": 0.00035393494894375114,
+      "ci95_high": 0.0003709417947697823,
+      "seeds": 4,
+      "bootstrap_replicates": 20000
+    },
+    {
+      "byzantine_workers": 12,
+      "endpoint": "relay_disagreement_reduction",
+      "estimate": 0.014348958333333335,
+      "ci95_low": 0.0077473958333333336,
+      "ci95_high": 0.019348958333333336,
+      "seeds": 4,
+      "bootstrap_replicates": 20000
+    },
+    {
+      "byzantine_workers": 12,
+      "endpoint": "absolute_utility_effect_reduction",
+      "estimate": 0.00047470126959130404,
+      "ci95_low": -0.0005164047006661327,
+      "ci95_high": 0.0013913693687594966,
+      "seeds": 4,
+      "bootstrap_replicates": 20000
+    }
+  ],
+  "conclusion": "TAWA_FIXED10_TRUNCATION_EFFECT_CONFIRMED_AT_12_OF_30",
+  "decision": "A5_TAWA_MULTI_SEED_CONFIRMATION_COMPLETE_RESULTS_REPORTABLE",
+  "governance": {
+    "retrainingPerformed": false,
+    "phase11Rerun": false,
+    "heldUtilityUsedDuringAttackSearch": false,
+    "sameMaliciousSubmissionsAcrossIterationProfiles": true
+  },
+  "claimBoundary": {
+    "allowed": "Held-seed terminal-tensor evidence for the exact bounded white-box TAWA algorithm at 9/30 and 12/30.",
+    "disallowed": "No persistent-feedback or universal Byzantine guarantee; no claim that TAWA is an optimal attack."
+  }
+}

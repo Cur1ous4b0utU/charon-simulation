@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "charon-centered-five-e1-e3-trust-v3-local-v1",
+  "runId": "centered-five-e1-e3-trust-v3-local-01",
+  "createdAtUtc": "2026-08-11T01:19:21.507Z",
+  "status": "local-engineering-evidence-not-public-deployment",
+  "config": "configs/centered-five-e1-e3-trust-v3-local-v1.json",
+  "configSha256": "26d9c82f1a2300a740611915475d1bd72e3b120039117ac2663b6de90230915f",
+  "source": {
+    "cleanAdvancementDecision": "ADVANCE_TO_CENTERED_FIVE_GEOMETRIC_MEDIAN_ENSEMBLE_REVIEW",
+    "fixedE0Decision": "CENTERED_FIVE_E0_DECISION_LEVEL_FIXED_POINT_EQUIVALENCE_PASS",
+    "fixedModel": "evidence/e2e-e0/centered-five-fixed-runtime-equivalence-canonical-01/models/algorithm-seed-801.fixed.json",
+    "fixedModelSha256": "62146bd85ee0df7c93429bd3b5313e4fdbaa8115a0ef2a8323a2eb099ff7da8a",
+    "canonicalModelCommitment": "0x2b4c843c1fa13dc1929d7f2686e7b7e7600bd05d5c87dcae2bc8abdc5a4735b7",
+    "modelNeuronRoot": "0xd42945af3bb99f796f47265ea69f9ce4dd082510b1834c3df11c641858aae62e",
+    "modelBindingHash": "0x4efa7c3cfbc7900441b68f0e5f962c8f2819cdf9330b87f7ecf0d88671a3bf7e"
+  },
+  "architecture": {
+    "actor": [
+      26,
+      128,
+      128,
+      10
+    ],
+    "actorParameterCount": 21258,
+    "jointFederationParameterCount": 62732,
+    "actionMapping": "centered_five",
+    "rawActionCoordinates": 5,
+    "centeredActionCoordinates": 5,
+    "fixedPointScale": "1000000000",
+    "modelFormat": "charon.fixed-actor.v1"
+  },
+  "campaign": {
+    "unitTestsPassed": true,
+    "contractTestsPassed": true,
+    "cases": [
+      "unknown_model",
+      "malformed_canonical_statement",
+      "contextual_replay",
+      "tampered_neuron",
+      "wrong_raw_or_centered_action",
+      "wrong_projected_or_accepted_weights",
+      "candidate_mutation",
+      "candidate_omission",
+      "wrong_selected_relay",
+      "wrong_selected_adapter",
+      "valid_data_reveal",
+      "missed_data_reveal_slash"
+    ]
+  },
+  "governance": {
+    "historicalE1bRevision2AndE3RemainImmutable": true,
+    "publicDeploymentAuthorized": false,
+    "expensiveCanonicalCampaignAuthorized": false,
+    "lockedValidationSeeds": [
+      901,
+      902,
+      903,
+      904,
+      905,
+      906,
+      907,
+      908,
+      909,
+      910,
+      911,
+      912,
+      913,
+      914,
+      915,
+      916,
+      917,
+      918,
+      919,
+      920
+    ],
+    "lockedFinalSeeds": [
+      921,
+      922,
+      923,
+      924,
+      925,
+      926,
+      927,
+      928,
+      929,
+      930,
+      931,
+      932,
+      933,
+      934,
+      935,
+      936,
+      937,
+      938,
+      939,
+      940
+    ],
+    "lockedSeedsMayBeReadOrRun": false,
+    "existingEvidenceMayBeOverwritten": false
+  },
+  "claimBoundary": {
+    "establishedByLocalCampaign": "Executable local binding and negative-path behavior for the centered-five V3 trust chain.",
+    "notEstablished": [
+      "public-chain deployment or gas",
+      "permissionless completeness of candidate membership",
+      "external telemetry provenance",
+      "off-chain publication or replication of every DA chunk",
+      "economically calibrated proposer/challenger bonds",
+      "Sybil resistance",
+      "destination-chain consensus finality"
+    ]
+  },
+  "decision": "CENTERED_FIVE_E1_E3_TRUST_V3_LOCAL_NEGATIVE_CAMPAIGN_PASS"
+}

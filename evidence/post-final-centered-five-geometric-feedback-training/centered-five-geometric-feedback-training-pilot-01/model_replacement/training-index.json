@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "post-final-centered-five-geometric-feedback-byzantine-pilot-v1",
+  "canonical": false,
+  "smoke": false,
+  "federationSeeds": [
+    851
+  ],
+  "poisonCondition": "model_replacement",
+  "byzantineWorkers": 9,
+  "broadcastPoisonedAggregate": true,
+  "feedbackIntoSubsequentRounds": true,
+  "initializationAlgorithmSeeds": [
+    801
+  ],
+  "workers": 30,
+  "rounds": 20,
+  "completedModels": 1,
+  "actorHashes": [
+    {
+      "algorithmSeed": 851,
+      "initializationAlgorithmSeed": 801,
+      "sha256": "c58877ab527da2017b3c30153fa72ff6a6587641696606e173607f4c8254a673"
+    }
+  ],
+  "daoRuntimeActions": false,
+  "mpcRuntimeActions": false,
+  "teacherRuntimeActions": false,
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

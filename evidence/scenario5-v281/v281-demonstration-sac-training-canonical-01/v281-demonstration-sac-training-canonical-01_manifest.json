@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "runId": "v281-demonstration-sac-training-canonical-01",
+  "scenario": "v281_demonstration_warmstarted_cumulative_sac_training",
+  "seed": "161",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-07-31T06:05:22.564Z",
+  "config": {
+    "runId": "v281-demonstration-sac-training-canonical-01",
+    "protocolVersion": "2.8.1-demonstration-warmstarted-cumulative-sac-development",
+    "canonical": false,
+    "smoke": false,
+    "algorithmSeeds": [
+      161
+    ],
+    "episodes": 600,
+    "transactions": 1600,
+    "daoRuntimeActions": false,
+    "mpcRuntimeActions": false,
+    "teacherRuntimeActions": false,
+    "trainingOnlyTeacher": true,
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false,
+    "proofStackTouched": false
+  },
+  "files": [
+    "training-index.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

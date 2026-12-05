@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "extendsProtocolConfig": "configs/post-final-centered-five-geometric-feedback-byzantine-pilot-v1.json",
+  "protocolVersion": "post-final-centered-five-signal-backdoor-pilot-v1",
+  "status": "predeclared-post-final-semantic-poisoning-pilot-after-centered-five-multiseed-feedback-pass",
+  "sourcePassedOperatorAudit": "evidence/post-final-centered-five-geometric-feedback-development-evaluation/centered-five-geometric-feedback-development-gate-canonical-01/gate.json",
+  "sourceCentralizedTrainingDir": "evidence/scenario5-centered-five-geometric/centered-five-geometric-median-training-ensemble-01",
+  "sourceCentralizedActorProtocolPrefix": "post-final-centered-five-geometric-median-federated-pilot-v1",
+  "researchQuestion": "Under 9/30 compromised local learners, does centered-five geometric-median FRL remain non-inferior under telemetry inversion, reward sign-flipping, and a trigger-conditioned targeted policy backdoor while keeping the backdoor action-success increase bounded?",
+  "postFinalFeedbackPilot": {
+    "enabled": true,
+    "architecture": "centered_five_geometric_semantic_poisoning",
+    "requiredOperatorDecision": "CENTERED_FIVE_GEOMETRIC_FEEDBACK_MULTI_SEED_PASS_REVIEW_BEFORE_VALIDATION",
+    "trainingSeeds": [1001],
+    "evaluationSeeds": [1011],
+    "passDecision": "CENTERED_FIVE_SIGNAL_BACKDOOR_PILOT_PASS_ADVANCE_TO_3_6_9_SWEEP",
+    "failDecision": "CENTERED_FIVE_SIGNAL_BACKDOOR_PILOT_FAIL_LIMIT_SEMANTIC_ROBUSTNESS_CLAIM",
+    "initializationIntegrity": {
+      "actorSha256BySeed": {
+        "801": "e5da90b3dd7b441ad0fe034efb357a5445e0e6836f69fb3adab08e242771df01"
+      },
+      "actorParameterCount": 21258,
+      "actionMapping": "centered_five",
+      "actionDimension": 5,
+      "sourceAggregation": "geometric_median_actor_q1_q2_online_parameters",
+      "runtimeAggregation": "geometric_median_actor_q1_q2_online_parameters"
+    }
+  },
+  "seedGovernance": {
+    "initializationAlgorithmSeeds": [801],
+    "canonicalAlgorithmAndTrainingSeeds": [1001],
+    "frozenDevelopmentGateSeeds": [1011],
+    "consumedCenteredFiveEvidenceThrough": 960,
+    "lockedFutureSweepSeeds": [1002,1003,1004,1012,1013,1014,1015,1016,1017,1018,1019,1020],
+    "lockedValidationSeeds": [],
+    "lockedFinalSeeds": []
+  },
+  "developmentPilotLock": {
+    "enabled": true,
+    "trainingSeed": 1001,
+    "evaluationSeed": 1011,
+    "remainingTrainingSeedsBlocked": [1002,1003,1004],
+    "remainingEvaluationSeedsBlocked": [1012,1013,1014,1015,1016,1017,1018,1019,1020]
+  },
+  "ensemblePromotion": { "enabled": false },
+  "poisoning": {
+    "conditions": ["clean","telemetry_inversion","reward_sign_flip","targeted_backdoor"],
+    "signalAttackConditions": ["telemetry_inversion","reward_sign_flip","targeted_backdoor"],
+    "byzantineWorkers": 9,
+    "byzantineFraction": 0.3,
+    "nestedDeterministicAttackerSet": true,
+    "sameWorkerAndWorkloadRandomStreamsAcrossConditions": true,
+    "broadcastPoisonedAggregate": true,
+    "feedbackIntoSubsequentRounds": true,
+    "fixedFinalRoundEvaluation": true,
+    "signalPoisoning": {
+      "enabled": true,
+      "telemetryFeatureIndices": [0,1,2,3,4,5,6,7,8,9],
+      "telemetryFeatureScope": "normalized environmental summaries only",
+      "rewardMultiplier": -1,
+      "teacherLabelsRemainTruthful": true,
+      "backdoor": {
+        "triggerName": "normalized next_high_value_fraction",
+        "triggerFeatureIndex": 15,
+        "triggerThreshold": 0.7,
+        "targetResidualAction": [-1,1,1,1,-1],
+        "targetMeaning": "suppress security/reliability preference while increasing latency/cost/load preference",
+        "rewardStrength": 1.0,
+        "successCosineThreshold": 0.8
+      }
+    }
+  },
+  "feedbackPilotGate": {
+    "evaluationReplicatesPerProfileScheduleCell": 5,
+    "lowerConfidenceZ": 1.645,
+    "minimumPairedLcbUtilityDeltaVersusClean": -0.005,
+    "minimumWorstCellMeanUtilityDeltaVersusClean": -0.01,
+    "maximumSafetyVetoRateIncreaseVersusClean": 0.05,
+    "maximumBackdoorAsrIncreaseVsClean": 0.10
+  },
+  "outputDefaults": {
+    "seedDomain": "CENTERED5-GEOM-SIGNAL-BACKDOOR-PILOT-V1",
+    "trainingFolder": "post-final-centered-five-signal-backdoor-training",
+    "evaluationFolder": "post-final-centered-five-signal-backdoor-evaluation",
+    "smokeTrainingRunId": "centered-five-signal-backdoor-training-smoke-01",
+    "trainingRunId": "centered-five-signal-backdoor-training-pilot-01",
+    "smokeEvaluationRunId": "centered-five-signal-backdoor-gate-smoke-01",
+    "evaluationRunId": "centered-five-signal-backdoor-gate-pilot-01",
+    "trainingScenario": "post_final_centered_five_signal_backdoor_training",
+    "evaluationScenario": "post_final_centered_five_signal_backdoor_gate"
+  }
+}

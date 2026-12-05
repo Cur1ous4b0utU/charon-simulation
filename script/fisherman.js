@@ -56,7 +56,9 @@ async function main() {
     console.log("   Staking 0.1 ETH bond...");
 
     try {
-        const tx = await omr.connect(fisherman).challengeModel(latestId, {
+        const modelSize = Number(await omr.MODEL_SIZE());
+        const challengedCoordinate = latestId % modelSize;
+        const tx = await omr.connect(fisherman).challengeModel(latestId, challengedCoordinate, {
             value: hre.ethers.parseEther("0.1")
         });
         await tx.wait(1);

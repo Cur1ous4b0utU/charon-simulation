@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "post-final-centered-five-mechanism-ablation-no-dagger-v1",
+  "canonical": true,
+  "smoke": false,
+  "bcOnly": false,
+  "algorithmSeeds": [
+    1051,
+    1052,
+    1053,
+    1054,
+    1055
+  ],
+  "episodes": 200,
+  "transactions": 1600,
+  "completedModels": 5,
+  "actorHashes": [
+    {
+      "algorithmSeed": 1051,
+      "sha256": "55da24e032654b4b26b4b42a26f9ab87353839e405b12cf7bc074e11ee53c31b"
+    },
+    {
+      "algorithmSeed": 1052,
+      "sha256": "19afb473a9f2a1598ccecec940eb829e88f72d045747caf230bdd8a0970beb82"
+    },
+    {
+      "algorithmSeed": 1053,
+      "sha256": "da99ea8047cddf25c59af33e32d5c29f590f80405c2dd3e9e38ceddb37db2007"
+    },
+    {
+      "algorithmSeed": 1054,
+      "sha256": "a5a626c684cc653613a3caf1a87e37a7e8812e51aa6b8f3419c77ae7ae3ad48a"
+    },
+    {
+      "algorithmSeed": 1055,
+      "sha256": "8680ee0c9f98a83df3a4080c3bf0c8b2688046fc8b22c17e0a72f05daa932422"
+    }
+  ],
+  "daoRuntimeActions": false,
+  "mpcRuntimeActions": false,
+  "teacherRuntimeActions": false,
+  "trainingOnlyTeacher": true,
+  "empiricalSafeRlComparator": false,
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

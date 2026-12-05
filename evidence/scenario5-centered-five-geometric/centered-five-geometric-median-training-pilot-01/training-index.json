@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "post-final-centered-five-geometric-median-federated-pilot-v1",
+  "canonical": true,
+  "smoke": false,
+  "federationSeeds": [
+    801
+  ],
+  "initializationAlgorithmSeeds": [
+    661
+  ],
+  "workers": 30,
+  "rounds": 20,
+  "completedModels": 1,
+  "actorHashes": [
+    {
+      "algorithmSeed": 801,
+      "initializationAlgorithmSeed": 661,
+      "sha256": "e5da90b3dd7b441ad0fe034efb357a5445e0e6836f69fb3adab08e242771df01"
+    }
+  ],
+  "daoRuntimeActions": false,
+  "mpcRuntimeActions": false,
+  "teacherRuntimeActions": false,
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

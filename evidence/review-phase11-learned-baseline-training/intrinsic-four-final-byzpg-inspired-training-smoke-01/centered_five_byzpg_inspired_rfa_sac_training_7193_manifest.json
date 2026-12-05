@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "runId": "centered_five_byzpg_inspired_rfa_sac_training_7193",
+  "scenario": "centered_five_byzpg_inspired_rfa_sac_training",
+  "seed": "7193",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-20T03:44:49.040Z",
+  "config": {
+    "runId": "intrinsic-four-final-byzpg-inspired-training-smoke-01",
+    "smoke": true,
+    "trainingSeeds": [
+      7193
+    ],
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false,
+    "evaluationSeedsTouched": false
+  },
+  "files": [
+    "training-index.json"
+  ],
+  "git": {
+    "commit": "a397db6230745d8e82e920820b935ed96fe30df1",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "runId": "scenario1-sac-v231-hold-init-canonical-01",
+  "scenario": "sac_v231_exact_hold_common_initialization_audit",
+  "seed": "21-22-23-24-25-26-27-28-29-30-31-32-33-34-35-36-37-38-39-40",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-07-29T09:38:53.513Z",
+  "config": {
+    "runId": "scenario1-sac-v231-hold-init-canonical-01",
+    "seeds": [
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "cells": [
+      "nominal",
+      "latency",
+      "capacity",
+      "reliability",
+      "cost",
+      "eligibility",
+      "security"
+    ],
+    "transactions": 1000,
+    "gridStep": 4,
+    "repetitions": 10000,
+    "bundleFile": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\scenario1-training\\scenario1-sac-frozen-ensemble-v231-01\\frozen-sac-models.json",
+    "bundleSha256": "d0d9ffd2ef08d3dbfe166eaa995c00e19203f205a2a01e8ab11ea3f83135c7d1",
+    "initialWeights": [
+      14.666666666666666,
+      28,
+      14.666666666666666,
+      14.666666666666666,
+      28
+    ],
+    "exactCurrentHold": true,
+    "trainingPerformed": false,
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false
+  },
+  "files": [
+    "audit_rows.partial.json",
+    "audit_rows.csv",
+    "policy_summary.csv",
+    "oracle_headroom_by_cell.csv",
+    "sac_tuned_init_effect_by_cell.csv",
+    "oracle_diagnostics.csv",
+    "audit.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "runId": "review-b7-noniid-ci-definition-01",
+  "scenario": "review-phase5-noniid-sensitivity",
+  "seed": "REVIEW_PHASE5_NONIID_SENSITIVITY_BOOTSTRAP_V1",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-09-14T14:59:42.335Z",
+  "config": {
+    "schemaVersion": 1,
+    "protocolVersion": "review-phase5-intrinsic-four-noniid-sensitivity-v1",
+    "status": "predeclared-after-confirmation-before-run",
+    "sourcePhase5Config": "configs/review-phase5-robust-aggregation-v1.json",
+    "sourcePhase5ConfigSha256": "806a1c2bb1b1b943ce5e3874a259adeb52682cc0417024fc772c1abda712b5b6",
+    "sourceConfirmationConfig": "configs/review-phase5-robust-aggregation-confirmation-v1.json",
+    "sourceConfirmationConfigSha256": "317169edf2f17c63d2bd9611bb9e626a3e45248252efd2fcb3d39ed217c9282f",
+    "sourceConfirmationGate": "evidence/review-phase5-robust-aggregation-confirmation/intrinsic-four-robust-aggregation-confirmation-multiseed-01/gate.json",
+    "sourceConfirmationGateSha256": "9b09db2462a18bbdf23517a8be1302fd4dac78d0e993a7fdb422365d163efaeb",
+    "requiredConfirmationDecision": "PHASE5_MULTI_SEED_CONFIRMATION_COMPLETE_RESULTS_REPORTABLE",
+    "diagnosticSeeds": [
+      1182,
+      1183,
+      1184,
+      1185
+    ],
+    "pairing": "reuse each held diagnostic seed across low/current/high regimes; current uses the completed confirmation evidence and is not rerun",
+    "regimes": [
+      {
+        "id": "low",
+        "privateRounds": [
+          1,
+          7,
+          13,
+          19
+        ],
+        "sharedCoverageRounds": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          16,
+          17,
+          18,
+          20
+        ],
+        "sharedCoverageCellIndices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          0,
+          1,
+          2,
+          3
+        ],
+        "privateRoundFraction": 0.2
+      },
+      {
+        "id": "current",
+        "privateRounds": [
+          1,
+          4,
+          7,
+          10,
+          13,
+          16,
+          19,
+          20
+        ],
+        "sharedCoverageRounds": [
+          2,
+          3,
+          5,
+          6,
+          8,
+          9,
+          11,
+          12,
+          14,
+          15,
+          17,
+          18
+        ],
+        "sharedCoverageCellIndices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "privateRoundFraction": 0.4,
+        "source": "completed held-seed confirmation; no rerun"
+      },
+      {
+        "id": "high",
+        "privateRounds": [
+          1,
+          2,
+          4,
+          5,
+          7,
+          8,
+          10,
+          11,
+          13,
+          14,
+          16,
+          17,
+          19,
+          20
+        ],
+        "sharedCoverageRounds": [
+          3,
+          6,
+          9,
+          12,
+          15,
+          18
+        ],
+        "sharedCoverageCellIndices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "privateRoundFraction": 0.7
+      }
+    ],
+    "executedRegimes": [
+      "low",
+      "high"
+    ],
+    "frozenCampaign": {
+      "workers": 30,
+      "rounds": 20,
+      "attacks": [
+        "model_replacement",
+        "normalized",
+        "min_max"
+      ],
+      "corruptionSweep": [
+        0,
+        3,
+        6,
+        9,
+        12,
+        14
+      ],
+      "confirmatoryCorruptionLevels": [
+        3,
+        6,
+        9
+      ],
+      "primaryScope": "joint_actor_q1_q2",
+      "analyzedOperators": [
+        "fedavg",
+        "weiszfeld_10",
+        "multi_krum"
+      ],
+      "canonicalContinuityOperator": "weiszfeld_10",
+      "strongChallenger": "multi_krum",
+      "undefendedControl": "fedavg",
+      "operatorDefinitionsAndHyperparametersUnchanged": true,
+      "attackDefinitionsAndStrengthsUnchanged": true
+    },
+    "analysis": {
+      "primaryEndpoint": "macro_mean_relay_selection_disagreement",
+      "primaryMacro": "equal weight across three attacks and corruption levels 3,6,9 in the joint scope",
+      "cleanRetentionEndpoint": "paired_clean_constrained_utility_difference_vs_fedavg",
+      "cleanNonInferiorityMargin": -0.003,
+      "regimeContrasts": [
+        "low_minus_current",
+        "high_minus_current"
+      ],
+      "operatorContrastsPerRegime": [
+        "weiszfeld_10_minus_fedavg",
+        "multi_krum_minus_fedavg"
+      ],
+      "bootstrap": {
+        "method": "hierarchical paired bootstrap over diagnostic seeds then common workload cells",
+        "replicates": 20000,
+        "confidenceLevel": 0.95,
+        "seed": "REVIEW_PHASE5_NONIID_SENSITIVITY_BOOTSTRAP_V1"
+      },
+      "decisionRule": "always report all regimes; robustness persistence requires the upper 95% bound of the robust-operator minus FedAvg relay contrast to be below zero within that regime",
+      "selectionRule": "Weiszfeld remains canonical for proof-stack continuity; this sensitivity study cannot retroactively select an operator"
+    },
+    "parallelism": {
+      "unit": "one severity-seed run per isolated directory",
+      "maximumRecommended": 2,
+      "sharedRunDirectoryForbidden": true
+    },
+    "seedFirewall": {
+      "protectedValidationSeeds": [
+        901,
+        902,
+        903,
+        904,
+        905,
+        906,
+        907,
+        908,
+        909,
+        910,
+        911,
+        912,
+        913,
+        914,
+        915,
+        916,
+        917,
+        918,
+        919,
+        920
+      ],
+      "protectedFinalSeeds": [
+        921,
+        922,
+        923,
+        924,
+        925,
+        926,
+        927,
+        928,
+        929,
+        930,
+        931,
+        932,
+        933,
+        934,
+        935,
+        936,
+        937,
+        938,
+        939,
+        940
+      ]
+    },
+    "blocked": {
+      "phase6GateTriage": true,
+      "validation": true,
+      "final": true,
+      "proofRebuild": true,
+      "broadByzantineClaim": true
+    },
+    "output": {
+      "folder": "review-phase5-noniid-sensitivity",
+      "seedRunIdPrefix": "intrinsic-four-noniid",
+      "summaryRunId": "intrinsic-four-noniid-sensitivity-multiseed-01"
+    }
+  },
+  "files": [
+    "regime-operator-primary-relay.csv",
+    "regime-contrasts.csv",
+    "operator-contrasts.csv",
+    "clean-retention.csv",
+    "analysis.json",
+    "gate.json",
+    "complete.json"
+  ],
+  "git": {
+    "commit": "bd7d5843e7b6c6b463d84f00cd7ede2d303f9f6e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

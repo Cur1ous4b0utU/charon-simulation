@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "audit": "intrinsic_four_phase11_exact_terminal_witness",
+  "runId": "intrinsic-four-phase11-terminal-witness-7031-01",
+  "result": "EXACT_WITNESS_AVAILABLE",
+  "scope": "clean terminal round-20 joint actor+Q1+Q2 aggregation reconstruction; no retraining or retuning",
+  "source": {
+    "algorithmSeed": 7031,
+    "protocolVersion": "review-phase11-intrinsic-four-final-v1",
+    "selectedRound": 20,
+    "selectedCheckpoint": "checkpoint-round-20-actor.json",
+    "terminalTensorFile": "terminal-local-tensors.f64",
+    "terminalTensorFileSha256": "d333b5c6f9fca6b5ccf3c39edefec8c5c879d10832f670c06aa143f8fb175acb",
+    "rows": 31,
+    "workerRows": 30,
+    "columns": 62218,
+    "modules": [
+      {
+        "id": "actor",
+        "offset": 0,
+        "parameters": 21000
+      },
+      {
+        "id": "q1",
+        "offset": 21000,
+        "parameters": 20609
+      },
+      {
+        "id": "q2",
+        "offset": 41609,
+        "parameters": 20609
+      }
+    ],
+    "mappingId": "intrinsic_four",
+    "actorSha256": "4959664dd3dbba3f4846c3172655f776121deb0183ebd97f28fb14031ee94b9e"
+  },
+  "reconstruction": {
+    "aggregationScope": "joint_actor_q1_q2",
+    "operator": "geometric_median",
+    "iterations": 10,
+    "tolerance": 0.000001,
+    "aggregateFullTensorSha256": "ee6c8833cf214d75b9bb14ea8604eb7d227a520d47059f7687b3c99ba1732ca4",
+    "aggregateActorSha256": "4959664dd3dbba3f4846c3172655f776121deb0183ebd97f28fb14031ee94b9e",
+    "actorVsFrozen": {
+      "elements": 21000,
+      "exactEqualElements": 21000,
+      "maximumAbsoluteDifference": 0,
+      "meanAbsoluteDifference": 0
+    },
+    "actorVsSelectedCheckpoint": {
+      "elements": 21000,
+      "exactEqualElements": 21000,
+      "maximumAbsoluteDifference": 0,
+      "meanAbsoluteDifference": 0
+    }
+  },
+  "interpretation": "The stored round-20 witness exactly reconstructs the frozen selected actor. It is eligible as the source witness for an architecture-consistency proof migration; it does not itself establish a public-chain proof or a formal equivalence to arbitrary float64 aggregation."
+}

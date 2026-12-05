@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 2,
+  "protocolVersion": "2.2.0-pre-final-lock",
+  "status": "gate-b1-controller-redesign-reevaluation",
+  "finalTestLocked": false,
+  "loadSweepLocked": true,
+  "state": {
+    "dimension": 15,
+    "features": [
+      "mean_security", "mean_latency", "latency_dispersion", "mean_load",
+      "overloaded_relay_ratio", "mean_cost", "mean_reliability",
+      "lagged_service_capacity", "eligible_relay_ratio",
+      "best_vs_second_best_utility_gap", "w_security", "w_latency",
+      "w_cost", "w_load", "w_reliability"
+    ],
+    "approximatelyMarkov": true,
+    "guaranteedMarkov": false
+  },
+  "mautObjectives": ["security", "latency", "cost", "load", "reliability"],
+  "dqn": { "actions": 11, "hiddenLayers": [64, 64], "parameterCount": 5899 },
+  "commitment": { "modelCoordinates": 5899, "merkleDepth": 13, "maximumLeaves": 8192 },
+  "seeds": {
+    "training": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],
+    "development": [21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40],
+    "finalTest": [41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60]
+  },
+  "negativeDevelopmentEvidence": {
+    "protocolVersion": "2.1.0-pre-final-lock",
+    "record": "DEVELOPMENT_NEGATIVE_EVIDENCE_V2_1.md",
+    "analysisSha256": "d1d92b78672f5648797e91471d6aed5c88305ab2402fec2b9d3c1836425f57c4",
+    "bundleSha256": "808a21c8d4d10b7f4955cae9fdf1e98e9b99dd0eabdd69d8bd75d36fb1a6592c"
+  },
+  "gateB": {
+    "stage": "controller-redesign-reevaluation",
+    "advancementReviewRequired": true,
+    "selfHealingCannotRelyOnRecoveryRateAlone": true
+  },
+  "outputNamespaces": { "scenario5": "scenario5-v22", "fileTag": "_v22" },
+  "developmentParameters": {
+    "normalization": null, "reward": null, "telemetryStalenessMs": null,
+    "baselineTuning": null, "disturbances": null, "recovery": null,
+    "oracle": null, "statistics": null
+  },
+  "scenario6Cells": [
+    {"faultCount":1,"arm":"local-no-controller"},{"faultCount":1,"arm":"local-controller"},
+    {"faultCount":1,"arm":"swarm-no-controller"},{"faultCount":1,"arm":"swarm-controller"},
+    {"faultCount":5,"arm":"swarm-no-controller"},{"faultCount":5,"arm":"swarm-controller"},
+    {"faultCount":9,"arm":"swarm-no-controller"},{"faultCount":9,"arm":"swarm-controller"},
+    {"faultCount":15,"arm":"swarm-no-controller"},{"faultCount":15,"arm":"swarm-controller"}
+  ]
+}

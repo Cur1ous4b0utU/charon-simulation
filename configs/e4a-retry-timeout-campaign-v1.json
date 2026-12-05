@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "charon-e4a-retry-timeout-campaign-v1",
+  "status": "predeclared-before-first-canonical-campaign",
+  "execution": {
+    "network": "hardhat",
+    "chainId": 31337,
+    "sourceChainId": 84532,
+    "destinationChainId": 11155111,
+    "maximumAttempts": 3,
+    "attemptTimeoutBlocks": 5
+  },
+  "cases": [
+    { "id": "transient_retry_success", "expected": "attempt 2 reaches destination finality" },
+    { "id": "permissionless_timeout_retry_success", "expected": "non-executor advances expired attempt and attempt 2 finalizes" },
+    { "id": "expired_attempt_confirmation_rejected", "expected": "AttemptExpired" },
+    { "id": "retry_exhaustion_terminal_failure", "expected": "attempt 3 fails route" },
+    { "id": "unauthorized_failure_report_rejected", "expected": "OnlyExecutor" },
+    { "id": "out_of_order_lifecycle_rejected", "expected": "InvalidStatus" },
+    { "id": "post_source_terminal_failure", "expected": "router route becomes Failed" }
+  ],
+  "crossEvidence": {
+    "publicHappyPath": "evidence/e2c-benchmark/e2c-public-benchmark-canonical-01",
+    "destinationRevertAndQuorumFailure": "evidence/e2e-e3/e3-adversarial-local-canonical-01"
+  },
+  "governance": {
+    "publicTransactionsRequired": false,
+    "existingEvidenceMayBeOverwritten": false,
+    "allCasesMustPass": true,
+    "providerDiversityClaimAllowed": false
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "role": "challenger",
+  "action": "openEvidence",
+  "pid": 8792,
+  "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+  "rejected": false,
+  "rejection": null,
+  "transactionHash": "0x0de72e9a4bd452933547c0081d2531c3876db1392c00ac351b663be0f250b01d",
+  "gasUsed": "145342",
+  "blockNumber": 5,
+  "elapsedMilliseconds": 4142.091,
+  "cpuUserMicroseconds": 47000,
+  "cpuSystemMicroseconds": 0,
+  "peakRssBytes": 55529472,
+  "localAudit": {
+    "challengerDownloadBytes": 21358,
+    "localizedLeafIndex": 0,
+    "graphNodesRead": 11,
+    "recomputedProposedRoot": "0x07530613f12a7265d160c5d57044aa9ed49a71ba7bf01b87480e888b7310bb5d",
+    "recomputedCanonicalRoot": "0xafdc668a9db76c6fa1d8ddd45e645d7a9929b80c239c0a8505e7011e8a628081",
+    "localizationAndRecomputationMilliseconds": 1.4108
+  },
+  "result": {
+    "challengeId": "0"
+  }
+}

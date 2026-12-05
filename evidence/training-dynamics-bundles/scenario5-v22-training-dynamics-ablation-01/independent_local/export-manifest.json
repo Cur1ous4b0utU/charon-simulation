@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "topology": "independent_local",
+  "sourceRoot": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\training-dynamics\\scenario5-v22-training-dynamics-ablation-01",
+  "localWorkerStride": 1,
+  "models": 600,
+  "bundleSha256": "0a43850d6d9968229e41732cf9a9093036caaef7d61851413f9c303c234a2d81"
+}

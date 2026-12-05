@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "runId": "centered-five-geometric-feedback-development-training-smoke-implementation-01",
+  "scenario": "post_final_centered_five_geometric_feedback_multiseed_development_training",
+  "seed": "861",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-10T15:39:59.465Z",
+  "config": {
+    "runId": "centered-five-geometric-feedback-development-training-smoke-implementation-01",
+    "protocolVersion": "post-final-centered-five-geometric-feedback-development-multiseed-v1",
+    "canonical": false,
+    "smoke": true,
+    "federationSeeds": [
+      861
+    ],
+    "initializationAlgorithmSeeds": [
+      801
+    ],
+    "workers": 6,
+    "rounds": 2,
+    "transactions": 400,
+    "aggregation": "geometric_median_actor_q1_q2_online_parameters",
+    "poisonCondition": "model_replacement",
+    "byzantineWorkers": 1,
+    "broadcastPoisonedAggregate": true,
+    "feedbackIntoSubsequentRounds": true,
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false,
+    "proofStackTouched": false
+  },
+  "files": [
+    "training-index.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

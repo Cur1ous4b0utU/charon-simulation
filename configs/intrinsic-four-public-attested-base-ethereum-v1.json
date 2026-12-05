@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "profile": "intrinsic-four-trust-v1-threshold-attested-public-v1",
+  "sourceStackDeployment": "deployments/intrinsic-four-public/baseSepolia-ethereumSepolia-hyperlane-v1.json",
+  "deploymentOutput": "deployments/intrinsic-four-public/baseSepolia-ethereumSepolia-threshold-attested-v1.json",
+  "source": {
+    "network": "baseSepolia",
+    "chainId": 84532,
+    "rpcEnv": "BASE_SEPOLIA_RPC_URL"
+  },
+  "destination": {
+    "network": "ethereumSepolia",
+    "chainId": 11155111,
+    "rpcEnv": "ETHEREUM_SEPOLIA_RPC_URL",
+    "minimumConfirmations": 12
+  },
+  "adapterIdLabel": "CHARON_INTRINSIC4_ATTESTED_BASE_SEPOLIA_ETHEREUM_SEPOLIA_V1",
+  "reporterThreshold": 2,
+  "reporterFile": ".run/e2c-reporters.local.json",
+  "claimScope": {
+    "positive": "A frozen Phase-11 intrinsic-four actor, Trust V1 decision, selected adapter, destination execution receipt, and finality receipt are bound end to end under a fixed 2-of-3 reporter quorum.",
+    "limitations": [
+      "This provider profile is operationally independent of Hyperlane but is not a destination light client.",
+      "The locally held reporter keys demonstrate threshold enforcement, not organizational independence.",
+      "Testnet evidence is not a mainnet-economic security result."
+    ]
+  }
+}

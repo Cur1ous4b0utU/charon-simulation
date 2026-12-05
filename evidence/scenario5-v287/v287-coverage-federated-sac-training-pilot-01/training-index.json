@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.8.7-coverage-aware-federated-dagger-sac-development",
+  "canonical": false,
+  "smoke": false,
+  "federationSeeds": [
+    281
+  ],
+  "initializationAlgorithmSeeds": [
+    241
+  ],
+  "workers": 30,
+  "rounds": 20,
+  "completedModels": 1,
+  "actorHashes": [
+    {
+      "algorithmSeed": 281,
+      "initializationAlgorithmSeed": 241,
+      "sha256": "f9a625fcfa863876a61b36e674a5e321ce3f22b5d19b0242cc93f1a649b96d16"
+    }
+  ],
+  "daoRuntimeActions": false,
+  "mpcRuntimeActions": false,
+  "teacherRuntimeActions": false,
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

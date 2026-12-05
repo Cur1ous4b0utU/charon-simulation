@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "status": "selection-biased-development-switch-diagnostic",
+  "sourcePreferenceAudit": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\v23-feasibility\\v23-preference-regime-ceiling-canonical-01\\audit.json",
+  "seeds": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40
+  ],
+  "transactions": 1000,
+  "splitIndex": 500,
+  "activationDelayRequests": 1,
+  "contexts": [
+    "reliability_critical",
+    "security_critical",
+    "cost_constrained"
+  ],
+  "nominalSelectedWeights": [
+    20,
+    36,
+    16,
+    12,
+    16
+  ],
+  "bestFixedCompromiseWeights": [
+    12,
+    36,
+    20,
+    12,
+    20
+  ],
+  "decisions": [
+    {
+      "context": "reliability_critical",
+      "fixedCompromise": {
+        "context": "reliability_critical",
+        "policy": "fixed_compromise",
+        "n_seeds": 20,
+        "mean_reward": 0.8414253264425001,
+        "post_mean_reward": 0.8823984475316667,
+        "post_failed_request_rate": 0.005400000000000002,
+        "post_p95_e2e_ms": 282.7099999999999,
+        "post_mean_cost_gwei": 22.5398096,
+        "post_relay_churn_rate": 0.6846693386773547
+      },
+      "projectedDirect": {
+        "context": "reliability_critical",
+        "policy": "projected_context_direct",
+        "n_seeds": 20,
+        "mean_reward": 0.8384632020908336,
+        "post_mean_reward": 0.8763072994750003,
+        "post_failed_request_rate": 0.0054,
+        "post_p95_e2e_ms": 377.85499999999973,
+        "post_mean_cost_gwei": 27.5974716,
+        "post_relay_churn_rate": 0.6136272545090181
+      },
+      "causalSelectedSwitch": {
+        "context": "reliability_critical",
+        "policy": "causal_selected_switch",
+        "n_seeds": 20,
+        "mean_reward": 0.8498968359058336,
+        "post_mean_reward": 0.899174567105,
+        "post_failed_request_rate": 0.0027,
+        "post_p95_e2e_ms": 233.5875,
+        "post_mean_cost_gwei": 38.70788520000001,
+        "post_relay_churn_rate": 0.48667334669338674
+      },
+      "immediateSelectedSwitchCeiling": {
+        "context": "reliability_critical",
+        "policy": "immediate_selected_switch_ceiling",
+        "n_seeds": 20,
+        "mean_reward": 0.8499040647133336,
+        "post_mean_reward": 0.8991890247200001,
+        "post_failed_request_rate": 0.0027,
+        "post_p95_e2e_ms": 233.4875,
+        "post_mean_cost_gwei": 38.738746799999994,
+        "post_relay_churn_rate": 0.4862725450901804
+      },
+      "causalPostRewardGainOverFixedCompromise": 0.016776119573333248,
+      "immediatePostRewardGainOverFixedCompromise": 0.016790577188333322,
+      "causalCaptureRatio": 0.9991389447284683,
+      "causalPassesRewardGate": true,
+      "causalPassesSecondaryGate": false,
+      "failureExposureReductionPercentagePoints": 0.2700000000000002,
+      "p95LatencyReductionFraction": 0.17375579215450437,
+      "costIncreaseFraction": 0.7173119865218384,
+      "simpleRuleMakesDqnRedundant": true
+    },
+    {
+      "context": "security_critical",
+      "fixedCompromise": {
+        "context": "security_critical",
+        "policy": "fixed_compromise",
+        "n_seeds": 20,
+        "mean_reward": 0.8410337580183336,
+        "post_mean_reward": 0.8816153106833333,
+        "post_failed_request_rate": 0.005400000000000002,
+        "post_p95_e2e_ms": 282.7099999999999,
+        "post_mean_cost_gwei": 22.5398096,
+        "post_relay_churn_rate": 0.6846693386773547
+      },
+      "projectedDirect": {
+        "context": "security_critical",
+        "policy": "projected_context_direct",
+        "n_seeds": 20,
+        "mean_reward": 0.8395578164333332,
+        "post_mean_reward": 0.87849652816,
+        "post_failed_request_rate": 0.0051,
+        "post_p95_e2e_ms": 310.7149999999999,
+        "post_mean_cost_gwei": 25.353105900000003,
+        "post_relay_churn_rate": 0.6541082164328659
+      },
+      "causalSelectedSwitch": {
+        "context": "security_critical",
+        "policy": "causal_selected_switch",
+        "n_seeds": 20,
+        "mean_reward": 0.8432622338275,
+        "post_mean_reward": 0.8859053629483331,
+        "post_failed_request_rate": 0.004100000000000001,
+        "post_p95_e2e_ms": 242.55749999999998,
+        "post_mean_cost_gwei": 33.630173,
+        "post_relay_churn_rate": 0.557815631262525
+      },
+      "immediateSelectedSwitchCeiling": {
+        "context": "security_critical",
+        "policy": "immediate_selected_switch_ceiling",
+        "n_seeds": 20,
+        "mean_reward": 0.8432614270658334,
+        "post_mean_reward": 0.8859037494249998,
+        "post_failed_request_rate": 0.004100000000000001,
+        "post_p95_e2e_ms": 242.51000000000005,
+        "post_mean_cost_gwei": 33.6447891,
+        "post_relay_churn_rate": 0.5577154308617234
+      },
+      "causalPostRewardGainOverFixedCompromise": 0.0042900522649997885,
+      "immediatePostRewardGainOverFixedCompromise": 0.0042884387416665115,
+      "causalCaptureRatio": 1.0003762495934942,
+      "causalPassesRewardGate": false,
+      "causalPassesSecondaryGate": false,
+      "failureExposureReductionPercentagePoints": 0.1300000000000001,
+      "p95LatencyReductionFraction": 0.1420271656467757,
+      "costIncreaseFraction": 0.492034475748189,
+      "simpleRuleMakesDqnRedundant": true
+    },
+    {
+      "context": "cost_constrained",
+      "fixedCompromise": {
+        "context": "cost_constrained",
+        "policy": "fixed_compromise",
+        "n_seeds": 20,
+        "mean_reward": 0.7894226714516666,
+        "post_mean_reward": 0.7783931375499997,
+        "post_failed_request_rate": 0.005400000000000002,
+        "post_p95_e2e_ms": 282.7099999999999,
+        "post_mean_cost_gwei": 22.5398096,
+        "post_relay_churn_rate": 0.6846693386773547
+      },
+      "projectedDirect": {
+        "context": "cost_constrained",
+        "policy": "projected_context_direct",
+        "n_seeds": 20,
+        "mean_reward": 0.7787078239933334,
+        "post_mean_reward": 0.75679654328,
+        "post_failed_request_rate": 0.0062000000000000015,
+        "post_p95_e2e_ms": 572.7449999999997,
+        "post_mean_cost_gwei": 17.8771515,
+        "post_relay_churn_rate": 0.7125250501002003
+      },
+      "causalSelectedSwitch": {
+        "context": "cost_constrained",
+        "policy": "causal_selected_switch",
+        "n_seeds": 20,
+        "mean_reward": 0.7911663953908332,
+        "post_mean_reward": 0.7817136860749997,
+        "post_failed_request_rate": 0.006700000000000002,
+        "post_p95_e2e_ms": 323.5825,
+        "post_mean_cost_gwei": 19.999915699999995,
+        "post_relay_churn_rate": 0.7001002004008015
+      },
+      "immediateSelectedSwitchCeiling": {
+        "context": "cost_constrained",
+        "policy": "immediate_selected_switch_ceiling",
+        "n_seeds": 20,
+        "mean_reward": 0.7912076806208334,
+        "post_mean_reward": 0.7817962565349996,
+        "post_failed_request_rate": 0.006700000000000002,
+        "post_p95_e2e_ms": 323.5825,
+        "post_mean_cost_gwei": 19.9816068,
+        "post_relay_churn_rate": 0.7001002004008015
+      },
+      "causalPostRewardGainOverFixedCompromise": 0.0033205485249999667,
+      "immediatePostRewardGainOverFixedCompromise": 0.0034031189849998977,
+      "causalCaptureRatio": 0.9757368283730656,
+      "causalPassesRewardGate": false,
+      "causalPassesSecondaryGate": false,
+      "failureExposureReductionPercentagePoints": -0.13,
+      "p95LatencyReductionFraction": -0.14457394503201185,
+      "costIncreaseFraction": -0.11268479836670875,
+      "simpleRuleMakesDqnRedundant": true
+    }
+  ],
+  "practicalEffect": {
+    "minimumMeanRewardGain": 0.005,
+    "minimumFailureExposureReductionPercentagePoints": 1,
+    "minimumP95LatencyReductionFraction": 0.05,
+    "maximumCostIncreaseFraction": 0.05
+  },
+  "selectedOnSameDevelopmentSeeds": true,
+  "reservedValidationSeedsUntouched": true,
+  "finalSeedsUntouched": true
+}

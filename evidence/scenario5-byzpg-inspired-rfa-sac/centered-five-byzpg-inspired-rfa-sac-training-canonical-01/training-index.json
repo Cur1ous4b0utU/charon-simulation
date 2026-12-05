@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "centered-five-aamas24-byzpg-inspired-rfa-sac-v1",
+  "comparatorLabel": "AAMAS24-ByzPG-inspired RFA-SAC",
+  "baselineId": "byzpg_inspired_robust_frl",
+  "baselineMetadata": {
+    "baselineId": "byzpg_inspired_robust_frl",
+    "trainingSemantics": "independent_robust_frl_no_charon_initialization",
+    "independentTraining": true,
+    "charonInitializationUsed": false,
+    "teacherUsedAtRuntime": false,
+    "runtimeActionSource": "frozen_actor_only"
+  },
+  "canonical": true,
+  "trainingSeeds": [
+    946,
+    947,
+    948,
+    949,
+    950
+  ],
+  "actors": [
+    {
+      "trainingSeed": 946,
+      "actorSha256": "c38bea7a6f471b0f1d143069082052362b4279e971b4ca69dd87c041069dd8b7",
+      "actorFileSha256": "c56696f9800611aae55595e17d3fd84e53abaaa84a41c226a570f93ec0cdbf3c",
+      "file": "evidence/scenario5-byzpg-inspired-rfa-sac/centered-five-byzpg-inspired-rfa-sac-training-canonical-01/algorithm-seed-946/frozen-actor.json"
+    },
+    {
+      "trainingSeed": 947,
+      "actorSha256": "83389c3da7c221b9dbc7e5a2f1d1a65df463f0148cdf24b7e5ec62336fcbd011",
+      "actorFileSha256": "c66501336fab1de137937acfb90fc777d3681ac4cddad460eb9a1c0eb133688f",
+      "file": "evidence/scenario5-byzpg-inspired-rfa-sac/centered-five-byzpg-inspired-rfa-sac-training-canonical-01/algorithm-seed-947/frozen-actor.json"
+    },
+    {
+      "trainingSeed": 948,
+      "actorSha256": "5c91346654448e78dbd4777acfe0d06b2131b6827b28da6eb467a51dd16d7761",
+      "actorFileSha256": "d1fe5aca5dec69f188cf1fc3ac02a40f897b6599bdc3543c6a1eac48b5239215",
+      "file": "evidence/scenario5-byzpg-inspired-rfa-sac/centered-five-byzpg-inspired-rfa-sac-training-canonical-01/algorithm-seed-948/frozen-actor.json"
+    },
+    {
+      "trainingSeed": 949,
+      "actorSha256": "33ce098d9c36572723fe832643fd1a6c87f006c9bd2a3d855ea7f2c1cae3859e",
+      "actorFileSha256": "840773144b4d96fbffcc170d2147d9834a4b1b856aa643d321c6bcc87a19aee1",
+      "file": "evidence/scenario5-byzpg-inspired-rfa-sac/centered-five-byzpg-inspired-rfa-sac-training-canonical-01/algorithm-seed-949/frozen-actor.json"
+    },
+    {
+      "trainingSeed": 950,
+      "actorSha256": "9eb5c0fd2c99cdadc264af0895e72a50fa56c3fd22314273734c3df7061e30a7",
+      "actorFileSha256": "e63ea1d36429ff94777c90b129576e9a2e6c1d372a4b2607f760854bd8d62e78",
+      "file": "evidence/scenario5-byzpg-inspired-rfa-sac/centered-five-byzpg-inspired-rfa-sac-training-canonical-01/algorithm-seed-950/frozen-actor.json"
+    }
+  ],
+  "sourceRuntimeConfigSha256": "70112933d5063952c389e09bd16aa3b707689842bd4056fea0d0ea9533183e9e",
+  "configSha256": "c8c56a261d0b5e5e1a69f2fca2074fe10bda4518be7e6d60d5708c315fe94081",
+  "scope": {
+    "comparatorLabel": "AAMAS24-ByzPG-inspired RFA-SAC",
+    "exactByzPG": false,
+    "exactDecByzPG": false,
+    "retained": [
+      "robust RFA aggregation",
+      "federated local policy learning",
+      "Byzantine update curriculum",
+      "independent fresh policy initialization"
+    ],
+    "notRetained": [
+      "on-policy PAGE-PG estimator",
+      "importance-sampled variance reduction",
+      "per-agent decentralized parameter state",
+      "iterated Byzantine averaging agreement",
+      "paper convergence guarantee"
+    ],
+    "claimBoundary": "Engineering comparator inspired by the published aggregation path; results must not be attributed to exact ByzPG or DecByzPG."
+  }
+}

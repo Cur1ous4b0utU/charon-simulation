@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "centered-five-artifact-acceptance-v1",
+  "actorSeeds": [801, 802, 803, 804, 805, 806, 807, 808, 809, 810],
+  "actorParameterCount": 21258,
+  "actionCoordinates": 5,
+  "jointAggregationParameterCount": 62732,
+  "requiredEvidence": [
+    "evidence/scenario5-centered-five-geometric/centered-five-geometric-median-training-ensemble-01/training-index.json",
+    "evidence/e2e-e0/centered-five-fixed-runtime-equivalence-canonical-01/audit.json",
+    "evidence/e2e-e0-stress/centered-five-fixed-runtime-ood-stress-canonical-01/audit.json",
+    "evidence/e2e-e0-stress/centered-five-fixed-runtime-feedback-stress-canonical-01/audit.json",
+    "evidence/post-final-centered-five-geometric-safe-gate-ood/centered-five-geometric-safe-gate-conformal-evaluation-canonical-01/summary.json",
+    "evidence/centered-five-independent-baselines/centered-five-independent-baseline-gate-canonical-01/gate.json",
+    "evidence/post-final-centered-five-signal-backdoor-sweep-evaluation/centered-five-signal-backdoor-sweep-gate-canonical-01/gate.json",
+    "evidence/centered-five-validation/centered-five-validation-composite-01/gate.json",
+    "evidence/centered-five-final/centered-five-final-composite-01/gate.json",
+    "evidence/scenario3/scenario3-centered-five-geometric-median-fraud-proof-canonical-02/summary.json",
+    "evidence/scenario3/scenario3-centered-five-geometric-median-testnet-canonical-01/manifest.json",
+    "evidence/e2e-centered-five-trust-v3-local/centered-five-e1-e3-trust-v3-failure-campaign-03/summary.json",
+    "evidence/centered-five-public/centered-five-public-base-ethereum-canonical-01/evidence.json",
+    "evidence/centered-five-public/centered-five-public-base-ethereum-attested-canonical-01/evidence.json",
+    "evidence/centered-five-public/centered-five-public-arbitrum-base-canonical-01/evidence.json",
+    "evidence/centered-five-systems-closure/centered-five-systems-closure-canonical-01/audit.json",
+    "evidence/post-final-centered-five-trace-operations/centered-five-trace-operations-canonical-02/trace-operations.json",
+    "evidence/post-final-centered-five-frl-state/centered-five-frl-state-diagnostic-canonical-01/frl-state-diagnostic.json",
+    "evidence/post-final-centered-five-frl-state/centered-five-frl-state-diagnostic-canonical-01/broadcast-fixed-probe.json"
+  ],
+  "checksumManifests": [
+    "evidence/e2e-e0/centered-five-fixed-runtime-equivalence-canonical-01/SHA256SUMS.json",
+    "evidence/e2e-e0-stress/centered-five-fixed-runtime-ood-stress-canonical-01/SHA256SUMS.json",
+    "evidence/e2e-e0-stress/centered-five-fixed-runtime-feedback-stress-canonical-01/SHA256SUMS.json",
+    "evidence/centered-five-independent-baselines/centered-five-independent-baseline-gate-canonical-01/SHA256SUMS.json",
+    "evidence/centered-five-public/centered-five-public-base-ethereum-canonical-01/SHA256SUMS.json",
+    "evidence/centered-five-public/centered-five-public-base-ethereum-attested-canonical-01/SHA256SUMS.json",
+    "evidence/centered-five-public/centered-five-public-arbitrum-base-canonical-01/SHA256SUMS.json"
+  ],
+  "claimBoundaries": [
+    "CHARON is evaluated as an end-to-end systems contribution; SAC, MAUT, conformal calibration, and geometric median are not claimed as individually novel algorithms.",
+    "The safety mechanism is a calibrated empirical gate, not a formal safe-RL guarantee.",
+    "Byzantine robustness is limited to the evaluated attack families and at most 9 of 30 malicious workers.",
+    "Public-chain reorganization resistance is not claimed; reorganization handling is a controlled local regression and public evidence observes confirmation policies.",
+    "Liquidity is not applicable to the evaluated message-transport providers because no liquidity pool or token bridge is in the tested route."
+  ]
+}

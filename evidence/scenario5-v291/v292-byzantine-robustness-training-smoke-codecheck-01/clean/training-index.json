@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.9.1-feedback-aware-byzantine-geometric-median-pilot",
+  "canonical": false,
+  "smoke": true,
+  "federationSeeds": [
+    351,
+    352,
+    353,
+    354,
+    355
+  ],
+  "poisonCondition": "clean",
+  "byzantineWorkers": 0,
+  "broadcastPoisonedAggregate": true,
+  "feedbackIntoSubsequentRounds": true,
+  "initializationAlgorithmSeeds": [
+    241,
+    242,
+    243,
+    244,
+    245
+  ],
+  "workers": 6,
+  "rounds": 2,
+  "completedModels": 5,
+  "actorHashes": [
+    {
+      "algorithmSeed": 351,
+      "initializationAlgorithmSeed": 241,
+      "sha256": "bc71147e3d0ac62a21aa3f0c995e44da8e305acd18db836329bf7b3803419e4d"
+    },
+    {
+      "algorithmSeed": 352,
+      "initializationAlgorithmSeed": 242,
+      "sha256": "b1ec662641a88653d524e872b80f315af0fb5734d971389ae058a19570f93393"
+    },
+    {
+      "algorithmSeed": 353,
+      "initializationAlgorithmSeed": 243,
+      "sha256": "fbb9ebaa47e29585d81273342ccd5f23e51ab469f6711e96961ba739fd52f072"
+    },
+    {
+      "algorithmSeed": 354,
+      "initializationAlgorithmSeed": 244,
+      "sha256": "c6105dada82219a4afac24f01253e26d5e0c6fe22dbd75fa467d6522713da3e0"
+    },
+    {
+      "algorithmSeed": 355,
+      "initializationAlgorithmSeed": 245,
+      "sha256": "7d633d6c43098e7a9d40c8d90da3c8cb08947774060adc6b342685105046dfa5"
+    }
+  ],
+  "daoRuntimeActions": false,
+  "mpcRuntimeActions": false,
+  "teacherRuntimeActions": false,
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

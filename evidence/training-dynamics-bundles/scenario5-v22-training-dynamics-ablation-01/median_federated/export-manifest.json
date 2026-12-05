@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "topology": "median_federated",
+  "sourceRoot": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\training-dynamics\\scenario5-v22-training-dynamics-ablation-01",
+  "localWorkerStride": 1,
+  "models": 20,
+  "bundleSha256": "80648dc945e4b02fdfba9eccd055cb7353ff5d571818e50c9da5a71c21128902"
+}

@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-a5-intrinsic-four-truncation-aware-attack-v1",
+  "runId": "intrinsic-four-tawa-terminal-smoke-01",
+  "decision": "A5_TAWA_PILOT_NO_MATERIAL_TRUNCATION_AMPLIFICATION_STOP",
+  "source": {
+    "phase5Config": "configs\\review-phase5-robust-aggregation-v1.json",
+    "phase5ConfigSha256": "806a1c2bb1b1b943ce5e3874a259adeb52682cc0417024fc772c1abda712b5b6",
+    "phase5Tensor": "evidence\\review-phase5-robust-aggregation\\intrinsic-four-robust-aggregation-corruption-sweep-pilot-01\\local-tensors.f64",
+    "phase5TensorSha256": "ec3edc5d8210442660e19f7aaeb9f07cd493e51bed1477c05aa9f49562386786",
+    "a4Evidence": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-02"
+  },
+  "search": {
+    "objective": "actor_RMS(attacked_W10,clean_W10) - actor_RMS(attacked_W50,clean_W50)",
+    "heldWorkloadUtilityUsed": false,
+    "selections": [
+      {
+        "byzantineWorkers": 9,
+        "direction": "targeted_output_bias",
+        "radius_fraction": 0.25,
+        "radius": 3.664610838772005,
+        "matched_budget_radius": 14.65844335508802,
+        "actor_rms_w10": 0.0008672831219525021,
+        "actor_rms_w50": 0.0008672737130158473,
+        "truncation_objective": 9.408936654754438e-9,
+        "attackerIndices": [
+          12,
+          26,
+          28,
+          23,
+          29,
+          0,
+          16,
+          18,
+          25
+        ],
+        "budgetDefinition": "For each corruption level, compute the existing biasScale=4 targeted-actor attack, then set B to the maximum L2 radius of those reference malicious submissions about the honest-worker arithmetic mean. Every TAWA submission is the common point mu_H + alpha*v with alpha in [0,B]."
+      }
+    ]
+  },
+  "reproduction": {
+    "modelReplacementW10MatchedA4Within1e12": true,
+    "maximumActorAbsoluteDifference": 0
+  },
+  "primaryContrasts": [
+    {
+      "attack": "tawa",
+      "byzantine_workers": 9,
+      "actor_rms_w10": 0.0008672831219525021,
+      "actor_rms_converged": 0.0008672737130162962,
+      "actor_rms_truncation_gap": 9.408936205894738e-9,
+      "relative_actor_recovery": 0.00001084874819737358,
+      "relay_disagreement_w10": 0.075,
+      "relay_disagreement_converged": 0.075,
+      "relay_disagreement_reduction": 0,
+      "absolute_utility_effect_w10": 0.0027732967613151027,
+      "absolute_utility_effect_converged": 0.0027732967613151027,
+      "absolute_utility_effect_reduction": 0,
+      "actor_material": false,
+      "downstream_material": false,
+      "material_truncation_signal": false
+    }
+  ],
+  "controls": [
+    {
+      "attack": "model_replacement",
+      "byzantine_workers": 9,
+      "actor_rms_w10": 0.00007468401083477327,
+      "actor_rms_converged": 0.00007468309590605095,
+      "actor_rms_truncation_gap": 9.149287223160366e-10,
+      "relative_actor_recovery": 0.000012250663992058135,
+      "relay_disagreement_w10": 0.015,
+      "relay_disagreement_converged": 0.015,
+      "relay_disagreement_reduction": 0,
+      "absolute_utility_effect_w10": 0.0003781902658551717,
+      "absolute_utility_effect_converged": 0.0003781902658551717,
+      "absolute_utility_effect_reduction": 0,
+      "actor_material": false,
+      "downstream_material": false,
+      "material_truncation_signal": false
+    },
+    {
+      "attack": "targeted_actor_bias",
+      "byzantine_workers": 9,
+      "actor_rms_w10": 0.0008670724822647796,
+      "actor_rms_converged": 0.0008670064213132337,
+      "actor_rms_truncation_gap": 6.606095154595721e-8,
+      "relative_actor_recovery": 0.00007618849968967651,
+      "relay_disagreement_w10": 0.075,
+      "relay_disagreement_converged": 0.075,
+      "relay_disagreement_reduction": 0,
+      "absolute_utility_effect_w10": 0.0027732967613151027,
+      "absolute_utility_effect_converged": 0.0027732967613151027,
+      "absolute_utility_effect_reduction": 0,
+      "actor_material": false,
+      "downstream_material": false,
+      "material_truncation_signal": false
+    }
+  ],
+  "interpretation": "The bounded white-box search found no material W10-specific amplification at 9/30 or 12/30; do not open a larger A5 campaign.",
+  "governance": {
+    "retrainingPerformed": false,
+    "persistentFeedbackEvaluated": false,
+    "phase11Rerun": false,
+    "protectedValidationOrFinalSeedsTouched": false,
+    "sameMaliciousSubmissionsUsedAcrossIterationProfiles": true
+  },
+  "claimBoundary": {
+    "allowed": "A frozen-terminal-tensor white-box diagnostic of the deterministic fixed-10 aggregation attack surface at 9/30 and 12/30 under the exact named search and norm envelope.",
+    "disallowed": "No retraining claim, no persistent-feedback claim, no universal Byzantine guarantee, no proof of optimal attack search, and no assertion that deterministic verification is insecure in general."
+  }
+}

@@ -19,10 +19,10 @@
  *   node script/watchtower.js --seed 42
  *   node script/watchtower.js --seed Charon2026
  *
- * REPRODUCIBILITY GUARANTEE:
- *   Running the same script with the same --seed value will produce
- *   identical Math.random() sequences, identical DQN exploration paths,
- *   identical environment noise, and identical relay selection decisions.
+ * REPRODUCIBILITY BOUNDARY:
+ *   Running the same script with the same --seed value reproduces calls that
+ *   consume Math.random(), including DQN exploration. It does not control
+ *   Date.now(), RPC latency, OS scheduling, or other host-level jitter.
  *
  * MULTI-SEED EXPERIMENTS:
  *   To run N independent experiments for statistical analysis:
@@ -45,7 +45,7 @@ let rng = null;
  * @returns {{ seed: string, rng: Function }} The active seed and rng function.
  */
 function init(explicitSeed) {
-    // Priority: explicit argument > CLI --seed > DEFAULT_SEED
+    // Priority: explicit argument > CLI --seed > EXPERIMENT_SEED > DEFAULT_SEED
     if (explicitSeed !== undefined) {
         currentSeed = String(explicitSeed);
     } else {
@@ -53,7 +53,7 @@ function init(explicitSeed) {
         const seedIdx = args.indexOf('--seed');
         currentSeed = seedIdx >= 0 && args[seedIdx + 1]
             ? args[seedIdx + 1]
-            : DEFAULT_SEED;
+            : (process.env.EXPERIMENT_SEED || DEFAULT_SEED);
     }
 
     // Create seeded PRNG and override Math.random

@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "runId": "scenario3-crypto-canonical-01",
+  "status": "COMPLETE",
+  "provenance": "CONTROLLED_LOCAL_CRYPTO_AND_EVM_BENCHMARK",
+  "startedAtUtc": "2026-07-20T06:40:47.433Z",
+  "finishedAtUtc": "2026-07-20T06:42:25.948Z",
+  "configuration": {
+    "run": true,
+    "repetitions": 10,
+    "warmup": 1,
+    "seed": "Charon2026-scenario3",
+    "runId": "scenario3-crypto-canonical-01",
+    "outputDir": null
+  },
+  "completedMeasurements": 10,
+  "allProofsVerified": true,
+  "deployment": {
+    "network": "hardhat",
+    "chainId": 31337,
+    "signer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "zkmlVerifier": {
+      "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "transactionHash": "0x34e0232ace5eebf8d2d8f7afff256760abd47ece5e9496ba1592e1f755adc590",
+      "gasUsed": 297146
+    },
+    "modexpVerifier": {
+      "address": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "transactionHash": "0x0fc3e4403276f2b487212cbef0cf3dadb44f88dac4a6c757673cd59187511a54",
+      "gasUsed": 159427
+    }
+  },
+  "summary": {
+    "provingTimeMs": {
+      "count": 10,
+      "mean": 3845.8544200000006,
+      "median": 3825.66125,
+      "sampleStandardDeviation": 109.58981024523324,
+      "min": 3712.31,
+      "max": 4042.882
+    },
+    "offchainVerificationTimeMs": {
+      "count": 10,
+      "mean": 10.11555,
+      "median": 9.82425,
+      "sampleStandardDeviation": 1.2665910663842708,
+      "min": 8.4098,
+      "max": 12.6687
+    },
+    "processMaxRssMb": {
+      "count": 10,
+      "mean": 2394.79296875,
+      "median": 2394.79296875,
+      "sampleStandardDeviation": 0,
+      "min": 2394.79296875,
+      "max": 2394.79296875
+    },
+    "zkmlGasUsed": {
+      "count": 10,
+      "mean": 213710.4,
+      "median": 213708,
+      "sampleStandardDeviation": 7.58946638440411,
+      "min": 213696,
+      "max": 213720
+    },
+    "modexpGenerationTimeMs": {
+      "count": 10,
+      "mean": 0.1099,
+      "median": 0.08885,
+      "sampleStandardDeviation": 0.10763100544607643,
+      "min": 0.0415,
+      "max": 0.4076
+    },
+    "modexpGasUsed": {
+      "count": 10,
+      "mean": 23777,
+      "median": 23780,
+      "sampleStandardDeviation": 9.486832980505138,
+      "min": 23750,
+      "max": 23780
+    }
+  },
+  "limitations": [
+    "The FedAvg circuit exposes only modelId. It does not bind the private weights to a public model commitment, so this is a real Groth16 performance prototype, not a complete fraud-proof construction.",
+    "The legacy WesolowskiVDF contract verifies seed^exponent mod N. It is not a complete Wesolowski proof and establishes no wall-clock or physical latency.",
+    "ZK-TLS/Reclaim is not combined with the VDF or FedAvg circuit in one SNARK. No ZK-TLS gas value is produced by this runner.",
+    "Gas receipts come from the controlled in-process Hardhat EVM, not a public testnet."
+  ]
+}

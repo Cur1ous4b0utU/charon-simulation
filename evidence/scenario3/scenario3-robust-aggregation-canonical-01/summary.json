@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "measuredProofs": 30,
+  "verifiedProofs": 30,
+  "fullModelCommitmentConstructionMs": 81732.4805,
+  "provingMs": {
+    "count": 30,
+    "mean": 16747.033363333336,
+    "median": 16675.5089,
+    "sampleStandardDeviation": 2138.218108355473,
+    "min": 12953.7398,
+    "max": 20218.1481,
+    "bootstrap95Mean": [
+      15996.546829250003,
+      17501.354096083338
+    ]
+  },
+  "offchainVerificationMs": {
+    "count": 30,
+    "mean": 19.2893,
+    "median": 19.36695,
+    "sampleStandardDeviation": 5.086359241790903,
+    "min": 10.5765,
+    "max": 28.8224,
+    "bootstrap95Mean": [
+      17.477216583333334,
+      21.068893416666665
+    ]
+  },
+  "peakRssBytes": {
+    "count": 30,
+    "mean": 4732649745.066667,
+    "median": 4805085184,
+    "sampleStandardDeviation": 198103109.42315072,
+    "min": 4495015936,
+    "max": 4991258624,
+    "bootstrap95Mean": [
+      4662703308.8,
+      4801773725.013333
+    ]
+  },
+  "localEvmGas": {
+    "count": 30,
+    "mean": 275938,
+    "median": 275940,
+    "sampleStandardDeviation": 10.954451150103322,
+    "min": 275916,
+    "max": 275952,
+    "bootstrap95Mean": [
+      275934,
+      275941.6
+    ]
+  },
+  "negativeGlobalRootBindingTest": {
+    "accepted": false,
+    "passed": true
+  },
+  "verifierDeployment": {
+    "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "transactionHash": "0xd2760fd1da933f3c81a17173dc47fba860a606a1e1d52d74434f1b34bd59c0ae",
+    "gasUsed": 612061
+  }
+}

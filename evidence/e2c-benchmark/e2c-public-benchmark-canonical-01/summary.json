@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "benchmarkId": "e2c-public-benchmark-canonical-01",
+  "createdAtUtc": "2026-08-04T13:28:22.950Z",
+  "status": "COMPLETE",
+  "independentUnit": "complete public-testnet lifecycle trial",
+  "trials": 10,
+  "successes": 10,
+  "successRate": 1,
+  "bootstrap": {
+    "samples": 10000,
+    "seed": "CHARON-E2C-PUBLIC-BOOTSTRAP-V1"
+  },
+  "measurement": "receipt block-timestamp spans across the two public testnets",
+  "warning": "Sequential single-message trials include the optimistic challenge window and destination confirmation policy. They do not estimate saturated throughput, source consensus finality, or physical network latency.",
+  "metrics": {
+    "total_lifecycle_s": {
+      "n": 10,
+      "mean": 783.6,
+      "median": 785,
+      "p95": 801.6999999999999,
+      "bootstrap95CiMean": [
+        777.4,
+        790.8
+      ]
+    },
+    "snapshot_to_proposal_s": {
+      "n": 10,
+      "mean": 4.6,
+      "median": 4,
+      "p95": 6,
+      "bootstrap95CiMean": [
+        3.8,
+        5.4
+      ]
+    },
+    "inference_challenge_s": {
+      "n": 10,
+      "mean": 606.8,
+      "median": 606,
+      "p95": 608,
+      "bootstrap95CiMean": [
+        606.2,
+        607.4
+      ]
+    },
+    "post_finalize_to_route_s": {
+      "n": 10,
+      "mean": 9.6,
+      "median": 10,
+      "p95": 10,
+      "bootstrap95CiMean": [
+        9,
+        10
+      ]
+    },
+    "route_to_destination_execution_s": {
+      "n": 10,
+      "mean": 21.8,
+      "median": 20,
+      "p95": 34.39999999999999,
+      "bootstrap95CiMean": [
+        17.2,
+        27
+      ]
+    },
+    "dispatch_to_destination_execution_s": {
+      "n": 10,
+      "mean": 17.6,
+      "median": 16,
+      "p95": 29.49999999999999,
+      "bootstrap95CiMean": [
+        13,
+        22.6
+      ]
+    },
+    "destination_confirmation_s": {
+      "n": 10,
+      "mean": 140.8,
+      "median": 138,
+      "p95": 148,
+      "bootstrap95CiMean": [
+        138,
+        144
+      ]
+    },
+    "source_gas": {
+      "n": 10,
+      "mean": 1741025.6,
+      "median": 1741031,
+      "p95": 1741084.3,
+      "bootstrap95CiMean": [
+        1740999.2,
+        1741052.2
+      ]
+    },
+    "destination_gas": {
+      "n": 10,
+      "mean": 102466,
+      "median": 102470,
+      "p95": 102488.6,
+      "bootstrap95CiMean": [
+        102456,
+        102475.6
+      ]
+    },
+    "total_gas": {
+      "n": 10,
+      "mean": 1843491.6,
+      "median": 1843503,
+      "p95": 1843553.7,
+      "bootstrap95CiMean": [
+        1843465.2,
+        1843519.8
+      ]
+    }
+  },
+  "gasAccounting": {
+    "definition": "sum of gasUsed for all successful receipts in one unbatched lifecycle trial",
+    "epochSharedOperations": [
+      "authorize_snapshot",
+      "propose_inference",
+      "finalize_inference",
+      "withdraw_proposer_bond"
+    ],
+    "epochSharedMeanGas": 754961.6000000001,
+    "perMessageMeanGas": 1088530,
+    "unbatchedTotalMeanGas": 1843491.6,
+    "warning": "Amortized rows are arithmetic projections from measured receipts, not an implemented batch benchmark."
+  }
+}

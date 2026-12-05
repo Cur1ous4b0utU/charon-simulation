@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "runId": "action-coordinate-symmetry-smoke-20260809",
+  "scenario": "post_final_action_coordinate_symmetry",
+  "canonical": false,
+  "configPath": "configs/post-final-action-coordinate-symmetry-v1.json",
+  "configSha256": "7de5d9c0c55704af77298b36abc1251e7deaf9b64982319bdb06afc2c3a4a32f",
+  "seed": "Charon2026-post-final-action-coordinate-symmetry-v1",
+  "samplesPerCell": 5000,
+  "thresholds": {
+    "maximumLiftConditionNumber": 1.1,
+    "maximumLiftRowNormRatio": 1.1,
+    "maximumCoordinateRmsRatio": 1.1,
+    "maximumPairwiseJensenShannonDivergence": 0.02,
+    "maximumBoundarySaturationSpread": 0.02,
+    "maximumRateSaturationSpread": 0.02
+  },
+  "basisSummary": [
+    {
+      "basis": "dependent_fifth",
+      "cells": 6,
+      "passed_cells": 0,
+      "all_cells_passed": false,
+      "lift_condition_number": 2.23606797749979,
+      "lift_row_norm_ratio": 2,
+      "worst_coordinate_rms_ratio": 1.797563550282329,
+      "worst_pairwise_js_divergence": 0.265165574311754,
+      "worst_boundary_saturation_spread": 0.031799999999999995,
+      "worst_rate_saturation_spread": 0.3962
+    },
+    {
+      "basis": "helmert_orthonormal",
+      "cells": 6,
+      "passed_cells": 4,
+      "all_cells_passed": false,
+      "lift_condition_number": 1.0000000000000002,
+      "lift_row_norm_ratio": 1.0000000000000002,
+      "worst_coordinate_rms_ratio": 1.0327386888644772,
+      "worst_pairwise_js_divergence": 0.041362712354490266,
+      "worst_boundary_saturation_spread": 0.015399999999999997,
+      "worst_rate_saturation_spread": 0
+    }
+  ],
+  "decision": "ACTION_LIFT_AUDIT_INCONCLUSIVE_REVIEW_MAPPING_AND_THRESHOLDS",
+  "interpretationGuardrail": "This diagnostic tests action-coordinate geometry and exchangeability after bounded-simplex projection. It does not measure learned-policy utility and does not reopen the locked final evaluation.",
+  "completedAtUtc": "2026-08-09T02:57:58.338Z"
+}

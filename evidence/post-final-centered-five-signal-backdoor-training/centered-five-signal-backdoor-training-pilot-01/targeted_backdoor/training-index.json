@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "post-final-centered-five-signal-backdoor-pilot-v1",
+  "canonical": false,
+  "smoke": false,
+  "federationSeeds": [
+    1001
+  ],
+  "poisonCondition": "targeted_backdoor",
+  "byzantineWorkers": 9,
+  "broadcastPoisonedAggregate": true,
+  "feedbackIntoSubsequentRounds": true,
+  "initializationAlgorithmSeeds": [
+    801
+  ],
+  "workers": 30,
+  "rounds": 20,
+  "completedModels": 1,
+  "actorHashes": [
+    {
+      "algorithmSeed": 1001,
+      "initializationAlgorithmSeed": 801,
+      "sha256": "78e98c71ba8bbd4f81c32a364f87bb71027336089da06374d4806a7ac8781e4d"
+    }
+  ],
+  "daoRuntimeActions": false,
+  "mpcRuntimeActions": false,
+  "teacherRuntimeActions": false,
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

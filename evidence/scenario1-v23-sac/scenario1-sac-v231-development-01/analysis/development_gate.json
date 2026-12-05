@@ -1,0 +1,47 @@
+{
+  "gate": {
+    "minimumMeanRewardGain": 0.005,
+    "minimumFailureExposureReductionPercentagePoints": 1,
+    "minimumP95LatencyReductionFraction": 0.05,
+    "maximumCostIncreaseFraction": 0.05,
+    "mustBeatCausalRuleSelector": true
+  },
+  "aggregate": {
+    "charon_sac": {
+      "reward": 0.7826139718904048,
+      "failure": 0.006874642857142837,
+      "p95": 397.6987321428572,
+      "cost": 23.509405917500004
+    },
+    "acheron": {
+      "reward": 0.796176726840476,
+      "failure": 0.006085714285714286,
+      "p95": 281.3678571428572,
+      "cost": 26.162126457142858
+    },
+    "causal_top3": {
+      "reward": 0.8013567117661904,
+      "failure": 0.005714285714285716,
+      "p95": 265.5917857142857,
+      "cost": 23.699426235714288
+    }
+  },
+  "charonVsAcheron": {
+    "rewardGain": -0.013562754950071199,
+    "failureReductionPp": -0.07889285714285507,
+    "latencyReductionFraction": -0.4134476346419912,
+    "costIncreaseFraction": -0.10139544826328901
+  },
+  "charonVsCausalTop3": {
+    "rewardGain": -0.018742739875785563,
+    "failureReductionPp": -0.1160357142857121,
+    "latencyReductionFraction": -0.4974059949681104,
+    "costIncreaseFraction": -0.008017929055511448
+  },
+  "passesRewardGate": false,
+  "passesSecondaryGate": false,
+  "passesCausalSelectorGate": false,
+  "advances": false,
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "scope": "development diagnostic only",
+  "bundleSha256": "d0d9ffd2ef08d3dbfe166eaa995c00e19203f205a2a01e8ab11ea3f83135c7d1",
+  "tunedInitialization": [
+    14.666666666666666,
+    28,
+    14.666666666666666,
+    14.666666666666666,
+    28
+  ],
+  "bestGlobalStatic": [
+    12,
+    32,
+    16,
+    12,
+    28
+  ],
+  "oracleGridTargets": 827,
+  "commonMetricName": "common_evaluation_utility",
+  "summary": [
+    {
+      "policy": "static_tuned_hold",
+      "n": 140,
+      "common_evaluation_utility": 0.7961767268404762,
+      "failed_request_rate": 0.006085714285714291,
+      "p95_e2e_ms": 281.3678571428571,
+      "mean_cost_gwei": 26.162126457142854
+    },
+    {
+      "policy": "static_equal_reference",
+      "n": 140,
+      "common_evaluation_utility": 0.7834380155447621,
+      "failed_request_rate": 0.006785714285714291,
+      "p95_e2e_ms": 405.60000000000014,
+      "mean_cost_gwei": 21.9461946142857
+    },
+    {
+      "policy": "best_global_static",
+      "n": 140,
+      "common_evaluation_utility": 0.7973200215228574,
+      "failed_request_rate": 0.006464285714285719,
+      "p95_e2e_ms": 276.40464285714273,
+      "mean_cost_gwei": 23.90436909285715
+    },
+    {
+      "policy": "exact_hold_continuous_oracle",
+      "n": 140,
+      "common_evaluation_utility": 0.795896808691905,
+      "failed_request_rate": 0.006157142857142862,
+      "p95_e2e_ms": 295.98749999999995,
+      "mean_cost_gwei": 23.743177221428574
+    },
+    {
+      "policy": "charon_sac_tuned_init",
+      "n": 2800,
+      "common_evaluation_utility": 0.7827566870745717,
+      "failed_request_rate": 0.006879642857142866,
+      "p95_e2e_ms": 395.94655357143233,
+      "mean_cost_gwei": 23.616434875000028
+    }
+  ],
+  "oracleDeltas": [
+    {
+      "disturbance_cell": "nominal",
+      "comparison": "exact_hold_oracle_minus_static_tuned",
+      "mean_utility_delta": -0.0008211549833332998,
+      "ci95_low": -0.002034921912249865,
+      "ci95_high": 0.0004021812058331822
+    },
+    {
+      "disturbance_cell": "latency",
+      "comparison": "exact_hold_oracle_minus_static_tuned",
+      "mean_utility_delta": -0.0008644080199998794,
+      "ci95_low": -0.0022145409300831326,
+      "ci95_high": 0.000544293236166749
+    },
+    {
+      "disturbance_cell": "capacity",
+      "comparison": "exact_hold_oracle_minus_static_tuned",
+      "mean_utility_delta": -0.0010408612633332926,
+      "ci95_low": -0.002358584849250016,
+      "ci95_high": 0.00018983896758354463
+    },
+    {
+      "disturbance_cell": "reliability",
+      "comparison": "exact_hold_oracle_minus_static_tuned",
+      "mean_utility_delta": 0.003520513103333495,
+      "ci95_low": 0.0015295531610002371,
+      "ci95_high": 0.005607691258166738
+    },
+    {
+      "disturbance_cell": "cost",
+      "comparison": "exact_hold_oracle_minus_static_tuned",
+      "mean_utility_delta": -0.001134404733333133,
+      "ci95_low": -0.002315411022666226,
+      "ci95_high": 0.00011104059941704227
+    },
+    {
+      "disturbance_cell": "eligibility",
+      "comparison": "exact_hold_oracle_minus_static_tuned",
+      "mean_utility_delta": -0.0009958611866666077,
+      "ci95_low": -0.002401604950166654,
+      "ci95_high": 0.00025833539016665707
+    },
+    {
+      "disturbance_cell": "security",
+      "comparison": "exact_hold_oracle_minus_static_tuned",
+      "mean_utility_delta": -0.0006232499566666439,
+      "ci95_low": -0.0019661654784168627,
+      "ci95_high": 0.0007469585071669015
+    }
+  ],
+  "sacDeltas": [
+    {
+      "disturbance_cell": "nominal",
+      "comparison": "charon_sac_tuned_init_minus_static_tuned",
+      "mean_utility_delta": -0.01210841977499991,
+      "ci95_low": -0.014841010878149848,
+      "ci95_high": -0.009603141725487412
+    },
+    {
+      "disturbance_cell": "latency",
+      "comparison": "charon_sac_tuned_init_minus_static_tuned",
+      "mean_utility_delta": -0.013262964097166595,
+      "ci95_low": -0.01600638554097479,
+      "ci95_high": -0.01069039888709988
+    },
+    {
+      "disturbance_cell": "capacity",
+      "comparison": "charon_sac_tuned_init_minus_static_tuned",
+      "mean_utility_delta": -0.012529524145333277,
+      "ci95_low": -0.015145225146862451,
+      "ci95_high": -0.010073776533454148
+    },
+    {
+      "disturbance_cell": "reliability",
+      "comparison": "charon_sac_tuned_init_minus_static_tuned",
+      "mean_utility_delta": -0.015830719807333277,
+      "ci95_low": -0.01852551152297925,
+      "ci95_high": -0.013254036498725015
+    },
+    {
+      "disturbance_cell": "cost",
+      "comparison": "charon_sac_tuned_init_minus_static_tuned",
+      "mean_utility_delta": -0.01399768319949986,
+      "ci95_low": -0.016784923498616468,
+      "ci95_high": -0.011344877489149923
+    },
+    {
+      "disturbance_cell": "eligibility",
+      "comparison": "charon_sac_tuned_init_minus_static_tuned",
+      "mean_utility_delta": -0.013770833708166572,
+      "ci95_low": -0.016432083807137534,
+      "ci95_high": -0.011205159802553924
+    },
+    {
+      "disturbance_cell": "security",
+      "comparison": "charon_sac_tuned_init_minus_static_tuned",
+      "mean_utility_delta": -0.01244013362883326,
+      "ci95_low": -0.01512609816792919,
+      "ci95_high": -0.009838372269828968
+    }
+  ],
+  "oracleDiagnostics": [
+    {
+      "disturbance_cell": "nominal",
+      "runs": 20,
+      "mean_exact_hold_rate": 0.3655,
+      "min_exact_hold_rate": 0.27,
+      "max_exact_hold_rate": 0.46
+    },
+    {
+      "disturbance_cell": "latency",
+      "runs": 20,
+      "mean_exact_hold_rate": 0.37800000000000006,
+      "min_exact_hold_rate": 0.26,
+      "max_exact_hold_rate": 0.45
+    },
+    {
+      "disturbance_cell": "capacity",
+      "runs": 20,
+      "mean_exact_hold_rate": 0.3525,
+      "min_exact_hold_rate": 0.26,
+      "max_exact_hold_rate": 0.43
+    },
+    {
+      "disturbance_cell": "reliability",
+      "runs": 20,
+      "mean_exact_hold_rate": 0.376,
+      "min_exact_hold_rate": 0.24,
+      "max_exact_hold_rate": 0.46
+    },
+    {
+      "disturbance_cell": "cost",
+      "runs": 20,
+      "mean_exact_hold_rate": 0.40800000000000003,
+      "min_exact_hold_rate": 0.27,
+      "max_exact_hold_rate": 0.53
+    },
+    {
+      "disturbance_cell": "eligibility",
+      "runs": 20,
+      "mean_exact_hold_rate": 0.4505,
+      "min_exact_hold_rate": 0.34,
+      "max_exact_hold_rate": 0.55
+    },
+    {
+      "disturbance_cell": "security",
+      "runs": 20,
+      "mean_exact_hold_rate": 0.3795,
+      "min_exact_hold_rate": 0.25,
+      "max_exact_hold_rate": 0.51
+    }
+  ],
+  "decision": {
+    "predeclaredUtilityGate": 0.005,
+    "meanExactHoldOracleHeadroom": -0.00027991814857133735,
+    "meanSacTunedInitDelta": -0.013420039765904678,
+    "weightActionSpaceHasMeaningfulHeadroom": false,
+    "recommendation": "STOP_FIXED_OBJECTIVE_DYNAMIC_WEIGHT_CLAIM",
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false
+  }
+}

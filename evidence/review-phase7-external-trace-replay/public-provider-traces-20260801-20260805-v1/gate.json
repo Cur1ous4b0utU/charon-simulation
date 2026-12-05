@@ -1,0 +1,11 @@
+{
+  "protocolVersion": "review-phase7-external-trace-replay-v1",
+  "decision": "PHASE7_INDEPENDENT_PUBLIC_TRACE_ACQUISITION_COMPLETE",
+  "complete": true,
+  "records": 7624,
+  "providerCounts": {
+    "hyperlane": 3427,
+    "layerzero": 4197
+  },
+  "canonicalJsonlSha256": "51715203f640c772d14aa76eca21d2edd7d67c0a4fce21f04891231757de7e70"
+}

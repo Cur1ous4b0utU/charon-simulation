@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "post-final-centered-five-independent-baseline-gate-v1",
+  "status": "predeclared-before-independent-baseline-training-completes",
+  "source": {
+    "runtimeConfig": "configs/post-final-centered-five-geometric-median-federated-ensemble-v1.json",
+    "runtimeConfigSha256": "70112933d5063952c389e09bd16aa3b707689842bd4056fea0d0ea9533183e9e",
+    "sensitivityConfig": "configs/centered-five-baseline-sensitivity-closure-v1.json",
+    "sensitivityConfigSha256": "0ec827ca61e13c6cab310c8680efbc84d24c46f928d20e3ff6a0bbc07aa3cb8d",
+    "sensitivityReport": "evidence/centered-five-baseline-sensitivity/centered-five-baseline-sensitivity-canonical-01/report.json",
+    "sensitivityReportSha256": "904718649b2956cefbcf3a7cfdcfbfd46b0fedef3a750dd5f612804d39eb129b",
+    "charonTrainingDirectory": "evidence/scenario5-centered-five-geometric/centered-five-geometric-median-training-ensemble-01",
+    "charonActorSeeds": [801,802,803,804,805,806,807,808,809,810]
+  },
+  "baselines": [
+    {
+      "id": "independent_sac_lagrangian",
+      "label": "Independent SAC-Lagrangian",
+      "trainingSeeds": [941,942,943,944,945],
+      "trainingConfig": "configs/post-final-centered-five-sac-lagrangian-baseline-v1.json",
+      "trainingConfigSha256": "a06e7aa1b331c0c2b603024b67d04ae1e37d04f2c41e83d2bcec58e3de8e5f58",
+      "trainingDirectory": "evidence/scenario5-independent-sac-lagrangian/centered-five-independent-sac-lagrangian-training-canonical-01",
+      "smokeTrainingSeed": 9961,
+      "smokeTrainingDirectory": "scratch/centered-five-sac-lagrangian-canonical-shape-smoke",
+      "requiredProtocolPrefix": "centered-five-independent-sac-lagrangian",
+      "requiredTrainingSemantics": "independent_constrained_sac_no_charon_initialization"
+    },
+    {
+      "id": "byzpg_inspired_robust_frl",
+      "label": "ByzPG-inspired robust FRL",
+      "trainingSeeds": [946,947,948,949,950],
+      "trainingConfig": "configs/centered-five-byzpg-inspired-rfa-sac-v1.json",
+      "trainingConfigSha256": "c8c56a261d0b5e5e1a69f2fca2074fe10bda4518be7e6d60d5708c315fe94081",
+      "trainingDirectory": "evidence/scenario5-byzpg-inspired-rfa-sac/centered-five-byzpg-inspired-rfa-sac-training-canonical-01",
+      "smokeTrainingSeed": 9991,
+      "smokeTrainingDirectory": "evidence/scenario5-byzpg-inspired-rfa-sac/centered-five-byzpg-inspired-rfa-sac-training-smoke-01",
+      "requiredProtocolPrefix": "centered-five-aamas24-byzpg-inspired-rfa-sac",
+      "requiredTrainingSemantics": "independent_robust_frl_no_charon_initialization"
+    }
+  ],
+  "evaluation": {
+    "sharedEnvironmentSeeds": [951,952,953,954,955,956,957,958,959,960],
+    "scheduleFamilies": ["persistent_blocks","alternating_blocks","random_persistent"],
+    "relayProfiles": ["trace_grounded","pareto_stress"],
+    "transactions": 1600,
+    "epochRequests": 100,
+    "bootstrapReplicates": 10000,
+    "objectiveProfiles": [
+      {"id":"reference"},
+      {"id":"penalty_half","terminalPenaltyScale":0.5},
+      {"id":"penalty_one_half","terminalPenaltyScale":1.5},
+      {"id":"security_priority","componentWeights":{"security":0.40,"latency":0.15,"cost":0.15,"load":0.15,"reliability":0.15}},
+      {"id":"latency_priority","componentWeights":{"security":0.15,"latency":0.40,"cost":0.15,"load":0.15,"reliability":0.15}},
+      {"id":"cost_priority","componentWeights":{"security":0.15,"latency":0.15,"cost":0.40,"load":0.15,"reliability":0.15}},
+      {"id":"load_priority","componentWeights":{"security":0.15,"latency":0.15,"cost":0.15,"load":0.40,"reliability":0.15}},
+      {"id":"reliability_priority","componentWeights":{"security":0.15,"latency":0.15,"cost":0.15,"load":0.15,"reliability":0.40}}
+    ]
+  },
+  "decisionRules": {
+    "primaryEndpoint": "macro-average constrained utility over all eight objective profiles",
+    "pairedDirection": "CHARON minus comparator",
+    "nonInferiorityMargin": 0.003,
+    "superiorityThreshold": 0,
+    "maximumWorstProfileMeanUtilityDegradation": 0.010,
+    "maximumPrimaryBootstrapCiWidth": 0.020,
+    "maximumBaselineHoldActionRate": 0.95,
+    "minimumBaselineMeanAcceptedDeltaL1": 0.05,
+    "profileIntervalsAreDescriptive": true,
+    "constraintEndpoint": "aggregateOperationalViolation; negative CHARON-minus-comparator values favor CHARON",
+    "passDecision": "INDEPENDENT_BASELINES_VALID_RESULTS_REPORTABLE",
+    "failDecision": "INDEPENDENT_BASELINE_EVALUATION_INVALID_REVIEW_REQUIRED"
+  },
+  "artifactContract": {
+    "actorArchitecture": [26,128,128,10],
+    "actorParameterCount": 21258,
+    "actionMapping": "centered_five",
+    "actionDimension": 5,
+    "independentTraining": true,
+    "charonInitializationUsed": false,
+    "teacherUsedAtRuntime": false,
+    "runtimeActionSource": "frozen_actor_only"
+  },
+  "governance": {
+    "commonRandomNumbersAcrossAllPolicies": true,
+    "allFrozenActorsCrossedOverAllSharedEvaluationSeeds": true,
+    "sameOneEpochActivationDelay": true,
+    "sameMaximumCoordinateDeltaPerEpoch": 4,
+    "trainingSeeds": [941,942,943,944,945,946,947,948,949,950],
+    "sharedEvaluationSeeds": [951,952,953,954,955,956,957,958,959,960],
+    "forbiddenSeeds": [901,902,903,904,905,906,907,908,909,910,911,912,913,914,915,916,917,918,919,920,921,922,923,924,925,926,927,928,929,930,931,932,933,934,935,936,937,938,939,940],
+    "smokeSeedMustBeOutside901To960": true,
+    "noHyperparameterSelectionFromEvaluationSeeds": true,
+    "negativeOrInconclusiveResultsMustBeRetained": true,
+    "oldEvidenceMayBeModified": false
+  },
+  "claimBoundaries": [
+    "The gate validates comparator independence, runtime alignment, numerical completeness, and reportability; it does not require CHARON to win.",
+    "Superiority is reported only when the two-way-bootstrap 95% lower bound of CHARON-minus-comparator constrained utility is above zero.",
+    "Non-inferiority is reported only when that lower bound is at least -0.003.",
+    "Per-profile intervals are secondary descriptive analyses and do not authorize eight separate confirmatory superiority claims.",
+    "Clean objective-profile evaluation of a ByzPG-inspired baseline does not establish Byzantine robustness; attacked evaluation remains separate.",
+    "SAC-Lagrangian is an independently implemented constrained-policy comparator, not a formal safe-RL certificate."
+  ],
+  "output": {
+    "folder": "centered-five-independent-baselines",
+    "canonicalRunId": "centered-five-independent-baseline-gate-canonical-01",
+    "smokeRunId": "centered-five-independent-baseline-gate-smoke-01"
+  }
+}

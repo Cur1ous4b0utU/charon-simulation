@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "completedMeasured": 1,
+  "reclaimGenerationMs": {
+    "count": 1,
+    "mean": 2173.7274,
+    "median": 2173.7274,
+    "p95": 2173.7274,
+    "min": 2173.7274,
+    "max": 2173.7274
+  },
+  "metricsProvingMs": {
+    "count": 1,
+    "mean": 847.6497,
+    "median": 847.6497,
+    "p95": 847.6497,
+    "min": 847.6497,
+    "max": 847.6497
+  },
+  "vdfEvaluationMs": {
+    "count": 1,
+    "mean": 192.9145,
+    "median": 192.9145,
+    "p95": 192.9145,
+    "min": 192.9145,
+    "max": 192.9145
+  },
+  "vdfProofGenerationMs": {
+    "count": 1,
+    "mean": 320.3243,
+    "median": 320.3243,
+    "p95": 320.3243,
+    "min": 320.3243,
+    "max": 320.3243
+  },
+  "integratedGasUsed": {
+    "count": 1,
+    "mean": 3189959,
+    "median": 3189959,
+    "p95": 3189959,
+    "min": 3189959,
+    "max": 3189959
+  },
+  "statementBindingValidated": true
+}

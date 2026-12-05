@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "post-final-centered-five-frl-state-diagnostic-v1",
+  "status": "retrospective-canonical-training-state-diagnostic",
+  "trainingDirectory": "evidence/scenario5-centered-five-geometric/centered-five-geometric-median-training-ensemble-01",
+  "algorithmSeeds": [801,802,803,804,805,806,807,808,809,810],
+  "expectedWorkers": 30,
+  "expectedRounds": 20,
+  "expectedTransitionsPerRound": 15,
+  "aggregation": "geometric_median_actor_q1_q2_online_parameters",
+  "replaySampling": "uniform_with_replacement",
+  "replayPersistenceAcrossBroadcast": true,
+  "optimizerMomentsResetAfterAggregation": true,
+  "controlledBroadcastProbe": {
+    "workers": 30,
+    "rounds": 6,
+    "transitionsPerWorkerRound": 15,
+    "gradientBatchesPerRound": 2,
+    "batchSize": 32,
+    "probeTransitions": 32,
+    "aggregationIterations": 10,
+    "aggregationTolerance": 0.000001,
+    "seedDomain": "CENTERED5-FRL-BROADCAST-PROBE-V1",
+    "scope": "controlled normalized-state microbenchmark of the exact 26-128-128-10 actor and twin 26+5-128-128-1 online critics"
+  },
+  "outputDefaults": {
+    "folder": "post-final-centered-five-frl-state",
+    "runId": "centered-five-frl-state-diagnostic-canonical-01"
+  },
+  "claimBoundary": {
+    "criticMetric": "retrospective end-of-local-episode loss jump plus a separate controlled fixed-probe TD-error measurement immediately before and after aggregation replacement",
+    "replayMetric": "exact buffer-composition staleness implied by logged replay sizes and uniform sampling; not sampled minibatch instrumentation",
+    "temperatureMetric": "observed alpha dispersion across all canonical workers and seeds",
+    "formalConvergenceOrStabilityGuarantee": false
+  }
+}

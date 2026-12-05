@@ -1,0 +1,5 @@
+branch,rate,initial_weights,workload_seed,schedule,profile,constrained_utility,aggregate_operational_violation,simulator_transitions
+D,8,"[12,31.6,24.5,12,19.9]",7091,persistent_blocks,trace_grounded,0.5753724836248068,0.1738437508731469,58100
+A,4,"[12,36,24,12,16]",7091,persistent_blocks,trace_grounded,0.5581426460348513,0.21032097381317774,58400
+B,4,"[12,31.6,24.5,12,19.9]",7091,persistent_blocks,trace_grounded,0.5467806162826652,0.2475116052569062,58200
+C,8,"[12,36,24,12,16]",7091,persistent_blocks,trace_grounded,0.5758029717257732,0.17509239963056394,58000

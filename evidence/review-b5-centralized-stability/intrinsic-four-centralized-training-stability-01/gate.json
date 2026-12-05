@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-b5-centralized-training-stability-v1",
+  "runId": "intrinsic-four-centralized-training-stability-01",
+  "decision": "B5_RETAINED_CENTRALIZED_TRAINING_NUMERICALLY_STABLE",
+  "allFinite": true,
+  "alphaBoundaryHits": 0,
+  "uniqueSelectedActorHashes": 20,
+  "minimumActionCovarianceEigenvalueAcrossSeeds": 0.14753640524692527,
+  "criticLateToEarlyTdRatio": {
+    "minimum": 0.8811609529750606,
+    "median": 1.2586453380221838,
+    "maximum": 1.626899121127386,
+    "mean": 1.2762810538169442
+  },
+  "retrainingPerformed": false,
+  "claimBoundary": {
+    "allowed": "Numerical stability characterization of the retained 20 centralized runs, including observed finite metrics, bounded critic/TD-error traces, alpha dynamics, and retained actor diversity.",
+    "disallowed": "No theoretical SAC convergence claim, no guarantee outside these seeds/workloads/hyperparameters, and no causal attribution that gamma=1 is uniquely optimal."
+  }
+}

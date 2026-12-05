@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "runId": "centered-five-baseline-sensitivity-smoke-01",
+  "scenario": "centered_five_baseline_sensitivity_closure",
+  "seed": "891",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-10T18:03:23.366Z",
+  "config": {
+    "runId": "centered-five-baseline-sensitivity-smoke-01",
+    "configPath": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\configs\\centered-five-baseline-sensitivity-closure-v1.json",
+    "algorithmSeeds": [
+      801,
+      802,
+      803,
+      804,
+      805,
+      806,
+      807,
+      808,
+      809,
+      810
+    ],
+    "environmentSeeds": [
+      891
+    ],
+    "commonRandomNumbers": true,
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false,
+    "oldClosureEvidenceModified": false
+  },
+  "files": [
+    "cell-results.csv",
+    "raw-attribute-metrics.csv",
+    "policy-objective-summary.csv",
+    "paired-deltas.csv",
+    "paired-delta-summary.csv",
+    "report.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

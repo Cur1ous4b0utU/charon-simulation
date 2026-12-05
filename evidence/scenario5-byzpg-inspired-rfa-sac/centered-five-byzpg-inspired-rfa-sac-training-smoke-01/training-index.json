@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "centered-five-aamas24-byzpg-inspired-rfa-sac-v1",
+  "comparatorLabel": "AAMAS24-ByzPG-inspired RFA-SAC",
+  "baselineId": "byzpg_inspired_robust_frl",
+  "baselineMetadata": {
+    "baselineId": "byzpg_inspired_robust_frl",
+    "trainingSemantics": "independent_robust_frl_no_charon_initialization",
+    "independentTraining": true,
+    "charonInitializationUsed": false,
+    "teacherUsedAtRuntime": false,
+    "runtimeActionSource": "frozen_actor_only"
+  },
+  "canonical": false,
+  "trainingSeeds": [
+    9991
+  ],
+  "actors": [
+    {
+      "trainingSeed": 9991,
+      "actorSha256": "4b75e45c96b96f6bfd86d2f28efb3d80a4a15ab68adf33f11608debfe114b10f",
+      "actorFileSha256": "6a8839d9c5d9c2962d5c85183952062e08b106a15c3b9146f7fe4f16975ee64e",
+      "file": "evidence/scenario5-byzpg-inspired-rfa-sac/centered-five-byzpg-inspired-rfa-sac-training-smoke-01/algorithm-seed-9991/frozen-actor.json"
+    }
+  ],
+  "sourceRuntimeConfigSha256": "70112933d5063952c389e09bd16aa3b707689842bd4056fea0d0ea9533183e9e",
+  "configSha256": "c8c56a261d0b5e5e1a69f2fca2074fe10bda4518be7e6d60d5708c315fe94081",
+  "scope": {
+    "comparatorLabel": "AAMAS24-ByzPG-inspired RFA-SAC",
+    "exactByzPG": false,
+    "exactDecByzPG": false,
+    "retained": [
+      "robust RFA aggregation",
+      "federated local policy learning",
+      "Byzantine update curriculum",
+      "independent fresh policy initialization"
+    ],
+    "notRetained": [
+      "on-policy PAGE-PG estimator",
+      "importance-sampled variance reduction",
+      "per-agent decentralized parameter state",
+      "iterated Byzantine averaging agreement",
+      "paper convergence guarantee"
+    ],
+    "claimBoundary": "Engineering comparator inspired by the published aggregation path; results must not be attributed to exact ByzPG or DecByzPG."
+  }
+}

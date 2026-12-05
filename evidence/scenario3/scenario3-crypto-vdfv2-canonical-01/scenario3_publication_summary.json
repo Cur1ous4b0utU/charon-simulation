@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "runId": "scenario3-crypto-vdfv2-canonical-01",
+  "provenance": "CONTROLLED_LOCAL_CRYPTO_AND_EVM_BENCHMARK",
+  "independentUnit": "sequential measured proof repetition",
+  "bootstrap": {
+    "samples": 10000,
+    "seed": "20260720-scenario3"
+  },
+  "measurements": 30,
+  "allProofsVerified": true,
+  "provingTimeMs": {
+    "count": 30,
+    "mean": 7087.641650000001,
+    "median": 6969.638199999999,
+    "sampleStandardDeviation": 338.7581500233246,
+    "min": 6787.349,
+    "max": 8226.0718,
+    "bootstrap95CiMean": [
+      6976.796316583334,
+      7214.976938750001
+    ]
+  },
+  "offchainVerificationTimeMs": {
+    "count": 30,
+    "mean": 19.31605,
+    "median": 18.68525,
+    "sampleStandardDeviation": 3.1712724590427035,
+    "min": 13.6663,
+    "max": 27.2905,
+    "bootstrap95CiMean": [
+      18.243725166666664,
+      20.483738166666665
+    ]
+  },
+  "processMaxRssMb": {
+    "count": 30,
+    "mean": 4599.93125,
+    "median": 4552.8515625,
+    "sampleStandardDeviation": 158.34837200339342,
+    "min": 4552.8515625,
+    "max": 5191.7890625
+  },
+  "zkmlLocalReceiptGas": {
+    "count": 30,
+    "mean": 213709.6,
+    "median": 213708,
+    "sampleStandardDeviation": 12.09616639184954,
+    "min": 213672,
+    "max": 213720,
+    "bootstrap95CiMean": [
+      213705.2,
+      213713.6
+    ]
+  },
+  "vdfProfile": "WESOLOWSKI_RSA2048_V2",
+  "warning": "Controlled local Groth16 and RSA-2048 Wesolowski component benchmark. The VDF supports a sequential-work claim, not public-testnet gas, ZK-TLS, physical distance, network latency, or a complete model-bound fraud proof.",
+  "vdfEvaluationTimeMs": {
+    "count": 30,
+    "mean": 1823.1069266666668,
+    "median": 1847.9515000000001,
+    "sampleStandardDeviation": 175.61588026689535,
+    "min": 1515.4008,
+    "max": 2189.0462,
+    "bootstrap95CiMean": [
+      1762.1844541666665,
+      1883.4155093333331
+    ]
+  },
+  "vdfProofGenerationTimeMs": {
+    "count": 30,
+    "mean": 2842.1695566666667,
+    "median": 2916.4714,
+    "sampleStandardDeviation": 298.26494579413634,
+    "min": 2297.0212,
+    "max": 3470.7531,
+    "bootstrap95CiMean": [
+      2738.557560416667,
+      2946.3122845000003
+    ]
+  },
+  "vdfOffchainVerificationTimeMs": {
+    "count": 30,
+    "mean": 40.51871666666666,
+    "median": 36.68745,
+    "sampleStandardDeviation": 13.572797859844353,
+    "min": 24.9966,
+    "max": 78.4401,
+    "bootstrap95CiMean": [
+      36.01996458333332,
+      45.471619833333335
+    ]
+  },
+  "vdfLocalReceiptGas": {
+    "count": 30,
+    "mean": 6987723.4,
+    "median": 6898227,
+    "sampleStandardDeviation": 297885.3205439278,
+    "min": 6649136,
+    "max": 7964415,
+    "bootstrap95CiMean": [
+      6892261.581666667,
+      7101183.0375
+    ]
+  }
+}

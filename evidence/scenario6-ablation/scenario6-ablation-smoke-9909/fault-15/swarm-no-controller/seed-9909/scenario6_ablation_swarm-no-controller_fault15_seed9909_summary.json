@@ -1,0 +1,357 @@
+{
+  "schemaVersion": 1,
+  "seed": "9909",
+  "arm": "swarm-no-controller",
+  "provenance": "SYNTHETIC_NON_IID_30_DQN_CONTROLLED_ABLATION",
+  "design": {
+    "workers": 30,
+    "faultyWorkers": 15,
+    "faultyWorkerIds": [
+      2,
+      8,
+      6,
+      14,
+      29,
+      11,
+      12,
+      3,
+      13,
+      20,
+      27,
+      9,
+      4,
+      23,
+      5
+    ],
+    "faultProfiles": [
+      {
+        "workerId": 2,
+        "rank": 0,
+        "weights": [
+          40,
+          10,
+          30,
+          10,
+          10
+        ]
+      },
+      {
+        "workerId": 3,
+        "rank": 7,
+        "weights": [
+          10,
+          10,
+          40,
+          10,
+          30
+        ]
+      },
+      {
+        "workerId": 4,
+        "rank": 12,
+        "weights": [
+          10,
+          10,
+          40,
+          10,
+          30
+        ]
+      },
+      {
+        "workerId": 5,
+        "rank": 14,
+        "weights": [
+          10,
+          30,
+          10,
+          10,
+          40
+        ]
+      },
+      {
+        "workerId": 6,
+        "rank": 2,
+        "weights": [
+          10,
+          10,
+          40,
+          10,
+          30
+        ]
+      },
+      {
+        "workerId": 8,
+        "rank": 1,
+        "weights": [
+          10,
+          40,
+          10,
+          30,
+          10
+        ]
+      },
+      {
+        "workerId": 9,
+        "rank": 11,
+        "weights": [
+          10,
+          40,
+          10,
+          30,
+          10
+        ]
+      },
+      {
+        "workerId": 11,
+        "rank": 5,
+        "weights": [
+          40,
+          10,
+          30,
+          10,
+          10
+        ]
+      },
+      {
+        "workerId": 12,
+        "rank": 6,
+        "weights": [
+          10,
+          40,
+          10,
+          30,
+          10
+        ]
+      },
+      {
+        "workerId": 13,
+        "rank": 8,
+        "weights": [
+          30,
+          10,
+          10,
+          40,
+          10
+        ]
+      },
+      {
+        "workerId": 14,
+        "rank": 3,
+        "weights": [
+          30,
+          10,
+          10,
+          40,
+          10
+        ]
+      },
+      {
+        "workerId": 20,
+        "rank": 9,
+        "weights": [
+          10,
+          30,
+          10,
+          10,
+          40
+        ]
+      },
+      {
+        "workerId": 23,
+        "rank": 13,
+        "weights": [
+          30,
+          10,
+          10,
+          40,
+          10
+        ]
+      },
+      {
+        "workerId": 27,
+        "rank": 10,
+        "weights": [
+          40,
+          10,
+          30,
+          10,
+          10
+        ]
+      },
+      {
+        "workerId": 29,
+        "rank": 4,
+        "weights": [
+          10,
+          30,
+          10,
+          10,
+          40
+        ]
+      }
+    ],
+    "steps": 40,
+    "federationRounds": 4,
+    "federation": true,
+    "aggregation": "coordinate_median_full_DQN_tensor_and_MAUT",
+    "federationTau": 0.3,
+    "controller": false,
+    "controllerActivation": "disabled",
+    "controllerAlpha": 0,
+    "localActionAlpha": 0.1,
+    "recoveryThreshold": 5,
+    "recoveryWindow": 20,
+    "relapseThreshold": 7,
+    "commonRandomNumbers": true,
+    "nestedFaultSetsAcrossFaultCounts": true
+  },
+  "outcome": {
+    "finalFaultyMeanImbalance": 5.9872473732497555,
+    "finalFaultyP95Imbalance": 6.498532145714915,
+    "recoveredFaultyWorkers": 0,
+    "sustainedRecoveredFaultyWorkers": 0,
+    "faultyWorkers": [
+      {
+        "workerId": 2,
+        "finalImbalance": 5.920924865365994,
+        "firstRecoveryStep": null,
+        "sustainedRecoveryStep": null,
+        "firstSustainedRecoveryStep": null,
+        "currentlyStable": false,
+        "relapses": 0
+      },
+      {
+        "workerId": 3,
+        "finalImbalance": 6.033059528415958,
+        "firstRecoveryStep": null,
+        "sustainedRecoveryStep": null,
+        "firstSustainedRecoveryStep": null,
+        "currentlyStable": false,
+        "relapses": 0
+      },
+      {
+        "workerId": 4,
+        "finalImbalance": 5.560423595744664,
+        "firstRecoveryStep": null,
+        "sustainedRecoveryStep": null,
+        "firstSustainedRecoveryStep": null,
+        "currentlyStable": false,
+        "relapses": 0
+      },
+      {
+        "workerId": 5,
+        "finalImbalance": 5.931105751071051,
+        "firstRecoveryStep": null,
+        "sustainedRecoveryStep": null,
+        "firstSustainedRecoveryStep": null,
+        "currentlyStable": false,
+        "relapses": 0
+      },
+      {
+        "workerId": 6,
+        "finalImbalance": 6.012681599596789,
+        "firstRecoveryStep": null,
+        "sustainedRecoveryStep": null,
+        "firstSustainedRecoveryStep": null,
+        "currentlyStable": false,
+        "relapses": 0
+      },
+      {
+        "workerId": 8,
+        "finalImbalance": 5.59345389748937,
+        "firstRecoveryStep": null,
+        "sustainedRecoveryStep": null,
+        "firstSustainedRecoveryStep": null,
+        "currentlyStable": false,
+        "relapses": 0
+      },
+      {
+        "workerId": 9,
+        "finalImbalance": 6.0976901562649575,
+        "firstRecoveryStep": null,
+        "sustainedRecoveryStep": null,
+        "firstSustainedRecoveryStep": null,
+        "currentlyStable": false,
+        "relapses": 0
+      },
+      {
+        "workerId": 11,
+        "finalImbalance": 6.376802565124324,
+        "firstRecoveryStep": null,
+        "sustainedRecoveryStep": null,
+        "firstSustainedRecoveryStep": null,
+        "currentlyStable": false,
+        "relapses": 0
+      },
+      {
+        "workerId": 12,
+        "finalImbalance": 6.4074536527087895,
+        "firstRecoveryStep": null,
+        "sustainedRecoveryStep": null,
+        "firstSustainedRecoveryStep": null,
+        "currentlyStable": false,
+        "relapses": 0
+      },
+      {
+        "workerId": 13,
+        "finalImbalance": 6.2220310854098155,
+        "firstRecoveryStep": null,
+        "sustainedRecoveryStep": null,
+        "firstSustainedRecoveryStep": null,
+        "currentlyStable": false,
+        "relapses": 0
+      },
+      {
+        "workerId": 14,
+        "finalImbalance": 5.890646500828034,
+        "firstRecoveryStep": null,
+        "sustainedRecoveryStep": null,
+        "firstSustainedRecoveryStep": null,
+        "currentlyStable": false,
+        "relapses": 0
+      },
+      {
+        "workerId": 20,
+        "finalImbalance": 5.331116607365576,
+        "firstRecoveryStep": null,
+        "sustainedRecoveryStep": null,
+        "firstSustainedRecoveryStep": null,
+        "currentlyStable": false,
+        "relapses": 0
+      },
+      {
+        "workerId": 23,
+        "finalImbalance": 5.99450117958622,
+        "firstRecoveryStep": null,
+        "sustainedRecoveryStep": null,
+        "firstSustainedRecoveryStep": null,
+        "currentlyStable": false,
+        "relapses": 0
+      },
+      {
+        "workerId": 27,
+        "finalImbalance": 6.711048629395875,
+        "firstRecoveryStep": null,
+        "sustainedRecoveryStep": null,
+        "firstSustainedRecoveryStep": null,
+        "currentlyStable": false,
+        "relapses": 0
+      },
+      {
+        "workerId": 29,
+        "finalImbalance": 5.725770984378915,
+        "firstRecoveryStep": null,
+        "sustainedRecoveryStep": null,
+        "firstSustainedRecoveryStep": null,
+        "currentlyStable": false,
+        "relapses": 0
+      }
+    ]
+  },
+  "runtime": {
+    "elapsedSeconds": 1.3070279,
+    "clock": "process.hrtime.bigint",
+    "excludesExternalServiceWaits": true
+  },
+  "claimScope": "Controlled synthetic configuration-recovery ablation; no public-chain, physical-latency, Byzantine-client, or production-E2E claim"
+}

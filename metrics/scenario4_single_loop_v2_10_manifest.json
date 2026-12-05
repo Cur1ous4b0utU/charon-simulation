@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "runId": "scenario4_single_loop_v2_10",
+  "scenario": "scenario4_single_loop_v2",
+  "seed": "10",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-07-18T21:51:38.364Z",
+  "config": {
+    "WORKER_ID": "SingleLoop_Baseline",
+    "AGG_URL": "http://localhost:3000/submit_model",
+    "AGGREGATION_MODE": "synthetic",
+    "CYCLE_INTERVAL": 8000,
+    "FEDAVG_TIMEOUT": 60000,
+    "FEDAVG_DELAY_MIN": 8000,
+    "FEDAVG_DELAY_MAX": 15000,
+    "provenance": "SYNTHETIC",
+    "latencyNote": "queue wait plus parameterized synthetic relay delay"
+  },
+  "files": [
+    "scenario4_single_loop_routing_v2_seed10.csv",
+    "scenario4_single_loop_weights_v2_seed10.csv"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

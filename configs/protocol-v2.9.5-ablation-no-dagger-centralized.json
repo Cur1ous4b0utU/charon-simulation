@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "extendsProtocolConfig": "configs/protocol-v2.8.5-dagger-conservative-sac-development.json",
+  "protocolVersion": "2.8.5-component-ablation-no-dagger",
+  "experimentStage": "2.9.5-secondary-component-ablation-centralized-initialization",
+  "status": "post-final-secondary-explanatory-evidence",
+  "seedGovernance": {
+    "canonicalAlgorithmAndTrainingSeeds": [241,242,243,244,245],
+    "lockedValidationSeeds": [61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80],
+    "lockedFinalSeeds": [41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60]
+  },
+  "trainingAssistance": {
+    "dagger": {"enabled": false}
+  },
+  "componentAblation": {
+    "enabled": true,
+    "variant": "a1_no_dagger_centralized_initializer",
+    "singleFactorChange": "remove five DAgger actor-visited-state relabeling rounds; retain causal demonstrations, behavior cloning, and SAC",
+    "keepCanonicalNetworkShapeInSmoke": true,
+    "secondaryExplanatoryEvidence": true
+  },
+  "outputDefaults": {
+    "seedDomain": "V285",
+    "trainingFolder": "component-ablation/v295-component-ablation-training-canonical-01",
+    "smokeTrainingRunId": "central_no_dagger_smoke",
+    "trainingRunId": "central_no_dagger",
+    "trainingScenario": "v295_ablation_bc_sac_without_dagger_centralized_initializer"
+  }
+}

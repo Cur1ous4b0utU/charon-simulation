@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "runId": "centered-five-signal-backdoor-gate-smoke-01",
+  "scenario": "post_final_centered_five_signal_backdoor_gate",
+  "seed": "1001_1011",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-11T12:00:53.303Z",
+  "config": {
+    "runId": "centered-five-signal-backdoor-gate-smoke-01",
+    "protocolVersion": "post-final-centered-five-signal-backdoor-pilot-v1",
+    "conditions": [
+      "clean",
+      "telemetry_inversion",
+      "reward_sign_flip",
+      "targeted_backdoor"
+    ],
+    "byzantineWorkers": 9,
+    "feedbackIntoSubsequentRounds": true,
+    "fixedFinalRoundEvaluation": true,
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false,
+    "proofStackTouched": false
+  },
+  "files": [
+    "development-seed-1011.json",
+    "paired-cell-results.csv",
+    "condition-summary.csv",
+    "gate.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

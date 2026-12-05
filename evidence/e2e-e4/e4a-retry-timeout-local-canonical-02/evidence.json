@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "charon-e4a-retry-timeout-campaign-v1",
+  "runId": "e4a-retry-timeout-local-canonical-02",
+  "createdAtUtc": "2026-08-08T05:20:46.282Z",
+  "source": {
+    "protocolFile": "configs/e4a-retry-timeout-campaign-v1.json",
+    "protocolSha256": "5f13924216c4a73d6dde40219b48ed6c295bee6b8ea4677168e91bf87219e980",
+    "crossEvidence": {
+      "publicHappyPath": "evidence/e2c-benchmark/e2c-public-benchmark-canonical-01",
+      "destinationRevertAndQuorumFailure": "evidence/e2e-e3/e3-adversarial-local-canonical-01"
+    }
+  },
+  "execution": {
+    "network": "hardhat",
+    "chainId": 31337,
+    "sourceChainId": 84532,
+    "destinationChainId": 11155111,
+    "maximumAttempts": 3,
+    "attemptTimeoutBlocks": 5,
+    "actualChainId": 31337
+  },
+  "contracts": {
+    "registry": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "router": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+    "adapter": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+  },
+  "actors": {
+    "owner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "proposer": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "executor": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+    "permissionlessTimeoutCaller": "0x90F79bf6EB2c4f870365E785982E1f101E93b906"
+  },
+  "cases": [
+    {
+      "case_id": "transient_retry_success",
+      "stage": "provider_attempt",
+      "expected": "attempt 2 reaches destination finality",
+      "actual": "attempt=2; adapter=4; router=5",
+      "rejected": 0,
+      "state_preserved": 1,
+      "passed": 1
+    },
+    {
+      "case_id": "expired_attempt_confirmation_rejected",
+      "stage": "timeout",
+      "expected": "AttemptExpired",
+      "actual": "VM Exception while processing transaction: reverted with custom error 'AttemptExpired()'",
+      "rejected": 1,
+      "state_preserved": 1,
+      "passed": 1
+    },
+    {
+      "case_id": "permissionless_timeout_retry_success",
+      "stage": "timeout",
+      "expected": "non-executor advances expired attempt and attempt 2 finalizes",
+      "actual": "attempt=2; adapter=4; router=5",
+      "rejected": 0,
+      "state_preserved": 1,
+      "passed": 1
+    },
+    {
+      "case_id": "retry_exhaustion_terminal_failure",
+      "stage": "retry_budget",
+      "expected": "attempt 3 fails route",
+      "actual": "attempt=3; adapter=5; router=6",
+      "rejected": 0,
+      "state_preserved": 1,
+      "passed": 1
+    },
+    {
+      "case_id": "unauthorized_failure_report_rejected",
+      "stage": "authorization",
+      "expected": "OnlyExecutor",
+      "actual": "VM Exception while processing transaction: reverted with an unrecognized custom error (return data: 0x7fb6be02) | OnlyExecutor",
+      "rejected": 1,
+      "state_preserved": 1,
+      "passed": 1
+    },
+    {
+      "case_id": "out_of_order_lifecycle_rejected",
+      "stage": "lifecycle",
+      "expected": "InvalidStatus",
+      "actual": "VM Exception while processing transaction: reverted with custom error 'InvalidStatus()'",
+      "rejected": 1,
+      "state_preserved": 1,
+      "passed": 1
+    },
+    {
+      "case_id": "post_source_terminal_failure",
+      "stage": "destination_provider",
+      "expected": "router route becomes Failed",
+      "actual": "adapter=5; router=6",
+      "rejected": 0,
+      "state_preserved": 1,
+      "passed": 1
+    }
+  ],
+  "receipts": [
+    {
+      "operation": "registry_deployment",
+      "transactionHash": "0xeeeb96a555ee4f9182dbcf015f8e1b31def700083dfbe1510781da5e16c08e52",
+      "blockNumber": 1,
+      "gasUsed": "138715",
+      "contract": "0x5FbDB2315678afecb367f032d93F642f64180aa3"
+    },
+    {
+      "operation": "router_deployment",
+      "transactionHash": "0x4a9ea30d9c354d768e10fce797bdba8cff201df2b5f112b6aef737ba1b66107a",
+      "blockNumber": 1,
+      "gasUsed": "1932565",
+      "contract": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"
+    },
+    {
+      "operation": "adapter_deployment",
+      "transactionHash": "0x78f8182e67c096a1be6912d03b4718bde5392c36136037af714428f429284af4",
+      "blockNumber": 1,
+      "gasUsed": "968603",
+      "contract": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+    },
+    {
+      "operation": "authorize_adapter",
+      "transactionHash": "0x849ce5c2a917313cd4699e49a771c92c90fa679a7084c9354765a592d7684f14",
+      "blockNumber": 2,
+      "gasUsed": "46373"
+    },
+    {
+      "operation": "authorize_snapshot",
+      "transactionHash": "0xa957439ff601dd0736e20434ea0cf1c1ab8961113c1a59e952c3148254d98356",
+      "blockNumber": 3,
+      "gasUsed": "117118"
+    },
+    {
+      "operation": "transient:bind_decision",
+      "transactionHash": "0x93d23405eb5fedf342a76b4e4f6d71f8a584ccb2731ed44e9d59aeceef4e7d97",
+      "blockNumber": 4,
+      "gasUsed": "181232",
+      "proposalId": "0x43cb7cbca07921f897e184a1798ac5cbccefa33b9784a4e885d47a372bda4e3a"
+    },
+    {
+      "operation": "transient:select_route",
+      "transactionHash": "0x54fccb8a815c1ab1e24f74a212f7f74ffc7cff279147053007fb306e2585ec55",
+      "blockNumber": 5,
+      "gasUsed": "210999",
+      "routeDecisionHash": "0xe6207d5347afea368eef5fea2bc039a31e789c57d9423115f5de95f7562c6bdc"
+    },
+    {
+      "operation": "transient:dispatch",
+      "transactionHash": "0xedd64ba66e0e5c933c0ac7f63c37e00c7f855a8ac096c832e5f1c30a3c3cb98d",
+      "blockNumber": 6,
+      "gasUsed": "199037",
+      "messageId": "0xbde67a93648f33c986fbce22cbc71bfbaf52dbd59a4ef34bec32b7bb8b032372"
+    },
+    {
+      "operation": "transient:attempt_1_failure",
+      "transactionHash": "0x9ed6462dc9f2ab973872b9a935c55d93ae1287c57cc55265a9da8dce173a18a5",
+      "blockNumber": 7,
+      "gasUsed": "54627"
+    },
+    {
+      "operation": "transient:confirm_source",
+      "transactionHash": "0x02e5d44522d92e1faddf6b299241bdcecd79875aab9d7ef6574c04d3bc4d5e25",
+      "blockNumber": 8,
+      "gasUsed": "70412"
+    },
+    {
+      "operation": "transient:confirm_execution",
+      "transactionHash": "0x4b9fe646c83fb06f643d3497efa41a6dd4b4b9a96309eca2b24d1a5f3db56f45",
+      "blockNumber": 9,
+      "gasUsed": "70315"
+    },
+    {
+      "operation": "transient:confirm_finality",
+      "transactionHash": "0xb3b01bab660e6b3084ec9f3feda2cd43c41d276d1101cad856280d938394a4d4",
+      "blockNumber": 10,
+      "gasUsed": "70711"
+    },
+    {
+      "operation": "timeout:bind_decision",
+      "transactionHash": "0x83aa18dbfa6466dc0d7df910bd7c89eaaa8408a574e802754c3ef11bd8fb40ab",
+      "blockNumber": 11,
+      "gasUsed": "181232",
+      "proposalId": "0x1f5aa02366f8ee10b1fe5b8762941f949fa66dde93463d2efe164f100eff4236"
+    },
+    {
+      "operation": "timeout:select_route",
+      "transactionHash": "0xa83a0178f12e52470f33f5e0991aa5bacfc74e51b427b74d03cb3b79f553f04e",
+      "blockNumber": 12,
+      "gasUsed": "210999",
+      "routeDecisionHash": "0x94d1eb2ff1aa22003328f9f2372ba678f1ca420969126c2362e52e24d895fa09"
+    },
+    {
+      "operation": "timeout:dispatch",
+      "transactionHash": "0x05e1845362b0093f111a66b702e51ba7fb78adacaf3a03b0860dcfd6a35c1225",
+      "blockNumber": 13,
+      "gasUsed": "181925",
+      "messageId": "0x456113c95b727e952f683fd84912e2b15e6d0c29f03a1810b50a33e83edef9fc"
+    },
+    {
+      "operation": "timeout:permissionless_expiry",
+      "transactionHash": "0x80df516be916364e66ec94715442b92999c34601d0d78f4e02961b450e64fae1",
+      "blockNumber": 20,
+      "gasUsed": "54342"
+    },
+    {
+      "operation": "timeout:confirm_source",
+      "transactionHash": "0x27e48062c65dfd5ce45d85920f11b26c97f873825fce8fff6e3cfa6907331173",
+      "blockNumber": 21,
+      "gasUsed": "70424"
+    },
+    {
+      "operation": "timeout:confirm_execution",
+      "transactionHash": "0xc134e4391df7b2fff6c3572a817e3626967289d7359d15a3372c4a77ba4cdca9",
+      "blockNumber": 22,
+      "gasUsed": "70303"
+    },
+    {
+      "operation": "timeout:confirm_finality",
+      "transactionHash": "0x9ad34cdc00170539209ade3f9c8e9cfe306e3ceacef3dfda72bf1d961242ee36",
+      "blockNumber": 23,
+      "gasUsed": "70711"
+    },
+    {
+      "operation": "exhaustion:bind_decision",
+      "transactionHash": "0x81a5c9a302fd42d6fa4457513a734ae57e8b1ecf7c6a7650dc48cbecb2ac8068",
+      "blockNumber": 24,
+      "gasUsed": "181232",
+      "proposalId": "0x4bdceb0f200d939bf0a036590976f508ac3f6a149304b76f9d9eae41ad40efab"
+    },
+    {
+      "operation": "exhaustion:select_route",
+      "transactionHash": "0x5bdc78ef1b76a0a494b30bb587300463e5bb859a93b3c16829a69a966b2300ea",
+      "blockNumber": 25,
+      "gasUsed": "210999",
+      "routeDecisionHash": "0x9e4315bf493223eec35832a198d0c6cffb9efbf86d8e6aa6ba60cdcb83e1b4f6"
+    },
+    {
+      "operation": "exhaustion:dispatch",
+      "transactionHash": "0x5847bdb98a398ae7d3ab85e2b66de4923db7a81e4a5d7c0607805fc45a86cac5",
+      "blockNumber": 26,
+      "gasUsed": "181937",
+      "messageId": "0x63188d850c017c18ee11ab5d641322621e5407fc5481e6567f3f8c6ba90bf25b"
+    },
+    {
+      "operation": "exhaustion:attempt_1_failure",
+      "transactionHash": "0x5717f32aeb4f6cd455645a67ba205c05be1f096b93f0f14e6a0cdbeb1fc61a94",
+      "blockNumber": 27,
+      "gasUsed": "54627"
+    },
+    {
+      "operation": "exhaustion:attempt_2_failure",
+      "transactionHash": "0xc51abd9c7b4e6ebabe810e6ff386dde30176623f665d0b77fce99efec1ea9a8a",
+      "blockNumber": 28,
+      "gasUsed": "37527"
+    },
+    {
+      "operation": "exhaustion:attempt_3_failure",
+      "transactionHash": "0x01abee430fab685854a001853afea5ae6df99b831e973fb59681658258f0052b",
+      "blockNumber": 29,
+      "gasUsed": "77760"
+    },
+    {
+      "operation": "authorization:bind_decision",
+      "transactionHash": "0x14e2e8684f9e681dffa052adcb5ab9b29b387a0840d7be2021be78bf72079521",
+      "blockNumber": 30,
+      "gasUsed": "181232",
+      "proposalId": "0x94da200df02185ebbd629584bd531c86587eb6e34027f7a8f5659e203a3e369c"
+    },
+    {
+      "operation": "authorization:select_route",
+      "transactionHash": "0x0e65eb0d6c42032cd6d72cc3cd5726b8e6b4a903919a32eddfcc82a66c456cf4",
+      "blockNumber": 31,
+      "gasUsed": "210999",
+      "routeDecisionHash": "0x775a4416507e21921367813ccb8254f0396021096c85674eb8a5c8057f1264e8"
+    },
+    {
+      "operation": "authorization:dispatch",
+      "transactionHash": "0xa62844575c0be6b1e7f4e119fa67813711c2d92987c5fda9ff5801bee82036ca",
+      "blockNumber": 32,
+      "gasUsed": "181937",
+      "messageId": "0x675f493eb1b97f998290f22b18ea0182f8776811b7b7b2494487824b551dbcce"
+    },
+    {
+      "operation": "authorization:terminal_cleanup",
+      "transactionHash": "0x2d56325b61f837fb929c3128b521cb158175cde7098a8851000f56d5c96e6f5a",
+      "blockNumber": 33,
+      "gasUsed": "92698"
+    },
+    {
+      "operation": "post_source_terminal:bind_decision",
+      "transactionHash": "0x94282347175311eec1ed8d7cfa0298a8a4597282fa54ced59845266b2c7de726",
+      "blockNumber": 34,
+      "gasUsed": "181232",
+      "proposalId": "0x66b3cce67f65d7b30fd572672ff85b86a66d23c8154acb16181ba98eba3be762"
+    },
+    {
+      "operation": "post_source_terminal:select_route",
+      "transactionHash": "0x08f26197be2fa62ffdf1b988afd538f8ee25e228736c3c11edecbefa1808c779",
+      "blockNumber": 35,
+      "gasUsed": "210999",
+      "routeDecisionHash": "0x411e041e3773f8b27bc014508fddec882f939dfbb33999ff71d624e0def89302"
+    },
+    {
+      "operation": "post_source_terminal:dispatch",
+      "transactionHash": "0xc359ad6632015c30e275e6b60ae0d13cd0a02036dea307b26baca878893cc42a",
+      "blockNumber": 36,
+      "gasUsed": "181937",
+      "messageId": "0x5b64d17e6b7bf43c7325a56cd0e31a9166dae79bb2a375c2ca8268c936669ecf"
+    },
+    {
+      "operation": "post_source_terminal:confirm_source",
+      "transactionHash": "0x43cedee6994796f3fe633cee576c2f39cd0d7763e5201258e15e8536eaa05322",
+      "blockNumber": 37,
+      "gasUsed": "70424"
+    },
+    {
+      "operation": "post_source_terminal:failure",
+      "transactionHash": "0x3991280b4e8f53cabb5b244dc4de0a089cf6b83a169ae77a928bdcbc2c3085ff",
+      "blockNumber": 38,
+      "gasUsed": "92686"
+    }
+  ],
+  "summary": {
+    "casesPassed": 7,
+    "casesTotal": 7,
+    "transactionCount": 34,
+    "totalLocalGas": "7048869",
+    "coverageComplete": true
+  },
+  "checks": {
+    "coverageComplete": true,
+    "allCasesPassed": true,
+    "stableMessageAcrossRetries": true,
+    "publicEvidenceUnmodified": true
+  },
+  "decision": "E4A_CONTROLLED_RETRY_TIMEOUT_CAMPAIGN_PASS",
+  "claimBoundary": "This local campaign validates bounded retry, permissionless timeout advancement and terminal failure propagation for one adapter implementation. It does not establish real-provider or public-chain-pair diversity."
+}

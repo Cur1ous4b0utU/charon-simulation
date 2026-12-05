@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "extendsProtocolConfig": "configs/post-final-centered-five-geometric-feedback-development-multiseed-v1.json",
+  "protocolVersion": "centered-five-geometric-feedback-validation-v1",
+  "experimentStage": "centered-five-locked-one-time-validation",
+  "status": "architecture-frozen-before-validation-seeds-opened",
+  "sourcePassedDevelopmentEnsemble": "evidence/post-final-centered-five-geometric-feedback-development-evaluation/centered-five-geometric-feedback-development-gate-canonical-01/gate.json",
+  "seedGovernance": {
+    "initializationAlgorithmSeeds": [801,802,803,804,805],
+    "canonicalAlgorithmAndTrainingSeeds": [861,862,863,864,865],
+    "frozenDevelopmentGateSeeds": [871,872,873,874,875,876,877,878,879,880],
+    "lockedFixedPointSeeds": [881,882,883,884,885],
+    "lockedValidationSeeds": [],
+    "lockedFinalSeeds": [921,922,923,924,925,926,927,928,929,930,931,932,933,934,935,936,937,938,939,940]
+  },
+  "validationGate": {
+    "enabled": true,
+    "architecture": "centered_five_geometric_median",
+    "artifactProtocolVersion": "post-final-centered-five-geometric-feedback-development-multiseed-v1",
+    "evaluationSeeds": [901,902,903,904,905,906,907,908,909,910,911,912,913,914,915,916,917,918,919,920],
+    "oneTimeEvaluation": true,
+    "architectureAndThresholdsFrozen": true,
+    "frozenActorManifest": "evidence/centered-five-validation-freeze/centered-five-validation-freeze-01/freeze.json",
+    "comparators": ["retuned_best_static","causal_mpc","paired_clean"],
+    "twoWayBootstrapReplicates": 10000,
+    "minimumCleanGainOverStaticBootstrapLcb95": 0.0,
+    "cleanNonInferiorityToCausalMpcMargin": 0.003,
+    "minimumAttackDeltaVsCleanBootstrapLcb95": -0.003,
+    "minimumWorstProfileScheduleAttackDeltaVsClean": -0.005,
+    "maximumAttackSafetyVetoRateIncreaseVsClean": 0.03,
+    "maximumMeanProfileScheduleCleanLossVsStatic": 0.0,
+    "maximumMeanProfileScheduleCleanLossVsMpc": 0.005,
+    "passDecision": "CENTERED_FIVE_VALIDATION_PASS_ADVANCE_TO_LOCKED_FINAL_REVIEW",
+    "failDecision": "CENTERED_FIVE_VALIDATION_FAIL_FREEZE_NEGATIVE_RESULT_NO_RETUNING"
+  },
+  "outputDefaults": {
+    "trainingFolder": "post-final-centered-five-geometric-feedback-development-training",
+    "trainingRunId": "centered-five-geometric-feedback-development-training-canonical-01",
+    "evaluationFolder": "centered-five-validation",
+    "evaluationRunId": "centered-five-geometric-feedback-validation-01",
+    "evaluationScenario": "centered_five_locked_feedback_byzantine_validation"
+  },
+  "blockedUntilValidationPasses": {
+    "finalSeeds921To940": true,
+    "publicCenteredFiveTrustDeployment": true,
+    "publicationClaim": true
+  }
+}

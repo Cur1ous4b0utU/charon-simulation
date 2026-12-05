@@ -53,6 +53,10 @@ function loadAddress(name) {
 }
 
 async function main() {
+    throw new Error(
+        "RETIRED publication runner: this legacy script mixes estimateGas with receipt language and uses a dummy MetricsVerifier proof. " +
+        "It must not be used as testnet evidence. Use `node script/collect_scenario3_testnet_gas.js` instead."
+    );
     const [signer] = await hre.ethers.getSigners();
     const network = hre.network.name;
     const chainId = (await hre.ethers.provider.getNetwork()).chainId;

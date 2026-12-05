@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "charon-centered-five-e0-stress-equivalence-v1",
+  "status": "predeclared-before-first-centered-five-ood-or-feedback-fixed-point-audit",
+  "source": {
+    "evaluationConfig": "configs/post-final-centered-five-geometric-median-federated-ensemble-v1.json",
+    "architectureGate": "evidence/scenario1-centered-five-geometric/centered-five-geometric-median-gate-development-01/gate.json",
+    "requiredArchitectureDecision": "ADVANCE_TO_CENTERED_FIVE_GEOMETRIC_MEDIAN_ENSEMBLE_REVIEW",
+    "cleanTrainingDirectory": "evidence/scenario5-centered-five-geometric/centered-five-geometric-median-training-ensemble-01",
+    "cleanActorSeeds": [801,802,803,804,805,806,807,808,809,810],
+    "feedbackTrainingDirectory": "evidence/post-final-centered-five-geometric-feedback-development-training/centered-five-geometric-feedback-development-training-canonical-01",
+    "feedbackTrainingSeeds": [861,862,863,864,865],
+    "feedbackConditions": ["clean","sign_flip","model_replacement","alie","normalized","low_norm_collusion","min_max","min_sum"]
+  },
+  "canonicalRuntime": {
+    "modelFormat": "charon.fixed-actor.v1",
+    "architecture": [26,128,128,10],
+    "parameterCount": 21258,
+    "fixedPointScale": "1000000000",
+    "actionMapping": "centered_five",
+    "deterministicActionCoordinates": 5,
+    "effectiveActionDimension": 4,
+    "minimumWeight": 12,
+    "maximumWeight": 38,
+    "totalWeight": 100,
+    "maximumCoordinateDeltaPerEpoch": 4
+  },
+  "audit": {
+    "diagnosticSeeds": [886,887,888,889,890],
+    "scheduleFamilies": ["persistent_blocks","alternating_blocks","random_persistent"],
+    "relayProfiles": ["trace_grounded","pareto_stress"],
+    "transactionsPerCell": 1600,
+    "epochRequests": 100,
+    "oodCells": [
+      {"id":"nominal","kind":"nominal"},
+      {"id":"latency_shift","kind":"latency_scale","factor":1.75},
+      {"id":"fee_shift","kind":"fee_scale","factor":2.0},
+      {"id":"reduced_population","kind":"disable_relays","count":3},
+      {"id":"telemetry_dropout","kind":"telemetry_dropout","fraction":0.30},
+      {"id":"high_load","kind":"load_stress","loadScale":1.45,"capacityScale":0.70,"arrivalScale":0.60},
+      {"id":"unannounced_joint_shift","kind":"joint_unannounced","onsetFraction":0.50}
+    ],
+    "thresholds": {
+      "maximumMeanParameterAbsoluteError": 5.1e-10,
+      "maximumParameterAbsoluteError": 5.1e-10,
+      "maximumParameterRmse": 5.1e-10,
+      "maximumMeanAbsoluteActionError": 0.00002,
+      "maximumAbsoluteActionError": 0.0002,
+      "maximumMeanProjectedWeightL1": 0.002,
+      "maximumProjectedWeightL1": 0.02,
+      "maximumMeanAcceptedWeightTrajectoryL1": 0.002,
+      "maximumAcceptedWeightTrajectoryL1": 0.02,
+      "maximumGateDecisionDisagreementRate": 0,
+      "maximumRelaySelectionDisagreementRate": 0,
+      "maximumCellAbsoluteUtilityDelta": 1e-12,
+      "maximumCellAbsoluteViolationDelta": 1e-12
+    }
+  },
+  "governance": {
+    "freshFixedPointDiagnosticSeeds": [886,887,888,889,890],
+    "lockedSensitivitySeeds": [891,892,893,894,895,896,897,898,899,900],
+    "lockedValidationSeeds": [901,902,903,904,905,906,907,908,909,910,911,912,913,914,915,916,917,918,919,920],
+    "lockedFinalSeeds": [921,922,923,924,925,926,927,928,929,930,931,932,933,934,935,936,937,938,939,940],
+    "cleanAndFeedbackActorsAreReadOnly": true,
+    "runningFeedbackCampaignFilesMayBeModified": false,
+    "existingE0EvidenceMayBeOverwritten": false,
+    "checkpointResumeRequiredForPartialOutputs": true,
+    "thresholdsMayBeRelaxedAfterObservation": false,
+    "stressEquivalenceDoesNotEstablishOODPerformanceOrByzantineRobustness": true
+  },
+  "output": {
+    "folder": "e2e-e0-stress",
+    "canonicalRunId": "centered-five-fixed-runtime-stress-equivalence-canonical-01"
+  }
+}

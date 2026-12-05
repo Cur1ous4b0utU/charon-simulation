@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "runId": "scenario1-sac-v231-smoke-01",
+  "scenario": "scenario1_sac_v231_crossed_development",
+  "seed": "21",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-07-28T14:39:26.165Z",
+  "config": {
+    "runId": "scenario1-sac-v231-smoke-01",
+    "role": "development",
+    "protocolVersion": "2.3.1-sac-neutral-centred-development-candidate",
+    "bundleFile": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\scenario1-training\\scenario1-sac-frozen-ensemble-v231-01\\frozen-sac-models.json",
+    "bundleFileSha256": "99d3dd2f6490fa7dab2da5e9fde58bce99fa2406d314d2202f9c2b0625f37386",
+    "bundleSha256": "d0d9ffd2ef08d3dbfe166eaa995c00e19203f205a2a01e8ab11ea3f83135c7d1",
+    "evaluationSeeds": [
+      21
+    ],
+    "transactions": 50,
+    "cells": [
+      "nominal"
+    ],
+    "oracleGridStep": 4,
+    "oracleTargets": 827,
+    "policies": [
+      "charon_sac",
+      "acheron",
+      "causal_top3",
+      "delay_matched_continuous_oracle"
+    ],
+    "actorDeterministic": true,
+    "controller": {
+      "algorithm": "soft_actor_critic",
+      "updateCadenceRequests": 10,
+      "activationDelayRequests": 1,
+      "decisionRewardAggregation": "mean_after_activation_complete_interval",
+      "actionParameterization": "neutral_centered_bounded_stick_breaking_r4_to_maut5",
+      "actionBounds": {
+        "min": 12,
+        "max": 38,
+        "total": 100
+      },
+      "smoothing": {
+        "beta": 0.35,
+        "maxDeltaPerDecision": 4
+      },
+      "evaluationAction": "deterministic_actor_mean",
+      "oracleTiming": "same_activation_delay_and_smoothing"
+    },
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false,
+    "loadSweepTouched": false,
+    "proofStackTouched": false
+  },
+  "files": [
+    "scenario1_sac_v231_eval_seed21.complete.json",
+    "scenario1_sac_v231_cell_summary.partial.json",
+    "scenario1_sac_v231_cell_summary.csv",
+    "scenario1_sac_v231_cell_summary.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

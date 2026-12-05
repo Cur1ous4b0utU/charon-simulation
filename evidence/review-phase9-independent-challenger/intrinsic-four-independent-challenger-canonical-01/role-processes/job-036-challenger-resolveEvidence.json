@@ -1,0 +1,661 @@
+{
+  "role": "challenger",
+  "action": "resolveEvidence",
+  "proposalId": "10",
+  "proposedProof": [
+    "0x65e870ec267a0a4a02928e3d36721ef2f1305415c7813cbd57db186e01fa9ec4",
+    "0x0cc9c89d1caa86990af2e03a280ba2961216357bc5e2920d38613279557b05c8",
+    "0x442a55e02c2b9fc1ae1c0fe6d7fa1d1f5da7d484b7fc7ae4f0cab275b4fc0f0f"
+  ],
+  "canonicalProof": [
+    "0x65e870ec267a0a4a02928e3d36721ef2f1305415c7813cbd57db186e01fa9ec4",
+    "0x0cc9c89d1caa86990af2e03a280ba2961216357bc5e2920d38613279557b05c8",
+    "0x442a55e02c2b9fc1ae1c0fe6d7fa1d1f5da7d484b7fc7ae4f0cab275b4fc0f0f"
+  ],
+  "rpcUrl": "http://127.0.0.1:8659",
+  "registry": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "authorizedGraphRoot_",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint256",
+          "name": "challengePeriod_",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "responsePeriod_",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "proposalBond_",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "challengeBond_",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint32",
+          "name": "blockCount_",
+          "type": "uint32"
+        },
+        {
+          "internalType": "uint32",
+          "name": "liveParameters_",
+          "type": "uint32"
+        },
+        {
+          "internalType": "uint32",
+          "name": "allocatedSlots_",
+          "type": "uint32"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "ChallengeWindowClosed",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ChallengeWindowOpen",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "IdenticalLeaves",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidBlockIndex",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidCanonicalProof",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidChunkIndex",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidCoordinate",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidDataReveal",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidLeafForKind",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidProposedProof",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidStatus",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ResponseWindowClosed",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ResponseWindowOpen",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "TransferFailed",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "WrongBond",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "proposalId",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "challengeId",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "challenger",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "enum Phase9IndependentChallengeRegistry.Kind",
+          "name": "kind",
+          "type": "uint8"
+        }
+      ],
+      "name": "ChallengeOpened",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "proposalId",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "challengeId",
+          "type": "uint256"
+        }
+      ],
+      "name": "DataRevealed",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "proposalId",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "challengeId",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "challenger",
+          "type": "address"
+        }
+      ],
+      "name": "ProposalCancelled",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "proposalId",
+          "type": "uint256"
+        }
+      ],
+      "name": "ProposalFinalized",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "proposalId",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "proposer",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "graphRoot",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "dataRoot",
+          "type": "bytes32"
+        }
+      ],
+      "name": "Proposed",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "allocatedSlots",
+      "outputs": [
+        {
+          "internalType": "uint32",
+          "name": "",
+          "type": "uint32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "authorizedGraphRoot",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "blockCount",
+      "outputs": [
+        {
+          "internalType": "uint32",
+          "name": "",
+          "type": "uint32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "challengeBond",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "challengePeriod",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "name": "challenges",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "challenger",
+          "type": "address"
+        },
+        {
+          "internalType": "enum Phase9IndependentChallengeRegistry.Kind",
+          "name": "kind",
+          "type": "uint8"
+        },
+        {
+          "internalType": "uint32",
+          "name": "leafIndex",
+          "type": "uint32"
+        },
+        {
+          "internalType": "uint32",
+          "name": "blockIndex",
+          "type": "uint32"
+        },
+        {
+          "internalType": "uint32",
+          "name": "coordinate",
+          "type": "uint32"
+        },
+        {
+          "internalType": "uint32",
+          "name": "chunkIndex",
+          "type": "uint32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "proposedLeaf",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "canonicalLeaf",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint64",
+          "name": "openedAt",
+          "type": "uint64"
+        },
+        {
+          "internalType": "bool",
+          "name": "active",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "proposalId",
+          "type": "uint256"
+        }
+      ],
+      "name": "finalize",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "liveParameters",
+      "outputs": [
+        {
+          "internalType": "uint32",
+          "name": "",
+          "type": "uint32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "nextChallengeId",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "nextProposalId",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "proposalId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint32",
+          "name": "chunkIndex",
+          "type": "uint32"
+        }
+      ],
+      "name": "openAvailabilityChallenge",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "challengeId",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "payable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "proposalId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "enum Phase9IndependentChallengeRegistry.Kind",
+          "name": "kind",
+          "type": "uint8"
+        },
+        {
+          "internalType": "uint32",
+          "name": "leafIndex",
+          "type": "uint32"
+        },
+        {
+          "internalType": "uint32",
+          "name": "blockIndex",
+          "type": "uint32"
+        },
+        {
+          "internalType": "uint32",
+          "name": "coordinate",
+          "type": "uint32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "proposedLeaf",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "canonicalLeaf",
+          "type": "bytes32"
+        }
+      ],
+      "name": "openEvidenceChallenge",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "challengeId",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "payable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "proposalBond",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "name": "proposals",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "proposer",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "graphRoot",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "dataRoot",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint64",
+          "name": "proposedAt",
+          "type": "uint64"
+        },
+        {
+          "internalType": "enum Phase9IndependentChallengeRegistry.Status",
+          "name": "status",
+          "type": "uint8"
+        },
+        {
+          "internalType": "uint256",
+          "name": "challengeId",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "graphRoot",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "dataRoot",
+          "type": "bytes32"
+        }
+      ],
+      "name": "propose",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "proposalId",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "payable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "proposalId",
+          "type": "uint256"
+        }
+      ],
+      "name": "resolveAvailabilityTimeout",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "proposalId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes32[]",
+          "name": "proposedProof",
+          "type": "bytes32[]"
+        },
+        {
+          "internalType": "bytes32[]",
+          "name": "canonicalProof",
+          "type": "bytes32[]"
+        }
+      ],
+      "name": "resolveEvidenceChallenge",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "responsePeriod",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "proposalId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes",
+          "name": "chunk",
+          "type": "bytes"
+        }
+      ],
+      "name": "revealAvailability",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ]
+}

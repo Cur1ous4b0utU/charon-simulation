@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "runId": "scenario3-crypto-vdfv2-canonical-01",
+  "status": "COMPLETE",
+  "provenance": "CONTROLLED_LOCAL_CRYPTO_AND_EVM_BENCHMARK",
+  "startedAtUtc": "2026-07-22T04:14:05.849Z",
+  "finishedAtUtc": "2026-07-22T04:22:52.598Z",
+  "configuration": {
+    "run": true,
+    "repetitions": 30,
+    "warmup": 3,
+    "vdfDelay": 65536,
+    "seed": "Charon2026-scenario3-vdfv2",
+    "runId": "scenario3-crypto-vdfv2-canonical-01",
+    "outputDir": null
+  },
+  "completedMeasurements": 30,
+  "allProofsVerified": true,
+  "deployment": {
+    "network": "hardhat",
+    "chainId": 31337,
+    "signer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "zkmlVerifier": {
+      "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "transactionHash": "0x34e0232ace5eebf8d2d8f7afff256760abd47ece5e9496ba1592e1f755adc590",
+      "gasUsed": 297146
+    },
+    "wesolowskiVdfVerifierV2": {
+      "address": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "transactionHash": "0xae5ff08b1fdaff2b947c6f88976ca858cdabbd88aaea7df50119e5a9e67c1f70",
+      "gasUsed": 1498780
+    }
+  },
+  "summary": {
+    "provingTimeMs": {
+      "count": 30,
+      "mean": 7087.641650000001,
+      "median": 6969.638199999999,
+      "sampleStandardDeviation": 338.7581500233246,
+      "min": 6787.349,
+      "max": 8226.0718
+    },
+    "offchainVerificationTimeMs": {
+      "count": 30,
+      "mean": 19.31605,
+      "median": 18.68525,
+      "sampleStandardDeviation": 3.1712724590427035,
+      "min": 13.6663,
+      "max": 27.2905
+    },
+    "processMaxRssMb": {
+      "count": 30,
+      "mean": 4599.93125,
+      "median": 4552.8515625,
+      "sampleStandardDeviation": 158.34837200339342,
+      "min": 4552.8515625,
+      "max": 5191.7890625
+    },
+    "zkmlGasUsed": {
+      "count": 30,
+      "mean": 213709.6,
+      "median": 213708,
+      "sampleStandardDeviation": 12.09616639184954,
+      "min": 213672,
+      "max": 213720
+    },
+    "vdfEvaluationTimeMs": {
+      "count": 30,
+      "mean": 1823.1069266666668,
+      "median": 1847.9515000000001,
+      "sampleStandardDeviation": 175.61588026689535,
+      "min": 1515.4008,
+      "max": 2189.0462
+    },
+    "vdfProofGenerationTimeMs": {
+      "count": 30,
+      "mean": 2842.1695566666667,
+      "median": 2916.4714,
+      "sampleStandardDeviation": 298.26494579413634,
+      "min": 2297.0212,
+      "max": 3470.7531
+    },
+    "vdfOffchainVerificationTimeMs": {
+      "count": 30,
+      "mean": 40.51871666666666,
+      "median": 36.68745,
+      "sampleStandardDeviation": 13.572797859844353,
+      "min": 24.9966,
+      "max": 78.4401
+    },
+    "vdfGasUsed": {
+      "count": 30,
+      "mean": 6987723.4,
+      "median": 6898227,
+      "sampleStandardDeviation": 297885.3205439278,
+      "min": 6649136,
+      "max": 7964415
+    }
+  },
+  "limitations": [
+    "The FedAvg circuit exposes only modelId. It does not bind the private weights to a public model commitment, so this is a real Groth16 performance prototype, not a complete fraud-proof construction.",
+    "The RSA-2048 Wesolowski VDF v2 proves sequential squaring under an unknown-order-group assumption; measured runtime is hardware-specific and does not establish physical distance or network latency.",
+    "Hash-to-prime uses a deterministic 16-base strong probable-prime test over a 255-bit challenge; this is an engineering prototype rather than an audited cryptographic library.",
+    "ZK-TLS/Reclaim is not combined with the VDF or FedAvg circuit in one SNARK. No ZK-TLS gas value is produced by this runner.",
+    "Gas receipts come from the controlled in-process Hardhat EVM, not a public testnet."
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "pipeline": "CHARON_V2_9_4_CANONICAL_PUBLICATION",
+  "inputs": {
+    "scenario1_baselines": {
+      "path": "evidence\\scenario1-secondary\\scenario1-secondary-protocol-baselines-01\\baseline-cell-results.csv",
+      "sha256": "92560880e4b1025c69450a436fb3edd8f3418e2943320bf7abd2fc671eda92bf",
+      "bytes": 57359
+    },
+    "scenario1_charon": {
+      "path": "evidence\\scenario1-secondary\\scenario1-secondary-protocol-baselines-01\\charon-cell-results.csv",
+      "sha256": "5539c44e80701d28d6a4876ebff355558dab54fd7002d6b197f582a9e36abc85",
+      "bytes": 87365
+    },
+    "scenario1_final": {
+      "path": "evidence\\scenario1-v291\\v294-locked-final-evaluation-01\\gate.json",
+      "sha256": "49473baa28e6341204a3d15abe8ae969ddb25f1b07ba3a56ba6043ab024f4bfb",
+      "bytes": 8076
+    },
+    "scenario1_final_comparator_cells": {
+      "path": "evidence\\scenario1-v291\\v294-locked-final-evaluation-01\\comparator-cell-results.csv",
+      "sha256": "81da554ee30a6b761f019a45adc061dae6904a7b2064bc7820d1d7eda7f24257",
+      "bytes": 62445
+    },
+    "scenario1_final_paired_cells": {
+      "path": "evidence\\scenario1-v291\\v294-locked-final-evaluation-01\\paired-cell-results.csv",
+      "sha256": "a790a22da4a2fc8d5929d3e5d70d1c63adf7828f3ff508f889b4ff97c471d631",
+      "bytes": 459241
+    },
+    "scenario1_final_profile_schedule": {
+      "path": "evidence\\scenario1-v291\\v294-locked-final-evaluation-01\\profile-schedule-summary.csv",
+      "sha256": "0e2246a197154c53cdfbb418b8b492b576c47262d74081c73b02d69b4bcd01f0",
+      "bytes": 1322
+    },
+    "scenario1_report": {
+      "path": "evidence\\scenario1-secondary\\scenario1-secondary-protocol-baselines-01\\report.json",
+      "sha256": "1762ad32a842a6cbc3e66c95b9e3bab7aeacfe395af8dea1a0cf7cd708a8948f",
+      "bytes": 2707
+    },
+    "scenario2_cases": {
+      "path": "evidence\\scenario2\\scenario2-negative-canonical-01\\scenario2_negative_tests.csv",
+      "sha256": "9f2b208ddab676fc2f41a8a1b482f7ad010cc0ff6bf694161e0bc8f54f49df3d",
+      "bytes": 17318
+    },
+    "scenario2_summary": {
+      "path": "evidence\\scenario2\\scenario2-negative-canonical-01\\scenario2_summary.json",
+      "sha256": "8f9207a5395051c2d94bb3686d4612b2488bc1cfe6206a4f4deeaaca17fbbfd7",
+      "bytes": 1170
+    },
+    "scenario3_local": {
+      "path": "evidence\\scenario3\\scenario3-geometric-median-fraud-proof-canonical-01\\summary.json",
+      "sha256": "26002b687d2b02b1b1aee3d93b006b38b92cf76705aa500f2b8b3d3ad78d3800",
+      "bytes": 10591
+    },
+    "scenario3_local_trials": {
+      "path": "evidence\\scenario3\\scenario3-geometric-median-fraud-proof-canonical-01\\trials.csv",
+      "sha256": "ccbb3f8f137cabfc13a91a66c64f6586b6f31f014a61deb4d87943d1a3557afa",
+      "bytes": 18810
+    },
+    "scenario3_testnet": {
+      "path": "evidence\\scenario3\\scenario3-geometric-median-testnet-canonical-01\\manifest.json",
+      "sha256": "c93fde09d95d96b250eda55ee44bfa346912449e689d2a6de3ff33694d3a6b46",
+      "bytes": 7009
+    },
+    "scenario3_testnet_receipts": {
+      "path": "evidence\\scenario3\\scenario3-geometric-median-testnet-canonical-01\\transaction_receipts.csv",
+      "sha256": "c3565db64e6d91c266018146124c5adecc611f64ba368723981bd626f6f6d1bd",
+      "bytes": 10975
+    },
+    "scenario4_aggregate": {
+      "path": "evidence\\scenario4-paired\\scenario4-paired-canonical-01\\scenario4_paired_aggregate.csv",
+      "sha256": "9077326a98ee2db77dcc04fed151ae6582920cabe0d1ed132d9d1efdbb81a55c",
+      "bytes": 4050
+    },
+    "scenario4_analysis": {
+      "path": "evidence\\scenario4-paired\\scenario4-paired-canonical-01\\scenario4_paired_analysis.json",
+      "sha256": "c6732bf02af7ad3cdd868c978a65893af0ce2ae491dd93ce72774139cb9944ac",
+      "bytes": 29608
+    },
+    "scenario5_alie_351": {
+      "path": "evidence\\scenario5-v291\\v292-byzantine-robustness-training-development-01\\alie\\algorithm-seed-351\\federation-rounds.csv",
+      "sha256": "2c75d93c6883bc75984183024b604786d81101d9b550ffa778097f2df28b261d",
+      "bytes": 4304
+    },
+    "scenario5_alie_352": {
+      "path": "evidence\\scenario5-v291\\v292-byzantine-robustness-training-development-01\\alie\\algorithm-seed-352\\federation-rounds.csv",
+      "sha256": "fcf2d7b5596aff79162facce6d11d81f41e41ebe2a20f5ca8b16404a7f212ad2",
+      "bytes": 4310
+    },
+    "scenario5_alie_353": {
+      "path": "evidence\\scenario5-v291\\v292-byzantine-robustness-training-development-01\\alie\\algorithm-seed-353\\federation-rounds.csv",
+      "sha256": "01c378afddec8e356b2c6a302156286d83d5d2daf3855dadaa96277715f0ff5a",
+      "bytes": 4307
+    },
+    "scenario5_alie_354": {
+      "path": "evidence\\scenario5-v291\\v292-byzantine-robustness-training-development-01\\alie\\algorithm-seed-354\\federation-rounds.csv",
+      "sha256": "33a1b8f0cea812302b48dcdabc44cbb6b61444f7d88798f2e35ca90c0f7338c7",
+      "bytes": 4320
+    },
+    "scenario5_alie_355": {
+      "path": "evidence\\scenario5-v291\\v292-byzantine-robustness-training-development-01\\alie\\algorithm-seed-355\\federation-rounds.csv",
+      "sha256": "f43b1ba757cbf7714b0ddbe85defe86c2955bd2ee478c42b6c7748b46a34c5a3",
+      "bytes": 4331
+    },
+    "scenario5_clean_351": {
+      "path": "evidence\\scenario5-v291\\v292-byzantine-robustness-training-development-01\\clean\\algorithm-seed-351\\federation-rounds.csv",
+      "sha256": "7637824de11708e03473ce59ed6ae2e183c65dae85d90073cb8a143f39f15852",
+      "bytes": 3547
+    },
+    "scenario5_clean_352": {
+      "path": "evidence\\scenario5-v291\\v292-byzantine-robustness-training-development-01\\clean\\algorithm-seed-352\\federation-rounds.csv",
+      "sha256": "5deecf5389d218783d40cb7fb72fc242627ee29d0cd6b143a7ee2a060229e3d8",
+      "bytes": 3546
+    },
+    "scenario5_clean_353": {
+      "path": "evidence\\scenario5-v291\\v292-byzantine-robustness-training-development-01\\clean\\algorithm-seed-353\\federation-rounds.csv",
+      "sha256": "e5fa82e129acfaaa8820dfdb15940503c38583ef7b2593c9cdaca8c217086c26",
+      "bytes": 3542
+    },
+    "scenario5_clean_354": {
+      "path": "evidence\\scenario5-v291\\v292-byzantine-robustness-training-development-01\\clean\\algorithm-seed-354\\federation-rounds.csv",
+      "sha256": "30fe9dd05a1e579a02e0d42d82dc430c23b7fd9a041021d5d0cff204a0e2adea",
+      "bytes": 3560
+    },
+    "scenario5_clean_355": {
+      "path": "evidence\\scenario5-v291\\v292-byzantine-robustness-training-development-01\\clean\\algorithm-seed-355\\federation-rounds.csv",
+      "sha256": "e16b31fb2b842614506b65ccb2016987729a5b5ca66f014b2cbe0885881072d7",
+      "bytes": 3548
+    },
+    "scenario5_model_replacement_351": {
+      "path": "evidence\\scenario5-v291\\v292-byzantine-robustness-training-development-01\\model_replacement\\algorithm-seed-351\\federation-rounds.csv",
+      "sha256": "0227ce87820ae2d959e4d73f89065902eca84589cc602b5fa912a2f840335d53",
+      "bytes": 4564
+    },
+    "scenario5_model_replacement_352": {
+      "path": "evidence\\scenario5-v291\\v292-byzantine-robustness-training-development-01\\model_replacement\\algorithm-seed-352\\federation-rounds.csv",
+      "sha256": "de45d30898dfbd59524ed32a09c33a95295b448ed5fdb5ffdf6d10f3041bb488",
+      "bytes": 4563
+    },
+    "scenario5_model_replacement_353": {
+      "path": "evidence\\scenario5-v291\\v292-byzantine-robustness-training-development-01\\model_replacement\\algorithm-seed-353\\federation-rounds.csv",
+      "sha256": "625e2abf1abe337cc745d1d36c91d04530fc31ea233557b1faa25ac5df7488e6",
+      "bytes": 4566
+    },
+    "scenario5_model_replacement_354": {
+      "path": "evidence\\scenario5-v291\\v292-byzantine-robustness-training-development-01\\model_replacement\\algorithm-seed-354\\federation-rounds.csv",
+      "sha256": "1454b64452c53df4d7963ab41c0ae75ecff4cf3063d449253d37d0e7c39f9dfe",
+      "bytes": 4575
+    },
+    "scenario5_model_replacement_355": {
+      "path": "evidence\\scenario5-v291\\v292-byzantine-robustness-training-development-01\\model_replacement\\algorithm-seed-355\\federation-rounds.csv",
+      "sha256": "bf4cadcd48f06ae4a01b828c49c1b0c991bc7b37d67700afde7a97be39db371e",
+      "bytes": 4589
+    },
+    "scenario5_sign_flip_351": {
+      "path": "evidence\\scenario5-v291\\v292-byzantine-robustness-training-development-01\\sign_flip\\algorithm-seed-351\\federation-rounds.csv",
+      "sha256": "af138db86d0bcc458d6763d78212fb09743ecc60b2c801deb0b4beb0422dfad0",
+      "bytes": 4412
+    },
+    "scenario5_sign_flip_352": {
+      "path": "evidence\\scenario5-v291\\v292-byzantine-robustness-training-development-01\\sign_flip\\algorithm-seed-352\\federation-rounds.csv",
+      "sha256": "63afb24c1dd80046a1b5dad4b2ea02ad9c74247d61761d9bc5652f7cc17bf507",
+      "bytes": 4410
+    },
+    "scenario5_sign_flip_353": {
+      "path": "evidence\\scenario5-v291\\v292-byzantine-robustness-training-development-01\\sign_flip\\algorithm-seed-353\\federation-rounds.csv",
+      "sha256": "0a9bd0239669f4fba182282eb635390796b60105a53d18be4a192918f0e38b5f",
+      "bytes": 4409
+    },
+    "scenario5_sign_flip_354": {
+      "path": "evidence\\scenario5-v291\\v292-byzantine-robustness-training-development-01\\sign_flip\\algorithm-seed-354\\federation-rounds.csv",
+      "sha256": "798e3a284268dfe1abe6f43ab16b469eff2b1bae5df752dd4b105bc27d2930d6",
+      "bytes": 4421
+    },
+    "scenario5_sign_flip_355": {
+      "path": "evidence\\scenario5-v291\\v292-byzantine-robustness-training-development-01\\sign_flip\\algorithm-seed-355\\federation-rounds.csv",
+      "sha256": "14d4b755bfabef01d58bf3becbee26d613bbe93cea71b1071f13ac415606c945",
+      "bytes": 4433
+    }
+  },
+  "excluded": [
+    "superseded DQN/FRL development evidence",
+    "historical FedAvg circuit benchmark",
+    "historical VDF and integrated-fast-loop benchmark",
+    "old Scenario 6 controller recovery experiment"
+  ]
+}

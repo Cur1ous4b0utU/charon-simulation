@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "scope": "CHARON_V2_9_4_CANONICAL_PUBLICATION_OUTPUTS",
+  "files": [
+    {
+      "path": "PUBLICATION_CANONICAL_RESULTS_V294.md",
+      "sha256": "6e3ce920e6988e92268523add4f647c3ddda4e03c086c92ad0f79a684ec66b16",
+      "bytes": 4600
+    },
+    {
+      "path": "assets/scenario1_four_policy_comparison.png",
+      "sha256": "97270889266b2ad3032ba1cff33a1d629b4cbb8054da267f5f229f5a2f05c15a",
+      "bytes": 108834
+    },
+    {
+      "path": "assets/scenario2_negative_security_tests.png",
+      "sha256": "858a34b44090c515a56b868c1f40487e7dec6346c0f0814116452c8e1d9df749",
+      "bytes": 99081
+    },
+    {
+      "path": "assets/scenario3_geometric_median_fraud_proofs.png",
+      "sha256": "3955b538c1846a9d90de6263ac598daaeae01d2120b7f9e6f292ff408bfba777",
+      "bytes": 148187
+    },
+    {
+      "path": "assets/scenario4_dual_loop_timescale.png",
+      "sha256": "8e38e409a9248753e1cc2066e9340b9708ae03f3b9e92b2745a94c374182a187",
+      "bytes": 183645
+    },
+    {
+      "path": "assets/scenario5_federated_sac_training.png",
+      "sha256": "d73450a69dd46ad78427ef99eb02cc46f242f2df2026f8fc2f3eb5989ebce118",
+      "bytes": 220543
+    },
+    {
+      "path": "assets/scenario6_byzantine_robustness.png",
+      "sha256": "27653592a0957c004c2327f0e7433dad9a8e54823cecc188fdf9f85d0b11686c",
+      "bytes": 90241
+    },
+    {
+      "path": "assets/scenario1_four_policy_comparison.pdf",
+      "sha256": "fa5dd58c4254c8be9b6201f931edc1ea1b044bd3abb07a1fdbb9119f2c03bc41",
+      "bytes": 15249
+    },
+    {
+      "path": "assets/scenario2_negative_security_tests.pdf",
+      "sha256": "3460788d67d5c3c50c71fe32120b41c2e4bdb029bc74fef468ac8b23b6776246",
+      "bytes": 13699
+    },
+    {
+      "path": "assets/scenario3_geometric_median_fraud_proofs.pdf",
+      "sha256": "1743c7ac7d9a77d0102ba3329b44e19e0134f551c606018e38269deaeddd5809",
+      "bytes": 16628
+    },
+    {
+      "path": "assets/scenario4_dual_loop_timescale.pdf",
+      "sha256": "f579685bd81b66a554306ede2dffc776621f077747fbb6b99b6c64e8b6afcdf0",
+      "bytes": 17938
+    },
+    {
+      "path": "assets/scenario5_federated_sac_training.pdf",
+      "sha256": "dce9c7de35fd99f5d483d2cff40ff7adcf92898666090d6d9623231b6d8c3e7d",
+      "bytes": 18032
+    },
+    {
+      "path": "assets/scenario6_byzantine_robustness.pdf",
+      "sha256": "3b1087a41195a1a66464b6f130dc430368ac2e5ac58ff37c1efd884fc4db6f1e",
+      "bytes": 16534
+    },
+    {
+      "path": "metrics/publication_canonical_v294/canonical_results.csv",
+      "sha256": "1f112e0acfab738fb17e978782d58b2958bf3fc10e56f13be5b078b3be75dd2a",
+      "bytes": 8004
+    },
+    {
+      "path": "metrics/publication_canonical_v294/canonical_results.json",
+      "sha256": "61b0e2b123f29f3ead5a512d6ef7e0560565997e0f28aa6b2a0a52a17a7bed41",
+      "bytes": 10698
+    },
+    {
+      "path": "metrics/publication_canonical_v294/canonical_results.md",
+      "sha256": "6e3ce920e6988e92268523add4f647c3ddda4e03c086c92ad0f79a684ec66b16",
+      "bytes": 4600
+    },
+    {
+      "path": "metrics/publication_canonical_v294/input_manifest.json",
+      "sha256": "4b0f527cd57dd272e07e8d84abfb9b1341a66a2abddc274601596b51d6825fa1",
+      "bytes": 10000
+    }
+  ]
+}

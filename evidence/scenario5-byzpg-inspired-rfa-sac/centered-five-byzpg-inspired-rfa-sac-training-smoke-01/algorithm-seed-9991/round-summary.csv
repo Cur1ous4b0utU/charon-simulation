@@ -1,0 +1,3 @@
+training_seed,initialization,round,attack_condition,workers,fault_budget,mean_local_utility,local_sac_updates,mean_honest_update_l2,aggregate_update_l2,rfa_iterations,rfa_nu,final_rfa_movement,actor_sha256
+9991,fresh_seeded_independent,1,clean,6,1,0.4988611690614315,12,0.006581452478399745,0.004523491001200525,8,0.1,0,edab2c8b9f060dec6dfb96565951d314b6b97164e3685ca18d1183ca788d6e21
+9991,fresh_seeded_independent,2,large_noise,6,1,-0.7198968043013885,18,0.009871543850173012,0.020227616485852463,8,0.1,1.0980767052682223e-8,4b75e45c96b96f6bfd86d2f28efb3d80a4a15ab68adf33f11608debfe114b10f

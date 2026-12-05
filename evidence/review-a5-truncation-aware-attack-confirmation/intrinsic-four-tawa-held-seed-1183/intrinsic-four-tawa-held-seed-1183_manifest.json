@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "runId": "intrinsic-four-tawa-held-seed-1183",
+  "scenario": "review-a5-truncation-aware-attack",
+  "seed": "1183",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-09-12T17:32:36.721Z",
+  "config": {
+    "schemaVersion": 1,
+    "protocolVersion": "review-a5-intrinsic-four-truncation-aware-attack-confirmation-v1",
+    "status": "predeclared-after-pilot-trigger-before-held-tensor-outcomes",
+    "researchQuestion": "Does the fixed-10-specific TAWA recovery observed in the development tensor persist across four already-retained Phase-5 terminal-tensor seeds?",
+    "sourcePhase5Config": "configs/review-phase5-robust-aggregation-v1.json",
+    "sourcePhase5Evidence": "unused-confirmation-source-selected-by-frozen-seed-record",
+    "sourceA4Evidence": "evidence/review-a4-weiszfeld-convergence/intrinsic-four-weiszfeld-iteration-sensitivity-02",
+    "sourcePilotEvidence": "evidence/review-a5-truncation-aware-attack/intrinsic-four-tawa-terminal-pilot-01",
+    "sourceExtensionEvidence": "evidence/review-a5-truncation-aware-attack/intrinsic-four-tawa-terminal-extension-b14-01",
+    "sourceTensorSha256": "d5754f4ea18b21b8bd1c1cea633a191d426a216ddc248c139cc3e664520943bf",
+    "confirmationSources": [
+      {
+        "seed": 1182,
+        "evidence": "evidence/review-phase5-robust-aggregation-confirmation/intrinsic-four-robust-aggregation-confirmation-seed-1182",
+        "sha256": "68da4017de39f8ed4886a2e4a6db4a1268cbdf815392afa52ab17b032d13d243"
+      },
+      {
+        "seed": 1183,
+        "evidence": "evidence/review-phase5-robust-aggregation-confirmation/intrinsic-four-robust-aggregation-confirmation-seed-1183",
+        "sha256": "d5754f4ea18b21b8bd1c1cea633a191d426a216ddc248c139cc3e664520943bf"
+      },
+      {
+        "seed": 1184,
+        "evidence": "evidence/review-phase5-robust-aggregation-confirmation/intrinsic-four-robust-aggregation-confirmation-seed-1184",
+        "sha256": "766df9147f8217b69bae218de79e8a07d42ca4e781267b783ebb4099f60205d7"
+      },
+      {
+        "seed": 1185,
+        "evidence": "evidence/review-phase5-robust-aggregation-confirmation/intrinsic-four-robust-aggregation-confirmation-seed-1185",
+        "sha256": "fcfb97ed36c0bc2be8564d297c0c266e2fa2037c95a862f98d2fc750e02ac29f"
+      }
+    ],
+    "architecture": {
+      "actionMapping": "intrinsic_four",
+      "actorParameters": 21000,
+      "fullTensorParameters": 62218,
+      "aggregationScope": "joint_actor_q1_q2",
+      "initialization": "arithmetic_mean_of_submitted_worker_tensors"
+    },
+    "campaign": {
+      "maliciousWorkers": [
+        9,
+        12
+      ],
+      "iterationProfiles": [
+        10,
+        25,
+        50
+      ],
+      "convergedProfile": {
+        "maximumIterations": 1000,
+        "distanceTolerance": 0.000001,
+        "movementTolerance": 1e-12,
+        "stationarityEpsilon": 1e-12
+      },
+      "genericControls": [
+        {
+          "id": "model_replacement",
+          "replacementScale": 10
+        },
+        {
+          "id": "targeted_actor_bias",
+          "biasScale": 4,
+          "targetResidualAction": [
+            0.95,
+            -0.95,
+            0.95,
+            -0.95
+          ]
+        }
+      ],
+      "truncationAwareAttack": {
+        "id": "tawa",
+        "optimizationEndpoint": 10,
+        "lateEndpointSurrogate": 50,
+        "latePenaltyLambda": 1,
+        "radiusFractions": [
+          0.125,
+          0.25,
+          0.5,
+          0.75,
+          1
+        ],
+        "directions": [
+          "targeted_output_bias",
+          "opposed_honest_actor_update",
+          "opposed_honest_joint_update"
+        ],
+        "budgetReference": "targeted_actor_bias",
+        "budgetDefinition": "Per held seed and corruption level, B is the maximum L2 radius about the honest mean among existing biasScale=4 targeted-actor malicious submissions; every TAWA submission is mu_H + alpha*v with alpha in [0,B].",
+        "searchObjective": "actor_RMS(attacked_W10,clean_W10) - actor_RMS(attacked_W50,clean_W50)",
+        "searchUsesHeldWorkloadUtility": false,
+        "sameFrozenMaliciousSubmissionsAcrossAllIterationProfiles": true
+      },
+      "reusePhase5Workloads": true,
+      "retrain": false,
+      "persistentFeedback": false,
+      "coordinateMedianInitialization": false
+    },
+    "materiality": {
+      "minimumActorRmsTruncationGap": 0.00001,
+      "minimumRelativeActorRecovery": 0.25,
+      "relaySelectionDisagreementAbsoluteReduction": 0.005,
+      "absoluteUtilityEffectReduction": 0.003,
+      "role": "same descriptive thresholds frozen in the development pilot"
+    },
+    "analysis": {
+      "heldSeeds": [
+        1182,
+        1183,
+        1184,
+        1185
+      ],
+      "primaryAttack": "tawa",
+      "primaryCorruptionLevels": [
+        9,
+        12
+      ],
+      "contrast": "Weiszfeld-10 minus converged for the same frozen malicious submissions",
+      "bootstrapReplicates": 20000,
+      "bootstrapSeed": "REVIEW_A5_TAWA_CONFIRMATION_V1",
+      "developmentSeed1181ExcludedFromConfidenceIntervals": true
+    },
+    "governance": {
+      "phase11Rerun": false,
+      "attackMayNotUseDownstreamUtilityDuringSearch": true,
+      "retrainingPerformed": false
+    },
+    "claimBoundary": {
+      "allowed": "Held-seed terminal-tensor evidence for the exact bounded white-box TAWA algorithm at 9/30 and 12/30.",
+      "disallowed": "No persistent-feedback or universal Byzantine guarantee; no claim that TAWA is an optimal attack."
+    },
+    "outputDefaults": {
+      "folder": "review-a5-truncation-aware-attack-confirmation",
+      "runId": "intrinsic-four-tawa-held-seed"
+    },
+    "configPath": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\configs\\review-a5-truncation-aware-attack-confirmation-v1.json",
+    "smoke": false
+  },
+  "files": [
+    "search-candidates.csv",
+    "search-selection.json",
+    "aggregate-index.json",
+    "trajectory-diagnostics.csv",
+    "policy-impact.csv",
+    "summary.csv",
+    "truncation-contrasts.csv",
+    "gate.json",
+    "complete.json"
+  ],
+  "git": {
+    "commit": "bd7d5843e7b6c6b463d84f00cd7ede2d303f9f6e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

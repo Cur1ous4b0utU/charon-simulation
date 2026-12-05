@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "runId": "centered_five_byzpg_inspired_rfa_sac_training_7061-7062-7063-7064-7065-7066-7067-7068-7069-7070-7071-7072-7073-7074-7075-7076-7077-7078-7079-7080",
+  "scenario": "centered_five_byzpg_inspired_rfa_sac_training",
+  "seed": "7061-7062-7063-7064-7065-7066-7067-7068-7069-7070-7071-7072-7073-7074-7075-7076-7077-7078-7079-7080",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-20T15:30:07.725Z",
+  "config": {
+    "runId": "intrinsic-four-final-byzpg-inspired-training-20seed-01",
+    "smoke": false,
+    "trainingSeeds": [
+      7061,
+      7062,
+      7063,
+      7064,
+      7065,
+      7066,
+      7067,
+      7068,
+      7069,
+      7070,
+      7071,
+      7072,
+      7073,
+      7074,
+      7075,
+      7076,
+      7077,
+      7078,
+      7079,
+      7080
+    ],
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false,
+    "evaluationSeedsTouched": false
+  },
+  "files": [
+    "training-index.json"
+  ],
+  "git": {
+    "commit": "fe5be50c7cec4d2369b0291bd6a5900f8363bbbc",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

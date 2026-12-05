@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "runId": "intrinsic-four-public-base-ethereum-attested-canonical-01",
+  "createdAtUtc": "2026-08-20T18:56:37.108Z",
+  "profile": "intrinsic-four-trust-v1-threshold-attested-public-v1",
+  "deployment": {
+    "path": "deployments\\intrinsic-four-public\\baseSepolia-ethereumSepolia-threshold-attested-v1.json",
+    "sha256": "65c5659dba38843e39f18e59d568f80496308f17eb503b37c59b33b86a1f3ad9"
+  },
+  "actor": {
+    "algorithmSeed": 7031,
+    "parameterCount": 21000,
+    "architecture": [
+      26,
+      128,
+      128,
+      8
+    ],
+    "actionCoordinates": 4,
+    "frozenActor": "evidence/review-phase11-charon-federated-training/intrinsic-four-final-charon-training-20seed-01/algorithm-seed-7031/frozen-actor.json",
+    "frozenActorSha256": "152e4e86a106d02612e8ee2fa6f619eab76ebb089497f3f463a753477e459b6f",
+    "actorSha256": "4959664dd3dbba3f4846c3172655f776121deb0183ebd97f28fb14031ee94b9e",
+    "canonicalModelCommitment": "0x4c61d5524e9b5cea812d8a60add4f6bff829853360ec72b11680e20d066cae58",
+    "modelNeuronRoot": "0x80ba3d98da177709ded826ac4a01d154214fcd3bef7c64e6bfb86624bfe2b45e",
+    "modelBindingHash": "0xb919f773d133251d008ae00a44147af6498f4a950df041acf6998d715faa407d"
+  },
+  "route": {
+    "routeDecisionHash": "0x1b6a13f039c81c6053e7e2b7a578a4818ccbc1227db4bd51461c3a040160f47f",
+    "messageId": "0xcd38c3751789f03762d72c3680de588a74ec44ade9cf2866db44d6d7cb6915e1",
+    "status": 5
+  },
+  "provider": {
+    "name": "fixed 2-of-3 threshold-attested executor",
+    "threshold": 2,
+    "reporterCount": 3,
+    "minimumConfirmations": 12,
+    "destinationMatched": true
+  },
+  "negativeLifecycle": {
+    "checks": [
+      {
+        "expected": "InvalidAttestation",
+        "actual": "InvalidAttestation",
+        "pass": true
+      },
+      {
+        "expected": "InvalidAttestation",
+        "actual": "InvalidAttestation",
+        "pass": true
+      }
+    ],
+    "insufficientQuorumRejected": true
+  },
+  "transactions": [
+    {
+      "chain": "source",
+      "label": "snapshot_authorization",
+      "transactionHash": "0xd599ca4d6bb597e6b44a72aec3dfb1eacdc99c730a5aaa616e3ccb1f0b05b21e",
+      "status": 1,
+      "blockNumber": 45741833,
+      "blockHash": "0x858f7b5bb33e39cad33ce44175b4ea1bdc0aeea25602a44a31415a3e837ac50b",
+      "blockTimestampUtc": "2026-08-20T18:52:34.000Z",
+      "gasUsed": "116434",
+      "gasPriceWei": "6325239",
+      "costWei": "736472877726"
+    },
+    {
+      "chain": "source",
+      "label": "valid_proposal",
+      "transactionHash": "0x04af205bdb592bbfa836212df7125a4442686703793200e885c288d07f1083f4",
+      "status": 1,
+      "blockNumber": 45741835,
+      "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "blockTimestampUtc": "2026-08-20T18:52:38.000Z",
+      "gasUsed": "622278",
+      "gasPriceWei": "6305946",
+      "costWei": "3924051464988"
+    },
+    {
+      "chain": "source",
+      "label": "finalization",
+      "transactionHash": "0x1efa5c250c1d0f197d5d2e716772a3b5faa2e7121923537f3d5a746d10d4eb00",
+      "status": 1,
+      "blockNumber": 45741872,
+      "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "blockTimestampUtc": "2026-08-20T18:53:52.000Z",
+      "gasUsed": "38523",
+      "gasPriceWei": "6000000",
+      "costWei": "231138000000"
+    },
+    {
+      "chain": "source",
+      "label": "route_selection",
+      "transactionHash": "0x74695eaa76f7f8bf930f7d07ce504828aff04fb3e7da3f2c80370bc52d1b5f4b",
+      "status": 1,
+      "blockNumber": 45741874,
+      "blockHash": "0x0800c244dce4f253167b438a5cca6f9615856350bfb480a85e2a94f6731b6596",
+      "blockTimestampUtc": "2026-08-20T18:53:56.000Z",
+      "gasUsed": "329657",
+      "gasPriceWei": "6000000",
+      "costWei": "1977942000000"
+    },
+    {
+      "chain": "source",
+      "label": "dispatch",
+      "transactionHash": "0x667f79cecd34104c5e44fba7d084be23071b08152096c04d8ce3bf5727304d95",
+      "status": 1,
+      "blockNumber": 45741876,
+      "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "blockTimestampUtc": "2026-08-20T18:54:00.000Z",
+      "gasUsed": "170819",
+      "gasPriceWei": "6000000",
+      "costWei": "1024914000000"
+    },
+    {
+      "chain": "source",
+      "label": "source_attestation",
+      "transactionHash": "0xd9d3d3fbc8d42bff6e39d13f9aedb80cc3a80582bb302276d5eed3f91c6073f9",
+      "status": 1,
+      "blockNumber": 45741877,
+      "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "blockTimestampUtc": "2026-08-20T18:54:02.000Z",
+      "gasUsed": "107033",
+      "gasPriceWei": "6000000",
+      "costWei": "642198000000"
+    },
+    {
+      "chain": "destination",
+      "label": "destination_execution",
+      "transactionHash": "0x914cb5b1fa390a740b56b403c00a0fc7d748dc7a87c651b98c73cf161a7abe88",
+      "status": 1,
+      "blockNumber": 11530891,
+      "blockHash": "0xb3df3588abf3d1716e3534eb2f1d75e34b51ba9f8aaf673418e277c93e5d6607",
+      "blockTimestampUtc": "2026-08-20T18:54:12.000Z",
+      "gasUsed": "119626",
+      "gasPriceWei": "977621826",
+      "costWei": "116948988557076"
+    },
+    {
+      "chain": "source",
+      "label": "destination_execution_attestation",
+      "transactionHash": "0xb239be313ac29ad829d0c0f56ae7d7333ed2ed236572a2ca0843b97013dd8f88",
+      "status": 1,
+      "blockNumber": 45741885,
+      "blockHash": "0xdfe906017af84cb65627cb6a477761240003a52a29d7ac62656e0697ce8d1b5a",
+      "blockTimestampUtc": "2026-08-20T18:54:18.000Z",
+      "gasUsed": "107172",
+      "gasPriceWei": "6000000",
+      "costWei": "643032000000"
+    },
+    {
+      "chain": "source",
+      "label": "destination_finality",
+      "transactionHash": "0x92c106de0c6fabcd518161f9279f04bf840f7da4759d619b50831c7cd6414fa5",
+      "status": 1,
+      "blockNumber": 45741954,
+      "blockHash": "0x2e73f4852bd9d74f57848080e35a3aed02a3a1a5044cf3bb004f0d6ab3c0a705",
+      "blockTimestampUtc": "2026-08-20T18:56:36.000Z",
+      "gasUsed": "107749",
+      "gasPriceWei": "6000000",
+      "costWei": "646494000000"
+    }
+  ],
+  "claimScope": {
+    "positive": "A frozen Phase-11 intrinsic-four actor, Trust V1 decision, selected adapter, destination execution receipt, and finality receipt are bound end to end under a fixed 2-of-3 reporter quorum.",
+    "limitations": [
+      "This provider profile is operationally independent of Hyperlane but is not a destination light client.",
+      "The locally held reporter keys demonstrate threshold enforcement, not organizational independence.",
+      "Testnet evidence is not a mainnet-economic security result."
+    ]
+  },
+  "decision": "INTRINSIC_FOUR_V1_PUBLIC_THRESHOLD_ATTESTED_VERTICAL_SLICE_PASS"
+}

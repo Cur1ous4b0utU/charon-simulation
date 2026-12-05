@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.6.0-centralized-sac-characterization",
+  "status": "development-characterization-not-final-evidence",
+  "nonInferiorityMargin": 0.002,
+  "primaryBootstrapSacMinusStatic": {
+    "mean": -0.004613859151604322,
+    "low": -0.005751561690720291,
+    "high": -0.003450615952746544,
+    "replicates": 10000
+  },
+  "secondaryBootstrapSacMinusCausalMpc": {
+    "mean": -0.005559070337071315,
+    "low": -0.007584338776232539,
+    "high": -0.003543134908615556,
+    "replicates": 10000
+  },
+  "familySummary": [
+    {
+      "family": "smooth_tradeoff",
+      "sac_minus_static": -0.006444990310265099,
+      "sac_minus_causal_mpc": -0.007106877727781315
+    },
+    {
+      "family": "risk_ramp",
+      "sac_minus_static": 0.00008154993953570721,
+      "sac_minus_causal_mpc": -0.0028292125487623505
+    },
+    {
+      "family": "budget_tightening",
+      "sac_minus_static": -0.0035127848322600436,
+      "sac_minus_causal_mpc": -0.004815813780251846
+    },
+    {
+      "family": "compound_cycle",
+      "sac_minus_static": -0.008579211403427857,
+      "sac_minus_causal_mpc": -0.007484377291489743
+    }
+  ],
+  "aggregates": [
+    {
+      "policy": "retuned_best_static",
+      "observations": 40,
+      "mean_constrained_utility": 0.6497330434495621
+    },
+    {
+      "policy": "continuous_sla_rule",
+      "observations": 40,
+      "mean_constrained_utility": 0.6391080304435663
+    },
+    {
+      "policy": "primal_dual",
+      "observations": 40,
+      "mean_constrained_utility": 0.650067342776913
+    },
+    {
+      "policy": "causal_mpc",
+      "observations": 40,
+      "mean_constrained_utility": 0.650678254635029
+    },
+    {
+      "policy": "expected_dynamic_witness",
+      "observations": 40,
+      "mean_constrained_utility": 0.651475211687655
+    },
+    {
+      "policy": "centralized_sac",
+      "observations": 800,
+      "mean_constrained_utility": 0.6451191842979577
+    }
+  ],
+  "behavior": {
+    "meanActionL1Movement": 3.8209238821896174,
+    "targetCoordinateStdDev": [
+      0.9132398005528131,
+      1.1961317206026663,
+      1.5816710479648104,
+      1.2315582061842112,
+      1.2419904687676133
+    ],
+    "meanTargetCoordinateStdDev": 1.2329182488144228,
+    "boundSaturationRate": 0,
+    "matchedContextWeightCorrelations": {
+      "security": -0.12200840922249981,
+      "latency": -0.21168040559165055,
+      "cost": -0.17123411119294316,
+      "reliability": 0.05668694705117698
+    },
+    "correlationsAreDiagnosticNotMonotonicityGates": true
+  },
+  "headroomCaptured": {
+    "numerator": -0.004613859151604394,
+    "denominator": 0.0017421682380929226,
+    "ratio": -2.6483430536278108,
+    "caution": "Structural headroom is small; do not over-interpret the ratio."
+  },
+  "criteria": {
+    "primaryNonInferiorToStatic": false,
+    "secondaryNonInferiorToCausalMpc": false,
+    "noSevereFamilyDegradation": false,
+    "finiteTrainingAndEvaluation": true,
+    "actionDoesNotExactlyCollapse": true,
+    "boundSaturationAcceptable": true
+  },
+  "decision": "CENTRALIZED_SAC_INFERIOR_STOP",
+  "interpretation": "Centralized SAC did not satisfy every predeclared development advancement criterion; do not start federation automatically.",
+  "canonical": true,
+  "smoke": false,
+  "seedGovernance": {
+    "algorithmSeeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "environmentGateSeeds": [
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120
+    ],
+    "validationSeedsUntouched": true,
+    "finalSeedsUntouched": true
+  },
+  "witnessIncluded": true
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.8.5-component-ablation-no-dagger",
+  "canonical": false,
+  "smoke": true,
+  "bcOnly": false,
+  "algorithmSeeds": [
+    241
+  ],
+  "episodes": 6,
+  "transactions": 400,
+  "completedModels": 1,
+  "actorHashes": [
+    {
+      "algorithmSeed": 241,
+      "sha256": "8d32e60c5972a32f7835333a6b2f9f3cffc903b76b7cd46ac2f582d6fcffcdb7"
+    }
+  ],
+  "daoRuntimeActions": false,
+  "mpcRuntimeActions": false,
+  "teacherRuntimeActions": false,
+  "trainingOnlyTeacher": true,
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

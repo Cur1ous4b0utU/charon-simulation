@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "runId": "scenario5-v21-training-reevaluation-01-seed8",
+  "scenario": "scenario5_convergence_sensitivity_v21",
+  "seed": "8",
+  "provenance": "SYNTHETIC_NON_IID_MULTIWORKER_DQN_AND_CONTROLLED_FULL_TENSOR_ATTACK_REPLAY",
+  "createdAtUtc": "2026-07-27T13:14:03.977Z",
+  "config": {
+    "provenance": "SYNTHETIC_NON_IID_MULTIWORKER_DQN_AND_CONTROLLED_FULL_TENSOR_ATTACK_REPLAY",
+    "steps": 2700,
+    "rounds": 200,
+    "configs": [
+      "reference",
+      "lr_low",
+      "lr_high",
+      "epsilon_fast",
+      "epsilon_slow",
+      "discount_low",
+      "discount_high"
+    ],
+    "attacks": [
+      "clean",
+      "sign_flip",
+      "model_replacement",
+      "little_is_enough",
+      "in_distribution"
+    ],
+    "strategies": [
+      "fedavg",
+      "median",
+      "trimmed_mean",
+      "geometric_median"
+    ],
+    "frlWorkers": 30,
+    "byzantineWorkers": 9,
+    "polyakTau": 0.3,
+    "robustnessEvery": 10,
+    "probeCount": 32,
+    "protocolVersion": "2.1.0-pre-final-lock",
+    "stateDimension": 15,
+    "tensorParameters": 5509,
+    "controllerCadence": {
+      "updateCadenceRequests": 10,
+      "activationDelayRequests": 1,
+      "decisionRewardAggregation": "mean_over_cadence"
+    },
+    "fullTensorFederation": true,
+    "fullSystemRequired": false,
+    "wallClockDelayExcluded": true,
+    "measuredRunDurationSeconds": 121.2104752
+  },
+  "files": [
+    "scenario5_dqn_sensitivity_v21_seed8.csv",
+    "scenario5_aggregation_robustness_v21_seed8.csv",
+    "scenario5_frl_convergence_v21_seed8.csv",
+    "scenario5_worker_trace_v21_seed8.csv",
+    "scenario5_tensor_robustness_v21_seed8.csv",
+    "scenario5_frl_checkpoints_v21_seed8.json",
+    "scenario5_summary_v21_seed8.json",
+    "scenario5_curriculum_v21_seed8.json",
+    "scenario5_decision_trace_v21_seed8.csv",
+    "scenario5_action_response_v21_seed8.csv",
+    "scenario5_regime_jsd_v21_seed8.csv"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

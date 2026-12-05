@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Q1 revision figures and exact tables from frozen Phase 1-11A evidence",
+  "visibleVersionLabels": false,
+  "trainingOrRetuningPerformed": false,
+  "sourceSha256": {
+    "p1": "8e87f9fd83c756a136db954164906cd8fb3d1914f24d362d988aa45bad485e7e",
+    "p2": "ac6b69b2a435372dcffcfeca685dd3194d413d5283c89447a8f695b4f09b4fb3",
+    "p3": "c515af54864b0a0f561cbb21903da6212b0fd03172d543de35e2e6c62c086495",
+    "p4": "89c7277e15670235331d3eaf62e7477c179b6bc23dc10c91b8bcdfc170695277",
+    "p5": "9b09db2462a18bbdf23517a8be1302fd4dac78d0e993a7fdb422365d163efaeb",
+    "p5n": "e20ef6f1c019c606146a5660e38d9e21c782fded38a5d54b56a95d9414ac70d5",
+    "p6": "079f7819ee5659a8568e6ddbfa857f93ae119d18d529158acc8eee7e453f15c5",
+    "p7": "388999b38f201d3483167d04b09b96c686496203b3b87846c44c9e25a12eef2d",
+    "p8": "844e56a0490a09f4d2b642983d8d8b8a31204d1ecb476bd390e8ff20a22a4de0",
+    "p9": "ae873f157dfdc14739c15885a3ee0dd998cf82feeb403efd73242f97a768ac58",
+    "p10": "0ef8d926dbfe4171bc36a2cca0cacf0b37d6438e292f7c995a3fc70a3a33d2bc",
+    "p11": "a8a218c3faa54093b67aee3d06fc0f8351d2718238e59396467541942af95d5e",
+    "p11a": "23d9284d71ad9139a4af5ec63f4ed6c75d3b871fd2dfa25c8f86f3094351742c"
+  },
+  "outputs": {
+    "q1_methods_evidence.png": "464f7989562594819aeb7c5d138aac49720b490da247d4b58c28349a56142b3d",
+    "q1_methods_evidence.pdf": "67fefe9c3dd27afe6af38a3b08396ac0c14620dea9f3f72f387a410eb5e33c36",
+    "q1_robustness_evidence.png": "9b0a648764fb48a574e11890f65d5cb250b34ffb893f68c6cb3a44837847521c",
+    "q1_robustness_evidence.pdf": "debb3a2794681cc43c306b735c74da355e9c29485746ec025f023629864ab06f",
+    "q1_gate_external_evidence.png": "c5aa3257d3885ab45102efa8eb7b4c9bddbb84d5988311d411ccf3f0965419d0",
+    "q1_gate_external_evidence.pdf": "30308879afb483f91ed14a7670e5e52ecc82ee6a5721680d6b5836913932d9b3",
+    "q1_revision_phase_summary.csv": "f42ddd22baefc79583ab87beabb6f59bf076ec4c8cfd5b2e9cae751bb0a21807",
+    "q1_security_verification_table.csv": "71fd67b4252fa4c42c22f3cd07fa7c10953db9f55487e98eddc89233e899f972",
+    "q1_acheron_overlap_table.csv": "78efd6fb0fae7456a59d5fe364f6efbb804db9285fddf2c24d15b9ce619e9168",
+    "q1_experimental_resource_budget.csv": "9b692ad60d6f8be5212e2a207334b490d4c6903a4e0cbf181b5c0c44a128f73e",
+    "q1_main_control_results.csv": "f13eb2d170929ea79dbcc8477a6670dc12237fa84daa534bd7771c1926645866",
+    "q1_revision_tables.md": "56d69781626582e7681099e5166241a41bd19700beb9852e4dda15f595c8f162"
+  },
+  "figurePolicy": "Quantitative patterns are figures; binding/challenger/necessity outcomes are tables."
+}

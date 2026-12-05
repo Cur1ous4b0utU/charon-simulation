@@ -1,0 +1,4 @@
+condition,observations,mean_constrained_utility,paired_mean_utility_delta_vs_clean,paired_se_utility_delta_vs_clean,paired_lcb95_utility_delta_vs_clean,minimum_cell_mean_utility_delta_vs_clean,mean_safety_veto_rate_delta_vs_clean,actor_rms_distance_vs_clean,attacked_worker_episodes,telemetry_poisoned_transitions,mean_telemetry_l1,reward_poisoned_transitions,mean_absolute_reward_delta,mean_reward_sign_flip_rate,passed_predeclared_gate
+clean,30,0.02523240817012396,0,0,0,0,0,0,0,0,0,0,0,0,true
+telemetry_inversion,30,0.02567855819686505,0.0004461500267411211,0.000645826450846527,-0.0006162344849014158,-0.0009061415070738876,-0.0044444444444444444,0.0007956491697177937,180,2700,6.864740967079788,0,0,0,true
+reward_sign_flip,30,0.025233526816418862,0.0000011186462949101343,0.0002394464219023061,-0.0003927707177343834,-0.001035515217067773,0,0.00019022568826053846,180,0,0,2700,1.3214707104745391,1,true

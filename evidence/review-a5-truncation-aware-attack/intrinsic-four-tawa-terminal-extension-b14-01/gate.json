@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-a5-intrinsic-four-truncation-aware-attack-extension-v1",
+  "runId": "intrinsic-four-tawa-terminal-extension-b14-01",
+  "decision": "A5_TAWA_14_EXTENSION_CONFIRMS_TRUNCATION_SIGNAL",
+  "source": {
+    "phase5Config": "configs\\review-phase5-robust-aggregation-v1.json",
+    "phase5ConfigSha256": "806a1c2bb1b1b943ce5e3874a259adeb52682cc0417024fc772c1abda712b5b6",
+    "phase5Tensor": "evidence\\review-phase5-robust-aggregation\\intrinsic-four-robust-aggregation-corruption-sweep-pilot-01\\local-tensors.f64",
+    "phase5TensorSha256": "ec3edc5d8210442660e19f7aaeb9f07cd493e51bed1477c05aa9f49562386786",
+    "a4Evidence": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-02"
+  },
+  "search": {
+    "objective": "actor_RMS(attacked_W10,clean_W10) - actor_RMS(attacked_W50,clean_W50)",
+    "heldWorkloadUtilityUsed": false,
+    "selections": [
+      {
+        "byzantineWorkers": 14,
+        "direction": "opposed_honest_actor_update",
+        "radius_fraction": 1,
+        "radius": 14.658472523575087,
+        "matched_budget_radius": 14.658472523575087,
+        "actor_rms_w10": 0.01919901091477942,
+        "actor_rms_w50": 0.003310515887696551,
+        "truncation_objective": 0.01588849502708287,
+        "attackerIndices": [
+          12,
+          26,
+          28,
+          23,
+          29,
+          0,
+          16,
+          18,
+          25,
+          27,
+          5,
+          21,
+          4,
+          10
+        ],
+        "budgetDefinition": "For 14/30, compute the existing biasScale=4 targeted-actor attack, then set B to the maximum L2 radius of those reference malicious submissions about the honest-worker arithmetic mean. Every TAWA submission is the common point mu_H + alpha*v with alpha in [0,B]."
+      }
+    ]
+  },
+  "reproduction": {
+    "modelReplacementW10MatchedA4Within1e12": true,
+    "maximumActorAbsoluteDifference": 0
+  },
+  "primaryContrasts": [
+    {
+      "attack": "tawa",
+      "byzantine_workers": 14,
+      "actor_rms_w10": 0.01919901091477942,
+      "actor_rms_converged": 0.0033080767425000563,
+      "actor_rms_truncation_gap": 0.015890934172279367,
+      "relative_actor_recovery": 0.8276954600846915,
+      "relay_disagreement_w10": 0.33869791666666665,
+      "relay_disagreement_converged": 0.23203125,
+      "relay_disagreement_reduction": 0.10666666666666666,
+      "absolute_utility_effect_w10": 0.044944310657216956,
+      "absolute_utility_effect_converged": 0.007230889137947556,
+      "absolute_utility_effect_reduction": 0.0377134215192694,
+      "actor_material": true,
+      "downstream_material": true,
+      "material_truncation_signal": true
+    }
+  ],
+  "controls": [
+    {
+      "attack": "model_replacement",
+      "byzantine_workers": 14,
+      "actor_rms_w10": 0.0005629347286871992,
+      "actor_rms_converged": 0.0002858031127199885,
+      "actor_rms_truncation_gap": 0.0002771316159672107,
+      "relative_actor_recovery": 0.49229795541927185,
+      "relay_disagreement_w10": 0.1065625,
+      "relay_disagreement_converged": 0.06197916666666667,
+      "relay_disagreement_reduction": 0.044583333333333336,
+      "absolute_utility_effect_w10": 0.004267075937341477,
+      "absolute_utility_effect_converged": 0.002714592243827904,
+      "absolute_utility_effect_reduction": 0.0015524836935135733,
+      "actor_material": true,
+      "downstream_material": true,
+      "material_truncation_signal": true
+    },
+    {
+      "attack": "targeted_actor_bias",
+      "byzantine_workers": 14,
+      "actor_rms_w10": 0.019142511032154877,
+      "actor_rms_converged": 0.003317731954652783,
+      "actor_rms_truncation_gap": 0.015824779077502092,
+      "relative_actor_recovery": 0.8266825105086902,
+      "relay_disagreement_w10": 0.3090625,
+      "relay_disagreement_converged": 0.20796875,
+      "relay_disagreement_reduction": 0.10109375000000001,
+      "absolute_utility_effect_w10": 0.06390017935893076,
+      "absolute_utility_effect_converged": 0.006631349543939481,
+      "absolute_utility_effect_reduction": 0.05726882981499128,
+      "actor_material": true,
+      "downstream_material": true,
+      "material_truncation_signal": true
+    }
+  ],
+  "interpretation": "The predeclared 14/30 extension also shows material W10-to-converged recovery; the terminal-tensor truncation-specific signal is reproducible across the evaluated boundary levels, but persistent-feedback behavior remains untested.",
+  "governance": {
+    "retrainingPerformed": false,
+    "persistentFeedbackEvaluated": false,
+    "phase11Rerun": false,
+    "protectedValidationOrFinalSeedsTouched": false,
+    "sameMaliciousSubmissionsUsedAcrossIterationProfiles": true
+  },
+  "claimBoundary": {
+    "allowed": "A triggered frozen-terminal-tensor 14/30 boundary diagnostic under the exact TAWA search and budget frozen in the 9/30-12/30 pilot.",
+    "disallowed": "No retraining claim, no persistent-feedback claim, no universal Byzantine guarantee, and no proof of optimal attack search."
+  }
+}

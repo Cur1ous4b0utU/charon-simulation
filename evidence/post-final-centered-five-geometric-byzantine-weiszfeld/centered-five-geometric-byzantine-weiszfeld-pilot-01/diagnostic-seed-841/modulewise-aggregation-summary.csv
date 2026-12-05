@@ -1,0 +1,5 @@
+candidate,observations,mean_constrained_utility,paired_mean_utility_delta_vs_joint_fixed10,maximum_absolute_utility_delta_vs_joint_fixed10
+clean,72,0.02563517334853131,0,0
+weiszfeld_converged,72,0.02563517334853131,0,0
+modulewise_fixed10,72,0.025639391213096396,0.000004217864565080825,0.005787371948404951
+modulewise_converged,72,0.025639391213096396,0.000004217864565080825,0.005787371948404951

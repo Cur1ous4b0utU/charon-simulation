@@ -11,6 +11,7 @@ const {
 const {
     fixedPointGeometricMedianSigned, hashParts, merkleRoot, paddedVector, quantizeVector, vectorBlockRoot,
 } = require("./lib/review-phase8-commitment-graph");
+const { aggregateFlat } = require("./lib/tensor-aggregation");
 
 const ROOT = path.resolve(__dirname, "..");
 const DEFAULT_CONFIG = path.join(ROOT, "configs", "review-phase8-intrinsic-four-optimistic-verification-v1.json");
@@ -31,8 +32,9 @@ function atomicJson(file, value) {
 }
 function readMatrix(file, metadata) {
     const buffer = fs.readFileSync(file);
-    if (buffer.length !== metadata.rows * metadata.columns * 8 || sha256(buffer) !== metadata.sha256) {
-        throw new Error("Phase-5 local tensor checkpoint integrity failure");
+    const expectedSha256 = metadata.sha256 ?? metadata.fileSha256;
+    if (buffer.length !== metadata.rows * metadata.columns * 8 || sha256(buffer) !== expectedSha256) {
+        throw new Error("Local tensor checkpoint integrity failure");
     }
     const copy = Uint8Array.from(buffer); const flat = new Float64Array(copy.buffer);
     return Array.from({ length: metadata.rows }, (_, row) =>
@@ -51,7 +53,10 @@ function jsonArithmeticRows(rows) { return rows.map(row => [row.numerator, row.d
 
 function validateConfig(config) {
     const a = config.architecture;
-    if (config.protocolVersion !== "review-phase8-intrinsic-four-optimistic-verification-v1"
+    if (![
+        "review-phase8-intrinsic-four-optimistic-verification-v1",
+        "intrinsic-four-phase11-exact-witness-proof-migration-v1",
+    ].includes(config.protocolVersion)
         || a.controller !== "intrinsic-four" || a.actorParameters !== 21000
         || a.q1OnlineParameters !== 20609 || a.q2OnlineParameters !== 20609
         || a.liveParameters !== 62218 || a.blockCount !== 3889
@@ -71,16 +76,34 @@ async function main() {
     const metadataFile = path.join(sourceDir, config.sourceEvidence.localTensorMetadata);
     const tensorFile = path.join(sourceDir, config.sourceEvidence.localTensorBinary);
     const metadata = readJson(metadataFile);
-    if (metadata.sha256 !== config.sourceEvidence.expectedTensorSha256 || sha256File(tensorFile) !== metadata.sha256
-        || metadata.rows !== 31 || metadata.columns !== a.liveParameters || metadata.workers !== 30
+    const tensorSha256 = metadata.sha256 ?? metadata.fileSha256;
+    const workerCount = metadata.workers ?? metadata.workerRows;
+    if (tensorSha256 !== config.sourceEvidence.expectedTensorSha256 || sha256File(tensorFile) !== tensorSha256
+        || metadata.rows !== 31 || metadata.columns !== a.liveParameters || workerCount !== 30
         || metadata.actorParameters !== a.actorParameters || metadata.criticParametersEach !== a.q1OnlineParameters) {
         throw new Error("Phase-8 frozen source mismatch");
+    }
+    let exactWitness = null;
+    if (config.sourceEvidence.exactWitnessAudit) {
+        const auditFile = path.resolve(ROOT, config.sourceEvidence.exactWitnessAudit.file);
+        if (sha256File(auditFile) !== config.sourceEvidence.exactWitnessAudit.sha256) {
+            throw new Error("Phase-11 exact-witness audit SHA-256 mismatch");
+        }
+        exactWitness = readJson(auditFile);
+        if (exactWitness.result !== "EXACT_WITNESS_AVAILABLE"
+            || exactWitness.source?.terminalTensorFileSha256 !== tensorSha256
+            || exactWitness.source?.algorithmSeed !== config.sourceEvidence.diagnosticSeed
+            || exactWitness.source?.actorSha256 !== config.sourceEvidence.expectedFrozenActorSha256
+            || exactWitness.reconstruction?.aggregateActorSha256 !== config.sourceEvidence.expectedFrozenActorSha256
+            || exactWitness.reconstruction?.actorVsFrozen?.maximumAbsoluteDifference !== 0) {
+            throw new Error("Phase-11 exact-witness provenance gate failed");
+        }
     }
     const circuitFile = path.join(outputDir, "circuit-agreement.json");
     const contractFile = path.join(outputDir, "contract-agreement.json");
     const completeFile = path.join(outputDir, "complete.json");
     console.log(`CHARON Phase-8 intrinsic-four optimistic-verification audit preflight for ${runId}`);
-    console.log(`  Source:      Phase-5 seed ${config.sourceEvidence.diagnosticSeed}; ${metadata.workers} signed worker tensors`);
+    console.log(`  Source:      ${config.sourceEvidence.sourceLabel ?? "frozen source"} seed ${config.sourceEvidence.diagnosticSeed}; ${workerCount} signed worker tensors`);
     console.log(`  Joint:       ${a.actorParameters} + ${a.q1OnlineParameters} + ${a.q2OnlineParameters} = ${a.liveParameters}`);
     console.log(`  Blocks:      ${a.blockCount} x ${a.blockSize} = ${a.allocatedSlots}; padding=${a.paddingCoordinates}`);
     console.log(`  Arithmetic:  signed int64 Q1e9; BN254 canonical residues; ties away from zero`);
@@ -179,9 +202,16 @@ async function main() {
         return total; })();
     if (liveDistance !== zeroPaddedDistance) throw new Error("Zero padding changed distance semantics");
 
-    const floatActorFile = path.join(sourceDir, "aggregate-actors",
-        "joint_actor_q1_q2__weiszfeld_10__clean_b0__clean.f64");
-    const floatActor = readFloat64(floatActorFile, a.actorParameters); let squared = 0; let maxAbs = 0;
+    const floatActorFile = config.sourceEvidence.floatActorFile
+        ? path.join(sourceDir, config.sourceEvidence.floatActorFile) : null;
+    // The Phase-11 terminal source stores all final local vectors rather than
+    // a duplicate aggregate file. Reconstruct it deterministically when that
+    // is the declared source, then bind it to the exact-witness audit above.
+    const floatActor = floatActorFile && fs.existsSync(floatActorFile)
+        ? readFloat64(floatActorFile, a.actorParameters)
+        : aggregateFlat(workerFloats, "geometric_median", { iterations: a.weiszfeldIterations, tolerance: 1e-6 })
+            .slice(0, a.actorParameters);
+    let squared = 0; let maxAbs = 0;
     for (let index = 0; index < a.actorParameters; index += 1) {
         const difference = Number(actor[index]) / config.arithmetic.fixedPointScale - floatActor[index];
         squared += difference * difference; maxAbs = Math.max(maxAbs, Math.abs(difference));
@@ -204,7 +234,9 @@ async function main() {
     };
     const gate = { schemaVersion: 1, protocolVersion: config.protocolVersion,
         decision: "PHASE8_INTRINSIC_FOUR_OPTIMISTIC_VERIFICATION_AUDIT_PASS",
-        architecture: { ...a }, source: { diagnosticSeed: metadata.diagnosticSeed, tensorSha256: metadata.sha256,
+        architecture: { ...a }, source: { diagnosticSeed: config.sourceEvidence.diagnosticSeed, tensorSha256,
+            ...(exactWitness ? { exactWitnessAuditSha256: config.sourceEvidence.exactWitnessAudit.sha256,
+                exactFrozenActorSha256: config.sourceEvidence.expectedFrozenActorSha256 } : {}),
             floatMinimum: minimum, floatMaximum: maximum },
         arithmeticAgreement: { circuitVectors: circuit.vectorCount, contractVectors: contract.vectorCount,
             rowsIdentical: true, invalidCircuitWitnessRejected: circuit.invalidWitnessRejected,

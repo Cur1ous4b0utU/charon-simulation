@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "status": "development-candidate-not-final-test-locked",
+  "normalization": {
+    "latencyScaleMs": 1000,
+    "latencyDispersionScaleMs": 500,
+    "costScaleGwei": 75,
+    "nominalCapacity": 150,
+    "utilityGapScale": 1,
+    "overloadThreshold": 0.75
+  },
+  "reward": {
+    "evaluationUtilityWeights": [20, 20, 20, 20, 20],
+    "latencyScaleMs": 1000,
+    "costScaleGwei": 75,
+    "queueDelayScaleMs": 1000,
+    "lambdaQueue": 1,
+    "lambdaFailure": 2
+  },
+  "routing": {
+    "latencyScaleMs": 1000,
+    "costScaleGwei": 75
+  },
+  "telemetryLagSteps": 0,
+  "telemetryStalenessMs": 10000,
+  "controller": {
+    "updateCadenceRequests": 10,
+    "activationDelayRequests": 1,
+    "decisionRewardAggregation": "mean_over_cadence"
+  },
+  "recovery": {
+    "windowRequests": 20,
+    "consecutiveWindows": 3,
+    "gapTolerance": 0.05
+  },
+  "baselines": {
+    "acheronWeights": [14.666666666666666, 28, 14.666666666666666, 14.666666666666666, 28],
+    "layerzeroReconfigurationWindow": 25,
+    "layerzeroConfiguredPath": "RC1",
+    "zkbridgeConfiguredPath": "RC1",
+    "developmentTuning": {
+      "runId": "scenario1-v2-baseline-tuning-01",
+      "selectionEvidence": "evidence/scenario1-v2-tuning/scenario1-v2-baseline-tuning-01/selected_baselines.json",
+      "preregisteredConfigSha256": "0d3467262a9110a883e15af416ec0ae4935156802160b495196677c0a63303ff",
+      "acheronCandidate": "pair_latency_reliability",
+      "layerzeroInspiredCandidate": "window_025"
+    }
+  },
+  "baselineTuningPlan": {
+    "partition": "development_seeds_21_40",
+    "transactionsPerSeedCell": 1000,
+    "cells": ["nominal", "latency", "capacity", "reliability", "cost", "eligibility", "security"],
+    "objective": "equal_weight_mean_realized_reward_across_seed_cell_units",
+    "tieBreak": ["lower_unserved_rate", "lower_mean_queue_wait_ms", "lexicographic_candidate_id"],
+    "acheron": {
+      "design": "center_plus_five_single_emphasis_plus_ten_pair_emphasis",
+      "center": [20, 20, 20, 20, 20],
+      "singleEmphasis": 36,
+      "singleRemainder": 16,
+      "pairEmphasis": 28,
+      "pairRemainder": 14.666666666666666,
+      "candidateCount": 16
+    },
+    "layerzeroInspired": {
+      "reconfigurationWindows": [25, 50, 100, 200],
+      "configuredPath": "RC1",
+      "candidateCount": 4
+    }
+  },
+  "disturbances": {
+    "latency": { "type": "latency", "startFraction": 0.5, "targetRelays": ["RC1", "RC2"], "magnitude": 1.8 },
+    "capacity": { "type": "capacity", "startFraction": 0.5, "targetRelays": ["RC1", "RC2"], "magnitude": 0.55 },
+    "reliability": { "type": "reliability", "startFraction": 0.5, "targetRelays": ["RC1", "RC2"], "magnitude": -0.08 },
+    "cost": { "type": "cost", "startFraction": 0.5, "targetRelays": ["RC1", "RC2"], "magnitude": 2.5 },
+    "eligibility": { "type": "eligibility", "startFraction": 0.5, "targetRelays": ["RC1", "RC2"] },
+    "security": { "type": "security", "startFraction": 0.5, "targetRelays": ["RC1"], "magnitude": -0.01 }
+  }
+}

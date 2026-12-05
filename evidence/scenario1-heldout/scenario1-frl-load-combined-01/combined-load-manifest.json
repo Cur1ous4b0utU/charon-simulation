@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "runId": "scenario1-frl-load-combined-01",
+  "createdAtUtc": "2026-07-22T08:28:47.836Z",
+  "provenance": "INDEX_OVER_CANONICAL_AND_EXPLORATORY_FROZEN_FRL_LOAD_RUNS",
+  "sourceRuns": [
+    {
+      "runId": "scenario1-frl-load-sweep-canonical-01",
+      "summary": "evidence/scenario1-heldout/scenario1-frl-load-sweep-canonical-01/scenario1_frl_heldout_cell_summary.csv",
+      "summarySha256": "312ccacf82768126c5580bcf94b7f07ce34ea62026640c1fc1030ab7c5c54aa2",
+      "manifest": "evidence/scenario1-heldout/scenario1-frl-load-sweep-canonical-01/scenario1-frl-load-sweep-canonical-01_manifest.json",
+      "manifestSha256": "1fcbbfd89897da2edf20188ffd98e3b9f34391958027c9605e7a19128b1e09f2"
+    },
+    {
+      "runId": "scenario1-frl-load-extension-01",
+      "summary": "evidence/scenario1-heldout/scenario1-frl-load-extension-01/scenario1_frl_heldout_cell_summary.csv",
+      "summarySha256": "347201777890b0cab50311329ad43ad16dfe2b4402170d9cb6283680aa529837",
+      "manifest": "evidence/scenario1-heldout/scenario1-frl-load-extension-01/scenario1-frl-load-extension-01_manifest.json",
+      "manifestSha256": "98e2235acc5e2a0ac21341096307c09fd22bd58f7e56cf6e5c63696d8b710711"
+    }
+  ],
+  "offeredLoads": [
+    1,
+    2,
+    5,
+    10,
+    20,
+    40,
+    50,
+    60,
+    80
+  ],
+  "cells": 4860,
+  "rawDataCopied": false,
+  "interpretation": "Loads 1-40 are canonical; loads 50-80 are a post-boundary exploratory extension."
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 2,
+  "protocolVersion": "2.3.1-sac-neutral-centred-development-candidate",
+  "status": "training-only-before-development-gate",
+  "validationUnlocked": false,
+  "finalTestLocked": false,
+  "loadSweepLocked": true,
+  "state": {
+    "dimension": 15,
+    "features": [
+      "mean_security","mean_latency","latency_dispersion","mean_load","overloaded_relay_ratio",
+      "mean_cost","mean_reliability","lagged_service_capacity","eligible_relay_ratio",
+      "best_vs_second_best_utility_gap","w_security","w_latency","w_cost","w_load","w_reliability"
+    ],
+    "approximatelyMarkov": true,
+    "guaranteedMarkov": false
+  },
+  "mautObjectives": ["security","latency","cost","load","reliability"],
+  "sac": {
+    "latentActions":4,"mautOutputs":5,"hiddenLayers":[64,64],
+    "actorParameters":5704,"criticParametersEach":5569,"federatedModelParameters":16842,
+    "actorTransform":"neutral_centered_bounded_stick_breaking","deterministicEvaluation":true
+  },
+  "commitment": {
+    "status":"not_rebuilt_until_development_gate_passes",
+    "prospectiveModelCoordinates":16842,"prospectiveMerkleDepth":15,"prospectiveMaximumLeaves":32768
+  },
+  "seeds": {
+    "training":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],
+    "development":[21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40],
+    "validation":[61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80],
+    "finalTest":[41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60]
+  },
+  "outputNamespaces":{"scenario5":"scenario5-v23-sac","scenario1":"scenario1-v23-sac","fileTag":"_v23_sac"},
+  "priorEvidenceImmutable":["V2.0","V2.1","V2.2"],
+  "proofAndTestnetRebuildBlocked":true
+}

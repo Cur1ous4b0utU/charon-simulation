@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 3,
+  "protocolVersion": "2.0.0-pre-final-lock",
+  "seedRole": "development",
+  "stateSchema": {
+    "dimension": 15,
+    "parameterCount": 5509
+  },
+  "developmentCandidateConfig": "configs/protocol-v2-development-candidate.json",
+  "seed": "21",
+  "arm": "swarm-no-controller",
+  "provenance": "SYNTHETIC_NON_IID_30_DQN_CONTROLLED_ABLATION",
+  "design": {
+    "workers": 30,
+    "faultyWorkers": 9,
+    "faultyWorkerIds": [
+      8,
+      20,
+      13,
+      19,
+      17,
+      30,
+      12,
+      14,
+      6
+    ],
+    "faultProfiles": [
+      {
+        "workerId": 6,
+        "rank": 8,
+        "weights": [
+          30,
+          10,
+          10,
+          40,
+          10
+        ]
+      },
+      {
+        "workerId": 8,
+        "rank": 0,
+        "weights": [
+          40,
+          10,
+          30,
+          10,
+          10
+        ]
+      },
+      {
+        "workerId": 12,
+        "rank": 6,
+        "weights": [
+          10,
+          40,
+          10,
+          30,
+          10
+        ]
+      },
+      {
+        "workerId": 13,
+        "rank": 2,
+        "weights": [
+          10,
+          10,
+          40,
+          10,
+          30
+        ]
+      },
+      {
+        "workerId": 14,
+        "rank": 7,
+        "weights": [
+          10,
+          10,
+          40,
+          10,
+          30
+        ]
+      },
+      {
+        "workerId": 17,
+        "rank": 4,
+        "weights": [
+          10,
+          30,
+          10,
+          10,
+          40
+        ]
+      },
+      {
+        "workerId": 19,
+        "rank": 3,
+        "weights": [
+          30,
+          10,
+          10,
+          40,
+          10
+        ]
+      },
+      {
+        "workerId": 20,
+        "rank": 1,
+        "weights": [
+          10,
+          40,
+          10,
+          30,
+          10
+        ]
+      },
+      {
+        "workerId": 30,
+        "rank": 5,
+        "weights": [
+          40,
+          10,
+          30,
+          10,
+          10
+        ]
+      }
+    ],
+    "steps": 40,
+    "federationRounds": 20,
+    "federation": true,
+    "aggregation": "coordinate_median_full_DQN_tensor_and_MAUT",
+    "federationTau": 0.3,
+    "controller": false,
+    "controllerActivation": "disabled",
+    "controllerAlpha": 0,
+    "localActionAlpha": 0.1,
+    "recoveryThreshold": 5,
+    "recoveryWindow": 20,
+    "relapseThreshold": 7,
+    "commonRandomNumbers": true,
+    "nestedFaultSetsAcrossFaultCounts": true
+  },
+  "outcome": {
+    "finalHealthyConsensus": [
+      19.9,
+      20,
+      20.1,
+      20.1,
+      19.9
+    ],
+    "finalFaultyMeanTargetDeviation": 0.29627506104529905,
+    "finalFaultyP95TargetDeviation": 0.49146563032685336,
+    "finalFaultyMeanConsensusGap": 0.2698213155067374,
+    "finalFaultyP95ConsensusGap": 0.40314761231296625,
+    "recoveredFaultyWorkers": 9,
+    "sustainedRecoveredFaultyWorkers": 9,
+    "faultyWorkers": [
+      {
+        "workerId": 6,
+        "finalTargetDeviation": 0.19417762026401317,
+        "finalConsensusGap": 0.1391266508271227,
+        "firstRecoveryStep": 10,
+        "sustainedRecoveryStep": 29,
+        "firstSustainedRecoveryStep": 29,
+        "recoveryStatus": "RECOVERED",
+        "censoredRecoveryTime": 29,
+        "currentlyStable": true,
+        "relapses": 0
+      },
+      {
+        "workerId": 8,
+        "finalTargetDeviation": 0.27862733168541515,
+        "finalConsensusGap": 0.3298631606139786,
+        "firstRecoveryStep": 10,
+        "sustainedRecoveryStep": 29,
+        "firstSustainedRecoveryStep": 29,
+        "recoveryStatus": "RECOVERED",
+        "censoredRecoveryTime": 29,
+        "currentlyStable": true,
+        "relapses": 0
+      },
+      {
+        "workerId": 12,
+        "finalTargetDeviation": 0.25775863296361046,
+        "finalConsensusGap": 0.2687710864187635,
+        "firstRecoveryStep": 12,
+        "sustainedRecoveryStep": 31,
+        "firstSustainedRecoveryStep": 31,
+        "recoveryStatus": "RECOVERED",
+        "censoredRecoveryTime": 31,
+        "currentlyStable": true,
+        "relapses": 0
+      },
+      {
+        "workerId": 13,
+        "finalTargetDeviation": 0.5933200226029186,
+        "finalConsensusGap": 0.4454224998669466,
+        "firstRecoveryStep": 10,
+        "sustainedRecoveryStep": 29,
+        "firstSustainedRecoveryStep": 29,
+        "recoveryStatus": "RECOVERED",
+        "censoredRecoveryTime": 29,
+        "currentlyStable": true,
+        "relapses": 0
+      },
+      {
+        "workerId": 14,
+        "finalTargetDeviation": 0.1925691164436885,
+        "finalConsensusGap": 0.1894021784898472,
+        "firstRecoveryStep": 10,
+        "sustainedRecoveryStep": 29,
+        "firstSustainedRecoveryStep": 29,
+        "recoveryStatus": "RECOVERED",
+        "censoredRecoveryTime": 29,
+        "currentlyStable": true,
+        "relapses": 0
+      },
+      {
+        "workerId": 17,
+        "finalTargetDeviation": 0.33868404191275575,
+        "finalConsensusGap": 0.3397352809819958,
+        "firstRecoveryStep": 10,
+        "sustainedRecoveryStep": 29,
+        "firstSustainedRecoveryStep": 29,
+        "recoveryStatus": "RECOVERED",
+        "censoredRecoveryTime": 29,
+        "currentlyStable": true,
+        "relapses": 0
+      },
+      {
+        "workerId": 19,
+        "finalTargetDeviation": 0.2686702760985875,
+        "finalConsensusGap": 0.27668134341257083,
+        "firstRecoveryStep": 10,
+        "sustainedRecoveryStep": 29,
+        "firstSustainedRecoveryStep": 29,
+        "recoveryStatus": "RECOVERED",
+        "censoredRecoveryTime": 29,
+        "currentlyStable": true,
+        "relapses": 0
+      },
+      {
+        "workerId": 20,
+        "finalTargetDeviation": 0.23994210757335702,
+        "finalConsensusGap": 0.28587702523052927,
+        "firstRecoveryStep": 10,
+        "sustainedRecoveryStep": 29,
+        "firstSustainedRecoveryStep": 29,
+        "recoveryStatus": "RECOVERED",
+        "censoredRecoveryTime": 29,
+        "currentlyStable": true,
+        "relapses": 0
+      },
+      {
+        "workerId": 30,
+        "finalTargetDeviation": 0.3027263998633453,
+        "finalConsensusGap": 0.15351261371888222,
+        "firstRecoveryStep": 10,
+        "sustainedRecoveryStep": 29,
+        "firstSustainedRecoveryStep": 29,
+        "recoveryStatus": "RECOVERED",
+        "censoredRecoveryTime": 29,
+        "currentlyStable": true,
+        "relapses": 0
+      }
+    ]
+  },
+  "runtime": {
+    "elapsedSeconds": 1.7433914,
+    "clock": "process.hrtime.bigint",
+    "excludesExternalServiceWaits": true
+  },
+  "primaryEndpoint": "L2 distance from each faulty client's MAUT vector to the coordinate-wise median of labeled healthy clients",
+  "secondaryEndpoint": "L2 distance to the configured balanced vector [20,20,20,20,20]",
+  "claimScope": "Controlled synthetic configuration-recovery ablation; controller arms use an explicit declared-target prior and are not evidence of purely emergent self-healing; healthy labels are available only to analysis; no public-chain, physical-latency, Byzantine-client, or production-E2E claim"
+}

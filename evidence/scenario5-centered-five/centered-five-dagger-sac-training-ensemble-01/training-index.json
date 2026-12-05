@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "post-final-centered-five-dagger-sac-development-v1",
+  "canonical": true,
+  "smoke": false,
+  "bcOnly": false,
+  "algorithmSeeds": [
+    661,
+    662,
+    663,
+    664,
+    665,
+    666,
+    667,
+    668,
+    669,
+    670
+  ],
+  "episodes": 200,
+  "transactions": 1600,
+  "completedModels": 10,
+  "actorHashes": [
+    {
+      "algorithmSeed": 661,
+      "sha256": "aa12e43ce001b53b213c038c39b2dfc4bac0fd02b51b915ba3ab63616ab15a88"
+    },
+    {
+      "algorithmSeed": 662,
+      "sha256": "894ae4cbc7ac1b2979e66021358fa279af5cf7f13601d8c9b6f8ea386a17d739"
+    },
+    {
+      "algorithmSeed": 663,
+      "sha256": "ba53070548eed46400b8c0130246f31a3eff1f068b09acedd384bb48fde3e5e4"
+    },
+    {
+      "algorithmSeed": 664,
+      "sha256": "9e44d7f4b4f262aa4c9ff88e6e2bf46660e947d93c2fab7cbec2c0ff53f75be8"
+    },
+    {
+      "algorithmSeed": 665,
+      "sha256": "be76f9eac33f0fa448cdb54206e72911f37f30d6ba633a01f01759eda119928b"
+    },
+    {
+      "algorithmSeed": 666,
+      "sha256": "7982d2ad36e7904b8b589e74126de3961cf3fddb6655b8542e6467f45089697c"
+    },
+    {
+      "algorithmSeed": 667,
+      "sha256": "4c00b778278355dce6ad74e16dbd96b3bf068e6652bd2f906438459df9f09aac"
+    },
+    {
+      "algorithmSeed": 668,
+      "sha256": "83603f9a755a1da872d0a2e1f322678ceddeb9399b6325d2ee029f2e46eab3ff"
+    },
+    {
+      "algorithmSeed": 669,
+      "sha256": "f87d02be41c6854af49e40ef6ecf464dfa89ee79a558ad4d92bece8ba4ae851c"
+    },
+    {
+      "algorithmSeed": 670,
+      "sha256": "9165105de84dff6ae65d1933ed1822cd74feff7ec5581e1be44cdaf3b1477d89"
+    }
+  ],
+  "daoRuntimeActions": false,
+  "mpcRuntimeActions": false,
+  "teacherRuntimeActions": false,
+  "trainingOnlyTeacher": true,
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

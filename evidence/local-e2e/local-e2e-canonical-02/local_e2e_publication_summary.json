@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "runId": "local-e2e-canonical-02",
+  "provenance": "CONTROLLED_LOCAL_HARDHAT_PIPELINE_WITH_REAL_GROTH16_PROOFS",
+  "independentUnit": "trial",
+  "warning": "Transaction-level latency values within a trial share batches and are correlated. This is controlled local Hardhat pipeline performance, not public-chain consensus/finality or physical latency.",
+  "bootstrap": {
+    "samples": 10000,
+    "seed": "20260720-local-e2e"
+  },
+  "trials": 10,
+  "requestedMeasurementTransactions": 1000,
+  "completedMeasurementTransactions": 1000,
+  "successRate": 1,
+  "destinationBatches": 101,
+  "throughputTxPerSecond": {
+    "mean": 1.476385609442577,
+    "median": 1.5077726553359816,
+    "sampleStandardDeviation": 0.10194393019564808,
+    "bootstrap95CiMean": [
+      1.4112793761300488,
+      1.5099030460730878
+    ]
+  },
+  "trialP50E2eMs": {
+    "mean": 36197.25,
+    "median": 36500.25,
+    "sampleStandardDeviation": 859.9585019057606,
+    "bootstrap95CiMean": [
+      35679.29875,
+      36690.5
+    ]
+  },
+  "trialP95E2eMs": {
+    "mean": 54486.45,
+    "median": 53298.075,
+    "sampleStandardDeviation": 3906.3734446983444,
+    "bootstrap95CiMean": [
+      53185.859375,
+      56992.725249999996
+    ]
+  }
+}

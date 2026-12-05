@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "algorithmSeed": 261,
+  "checkpointRows": [
+    {
+      "episode": 5,
+      "federationRound": 5,
+      "meanDeterministicTrainingUtility": 0.06765879618385658,
+      "deterministicTrainingUtilityStandardError": 0.12838877444730865,
+      "checkpointSelectionScore": -0.14354073778196613,
+      "selectionWorkloads": 30,
+      "file": "checkpoint-round-5-actor.json",
+      "actorSha256": "527a6aa424d176a5a36b228c2a910e721df3d7e934a1ee83e1fb5cf1247bd01c"
+    },
+    {
+      "episode": 10,
+      "federationRound": 10,
+      "meanDeterministicTrainingUtility": 0.06780652368976879,
+      "deterministicTrainingUtilityStandardError": 0.12839289379050658,
+      "checkpointSelectionScore": -0.14339978659561453,
+      "selectionWorkloads": 30,
+      "file": "checkpoint-round-10-actor.json",
+      "actorSha256": "8f38fc55a5fc51378382928cfdd1cfdee686f390a83b7833ba3f0eea3367f5d7"
+    },
+    {
+      "episode": 15,
+      "federationRound": 15,
+      "meanDeterministicTrainingUtility": 0.0679585576430086,
+      "deterministicTrainingUtilityStandardError": 0.12841076345182742,
+      "checkpointSelectionScore": -0.1432771482352475,
+      "selectionWorkloads": 30,
+      "file": "checkpoint-round-15-actor.json",
+      "actorSha256": "9a37974aca7a801e86175b91b5ae8d98afeea9cf68806fb51cd9d880868f01a7"
+    },
+    {
+      "episode": 20,
+      "federationRound": 20,
+      "meanDeterministicTrainingUtility": 0.06861443793420913,
+      "deterministicTrainingUtilityStandardError": 0.12840495063875762,
+      "checkpointSelectionScore": -0.14261170586654717,
+      "selectionWorkloads": 30,
+      "file": "checkpoint-round-20-actor.json",
+      "actorSha256": "fe9861f5cf0a0eade19be1956a8e5f8b7f4e2c473427042ec2f6acfa23eeb683"
+    }
+  ],
+  "modelSelection": {
+    "method": "one-sided 95% lower confidence bound over 30 fixed federation-training-only workloads",
+    "selectedEpisode": 20,
+    "selectedFederationRound": 20,
+    "selectedUtility": 0.06861443793420913,
+    "selectedUtilityStandardError": 0.12840495063875762,
+    "selectedCheckpointScore": -0.14261170586654717,
+    "estimatedSacGradientUpdatesAtSelection": 237,
+    "selectionWorkloads": 30,
+    "selectedFile": "checkpoint-round-20-actor.json",
+    "centralizedInitializationFile": "centralized-initialization-actor.json",
+    "evaluationSeedRoleTouched": false
+  }
+}

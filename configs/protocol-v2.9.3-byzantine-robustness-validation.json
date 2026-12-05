@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "extendsProtocolConfig": "configs/protocol-v2.9.2-byzantine-robustness-ensemble.json",
+  "protocolVersion": "2.9.1-feedback-aware-byzantine-geometric-median-pilot",
+  "experimentStage": "2.9.3-locked-byzantine-robustness-validation",
+  "status": "predeclared-after-passed-v2.9.2-development-ensemble-before-one-time-validation",
+  "sourcePassedDevelopmentEnsemble": "evidence/scenario1-v291/v292-byzantine-robustness-gate-development-01/gate.json",
+  "seedGovernance": {
+    "initializationAlgorithmSeeds": [241,242,243,244,245],
+    "canonicalAlgorithmAndTrainingSeeds": [351,352,353,354,355],
+    "frozenDevelopmentGateSeeds": [361,362,363,364,365],
+    "consumedDevelopmentSeeds": [141,151,161,171,181,191,201,211,221,231,241,242,243,244,245,246,247,248,249,250,251,261,271,281,291,301,311,312,313,314,315,316,317,318,319,320,321,322,323,324,325,326,327,328,329,330,341],
+    "retiredWithoutExecution": [342,343,344,345,346,347,348,349,350],
+    "lockedValidationSeeds": [],
+    "lockedFinalSeeds": [41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60]
+  },
+  "validationGate": {
+    "enabled": true,
+    "evaluationSeeds": [61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80],
+    "oneTimeEvaluation": true,
+    "architectureAndThresholdsFrozen": true,
+    "comparators": ["retuned_best_static","causal_mpc","paired_clean"],
+    "frozenActorSha256": {
+      "clean/algorithm-seed-351/frozen-actor.json": "a4bd3a459eb22246b9e4a56d037ae6c5c3f5092c5bd8cc7b7525c27d02727ac1",
+      "clean/algorithm-seed-352/frozen-actor.json": "667de46d6c92f4ef8fc5086918616acab1497ce26d2dd09b81709cd57dad40e4",
+      "clean/algorithm-seed-353/frozen-actor.json": "75cc97e0d1617996d7d650fa2602eca9beb184bc6058e1bbda4ca53f87203248",
+      "clean/algorithm-seed-354/frozen-actor.json": "543f1202f2fa357f37b3b3e2fb027adbdd437d02286653c0abdf7edb2704a2cc",
+      "clean/algorithm-seed-355/frozen-actor.json": "4a6c6aa179e332629cbd91b7d63a54e7701de7395c0d5dba1c38ddda2d432b2b",
+      "sign_flip/algorithm-seed-351/frozen-actor.json": "cbf4210138e461c4b569fae97845df93a679ffa9dec4e44e4497f8ddba940d82",
+      "sign_flip/algorithm-seed-352/frozen-actor.json": "6aca96b084ad7598f7cf0805b393c305a6d77e1a64693d4add89ddf24dce8662",
+      "sign_flip/algorithm-seed-353/frozen-actor.json": "f5fe03a80858a5c27f3e41acedbfbf315b5c89f81eb2d75bbd3f0fc3bb378712",
+      "sign_flip/algorithm-seed-354/frozen-actor.json": "61980c1a589b09531a8e7eadf8eeaa1d11226f411b53691070fc04f6b7adef20",
+      "sign_flip/algorithm-seed-355/frozen-actor.json": "e225f1c286ddb37fe80e1ccbe961e4814b6f1c8538eede91a75d0ea9fbfdd819",
+      "model_replacement/algorithm-seed-351/frozen-actor.json": "b16357dc209b1ce9ffe3067aad8e11f004c9f8d3db481ef4b0da7f7c8c63bda3",
+      "model_replacement/algorithm-seed-352/frozen-actor.json": "9542d473289d0b07453d9bc579e012b30c71d06be2d0dfd4dc34bee96df98ba7",
+      "model_replacement/algorithm-seed-353/frozen-actor.json": "9d2995e6d3f4302d88f358c4561b5bcf550f4c28fa8fc17dc029d400bbc4d2b0",
+      "model_replacement/algorithm-seed-354/frozen-actor.json": "35a97fa7441e3fa7fb3b575b079fd1cc478315e692d5692a79a8172e8645a851",
+      "model_replacement/algorithm-seed-355/frozen-actor.json": "ffbccec81e8d9de4ced977443b88be6f5454673929eb237511faceca32c14956",
+      "alie/algorithm-seed-351/frozen-actor.json": "95ac9132b40a5ac4088ef187ded82ebdf526f432b892dd8ccbabe335e013c310",
+      "alie/algorithm-seed-352/frozen-actor.json": "90d73972234f93851ca907feabd042990df70bb022795fd13382ce596d74d199",
+      "alie/algorithm-seed-353/frozen-actor.json": "9e9095f0aa1ce135a45a072c2a671198996561d17517fd31430303ff983cacd3",
+      "alie/algorithm-seed-354/frozen-actor.json": "da8b46aa307ea491a6c79ccb6e22860883a8b82719b85b3b0e8f49c0b34abbcb",
+      "alie/algorithm-seed-355/frozen-actor.json": "3c2ba185ca27d431301d2a3aab1d94514ad1716ac4848e767dc5baa65f089bf0"
+    },
+    "twoWayBootstrapReplicates": 10000,
+    "minimumCleanGainOverStaticBootstrapLcb95": 0.0,
+    "cleanNonInferiorityToCausalMpcMargin": 0.003,
+    "minimumAttackDeltaVsCleanBootstrapLcb95": -0.003,
+    "minimumWorstProfileScheduleAttackDeltaVsClean": -0.005,
+    "maximumAttackSafetyVetoRateIncreaseVsClean": 0.03,
+    "maximumMeanProfileScheduleCleanLossVsStatic": 0.0,
+    "maximumMeanProfileScheduleCleanLossVsMpc": 0.005
+  },
+  "outputDefaults": {
+    "trainingRunId": "v292-byzantine-robustness-training-development-01",
+    "evaluationRunId": "v293-byzantine-robustness-validation-01",
+    "evaluationScenario": "v293_locked_byzantine_robustness_validation"
+  },
+  "blockedUntilValidationPasses": {
+    "finalSeeds": true,
+    "cryptographicRebuild": true,
+    "fullSystem": true,
+    "publicationClaim": true
+  }
+}

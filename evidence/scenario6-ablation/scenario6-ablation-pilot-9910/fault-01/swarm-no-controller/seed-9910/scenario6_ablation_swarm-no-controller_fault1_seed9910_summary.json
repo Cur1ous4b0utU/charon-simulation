@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "seed": "9910",
+  "arm": "swarm-no-controller",
+  "provenance": "SYNTHETIC_NON_IID_30_DQN_CONTROLLED_ABLATION",
+  "design": {
+    "workers": 30,
+    "faultyWorkers": 1,
+    "faultyWorkerIds": [
+      14
+    ],
+    "faultProfiles": [
+      {
+        "workerId": 14,
+        "rank": 0,
+        "weights": [
+          40,
+          10,
+          30,
+          10,
+          10
+        ]
+      }
+    ],
+    "steps": 250,
+    "federationRounds": 25,
+    "federation": true,
+    "aggregation": "coordinate_median_full_DQN_tensor_and_MAUT",
+    "federationTau": 0.3,
+    "controller": false,
+    "controllerActivation": "disabled",
+    "controllerAlpha": 0,
+    "localActionAlpha": 0.1,
+    "recoveryThreshold": 5,
+    "recoveryWindow": 20,
+    "relapseThreshold": 7,
+    "commonRandomNumbers": true,
+    "nestedFaultSetsAcrossFaultCounts": true
+  },
+  "outcome": {
+    "finalFaultyMeanImbalance": 5.926889816665528,
+    "finalFaultyP95Imbalance": 5.926889816665528,
+    "recoveredFaultyWorkers": 0,
+    "sustainedRecoveredFaultyWorkers": 1,
+    "faultyWorkers": [
+      {
+        "workerId": 14,
+        "finalImbalance": 5.926889816665528,
+        "firstRecoveryStep": 50,
+        "sustainedRecoveryStep": 69,
+        "firstSustainedRecoveryStep": 69,
+        "currentlyStable": true,
+        "relapses": 0
+      }
+    ]
+  },
+  "runtime": {
+    "elapsedSeconds": 35.5190197,
+    "clock": "process.hrtime.bigint",
+    "excludesExternalServiceWaits": true
+  },
+  "claimScope": "Controlled synthetic configuration-recovery ablation; no public-chain, physical-latency, Byzantine-client, or production-E2E claim"
+}

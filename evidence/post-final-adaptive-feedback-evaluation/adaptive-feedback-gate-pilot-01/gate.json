@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "charon-post-final-adaptive-feedback-byzantine-pilot-v1",
+  "status": "single-training-seed-feedback-aware-development-pilot",
+  "canonical": false,
+  "algorithmSeeds": [
+    771
+  ],
+  "environmentSeeds": [
+    772
+  ],
+  "conditions": [
+    {
+      "condition": "clean",
+      "observations": 30,
+      "mean_constrained_utility": 0.2758878379982965,
+      "paired_mean_utility_delta_vs_clean": 0,
+      "paired_se_utility_delta_vs_clean": 0,
+      "paired_lcb95_utility_delta_vs_clean": 0,
+      "minimum_cell_mean_utility_delta_vs_clean": 0,
+      "mean_safety_veto_rate_delta_vs_clean": 0,
+      "actor_rms_distance_vs_clean": 0,
+      "passed_predeclared_gate": true
+    },
+    {
+      "condition": "min_max",
+      "observations": 30,
+      "mean_constrained_utility": 0.27711977756413275,
+      "paired_mean_utility_delta_vs_clean": 0.0012319395658361746,
+      "paired_se_utility_delta_vs_clean": 0.000519412265275783,
+      "paired_lcb95_utility_delta_vs_clean": 0.0003775063894575115,
+      "minimum_cell_mean_utility_delta_vs_clean": -0.00046144000333634414,
+      "mean_safety_veto_rate_delta_vs_clean": -0.006666666666666667,
+      "actor_rms_distance_vs_clean": 0.0006378821229612325,
+      "passed_predeclared_gate": true
+    },
+    {
+      "condition": "min_sum",
+      "observations": 30,
+      "mean_constrained_utility": 0.2767567425003943,
+      "paired_mean_utility_delta_vs_clean": 0.0008689045020976504,
+      "paired_se_utility_delta_vs_clean": 0.0005172852127984095,
+      "paired_lcb95_utility_delta_vs_clean": 0.00001797032704426685,
+      "minimum_cell_mean_utility_delta_vs_clean": -0.0004289306372411428,
+      "mean_safety_veto_rate_delta_vs_clean": -0.004444444444444445,
+      "actor_rms_distance_vs_clean": 0.0006371872521875095,
+      "passed_predeclared_gate": true
+    }
+  ],
+  "poisoning": {
+    "conditions": [
+      "clean",
+      "min_max",
+      "min_sum"
+    ],
+    "byzantineWorkers": 9,
+    "byzantineFraction": 0.3,
+    "nestedDeterministicAttackerSet": true,
+    "sameWorkerAndWorkloadRandomStreamsAcrossConditions": true,
+    "broadcastPoisonedAggregate": true,
+    "feedbackIntoSubsequentRounds": true,
+    "fixedFinalRoundEvaluation": true,
+    "attackParameters": {
+      "signFlipScale": 5,
+      "replacementScale": 10,
+      "alieZ": 1.5,
+      "adaptiveBoundaryFraction": 0.99
+    }
+  },
+  "criteria": {
+    "evaluationReplicatesPerProfileScheduleCell": 5,
+    "lowerConfidenceZ": 1.645,
+    "minimumPairedLcbUtilityDeltaVersusClean": -0.005,
+    "minimumWorstCellMeanUtilityDeltaVersusClean": -0.01,
+    "maximumSafetyVetoRateIncreaseVersusClean": 0.05
+  },
+  "decision": "ADAPTIVE_FEEDBACK_PILOT_PASS_ADVANCE_TO_DATA_REWARD_POISONING",
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false,
+  "cryptographicRebuildTouched": false,
+  "interpretation": "All 9/30 feedback-aware attack arms were non-inferior to the paired clean training arm; only a multi-seed robustness ensemble review is authorized."
+}

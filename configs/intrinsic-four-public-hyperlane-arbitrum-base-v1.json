@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "profile": "intrinsic-four-trust-v1-hyperlane-public-v1",
+  "source": {
+    "network": "arbitrumSepolia",
+    "chainId": 421614,
+    "domain": 421614,
+    "rpcEnv": "ARBITRUM_SEPOLIA_RPC_URL",
+    "mailbox": "0x598facE78a4302f11E3de0bee1894Da0b2Cb71F8"
+  },
+  "destination": {
+    "network": "baseSepolia",
+    "chainId": 84532,
+    "domain": 84532,
+    "rpcEnv": "BASE_SEPOLIA_RPC_URL",
+    "mailbox": "0x6966b0E55883d49BFB24539356a2f8A673E02039"
+  },
+  "actor": {
+    "algorithmSeed": 7031,
+    "frozenActor": "evidence/review-phase11-charon-federated-training/intrinsic-four-final-charon-training-20seed-01/algorithm-seed-7031/frozen-actor.json",
+    "requiredActorSha256": "4959664dd3dbba3f4846c3172655f776121deb0183ebd97f28fb14031ee94b9e",
+    "parameterCount": 21000,
+    "architecture": [26, 128, 128, 8],
+    "actionCoordinates": 4,
+    "actionMapping": "intrinsic_four_helmert_q1e9_v1"
+  },
+  "proofMigration": {
+    "localGate": "evidence/review-phase8-optimistic-verification/intrinsic-four-phase11-proof-migration-local-01/gate.json",
+    "exactWitnessAudit": "evidence/intrinsic-four-exact-witness-audit/intrinsic-four-phase11-terminal-witness-7031-01/exact-witness-provenance.json",
+    "requiredDecision": "PHASE8_INTRINSIC_FOUR_OPTIMISTIC_VERIFICATION_AUDIT_PASS",
+    "jointParameterCount": 62218
+  },
+  "trust": {
+    "proposerBondEther": "0.001",
+    "challengerBondEther": "0.0001",
+    "challengeWindowBlocks": 30,
+    "availabilityResponseBlocks": 5,
+    "adapterIdLabel": "CHARON_INTRINSIC_FOUR_V1_HYPERLANE_ARBITRUM_TO_BASE_V1"
+  },
+  "provider": {
+    "forwardGasLimit": 400000,
+    "acknowledgementGasLimit": 400000,
+    "defaultSourceFundingEther": "0.003",
+    "defaultDestinationFundingEther": "0.003"
+  },
+  "failureCampaign": {
+    "publicUnderfundedDispatchRetry": true,
+    "retryFundingEther": "0.0005",
+    "controlledLocalProviderUnavailableRetryRequired": true,
+    "controlledLocalReorgRollbackAndReplayRequired": true,
+    "liquiditySemantics": "not_applicable_message_transport_no_liquidity_pool"
+  },
+  "deploymentOutput": "deployments/intrinsic-four-public/arbitrumSepolia-baseSepolia-hyperlane-v1.json",
+  "governance": {
+    "noRetraining": true,
+    "phase11EvidenceImmutable": true,
+    "publicDeploymentDoesNotRetuneTheFrozenActor": true,
+    "existingEvidenceMayBeOverwritten": false
+  },
+  "claimScope": {
+    "establishes": "A second ordered public chain pair for the frozen Phase-11 intrinsic-four Trust V1 architecture and Hyperlane acknowledgement lifecycle.",
+    "doesNotEstablish": [
+      "formal safe-RL guarantees",
+      "permissionless telemetry truth",
+      "source-chain consensus verification by a destination light client",
+      "mainnet economics",
+      "general Hyperlane security beyond the configured testnet ISM and relayer path"
+    ]
+  }
+}

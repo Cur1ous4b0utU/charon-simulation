@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "runId": "v295-component-ablation-pilot-01",
+  "scenario": "v295_secondary_component_ablation",
+  "seed": "351_421",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-02T15:31:53.894Z",
+  "config": {
+    "runId": "v295-component-ablation-pilot-01",
+    "pilot": true,
+    "algorithmSeeds": [
+      351
+    ],
+    "environmentSeeds": [
+      421
+    ],
+    "transactions": 400,
+    "secondaryExplanatoryEvidence": true,
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false,
+    "proofStackTouched": false
+  },
+  "files": [
+    "complete.json",
+    "summary.json",
+    "ablation-cells.csv",
+    "clean-paired-differences.csv",
+    "attack-minus-clean.csv",
+    "robustness-contrasts.csv"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

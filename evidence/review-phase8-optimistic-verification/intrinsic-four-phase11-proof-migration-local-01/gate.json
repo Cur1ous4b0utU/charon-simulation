@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "intrinsic-four-phase11-exact-witness-proof-migration-v1",
+  "decision": "PHASE8_INTRINSIC_FOUR_OPTIMISTIC_VERIFICATION_AUDIT_PASS",
+  "architecture": {
+    "controller": "intrinsic-four",
+    "actorParameters": 21000,
+    "q1OnlineParameters": 20609,
+    "q2OnlineParameters": 20609,
+    "liveParameters": 62218,
+    "blockSize": 16,
+    "blockCount": 3889,
+    "allocatedSlots": 62224,
+    "paddingCoordinates": 6,
+    "modelTreeDepth": 16,
+    "traceTreeDepth": 12,
+    "weiszfeldIterations": 10
+  },
+  "source": {
+    "diagnosticSeed": 7031,
+    "tensorSha256": "d333b5c6f9fca6b5ccf3c39edefec8c5c879d10832f670c06aa143f8fb175acb",
+    "exactWitnessAuditSha256": "ef040582b79b56b630d792de410d844b07b4c6d889fb44ddd12e4f1e5e9e1eff",
+    "exactFrozenActorSha256": "4959664dd3dbba3f4846c3172655f776121deb0183ebd97f28fb14031ee94b9e",
+    "floatMinimum": -0.9841369986534119,
+    "floatMaximum": 0.35089242458343506
+  },
+  "arithmeticAgreement": {
+    "circuitVectors": 9,
+    "contractVectors": 9,
+    "rowsIdentical": true,
+    "invalidCircuitWitnessRejected": true,
+    "solidityOverflowRejected": true,
+    "solidityNonCanonicalRejected": true
+  },
+  "padding": {
+    "coordinates": [
+      62218,
+      62219,
+      62220,
+      62221,
+      62222,
+      62223
+    ],
+    "activeInLastBlock": 10,
+    "paddingMutationRejected": true,
+    "distanceUnchanged": true,
+    "aggregationExcluded": true,
+    "finalModelExcluded": true,
+    "finalIterateRoot": "0x35b449b83494b42dd857ef71b14a60e1dfe8278c1000cdfb3ecaf7dcab1effcb"
+  },
+  "floatFixedDiagnostic": {
+    "actorParameters": 21000,
+    "rmsDifference": 2.9485422889424367e-10,
+    "maximumAbsoluteDifference": 9.366977991864811e-10,
+    "interpretation": "deployment-profile quantization diagnostic; not bit-identical float64 equivalence"
+  },
+  "commitmentGraphVerified": true,
+  "allWorkerSignaturesVerified": true,
+  "claimScope": {
+    "allowed": "A Q1e9 signed deployment trace sourced from the exact Phase-11 terminal float64 witness and bound to the final intrinsic-four controller.",
+    "notAllowed": "The Q1e9 trace is not a claim of bit-identical JavaScript float64 geometric-median execution, nor a production-finality claim without the later public deployment stage."
+  }
+}

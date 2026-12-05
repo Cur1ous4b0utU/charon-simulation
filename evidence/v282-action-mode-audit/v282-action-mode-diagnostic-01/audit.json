@@ -1,0 +1,387 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.8.2.1-rate-aligned-action-mode-diagnostic",
+  "status": "consumed-seed-development-diagnostic-not-publication-evidence",
+  "smoke": false,
+  "trainingSeeds": [
+    181
+  ],
+  "evaluationSeeds": [
+    191
+  ],
+  "actionEnvelope": {
+    "controllerAndAlignedMpc": 4,
+    "legacyMpc": 8
+  },
+  "temperature": 0.0014389895745046677,
+  "trainingModes": {
+    "observations": 1800,
+    "activeClasses": 38,
+    "classCounts": [
+      295,
+      26,
+      23,
+      120,
+      38,
+      22,
+      12,
+      51,
+      30,
+      12,
+      52,
+      13,
+      17,
+      8,
+      22,
+      37,
+      9,
+      30,
+      22,
+      33,
+      3,
+      3,
+      6,
+      9,
+      6,
+      6,
+      7,
+      8,
+      7,
+      7,
+      4,
+      6,
+      0,
+      286,
+      237,
+      49,
+      208,
+      61,
+      15
+    ],
+    "classProbabilities": [
+      0.1638888888888889,
+      0.014444444444444444,
+      0.012777777777777779,
+      0.06666666666666667,
+      0.021111111111111112,
+      0.012222222222222223,
+      0.006666666666666667,
+      0.028333333333333332,
+      0.016666666666666666,
+      0.006666666666666667,
+      0.028888888888888888,
+      0.007222222222222222,
+      0.009444444444444445,
+      0.0044444444444444444,
+      0.012222222222222223,
+      0.020555555555555556,
+      0.005,
+      0.016666666666666666,
+      0.012222222222222223,
+      0.018333333333333333,
+      0.0016666666666666668,
+      0.0016666666666666668,
+      0.0033333333333333335,
+      0.005,
+      0.0033333333333333335,
+      0.0033333333333333335,
+      0.0038888888888888888,
+      0.0044444444444444444,
+      0.0038888888888888888,
+      0.0038888888888888888,
+      0.0022222222222222222,
+      0.0033333333333333335,
+      0,
+      0.15888888888888889,
+      0.13166666666666665,
+      0.02722222222222222,
+      0.11555555555555555,
+      0.03388888888888889,
+      0.008333333333333333
+    ],
+    "entropy": 2.8143890883235723,
+    "normalizedEntropy": 0.7736968870959381,
+    "meanTop1Top2Margin": 0.002224434012455485,
+    "medianTop1Top2Margin": 0.000012227857975499745,
+    "meanTopTwoEffectiveWeightL1": 6.811788924252643,
+    "medianTopTwoEffectiveWeightL1": 7.999999999999966
+  },
+  "evaluationModes": {
+    "observations": 300,
+    "activeClasses": 32,
+    "classCounts": [
+      45,
+      1,
+      2,
+      18,
+      4,
+      2,
+      1,
+      7,
+      2,
+      0,
+      6,
+      2,
+      3,
+      1,
+      9,
+      13,
+      0,
+      8,
+      3,
+      3,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      56,
+      42,
+      4,
+      43,
+      16,
+      1
+    ],
+    "classProbabilities": [
+      0.15,
+      0.0033333333333333335,
+      0.006666666666666667,
+      0.06,
+      0.013333333333333334,
+      0.006666666666666667,
+      0.0033333333333333335,
+      0.023333333333333334,
+      0.006666666666666667,
+      0,
+      0.02,
+      0.006666666666666667,
+      0.01,
+      0.0033333333333333335,
+      0.03,
+      0.043333333333333335,
+      0,
+      0.02666666666666667,
+      0.01,
+      0.01,
+      0,
+      0.0033333333333333335,
+      0.0033333333333333335,
+      0.0033333333333333335,
+      0.0033333333333333335,
+      0.0033333333333333335,
+      0.0033333333333333335,
+      0,
+      0,
+      0.0033333333333333335,
+      0.0033333333333333335,
+      0,
+      0,
+      0.18666666666666668,
+      0.14,
+      0.013333333333333334,
+      0.14333333333333334,
+      0.05333333333333334,
+      0.0033333333333333335
+    ],
+    "entropy": 2.5955450985622117,
+    "normalizedEntropy": 0.7489160084198717,
+    "meanTop1Top2Margin": 0.002224575687773117,
+    "medianTop1Top2Margin": 0.00019228272988358608,
+    "meanTopTwoEffectiveWeightL1": 6.647479427319394,
+    "medianTopTwoEffectiveWeightL1": 7.999999999999993
+  },
+  "nearestNeighborHardLabelDisagreement": 0.73,
+  "overfitSanity": {
+    "hard": {
+      "observations": 200,
+      "top1Accuracy": 0.59,
+      "topKAccuracy": 0.915,
+      "meanTeacherScoreRegret": 0.002679398362950616,
+      "meanHardLabelCrossEntropy": 1.1388465055969306
+    },
+    "soft": {
+      "observations": 200,
+      "top1Accuracy": 0.345,
+      "topKAccuracy": 0.61,
+      "meanTeacherScoreRegret": 0.00252098718830662,
+      "meanHardLabelCrossEntropy": 2.2887510080360762
+    }
+  },
+  "offline": {
+    "hard": {
+      "training": {
+        "observations": 1800,
+        "top1Accuracy": 0.3761111111111111,
+        "topKAccuracy": 0.6411111111111111,
+        "meanTeacherScoreRegret": 0.00601286786407624,
+        "meanHardLabelCrossEntropy": 2.1857572684599984
+      },
+      "evaluation": {
+        "observations": 300,
+        "top1Accuracy": 0.41,
+        "topKAccuracy": 0.6533333333333333,
+        "meanTeacherScoreRegret": 0.00820157047814663,
+        "meanHardLabelCrossEntropy": 2.095258771229618
+      }
+    },
+    "soft": {
+      "training": {
+        "observations": 1800,
+        "top1Accuracy": 0.2838888888888889,
+        "topKAccuracy": 0.505,
+        "meanTeacherScoreRegret": 0.00371072409391591,
+        "meanHardLabelCrossEntropy": 2.7045863917865574
+      },
+      "evaluation": {
+        "observations": 300,
+        "top1Accuracy": 0.30666666666666664,
+        "topKAccuracy": 0.5566666666666666,
+        "meanTeacherScoreRegret": 0.003980780033706767,
+        "meanHardLabelCrossEntropy": 2.556728771333753
+      }
+    }
+  },
+  "endpoints": {
+    "means": {
+      "static": -0.07695681728859056,
+      "mpc_rate4": -0.06881573668932932,
+      "mpc_rate8_legacy": -0.05873781367869868,
+      "hard_classifier": -0.07827603846776132,
+      "soft_classifier": -0.07425040789225708
+    },
+    "legacyRateAdvantage": 0.010077923010630638,
+    "classifiers": {
+      "hard_classifier": {
+        "meanConstrainedUtility": -0.07827603846776132,
+        "meanDeltaStatic": -0.0013192211791707802,
+        "meanDeltaMpcRate4": -0.009460301778432026,
+        "meanDynamicRegretToMpcRate4": 0.009460301778432026,
+        "meanRelayDisagreementMpcRate4": 0.17114583333333333,
+        "paretoStressDeltaStatic": -0.001516227625291781,
+        "cells": [
+          {
+            "seed": 191,
+            "schedule": "persistent_blocks",
+            "profile": "trace_grounded",
+            "deltaStatic": -0.005195264378695996,
+            "deltaMpcRate4": -0.008811740862200157,
+            "relayDisagreementMpcRate4": 0.185
+          },
+          {
+            "seed": 191,
+            "schedule": "persistent_blocks",
+            "profile": "pareto_stress",
+            "deltaStatic": -0.007699650441009842,
+            "deltaMpcRate4": -0.01928010018102,
+            "relayDisagreementMpcRate4": 0.195625
+          },
+          {
+            "seed": 191,
+            "schedule": "alternating_blocks",
+            "profile": "trace_grounded",
+            "deltaStatic": -0.011782432968567513,
+            "deltaMpcRate4": -0.010722487122232338,
+            "relayDisagreementMpcRate4": 0.180625
+          },
+          {
+            "seed": 191,
+            "schedule": "alternating_blocks",
+            "profile": "pareto_stress",
+            "deltaStatic": -0.006476941713835227,
+            "deltaMpcRate4": -0.001989629266077597,
+            "relayDisagreementMpcRate4": 0.11875
+          },
+          {
+            "seed": 191,
+            "schedule": "random_persistent",
+            "profile": "trace_grounded",
+            "deltaStatic": 0.013611053148114172,
+            "deltaMpcRate4": 0.005796905423647969,
+            "relayDisagreementMpcRate4": 0.196875
+          },
+          {
+            "seed": 191,
+            "schedule": "random_persistent",
+            "profile": "pareto_stress",
+            "deltaStatic": 0.009627909278969726,
+            "deltaMpcRate4": -0.02175475866271004,
+            "relayDisagreementMpcRate4": 0.15
+          }
+        ]
+      },
+      "soft_classifier": {
+        "meanConstrainedUtility": -0.07425040789225708,
+        "meanDeltaStatic": 0.0027064093963334777,
+        "meanDeltaMpcRate4": -0.0054346712029277695,
+        "meanDynamicRegretToMpcRate4": 0.0054346712029277695,
+        "meanRelayDisagreementMpcRate4": 0.17677083333333332,
+        "paretoStressDeltaStatic": 0.004144171501126097,
+        "cells": [
+          {
+            "seed": 191,
+            "schedule": "persistent_blocks",
+            "profile": "trace_grounded",
+            "deltaStatic": -0.0021767507395359376,
+            "deltaMpcRate4": -0.005793227223040098,
+            "relayDisagreementMpcRate4": 0.121875
+          },
+          {
+            "seed": 191,
+            "schedule": "persistent_blocks",
+            "profile": "pareto_stress",
+            "deltaStatic": -0.008421984432789631,
+            "deltaMpcRate4": -0.020002434172799788,
+            "relayDisagreementMpcRate4": 0.2125
+          },
+          {
+            "seed": 191,
+            "schedule": "alternating_blocks",
+            "profile": "trace_grounded",
+            "deltaStatic": -0.012878519429537216,
+            "deltaMpcRate4": -0.011818573583202041,
+            "relayDisagreementMpcRate4": 0.223125
+          },
+          {
+            "seed": 191,
+            "schedule": "alternating_blocks",
+            "profile": "pareto_stress",
+            "deltaStatic": -0.0038373804918727106,
+            "deltaMpcRate4": 0.0006499319558849193,
+            "relayDisagreementMpcRate4": 0.125
+          },
+          {
+            "seed": 191,
+            "schedule": "random_persistent",
+            "profile": "trace_grounded",
+            "deltaStatic": 0.01886121204369573,
+            "deltaMpcRate4": 0.011047064319229527,
+            "relayDisagreementMpcRate4": 0.173125
+          },
+          {
+            "seed": 191,
+            "schedule": "random_persistent",
+            "profile": "pareto_stress",
+            "deltaStatic": 0.02469187942804063,
+            "deltaMpcRate4": -0.006690788513639134,
+            "relayDisagreementMpcRate4": 0.205
+          }
+        ]
+      }
+    }
+  },
+  "finding": "ACTION_MODE_OBJECTIVE_INSUFFICIENT_AUDIT_HISTORY_OR_FORECAST",
+  "governance": {
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false,
+    "sacTrainingPerformed": false,
+    "cryptographicRebuildPerformed": false
+  }
+}

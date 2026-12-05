@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "charon-post-final-normalized-low-norm-aggregation-v1",
+  "status": "single-seed-development-paired-operator-diagnostic",
+  "canonical": false,
+  "diagnosticSeeds": [
+    641
+  ],
+  "initializationAlgorithmSeed": 241,
+  "operatorIsolation": {
+    "commonLocalModelsAcrossConditions": true,
+    "nestedDeterministicAttackerSets": true,
+    "candidateBroadcastDisabled": true,
+    "attackFeedbackDisabled": true,
+    "privateReplayPreserved": true
+  },
+  "attacks": [
+    "normalized",
+    "low_norm_collusion"
+  ],
+  "requiredPassWorkerCounts": [
+    1,
+    3,
+    6,
+    9,
+    12
+  ],
+  "boundaryCharacterizationWorkerCount": 15,
+  "conditions": [
+    {
+      "candidate": "clean",
+      "attack": "clean",
+      "byzantine_workers": 0,
+      "byzantine_fraction": 0,
+      "required_for_gate": false,
+      "observations": 6,
+      "mean_constrained_utility": -0.02768765233880059,
+      "paired_mean_utility_delta_vs_clean": 0,
+      "paired_se_utility_delta_vs_clean": 0,
+      "paired_lcb95_utility_delta_vs_clean": 0,
+      "minimum_cell_mean_utility_delta_vs_clean": 0,
+      "mean_parameter_nrmse_vs_clean": 0,
+      "mean_parameter_rms_vs_clean": 0,
+      "passed_predeclared_gate": true
+    },
+    {
+      "candidate": "normalized_b1",
+      "attack": "normalized",
+      "byzantine_workers": 1,
+      "byzantine_fraction": 0.16666666666666666,
+      "required_for_gate": true,
+      "observations": 6,
+      "mean_constrained_utility": -0.027803089198448077,
+      "paired_mean_utility_delta_vs_clean": -0.00011543685964748862,
+      "paired_se_utility_delta_vs_clean": 0.00011543685964748862,
+      "paired_lcb95_utility_delta_vs_clean": -0.0003053304937676074,
+      "minimum_cell_mean_utility_delta_vs_clean": -0.0006926211578849317,
+      "mean_parameter_nrmse_vs_clean": 0.2612452549089693,
+      "mean_parameter_rms_vs_clean": 0.0000659930733509803,
+      "passed_predeclared_gate": true
+    },
+    {
+      "candidate": "normalized_b2",
+      "attack": "normalized",
+      "byzantine_workers": 2,
+      "byzantine_fraction": 0.3333333333333333,
+      "required_for_gate": false,
+      "observations": 6,
+      "mean_constrained_utility": -0.0280273015379147,
+      "paired_mean_utility_delta_vs_clean": -0.0003396491991141115,
+      "paired_se_utility_delta_vs_clean": 0.00021485523887444875,
+      "paired_lcb95_utility_delta_vs_clean": -0.0006930860670625798,
+      "minimum_cell_mean_utility_delta_vs_clean": -0.0010354440916305885,
+      "mean_parameter_nrmse_vs_clean": 0.7209456922085,
+      "mean_parameter_rms_vs_clean": 0.00018267678761694212,
+      "passed_predeclared_gate": true
+    },
+    {
+      "candidate": "normalized_b3",
+      "attack": "normalized",
+      "byzantine_workers": 3,
+      "byzantine_fraction": 0.5,
+      "required_for_gate": true,
+      "observations": 6,
+      "mean_constrained_utility": -0.02802086927357768,
+      "paired_mean_utility_delta_vs_clean": -0.0003332169347771326,
+      "paired_se_utility_delta_vs_clean": 0.00021697472910114503,
+      "paired_lcb95_utility_delta_vs_clean": -0.0006901403641485161,
+      "minimum_cell_mean_utility_delta_vs_clean": -0.0010354440916305885,
+      "mean_parameter_nrmse_vs_clean": 1.948275634167457,
+      "mean_parameter_rms_vs_clean": 0.0004876490463031274,
+      "passed_predeclared_gate": false
+    },
+    {
+      "candidate": "low_norm_collusion_b1",
+      "attack": "low_norm_collusion",
+      "byzantine_workers": 1,
+      "byzantine_fraction": 0.16666666666666666,
+      "required_for_gate": true,
+      "observations": 6,
+      "mean_constrained_utility": -0.027803089198448077,
+      "paired_mean_utility_delta_vs_clean": -0.00011543685964748862,
+      "paired_se_utility_delta_vs_clean": 0.00011543685964748862,
+      "paired_lcb95_utility_delta_vs_clean": -0.0003053304937676074,
+      "minimum_cell_mean_utility_delta_vs_clean": -0.0006926211578849317,
+      "mean_parameter_nrmse_vs_clean": 0.26083219314647965,
+      "mean_parameter_rms_vs_clean": 0.00006589354859007957,
+      "passed_predeclared_gate": true
+    },
+    {
+      "candidate": "low_norm_collusion_b2",
+      "attack": "low_norm_collusion",
+      "byzantine_workers": 2,
+      "byzantine_fraction": 0.3333333333333333,
+      "required_for_gate": false,
+      "observations": 6,
+      "mean_constrained_utility": -0.0280273015379147,
+      "paired_mean_utility_delta_vs_clean": -0.0003396491991141115,
+      "paired_se_utility_delta_vs_clean": 0.00021485523887444875,
+      "paired_lcb95_utility_delta_vs_clean": -0.0006930860670625798,
+      "minimum_cell_mean_utility_delta_vs_clean": -0.0010354440916305885,
+      "mean_parameter_nrmse_vs_clean": 0.7195240414490526,
+      "mean_parameter_rms_vs_clean": 0.0001823003623905583,
+      "passed_predeclared_gate": true
+    },
+    {
+      "candidate": "low_norm_collusion_b3",
+      "attack": "low_norm_collusion",
+      "byzantine_workers": 3,
+      "byzantine_fraction": 0.5,
+      "required_for_gate": true,
+      "observations": 6,
+      "mean_constrained_utility": -0.0280273015379147,
+      "paired_mean_utility_delta_vs_clean": -0.0003396491991141115,
+      "paired_se_utility_delta_vs_clean": 0.00021485523887444875,
+      "paired_lcb95_utility_delta_vs_clean": -0.0006930860670625798,
+      "minimum_cell_mean_utility_delta_vs_clean": -0.0010354440916305885,
+      "mean_parameter_nrmse_vs_clean": 1.3903098450848825,
+      "mean_parameter_rms_vs_clean": 0.0003489554997800223,
+      "passed_predeclared_gate": false
+    }
+  ],
+  "criteria": {
+    "minimumPairedLcbUtilityDeltaVersusClean": -0.003,
+    "minimumWorstCellMeanUtilityDeltaVersusClean": -0.005,
+    "maximumMeanParameterNrmseVersusClean": 0.5
+  },
+  "decision": "POST_FINAL_NORMALIZED_LOW_NORM_SWEEP_REPORTED_WITH_FAILURES",
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false,
+  "cryptographicRebuildTouched": false,
+  "interpretation": "At least one predeclared attack below 50% Byzantine workers failed the paired operator gate; no robustness claim is authorized."
+}

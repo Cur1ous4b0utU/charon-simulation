@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.8.4-conservative-teacher-anchored-sac-development",
+  "status": "diagnostic-on-consumed-pilot-seed-not-gate-or-model-selection-evidence",
+  "governance": {
+    "algorithmSeed": 221,
+    "consumedEnvironmentSeed": 231,
+    "roundSelectionAuthorized": false,
+    "newDevelopmentSeedsTouched": false,
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false
+  },
+  "design": {
+    "rounds": 1,
+    "episodesPerRound": 6,
+    "cloningStepsPerRound": 5,
+    "originalDemonstrations": 1800,
+    "executesActorActions": true,
+    "teacherLabelsActorVisitedStates": true,
+    "teacherAtRuntime": false,
+    "sacUpdates": 0
+  },
+  "initialBc": {
+    "round": 0,
+    "accumulated_demonstrations": 1800,
+    "cloning_steps": 0,
+    "preclone_actor_teacher_mse": "",
+    "first_cloning_loss": "",
+    "final_cloning_loss": "",
+    "consumed_seed_231_utility": 0.5078416404942576,
+    "minus_static": 0.005724886650199212,
+    "minus_causal_mpc": -0.009190125735166421
+  },
+  "fixedFinalRound": {
+    "round": 1,
+    "accumulated_demonstrations": 1890,
+    "cloning_steps": 5,
+    "preclone_actor_teacher_mse": 0.16632765462962595,
+    "first_cloning_loss": 0.2307751476764679,
+    "final_cloning_loss": 0.14884093403816223,
+    "consumed_seed_231_utility": 0.5084281134964104,
+    "minus_static": 0.006311359652351967,
+    "minus_causal_mpc": -0.008603652733013667
+  },
+  "diagnosticBestRoundDoNotSelect": {
+    "round": 1,
+    "accumulated_demonstrations": 1890,
+    "cloning_steps": 5,
+    "preclone_actor_teacher_mse": 0.16632765462962595,
+    "first_cloning_loss": 0.2307751476764679,
+    "final_cloning_loss": 0.14884093403816223,
+    "consumed_seed_231_utility": 0.5084281134964104,
+    "minus_static": 0.006311359652351967,
+    "minus_causal_mpc": -0.008603652733013667
+  },
+  "finalMinusInitialBc": 0.0005864730021527542,
+  "decision": "DAGGER_HYPOTHESIS_NOT_SUPPORTED_STOP",
+  "interpretation": "Only a fixed final-round improvement can motivate a fresh predeclared protocol; no actor emitted here may replace the frozen V2.8.4 model."
+}

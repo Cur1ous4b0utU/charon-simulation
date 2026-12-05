@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "algorithmSeed": 7013,
+  "checkpointRows": [
+    {
+      "episode": 0,
+      "meanDeterministicTrainingUtility": 0.05968138268549124,
+      "deterministicTrainingUtilityStandardError": 0.09103032294711126,
+      "checkpointSelectionScore": -0.0900634985625068,
+      "selectionWorkloads": 60,
+      "selectionReplicatesPerProfileScheduleCell": 10,
+      "file": "checkpoint-dagger-actor.json",
+      "actorSha256": "5f24fac113d14ace626f5791249e6e653e3739d338b24cd613a9d62f888af5e1"
+    },
+    {
+      "episode": 25,
+      "meanDeterministicTrainingUtility": 0.05968138268549124,
+      "deterministicTrainingUtilityStandardError": 0.09103032294711126,
+      "checkpointSelectionScore": -0.0900634985625068,
+      "selectionWorkloads": 60,
+      "selectionReplicatesPerProfileScheduleCell": 10,
+      "file": "checkpoint-episode-25-actor.json",
+      "actorSha256": "5f24fac113d14ace626f5791249e6e653e3739d338b24cd613a9d62f888af5e1"
+    },
+    {
+      "episode": 50,
+      "meanDeterministicTrainingUtility": 0.060013973596278476,
+      "deterministicTrainingUtilityStandardError": 0.09119067705548883,
+      "checkpointSelectionScore": -0.08999469016000067,
+      "selectionWorkloads": 60,
+      "selectionReplicatesPerProfileScheduleCell": 10,
+      "file": "checkpoint-episode-50-actor.json",
+      "actorSha256": "d01ecbfc94b7faad22d9297f1297eaa473c7e7af037e2b85b2c4e54f2f8f1977"
+    },
+    {
+      "episode": 75,
+      "meanDeterministicTrainingUtility": 0.06094827997750989,
+      "deterministicTrainingUtilityStandardError": 0.09114028812849373,
+      "checkpointSelectionScore": -0.0889774939938623,
+      "selectionWorkloads": 60,
+      "selectionReplicatesPerProfileScheduleCell": 10,
+      "file": "checkpoint-episode-75-actor.json",
+      "actorSha256": "dbfcfa3cdc4d4ecdd139fc92d2aa5e97667e372b9aca5c5d4e02aca0754db216"
+    },
+    {
+      "episode": 100,
+      "meanDeterministicTrainingUtility": 0.061749515448613596,
+      "deterministicTrainingUtilityStandardError": 0.0912822073164766,
+      "checkpointSelectionScore": -0.0884097155869904,
+      "selectionWorkloads": 60,
+      "selectionReplicatesPerProfileScheduleCell": 10,
+      "file": "checkpoint-episode-100-actor.json",
+      "actorSha256": "98c72de41b520ef8679ffb30f93d8de7f7af6689bee27ed9b498d19f478f6aa3"
+    },
+    {
+      "episode": 125,
+      "meanDeterministicTrainingUtility": 0.06285648082148215,
+      "deterministicTrainingUtilityStandardError": 0.09121617282194729,
+      "checkpointSelectionScore": -0.08719412347062114,
+      "selectionWorkloads": 60,
+      "selectionReplicatesPerProfileScheduleCell": 10,
+      "file": "checkpoint-episode-125-actor.json",
+      "actorSha256": "eefb733edb993ee25efb47564dbb315a0c8a1c7bda7adec02ea9e1ab10aa3dce"
+    },
+    {
+      "episode": 150,
+      "meanDeterministicTrainingUtility": 0.06308775143969596,
+      "deterministicTrainingUtilityStandardError": 0.09121600343167265,
+      "checkpointSelectionScore": -0.08696257420540555,
+      "selectionWorkloads": 60,
+      "selectionReplicatesPerProfileScheduleCell": 10,
+      "file": "checkpoint-episode-150-actor.json",
+      "actorSha256": "75d3e7ff7a89c7a9ecf451f552d411132ccbc4b55d9aa94b696cf0004c90b71f"
+    },
+    {
+      "episode": 175,
+      "meanDeterministicTrainingUtility": 0.06417158008841536,
+      "deterministicTrainingUtilityStandardError": 0.09119032991219969,
+      "checkpointSelectionScore": -0.08583651261715314,
+      "selectionWorkloads": 60,
+      "selectionReplicatesPerProfileScheduleCell": 10,
+      "file": "checkpoint-episode-175-actor.json",
+      "actorSha256": "3f3922c326a16dc7df7fd1846f5628fa84abc3987f4875109398d27a7cda2cc1"
+    },
+    {
+      "episode": 200,
+      "meanDeterministicTrainingUtility": 0.06479820411252768,
+      "deterministicTrainingUtilityStandardError": 0.09115028431331643,
+      "checkpointSelectionScore": -0.08514401358287785,
+      "selectionWorkloads": 60,
+      "selectionReplicatesPerProfileScheduleCell": 10,
+      "file": "checkpoint-episode-200-actor.json",
+      "actorSha256": "585c838fd84cda68bcc83de2d4e8bea75edf579c0643dd74a2e2d8583af29e41"
+    }
+  ],
+  "modelSelection": {
+    "method": "one-sided 95% lower confidence bound of mean deterministic constrained utility over 60 fixed training-only workloads",
+    "minimumSelectedEpisode": 25,
+    "selectedEpisode": 200,
+    "selectedUtility": 0.06479820411252768,
+    "selectedUtilityStandardError": 0.09115028431331643,
+    "selectedCheckpointScore": -0.08514401358287785,
+    "estimatedSacGradientUpdatesAtSelection": 2501,
+    "selectionWorkloads": 60,
+    "selectedFile": "checkpoint-episode-200-actor.json",
+    "bcCheckpointFile": null,
+    "assistanceCheckpointFile": "checkpoint-dagger-actor.json",
+    "assistanceCheckpointKind": "dagger_only",
+    "finalSacActorFile": "final-sac-actor.json",
+    "evaluationSeedRoleTouched": false
+  }
+}

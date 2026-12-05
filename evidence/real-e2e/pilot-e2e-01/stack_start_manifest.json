@@ -1,0 +1,176 @@
+﻿{
+    "schemaVersion":  1,
+    "runId":  "pilot-e2e-01",
+    "startedAtUtc":  "2026-07-19T21:12:03.5420609Z",
+    "evidenceDir":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\real-e2e\\pilot-e2e-01",
+    "logDir":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\real-e2e\\pilot-e2e-01\\service-logs",
+    "baselineNodePids":  [
+
+                         ],
+    "managedPorts":  [
+                         8545,
+                         8546,
+                         8547,
+                         8553,
+                         8554,
+                         8566,
+                         8567,
+                         8568,
+                         8569,
+                         8570
+                     ],
+    "processes":  [
+                      {
+                          "name":  "relay_1",
+                          "pid":  24612,
+                          "childPids":  [
+                                            19656
+                                        ],
+                          "command":  "npx hardhat node --port 8545",
+                          "stdout":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\real-e2e\\pilot-e2e-01\\service-logs\\relay_1.out.log",
+                          "stderr":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\real-e2e\\pilot-e2e-01\\service-logs\\relay_1.err.log"
+                      },
+                      {
+                          "name":  "relay_2",
+                          "pid":  28240,
+                          "childPids":  [
+                                            5424
+                                        ],
+                          "command":  "npx hardhat node --port 8546",
+                          "stdout":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\real-e2e\\pilot-e2e-01\\service-logs\\relay_2.out.log",
+                          "stderr":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\real-e2e\\pilot-e2e-01\\service-logs\\relay_2.err.log"
+                      },
+                      {
+                          "name":  "relay_3",
+                          "pid":  19728,
+                          "childPids":  [
+                                            6960
+                                        ],
+                          "command":  "npx hardhat node --port 8547",
+                          "stdout":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\real-e2e\\pilot-e2e-01\\service-logs\\relay_3.out.log",
+                          "stderr":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\real-e2e\\pilot-e2e-01\\service-logs\\relay_3.err.log"
+                      },
+                      {
+                          "name":  "relay_4",
+                          "pid":  22992,
+                          "childPids":  [
+                                            21872,
+                                            24868
+                                        ],
+                          "command":  "npx hardhat node --port 8553",
+                          "stdout":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\real-e2e\\pilot-e2e-01\\service-logs\\relay_4.out.log",
+                          "stderr":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\real-e2e\\pilot-e2e-01\\service-logs\\relay_4.err.log"
+                      },
+                      {
+                          "name":  "relay_5",
+                          "pid":  21700,
+                          "childPids":  [
+                                            7924,
+                                            16064
+                                        ],
+                          "command":  "npx hardhat node --port 8554",
+                          "stdout":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\real-e2e\\pilot-e2e-01\\service-logs\\relay_5.out.log",
+                          "stderr":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\real-e2e\\pilot-e2e-01\\service-logs\\relay_5.err.log"
+                      },
+                      {
+                          "name":  "relay_6",
+                          "pid":  6124,
+                          "childPids":  [
+                                            20812
+                                        ],
+                          "command":  "npx hardhat node --port 8566",
+                          "stdout":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\real-e2e\\pilot-e2e-01\\service-logs\\relay_6.out.log",
+                          "stderr":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\real-e2e\\pilot-e2e-01\\service-logs\\relay_6.err.log"
+                      },
+                      {
+                          "name":  "relay_7",
+                          "pid":  21396,
+                          "childPids":  [
+                                            25432,
+                                            29924
+                                        ],
+                          "command":  "npx hardhat node --port 8567",
+                          "stdout":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\real-e2e\\pilot-e2e-01\\service-logs\\relay_7.out.log",
+                          "stderr":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\real-e2e\\pilot-e2e-01\\service-logs\\relay_7.err.log"
+                      },
+                      {
+                          "name":  "relay_8",
+                          "pid":  27752,
+                          "childPids":  [
+                                            4932,
+                                            25456
+                                        ],
+                          "command":  "npx hardhat node --port 8568",
+                          "stdout":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\real-e2e\\pilot-e2e-01\\service-logs\\relay_8.out.log",
+                          "stderr":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\real-e2e\\pilot-e2e-01\\service-logs\\relay_8.err.log"
+                      },
+                      {
+                          "name":  "relay_9",
+                          "pid":  29936,
+                          "childPids":  [
+                                            11232,
+                                            14956
+                                        ],
+                          "command":  "npx hardhat node --port 8569",
+                          "stdout":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\real-e2e\\pilot-e2e-01\\service-logs\\relay_9.out.log",
+                          "stderr":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\real-e2e\\pilot-e2e-01\\service-logs\\relay_9.err.log"
+                      },
+                      {
+                          "name":  "relay_10",
+                          "pid":  28340,
+                          "childPids":  [
+                                            21664
+                                        ],
+                          "command":  "npx hardhat node --port 8570",
+                          "stdout":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\real-e2e\\pilot-e2e-01\\service-logs\\relay_10.out.log",
+                          "stderr":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\real-e2e\\pilot-e2e-01\\service-logs\\relay_10.err.log"
+                      },
+                      {
+                          "name":  "echo_api",
+                          "pid":  11028,
+                          "childPids":  [
+                                            20396
+                                        ],
+                          "command":  "node script\\echo_api.js",
+                          "stdout":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\real-e2e\\pilot-e2e-01\\service-logs\\echo_api.out.log",
+                          "stderr":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\real-e2e\\pilot-e2e-01\\service-logs\\echo_api.err.log"
+                      },
+                      {
+                          "name":  "watchtower",
+                          "pid":  24600,
+                          "childPids":  [
+                                            8948
+                                        ],
+                          "command":  "node script\\watchtower.js --seed pilot-e2e-01",
+                          "stdout":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\real-e2e\\pilot-e2e-01\\service-logs\\watchtower.out.log",
+                          "stderr":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\real-e2e\\pilot-e2e-01\\service-logs\\watchtower.err.log"
+                      },
+                      {
+                          "name":  "prover_sc2rc",
+                          "pid":  26808,
+                          "childPids":  [
+                                            29080
+                                        ],
+                          "command":  "node script\\prover-sc2rc.js --seed pilot-e2e-01",
+                          "stdout":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\real-e2e\\pilot-e2e-01\\service-logs\\prover_sc2rc.out.log",
+                          "stderr":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\real-e2e\\pilot-e2e-01\\service-logs\\prover_sc2rc.err.log"
+                      },
+                      {
+                          "name":  "prover_rc2dc",
+                          "pid":  11284,
+                          "childPids":  [
+                                            22492
+                                        ],
+                          "command":  "node script\\prover-rc2dc.js",
+                          "stdout":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\real-e2e\\pilot-e2e-01\\service-logs\\prover_rc2dc.out.log",
+                          "stderr":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\real-e2e\\pilot-e2e-01\\service-logs\\prover_rc2dc.err.log"
+                      }
+                  ],
+    "localRegistryAddress":  "0x58c1c343c185Aa5CD3c2Cc1c2b7d7bD055F1bf98",
+    "optimisticRegistryAddress":  "0x5c4A427Fbc88c761db3887d88606D97D32e95c3B",
+    "sourceAppAddress":  "0x71dc3Dd62f755a8762DFE4F467cc0eE14EFe2eE8",
+    "destinationReceiverAddress":  "0xDDF2321D1eF18Aa9DdCCc1e1d275AD37eB6A904f",
+    "telemetryProvenance":  "SYNTHETIC telemetry feeding an observed hybrid public-testnet/local pipeline",
+    "frlEnabled":  false,
+    "workers":  0
+}

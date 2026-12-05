@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "runId": "scenario6_swarm_recovery_9003",
+  "scenario": "scenario6_swarm_recovery",
+  "seed": "9003",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-07-17T16:42:08.385Z",
+  "config": {
+    "WORKER_ID": "WeightRecovery_Main",
+    "TELEMETRY_INTERVAL": 8000,
+    "LEARN_INTERVAL": 8000,
+    "AGG_URL": "http://localhost:3000/submit_model",
+    "BATCH": 1,
+    "maxSteps": 10,
+    "provenance": "SYNTHETIC"
+  },
+  "files": [
+    "scenario6_swarm_routing_seed9003.csv",
+    "scenario6_swarm_weights_seed9003.csv"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

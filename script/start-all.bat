@@ -75,7 +75,7 @@ timeout /t 2 >nul
 
 echo.
 echo [6/8] Starting Aggregator Server (FedAvg Leader)...
-start "Aggregator" cmd /k "color 0E && title [Server] Aggregator && node script/aggregator_server.js"
+start "Aggregator" cmd /k "color 0E && title [Server] Aggregator && set ENABLE_EXPERIMENT_ONCHAIN=1&& node script/aggregator_server.js"
 timeout /t 3 >nul
 
 echo.

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "runId": "intrinsic-four-measured-vs-simulator-margin-diagnostic-01",
+  "scenario": "review_e6_measured_vs_simulator_margin",
+  "seed": "phase7-r3-and-phase11-7091-7110",
+  "provenance": "FROZEN_PHASE7_AND_PHASE11_COMMON_MARGIN_DIAGNOSTIC",
+  "createdAtUtc": "2026-09-11T15:43:52.863Z",
+  "config": {
+    "provenance": "FROZEN_PHASE7_AND_PHASE11_COMMON_MARGIN_DIAGNOSTIC",
+    "protocolVersion": "review-e6-simulator-margin-comparison-v1",
+    "runId": "intrinsic-four-measured-vs-simulator-margin-diagnostic-01",
+    "command": "C:\\Program Files\\nodejs\\node.exe E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\script\\audit_review_e6_simulator_margin_comparison.js --run --run-id intrinsic-four-measured-vs-simulator-margin-diagnostic-01",
+    "configPath": "configs\\review-e6-simulator-margin-comparison-v1.json",
+    "configSha256": "4a594a0b9bf35353804558539dd4cb328968754d01e577e79f25ddf4d9d7e76d"
+  },
+  "files": [
+    "common-margin-observations.csv",
+    "domain-margin-summary.csv",
+    "competitive-state-summary.csv",
+    "summary.json",
+    "gate.json",
+    "REPORT.md"
+  ],
+  "git": {
+    "commit": "bd7d5843e7b6c6b463d84f00cd7ede2d303f9f6e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

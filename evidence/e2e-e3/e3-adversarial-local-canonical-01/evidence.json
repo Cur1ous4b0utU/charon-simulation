@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "charon-e3-adversarial-campaign-v1",
+  "runId": "e3-adversarial-local-canonical-01",
+  "createdAtUtc": "2026-08-08T04:48:50.220Z",
+  "execution": {
+    "network": "hardhat",
+    "chainId": 31337,
+    "sourceChainId": 84532,
+    "destinationChainId": 11155111,
+    "reporterCount": 3,
+    "reporterThreshold": 2,
+    "minimumDestinationConfirmations": 12,
+    "actualChainId": 31337
+  },
+  "source": {
+    "protocolFile": "configs\\e3-adversarial-campaign-v1.json",
+    "protocolSha256": "bf73fb3e15712be8f0f0c930bee8597d08c625e9bd98afd370ab2ec0ed7fc166",
+    "actorFile": "evidence\\e2e-e0\\e0-fixed-actor-decision-equivalence-canonical-01\\models\\algorithm-seed-351.fixed.json",
+    "actorSha256": "8c6263db2ceb287998825eaf41ceea350fa20d989d5fd08cab2f07fdd2781a85",
+    "modelCommitmentSha256": "769cd8951ad92e0ded16be64f6ff21efee0a7643cecaf3b8281e08ee5dcc2ebb",
+    "e0Audit": "evidence\\e2e-e0\\e0-fixed-actor-decision-equivalence-canonical-01\\audit.json"
+  },
+  "contracts": {
+    "inference": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "policy": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+    "registry": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+    "router": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+    "relayAdapter": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707",
+    "receiver": "0x8A791620dd6260079BF849Dc5567aDC3F2FdC318",
+    "attestedAdapter": "0x6F1216D1BFe15c98520CA1434FC1d9D57AC95321",
+    "destinationApplication": "0xA51c1fc2f0D1a1b8494Ed1FE312d7C3a78Ed91C0"
+  },
+  "positiveControl": {
+    "finalizedInferenceProposal": "0x67b54b94d2f70b96bf43a6573414137521a8e4bf3f5b298eefa694b2e7bd1929",
+    "selectedRelay": "0xb334192c904d59d7d6c09ee2c555f00a7da3a614d1c5e3a2baf32335e675d38e",
+    "routeDecisionHash": "0x67d166f9feb78b56232cd1068fa5664838f2bf9fa39edbaf78b62804f4d651dd",
+    "destinationMessageId": "0xdea46860846b3eda8eb376f17ac0b4f3fa9a5e944302f86f597f151a228adcca",
+    "destinationApplicationAppliedCount": "1",
+    "destinationLifecycleStatus": "4"
+  },
+  "cases": [
+    {
+      "case_id": "wrong_model_hash",
+      "stage": "model",
+      "expected": "UnknownModel",
+      "actual": "VM Exception while processing transaction: reverted with custom error 'UnknownModel()'",
+      "rejected": 1,
+      "state_preserved": 1,
+      "passed": 1
+    },
+    {
+      "case_id": "wrong_action",
+      "stage": "inference",
+      "expected": "fraud challenge succeeds",
+      "actual": "fraudulent=true; rejected=true",
+      "rejected": 1,
+      "state_preserved": 1,
+      "passed": 1
+    },
+    {
+      "case_id": "wrong_projected_weights",
+      "stage": "policy",
+      "expected": "fraud challenge succeeds",
+      "actual": "fraudulent=true; rejected=true",
+      "rejected": 1,
+      "state_preserved": 1,
+      "passed": 1
+    },
+    {
+      "case_id": "proposal_replay",
+      "stage": "inference",
+      "expected": "StatementAlreadyUsed",
+      "actual": "VM Exception while processing transaction: reverted with custom error 'StatementAlreadyUsed()'",
+      "rejected": 1,
+      "state_preserved": 1,
+      "passed": 1
+    },
+    {
+      "case_id": "wrong_candidate_root",
+      "stage": "routing",
+      "expected": "InvalidCandidateMaterial",
+      "actual": "VM Exception while processing transaction: reverted with custom error 'InvalidCandidateMaterial()'",
+      "rejected": 1,
+      "state_preserved": 1,
+      "passed": 1
+    },
+    {
+      "case_id": "wrong_selected_relay",
+      "stage": "routing",
+      "expected": "InvalidRouteStatus",
+      "actual": "VM Exception while processing transaction: reverted with custom error 'InvalidRouteStatus()'",
+      "rejected": 1,
+      "state_preserved": 1,
+      "passed": 1
+    },
+    {
+      "case_id": "insufficient_reporter_quorum",
+      "stage": "source_receipt",
+      "expected": "InvalidAttestation",
+      "actual": "VM Exception while processing transaction: reverted with custom error 'InvalidAttestation()'",
+      "rejected": 1,
+      "state_preserved": 1,
+      "passed": 1
+    },
+    {
+      "case_id": "wrong_source_receipt_binding",
+      "stage": "source_receipt",
+      "expected": "InvalidAttestation",
+      "actual": "VM Exception while processing transaction: reverted with custom error 'InvalidAttestation()'",
+      "rejected": 1,
+      "state_preserved": 1,
+      "passed": 1
+    },
+    {
+      "case_id": "destination_revert",
+      "stage": "destination_execution",
+      "expected": "TargetExecutionFailed",
+      "actual": "VM Exception while processing transaction: reverted with custom error 'TargetExecutionFailed(\"0x00a81806\")'",
+      "rejected": 1,
+      "state_preserved": 1,
+      "passed": 1
+    },
+    {
+      "case_id": "destination_replay",
+      "stage": "destination_execution",
+      "expected": "AlreadyExecuted",
+      "actual": "VM Exception while processing transaction: reverted with custom error 'AlreadyExecuted()'",
+      "rejected": 1,
+      "state_preserved": 1,
+      "passed": 1
+    },
+    {
+      "case_id": "wrong_destination_receipt_binding",
+      "stage": "destination_receipt",
+      "expected": "InvalidAttestation",
+      "actual": "VM Exception while processing transaction: reverted with custom error 'InvalidAttestation()'",
+      "rejected": 1,
+      "state_preserved": 1,
+      "passed": 1
+    },
+    {
+      "case_id": "insufficient_finality_depth",
+      "stage": "destination_finality",
+      "expected": "InsufficientFinality",
+      "actual": "VM Exception while processing transaction: reverted with custom error 'InsufficientFinality()'",
+      "rejected": 1,
+      "state_preserved": 1,
+      "passed": 1
+    }
+  ],
+  "receipts": [
+    {
+      "operation": "authorize_model",
+      "transactionHash": "0x5b1914072688b6ae2a77e36df4db264d7f09bf4f4370c7b463561cd2ffb489b7",
+      "gasUsed": "46073"
+    },
+    {
+      "operation": "authorize_router_adapter",
+      "transactionHash": "0xed6bd9193ce7ab57404662b75ec3b91e6f4190172874a90d3afdf61d4e711cad",
+      "gasUsed": "46373"
+    },
+    {
+      "operation": "authorize_snapshot",
+      "transactionHash": "0xb1b7646199eaa01b7763b6118a493fc30810187dd80d2a7db4acfee91f946798",
+      "gasUsed": "117118"
+    },
+    {
+      "operation": "propose_wrong_action",
+      "transactionHash": "0x5631f19e7028ec7f5be1038fc204310e17af86a6d0a65ae73fa053bfd8412d20",
+      "gasUsed": "566921",
+      "proposalId": "0x890329ed424018e9506fed1dce536126483a2558e5b50fe4afbbc95a30b4306d"
+    },
+    {
+      "operation": "propose_wrong_weights",
+      "transactionHash": "0x1967403fe67009cd00936ad593d40136997dd979658ad317246594a647fa1b2e",
+      "gasUsed": "549797",
+      "proposalId": "0xf227d224af6dbe55a7f0a9a435103d4508c836ce430374320c412bfdd309d7fc"
+    },
+    {
+      "operation": "challenge_wrong_action",
+      "transactionHash": "0x5d13fb38f69fa97536b761599491eaeef1466b1e4dcc446955aa265de695521e",
+      "gasUsed": "123205",
+      "fraudulent": true
+    },
+    {
+      "operation": "challenge_wrong_weights",
+      "transactionHash": "0x3e84c085f81b9b02ede570314b07bb85c73ac9299dfd5b8d98311f17531638ce",
+      "gasUsed": "205908",
+      "fraudulent": true
+    },
+    {
+      "operation": "propose_valid_control",
+      "transactionHash": "0x4d38b787027b13f8b3de4b1d26494bd1bc6308ed5767bfc85b1f1ece7ddda852",
+      "gasUsed": "549821",
+      "proposalId": "0x67b54b94d2f70b96bf43a6573414137521a8e4bf3f5b298eefa694b2e7bd1929"
+    },
+    {
+      "operation": "finalize_valid_control",
+      "transactionHash": "0xcd576866c7a0a161287ec14082a5bbc8f18a29e9bc6f6775a19bbde2cb4d8846",
+      "gasUsed": "57869"
+    },
+    {
+      "operation": "select_valid_control",
+      "transactionHash": "0x86bf82efdcdd568bb6e7ec12cf1bf8b0768720d21182b3fcd096728be8237de8",
+      "gasUsed": "278278",
+      "routeDecisionHash": "0x67d166f9feb78b56232cd1068fa5664838f2bf9fa39edbaf78b62804f4d651dd",
+      "relayId": "0xb334192c904d59d7d6c09ee2c555f00a7da3a614d1c5e3a2baf32335e675d38e"
+    },
+    {
+      "operation": "bind_destination_receiver",
+      "transactionHash": "0x37805458b4c2c2a78b5eaf92eb3a5c22f6d49ea29853d37d62922bfc2d89de58",
+      "gasUsed": "44248"
+    },
+    {
+      "operation": "dispatch_attested_control",
+      "transactionHash": "0x63ef9c3c80102a822db636bb22fc3f2170d736d62b361e866097fecec255da42",
+      "gasUsed": "183810",
+      "messageId": "0xdea46860846b3eda8eb376f17ac0b4f3fa9a5e944302f86f597f151a228adcca"
+    },
+    {
+      "operation": "confirm_valid_source",
+      "transactionHash": "0x1402757dca2065e16c855f965b6b6e4c0f0f38b529b854b09621afa420bae162",
+      "gasUsed": "82883"
+    },
+    {
+      "operation": "execute_valid_destination",
+      "transactionHash": "0xd32f2f2817cede78f5d582cb72c723d4c760161cdc3c858706de13be3e18d735",
+      "gasUsed": "119602"
+    },
+    {
+      "operation": "confirm_valid_destination_execution",
+      "transactionHash": "0x65361443ae3882ca8b04266ccb9273b50d49f5592991632178dc30c57dc265f2",
+      "gasUsed": "83099"
+    },
+    {
+      "operation": "confirm_valid_destination_finality",
+      "transactionHash": "0x5608a5a96c5bbe5afec22d968405306b76ab36f0894e2d62ece92be82a444aec",
+      "gasUsed": "83499"
+    }
+  ],
+  "checks": {
+    "coverageComplete": true,
+    "allCasesPassed": true,
+    "positiveControlFinalized": true
+  },
+  "decision": "E3_CANONICAL_ADVERSARIAL_CAMPAIGN_PASS",
+  "trustBoundary": "Receipt mismatches are rejected because signatures bind the expected digest. A threshold of colluding authorized reporters can still attest a false external fact; this profile is not a light client."
+}

@@ -1,0 +1,7 @@
+mechanism,assumption_overlap,code_path,experimental_level
+Relay eligibility + MAUT,Conceptually shared,v23-feasibility + ACHERON profile config,Paper-derived static abstraction only
+Adaptive MAUT weights,CHARON adds intrinsic-four SAC + gate,SACResidualAgentV28 + environment,Executable CHARON mechanism; no SAC novelty claim
+Federated robust learning,Evaluated only for CHARON,federated trainer + robust-aggregation audits,Named attack/operator scope only
+Retry/provider execution,Systems-level overlap; ACHERON lifecycle omitted,public CHARON adapters; ACHERON profile evaluator,No operational ACHERON comparison
+Economic/attestation assumptions,Different trust and economic models,Trust registry + attested adapter,No equivalence to ACHERON market/staking
+Model-to-route binding,CHARON property tested; unbound control,Trust verifier/router + necessity ablation,Necessity evidence; not claim about ACHERON

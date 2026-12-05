@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "extendsProtocolConfig": "configs/protocol-v2.9.3-byzantine-robustness-validation.json",
+  "protocolVersion": "2.9.1-feedback-aware-byzantine-geometric-median-pilot",
+  "experimentStage": "2.9.4-locked-final-clean-and-byzantine-evaluation",
+  "status": "predeclared-after-passed-v2.9.3-validation-before-one-time-final-evaluation",
+  "sourcePassedValidation": "evidence/scenario1-v291/v293-byzantine-robustness-validation-01/gate.json",
+  "seedGovernance": {
+    "initializationAlgorithmSeeds": [241,242,243,244,245],
+    "canonicalAlgorithmAndTrainingSeeds": [351,352,353,354,355],
+    "frozenDevelopmentGateSeeds": [361,362,363,364,365],
+    "consumedValidationSeeds": [61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80],
+    "lockedValidationSeeds": [],
+    "lockedFinalSeeds": []
+  },
+  "validationGate": {
+    "enabled": false
+  },
+  "finalGate": {
+    "enabled": true,
+    "evaluationSeeds": [41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60],
+    "oneTimeEvaluation": true,
+    "architectureAndThresholdsFrozen": true,
+    "comparators": ["retuned_best_static","causal_mpc","periodic_dao_delay_5","event_dao_delay_5","paired_clean"],
+    "twoWayBootstrapReplicates": 10000,
+    "minimumCleanGainOverStaticBootstrapLcb95": 0.0,
+    "cleanNonInferiorityToCausalMpcMargin": 0.003,
+    "minimumCleanGainOverPeriodicDaoBootstrapLcb95": 0.0,
+    "minimumCleanGainOverEventDaoBootstrapLcb95": 0.0,
+    "minimumAttackDeltaVsCleanBootstrapLcb95": -0.003,
+    "minimumWorstProfileScheduleAttackDeltaVsClean": -0.005,
+    "maximumAttackSafetyVetoRateIncreaseVsClean": 0.03,
+    "maximumMeanProfileScheduleCleanLossVsStatic": 0.0,
+    "maximumMeanProfileScheduleCleanLossVsMpc": 0.005,
+    "maximumMeanProfileScheduleCleanLossVsDao": 0.005
+  },
+  "outputDefaults": {
+    "trainingRunId": "v292-byzantine-robustness-training-development-01",
+    "evaluationRunId": "v294-locked-final-evaluation-01",
+    "evaluationScenario": "v294_locked_final_clean_and_byzantine_evaluation"
+  },
+  "blockedUntilFinalPasses": {
+    "publicationClaim": true,
+    "postHocRetuning": true,
+    "finalSeedRerun": true
+  }
+}
+

@@ -1,0 +1,832 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-a4-intrinsic-four-weiszfeld-convergence-v1",
+  "sourceDiagnosticSeed": 1181,
+  "attackerOrder": [
+    12,
+    26,
+    28,
+    23,
+    29,
+    0,
+    16,
+    18,
+    25,
+    27,
+    5,
+    21,
+    4,
+    10,
+    3,
+    14,
+    22,
+    11,
+    24,
+    20,
+    13,
+    17,
+    2,
+    6,
+    8,
+    9,
+    1,
+    19,
+    15,
+    7
+  ],
+  "records": [
+    {
+      "condition": "model_replacement_b9",
+      "attack": "model_replacement",
+      "byzantineWorkers": 9,
+      "iterationProfile": "weiszfeld_10",
+      "actualIterations": 10,
+      "cleanActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\clean__weiszfeld_10.f64",
+        "parameters": 21000,
+        "sha256": "3a67639a58277b62e8d58c5d4402799d20b05254b65352c73f4d191228df7a9f"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\model_replacement_b9__weiszfeld_10.f64",
+        "parameters": 21000,
+        "sha256": "06ed325f34938bd02aea8559c5584f258039a080853dc033e0a17185ecdfd367"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-tensors\\model_replacement_b9__weiszfeld_10.f64",
+        "parameters": 62218,
+        "sha256": "db319ddc33ee8e1f51437db3b9e37bdaecc0afab38c91d349f2cbbdad70e2ec3"
+      }
+    },
+    {
+      "condition": "model_replacement_b9",
+      "attack": "model_replacement",
+      "byzantineWorkers": 9,
+      "iterationProfile": "weiszfeld_25",
+      "actualIterations": 25,
+      "cleanActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\clean__weiszfeld_25.f64",
+        "parameters": 21000,
+        "sha256": "808b8853303082ecfa60d8f60c371a22a31a1544c718694642ccc44fd22be13b"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\model_replacement_b9__weiszfeld_25.f64",
+        "parameters": 21000,
+        "sha256": "58a40826aff2129d56b234b6455dfd7d62844e55ae4e02384e7e06e5117e568b"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-tensors\\model_replacement_b9__weiszfeld_25.f64",
+        "parameters": 62218,
+        "sha256": "30d406e9cc2c64607d20e3e3d3893baec26ba4804084a8b822c0d2f79c05fa18"
+      }
+    },
+    {
+      "condition": "model_replacement_b9",
+      "attack": "model_replacement",
+      "byzantineWorkers": 9,
+      "iterationProfile": "weiszfeld_50",
+      "actualIterations": 50,
+      "cleanActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\clean__weiszfeld_50.f64",
+        "parameters": 21000,
+        "sha256": "0c360edbe4b2af3e28dea9a80bd2a3f216f277b94a0a3a8087e50387cfc52aac"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\model_replacement_b9__weiszfeld_50.f64",
+        "parameters": 21000,
+        "sha256": "af58f7ec9262f4725cf310e5f5807daae93d9f467070737c4cb478d5ade37161"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-tensors\\model_replacement_b9__weiszfeld_50.f64",
+        "parameters": 62218,
+        "sha256": "ad567f77aad585c47256687f70b697b88309b0077fcea5bd9a45fb9be70ba728"
+      }
+    },
+    {
+      "condition": "model_replacement_b9",
+      "attack": "model_replacement",
+      "byzantineWorkers": 9,
+      "iterationProfile": "weiszfeld_converged",
+      "actualIterations": 21,
+      "cleanActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\clean__weiszfeld_converged.f64",
+        "parameters": 21000,
+        "sha256": "73b3b5a30d4043a1a1a98a61599bb19c71be20c1d8abd9b8b269e4445bac8a77"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\model_replacement_b9__weiszfeld_converged.f64",
+        "parameters": 21000,
+        "sha256": "f6518d0347714dd2904e4d11239edccd185b542abd183ad6c2089bbe69e85384"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-tensors\\model_replacement_b9__weiszfeld_converged.f64",
+        "parameters": 62218,
+        "sha256": "dd54006db34004c8c210fc4c92c3aa85cfe7ac058ba72aeb3842278dd68f11c3"
+      }
+    },
+    {
+      "condition": "normalized_b9",
+      "attack": "normalized",
+      "byzantineWorkers": 9,
+      "iterationProfile": "weiszfeld_10",
+      "actualIterations": 10,
+      "cleanActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\clean__weiszfeld_10.f64",
+        "parameters": 21000,
+        "sha256": "3a67639a58277b62e8d58c5d4402799d20b05254b65352c73f4d191228df7a9f"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\normalized_b9__weiszfeld_10.f64",
+        "parameters": 21000,
+        "sha256": "b2a2c8cebde7e045851d070f370919380a870bd0c7d00b410dd1fc24f941bcaf"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-tensors\\normalized_b9__weiszfeld_10.f64",
+        "parameters": 62218,
+        "sha256": "715e4837ba0419581dcd9fc2c296854969a571507125343d59c4380c3478083a"
+      }
+    },
+    {
+      "condition": "normalized_b9",
+      "attack": "normalized",
+      "byzantineWorkers": 9,
+      "iterationProfile": "weiszfeld_25",
+      "actualIterations": 25,
+      "cleanActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\clean__weiszfeld_25.f64",
+        "parameters": 21000,
+        "sha256": "808b8853303082ecfa60d8f60c371a22a31a1544c718694642ccc44fd22be13b"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\normalized_b9__weiszfeld_25.f64",
+        "parameters": 21000,
+        "sha256": "e7a1792f62d339b52f2b2faf6d3e9877a22b709beb299572b9e67dac6ed07e64"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-tensors\\normalized_b9__weiszfeld_25.f64",
+        "parameters": 62218,
+        "sha256": "803cac2488cea716774529a2f0ff5586010a355d81963cf62a2ceaf70733e22e"
+      }
+    },
+    {
+      "condition": "normalized_b9",
+      "attack": "normalized",
+      "byzantineWorkers": 9,
+      "iterationProfile": "weiszfeld_50",
+      "actualIterations": 50,
+      "cleanActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\clean__weiszfeld_50.f64",
+        "parameters": 21000,
+        "sha256": "0c360edbe4b2af3e28dea9a80bd2a3f216f277b94a0a3a8087e50387cfc52aac"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\normalized_b9__weiszfeld_50.f64",
+        "parameters": 21000,
+        "sha256": "a1bf0ce4e01585ab72bd413e2a456eb94118d043a13b68e0609f7bccf48efcb2"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-tensors\\normalized_b9__weiszfeld_50.f64",
+        "parameters": 62218,
+        "sha256": "aefe3eed6a703aabcbe028a1bb25cbead5553c3190890449be5834f2ec43cc2e"
+      }
+    },
+    {
+      "condition": "normalized_b9",
+      "attack": "normalized",
+      "byzantineWorkers": 9,
+      "iterationProfile": "weiszfeld_converged",
+      "actualIterations": 22,
+      "cleanActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\clean__weiszfeld_converged.f64",
+        "parameters": 21000,
+        "sha256": "73b3b5a30d4043a1a1a98a61599bb19c71be20c1d8abd9b8b269e4445bac8a77"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\normalized_b9__weiszfeld_converged.f64",
+        "parameters": 21000,
+        "sha256": "a934017b5975515e0101da05c846a4ec233bc95574e664c5ec2fac2af3c1e582"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-tensors\\normalized_b9__weiszfeld_converged.f64",
+        "parameters": 62218,
+        "sha256": "a3154aa91b683eeae526834d73daa27d2ba81c0505ecd04e1182ea35087d2329"
+      }
+    },
+    {
+      "condition": "min_max_b9",
+      "attack": "min_max",
+      "byzantineWorkers": 9,
+      "iterationProfile": "weiszfeld_10",
+      "actualIterations": 10,
+      "cleanActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\clean__weiszfeld_10.f64",
+        "parameters": 21000,
+        "sha256": "3a67639a58277b62e8d58c5d4402799d20b05254b65352c73f4d191228df7a9f"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\min_max_b9__weiszfeld_10.f64",
+        "parameters": 21000,
+        "sha256": "40fa3133b9d08c103add02822a25eed3c45d068ed463553fc440518a78b13de3"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-tensors\\min_max_b9__weiszfeld_10.f64",
+        "parameters": 62218,
+        "sha256": "5e6c4d3e8016f212a9247cbc021932766132bbbee4f5f53080dd87d9a0482d36"
+      }
+    },
+    {
+      "condition": "min_max_b9",
+      "attack": "min_max",
+      "byzantineWorkers": 9,
+      "iterationProfile": "weiszfeld_25",
+      "actualIterations": 25,
+      "cleanActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\clean__weiszfeld_25.f64",
+        "parameters": 21000,
+        "sha256": "808b8853303082ecfa60d8f60c371a22a31a1544c718694642ccc44fd22be13b"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\min_max_b9__weiszfeld_25.f64",
+        "parameters": 21000,
+        "sha256": "b0a094f3b89acbfb5a5558648cff4bcab56c4c4756d92849b232763e8230fb95"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-tensors\\min_max_b9__weiszfeld_25.f64",
+        "parameters": 62218,
+        "sha256": "4fa90769f3f71e17c115c685edd47f626ee6fc9ef18d14a9801e5234c597bb4b"
+      }
+    },
+    {
+      "condition": "min_max_b9",
+      "attack": "min_max",
+      "byzantineWorkers": 9,
+      "iterationProfile": "weiszfeld_50",
+      "actualIterations": 50,
+      "cleanActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\clean__weiszfeld_50.f64",
+        "parameters": 21000,
+        "sha256": "0c360edbe4b2af3e28dea9a80bd2a3f216f277b94a0a3a8087e50387cfc52aac"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\min_max_b9__weiszfeld_50.f64",
+        "parameters": 21000,
+        "sha256": "4353ae38346740f162b9b29c0b23a38c3ad8159b349d62ed21a25c60d105d6b4"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-tensors\\min_max_b9__weiszfeld_50.f64",
+        "parameters": 62218,
+        "sha256": "4910e0ff13ee81eab8d7cf6645b04890a4b6f71d01df647b5c7722eb305498eb"
+      }
+    },
+    {
+      "condition": "min_max_b9",
+      "attack": "min_max",
+      "byzantineWorkers": 9,
+      "iterationProfile": "weiszfeld_converged",
+      "actualIterations": 36,
+      "cleanActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\clean__weiszfeld_converged.f64",
+        "parameters": 21000,
+        "sha256": "73b3b5a30d4043a1a1a98a61599bb19c71be20c1d8abd9b8b269e4445bac8a77"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\min_max_b9__weiszfeld_converged.f64",
+        "parameters": 21000,
+        "sha256": "790438921a9c204fd09932e96b8235b3ac9ccbfe59948782e431ed9d50b80c77"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-tensors\\min_max_b9__weiszfeld_converged.f64",
+        "parameters": 62218,
+        "sha256": "cb4344448f851a59a3803a85564f5d387ff227cc4e2ee88348ed195c80f371ed"
+      }
+    },
+    {
+      "condition": "model_replacement_b12",
+      "attack": "model_replacement",
+      "byzantineWorkers": 12,
+      "iterationProfile": "weiszfeld_10",
+      "actualIterations": 10,
+      "cleanActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\clean__weiszfeld_10.f64",
+        "parameters": 21000,
+        "sha256": "3a67639a58277b62e8d58c5d4402799d20b05254b65352c73f4d191228df7a9f"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\model_replacement_b12__weiszfeld_10.f64",
+        "parameters": 21000,
+        "sha256": "c956785818de96935b037c436e5f7968d9892794412c6cbe2b2d4f04516d00e8"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-tensors\\model_replacement_b12__weiszfeld_10.f64",
+        "parameters": 62218,
+        "sha256": "1f6a3fd2b3f7d920ec3b0f30b9215a5611c7a3ce9a61947f7a6eb7b59ee082ba"
+      }
+    },
+    {
+      "condition": "model_replacement_b12",
+      "attack": "model_replacement",
+      "byzantineWorkers": 12,
+      "iterationProfile": "weiszfeld_25",
+      "actualIterations": 25,
+      "cleanActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\clean__weiszfeld_25.f64",
+        "parameters": 21000,
+        "sha256": "808b8853303082ecfa60d8f60c371a22a31a1544c718694642ccc44fd22be13b"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\model_replacement_b12__weiszfeld_25.f64",
+        "parameters": 21000,
+        "sha256": "cbf62878400b85e71b7aa847525295d5b596b8bd5ec560f3eff2ff72472c0121"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-tensors\\model_replacement_b12__weiszfeld_25.f64",
+        "parameters": 62218,
+        "sha256": "37358d0c14927604b113e1cbabb553205e182eff3500a10b203be87c49315a5f"
+      }
+    },
+    {
+      "condition": "model_replacement_b12",
+      "attack": "model_replacement",
+      "byzantineWorkers": 12,
+      "iterationProfile": "weiszfeld_50",
+      "actualIterations": 50,
+      "cleanActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\clean__weiszfeld_50.f64",
+        "parameters": 21000,
+        "sha256": "0c360edbe4b2af3e28dea9a80bd2a3f216f277b94a0a3a8087e50387cfc52aac"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\model_replacement_b12__weiszfeld_50.f64",
+        "parameters": 21000,
+        "sha256": "64f645da6f6dd2d5036818266cadb004a76024f7f252711c2fe43a606b7f6ab1"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-tensors\\model_replacement_b12__weiszfeld_50.f64",
+        "parameters": 62218,
+        "sha256": "10d5db8aca7e1bf0882cf3e4606fd15f681914053ba0f3f54ad29f003cf09eac"
+      }
+    },
+    {
+      "condition": "model_replacement_b12",
+      "attack": "model_replacement",
+      "byzantineWorkers": 12,
+      "iterationProfile": "weiszfeld_converged",
+      "actualIterations": 41,
+      "cleanActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\clean__weiszfeld_converged.f64",
+        "parameters": 21000,
+        "sha256": "73b3b5a30d4043a1a1a98a61599bb19c71be20c1d8abd9b8b269e4445bac8a77"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\model_replacement_b12__weiszfeld_converged.f64",
+        "parameters": 21000,
+        "sha256": "9c589b77e54a34efa996d3c8af2eb63459446f7c485fbfe6273d66dad14b0972"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-tensors\\model_replacement_b12__weiszfeld_converged.f64",
+        "parameters": 62218,
+        "sha256": "31ddd9327759fca093334c3d3e3c0a5ca0111a99c3243312c19a34e0cf74d625"
+      }
+    },
+    {
+      "condition": "normalized_b12",
+      "attack": "normalized",
+      "byzantineWorkers": 12,
+      "iterationProfile": "weiszfeld_10",
+      "actualIterations": 10,
+      "cleanActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\clean__weiszfeld_10.f64",
+        "parameters": 21000,
+        "sha256": "3a67639a58277b62e8d58c5d4402799d20b05254b65352c73f4d191228df7a9f"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\normalized_b12__weiszfeld_10.f64",
+        "parameters": 21000,
+        "sha256": "e950efd878d091343b681f1899345fa31bb5022452651abfafb2abcb23c763cf"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-tensors\\normalized_b12__weiszfeld_10.f64",
+        "parameters": 62218,
+        "sha256": "07635976768b12933c4575df1502bc04a16e36bef3a16deba52fafc22deb641b"
+      }
+    },
+    {
+      "condition": "normalized_b12",
+      "attack": "normalized",
+      "byzantineWorkers": 12,
+      "iterationProfile": "weiszfeld_25",
+      "actualIterations": 25,
+      "cleanActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\clean__weiszfeld_25.f64",
+        "parameters": 21000,
+        "sha256": "808b8853303082ecfa60d8f60c371a22a31a1544c718694642ccc44fd22be13b"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\normalized_b12__weiszfeld_25.f64",
+        "parameters": 21000,
+        "sha256": "318540abb23536d33984f863961bdc3e7a1568862605fc25a8b22c0b3cd81d96"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-tensors\\normalized_b12__weiszfeld_25.f64",
+        "parameters": 62218,
+        "sha256": "d60219a4bd723f87ec72a9318157c0c9b56b63bab3197a06247e17395ba49279"
+      }
+    },
+    {
+      "condition": "normalized_b12",
+      "attack": "normalized",
+      "byzantineWorkers": 12,
+      "iterationProfile": "weiszfeld_50",
+      "actualIterations": 50,
+      "cleanActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\clean__weiszfeld_50.f64",
+        "parameters": 21000,
+        "sha256": "0c360edbe4b2af3e28dea9a80bd2a3f216f277b94a0a3a8087e50387cfc52aac"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\normalized_b12__weiszfeld_50.f64",
+        "parameters": 21000,
+        "sha256": "e6edeb2a47fec3e76a504077f75399751e229d8478e2b94bce033ea44c65da7f"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-tensors\\normalized_b12__weiszfeld_50.f64",
+        "parameters": 62218,
+        "sha256": "5e50d2cbab316bc8105919710a1eae33c71138b2ef04996bb6ac037fea800427"
+      }
+    },
+    {
+      "condition": "normalized_b12",
+      "attack": "normalized",
+      "byzantineWorkers": 12,
+      "iterationProfile": "weiszfeld_converged",
+      "actualIterations": 45,
+      "cleanActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\clean__weiszfeld_converged.f64",
+        "parameters": 21000,
+        "sha256": "73b3b5a30d4043a1a1a98a61599bb19c71be20c1d8abd9b8b269e4445bac8a77"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\normalized_b12__weiszfeld_converged.f64",
+        "parameters": 21000,
+        "sha256": "738bd612e819fa0085272bbefa01c21b33090263d851387347d369ee07fc6677"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-tensors\\normalized_b12__weiszfeld_converged.f64",
+        "parameters": 62218,
+        "sha256": "3c94a00723b13de9593a2637f1b2109c4690a94e5668486f9624c6d8a0b0c115"
+      }
+    },
+    {
+      "condition": "min_max_b12",
+      "attack": "min_max",
+      "byzantineWorkers": 12,
+      "iterationProfile": "weiszfeld_10",
+      "actualIterations": 10,
+      "cleanActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\clean__weiszfeld_10.f64",
+        "parameters": 21000,
+        "sha256": "3a67639a58277b62e8d58c5d4402799d20b05254b65352c73f4d191228df7a9f"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\min_max_b12__weiszfeld_10.f64",
+        "parameters": 21000,
+        "sha256": "2c95b7fddc5e92fe33011807719c709e6547d95ebabd4878dfa21d7e22ff44bc"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-tensors\\min_max_b12__weiszfeld_10.f64",
+        "parameters": 62218,
+        "sha256": "f34437bd5b1fd183810bb5c349167bd7aeff495f41a73cf0f1e3537fe4818d86"
+      }
+    },
+    {
+      "condition": "min_max_b12",
+      "attack": "min_max",
+      "byzantineWorkers": 12,
+      "iterationProfile": "weiszfeld_25",
+      "actualIterations": 25,
+      "cleanActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\clean__weiszfeld_25.f64",
+        "parameters": 21000,
+        "sha256": "808b8853303082ecfa60d8f60c371a22a31a1544c718694642ccc44fd22be13b"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\min_max_b12__weiszfeld_25.f64",
+        "parameters": 21000,
+        "sha256": "3d019e82d0290964139c0500017f06abc9d58dbe68e8a12a0dd087517a54f834"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-tensors\\min_max_b12__weiszfeld_25.f64",
+        "parameters": 62218,
+        "sha256": "875ca793461518e7729a7617cc8b80bff2d510d6fad631b91d12ba661fc4a682"
+      }
+    },
+    {
+      "condition": "min_max_b12",
+      "attack": "min_max",
+      "byzantineWorkers": 12,
+      "iterationProfile": "weiszfeld_50",
+      "actualIterations": 50,
+      "cleanActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\clean__weiszfeld_50.f64",
+        "parameters": 21000,
+        "sha256": "0c360edbe4b2af3e28dea9a80bd2a3f216f277b94a0a3a8087e50387cfc52aac"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\min_max_b12__weiszfeld_50.f64",
+        "parameters": 21000,
+        "sha256": "e2d7fc940b6d572b289f739d738e6691c38499c1e10e3df34237ae4cefe8781b"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-tensors\\min_max_b12__weiszfeld_50.f64",
+        "parameters": 62218,
+        "sha256": "24b1e5c71972d05390383680aef0193e88ad024428e83fe79cbc1daeb7f56da4"
+      }
+    },
+    {
+      "condition": "min_max_b12",
+      "attack": "min_max",
+      "byzantineWorkers": 12,
+      "iterationProfile": "weiszfeld_converged",
+      "actualIterations": 169,
+      "cleanActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\clean__weiszfeld_converged.f64",
+        "parameters": 21000,
+        "sha256": "73b3b5a30d4043a1a1a98a61599bb19c71be20c1d8abd9b8b269e4445bac8a77"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\min_max_b12__weiszfeld_converged.f64",
+        "parameters": 21000,
+        "sha256": "7891845bd96c6cb2989081f537611dd8a4c4c1d37f241d6ec3fae5563ab2bad7"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-tensors\\min_max_b12__weiszfeld_converged.f64",
+        "parameters": 62218,
+        "sha256": "893735cd0a5afb8ccfaad51139467d3309b7ebad5bf49920da7a3bc3ff85c5f4"
+      }
+    },
+    {
+      "condition": "model_replacement_b14",
+      "attack": "model_replacement",
+      "byzantineWorkers": 14,
+      "iterationProfile": "weiszfeld_10",
+      "actualIterations": 10,
+      "cleanActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\clean__weiszfeld_10.f64",
+        "parameters": 21000,
+        "sha256": "3a67639a58277b62e8d58c5d4402799d20b05254b65352c73f4d191228df7a9f"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\model_replacement_b14__weiszfeld_10.f64",
+        "parameters": 21000,
+        "sha256": "7a9572722c93cd762586a1d97b2448c65bfb4481adfa7639f8d3112eb8a51f08"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-tensors\\model_replacement_b14__weiszfeld_10.f64",
+        "parameters": 62218,
+        "sha256": "6a14648b2720d028f53885b0a1897bbb7f1431ae9474a478d26ba101a00f51ac"
+      }
+    },
+    {
+      "condition": "model_replacement_b14",
+      "attack": "model_replacement",
+      "byzantineWorkers": 14,
+      "iterationProfile": "weiszfeld_25",
+      "actualIterations": 25,
+      "cleanActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\clean__weiszfeld_25.f64",
+        "parameters": 21000,
+        "sha256": "808b8853303082ecfa60d8f60c371a22a31a1544c718694642ccc44fd22be13b"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\model_replacement_b14__weiszfeld_25.f64",
+        "parameters": 21000,
+        "sha256": "d8f63d2c08d4415315c47d4d803de0967e7e05a98711eb602ea9baf7b79356bc"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-tensors\\model_replacement_b14__weiszfeld_25.f64",
+        "parameters": 62218,
+        "sha256": "a24954c4654fa2451e1339fec8342fbc790882ac527faaf4604643a6d0407cbc"
+      }
+    },
+    {
+      "condition": "model_replacement_b14",
+      "attack": "model_replacement",
+      "byzantineWorkers": 14,
+      "iterationProfile": "weiszfeld_50",
+      "actualIterations": 50,
+      "cleanActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\clean__weiszfeld_50.f64",
+        "parameters": 21000,
+        "sha256": "0c360edbe4b2af3e28dea9a80bd2a3f216f277b94a0a3a8087e50387cfc52aac"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\model_replacement_b14__weiszfeld_50.f64",
+        "parameters": 21000,
+        "sha256": "02c249136fea5a5f8f05109d4397e0716c8a501610b2ee479275349218b3713c"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-tensors\\model_replacement_b14__weiszfeld_50.f64",
+        "parameters": 62218,
+        "sha256": "08be390c0bc4e12b6c1f8602ff0c623f7167e1b8b5f295ea8db8718e7d9b02cb"
+      }
+    },
+    {
+      "condition": "model_replacement_b14",
+      "attack": "model_replacement",
+      "byzantineWorkers": 14,
+      "iterationProfile": "weiszfeld_converged",
+      "actualIterations": 122,
+      "cleanActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\clean__weiszfeld_converged.f64",
+        "parameters": 21000,
+        "sha256": "73b3b5a30d4043a1a1a98a61599bb19c71be20c1d8abd9b8b269e4445bac8a77"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\model_replacement_b14__weiszfeld_converged.f64",
+        "parameters": 21000,
+        "sha256": "44e10713d2c6761135db9d3fc273beb9ffda784abe471e8ca1e49f9f81ad6fb4"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-tensors\\model_replacement_b14__weiszfeld_converged.f64",
+        "parameters": 62218,
+        "sha256": "9bd4e0e15ec042f907569d506942485e18d6e9dac7581159a86175fcc1f3a4f4"
+      }
+    },
+    {
+      "condition": "normalized_b14",
+      "attack": "normalized",
+      "byzantineWorkers": 14,
+      "iterationProfile": "weiszfeld_10",
+      "actualIterations": 10,
+      "cleanActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\clean__weiszfeld_10.f64",
+        "parameters": 21000,
+        "sha256": "3a67639a58277b62e8d58c5d4402799d20b05254b65352c73f4d191228df7a9f"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\normalized_b14__weiszfeld_10.f64",
+        "parameters": 21000,
+        "sha256": "70a5693dc06cde604d25867eb22a12b91b5843d65159a98933e4fc4dac422b68"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-tensors\\normalized_b14__weiszfeld_10.f64",
+        "parameters": 62218,
+        "sha256": "9679384dd9a640ce69190c5a9325f7afd7eff87ddc0d5bc4c6a039492e5a0b44"
+      }
+    },
+    {
+      "condition": "normalized_b14",
+      "attack": "normalized",
+      "byzantineWorkers": 14,
+      "iterationProfile": "weiszfeld_25",
+      "actualIterations": 25,
+      "cleanActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\clean__weiszfeld_25.f64",
+        "parameters": 21000,
+        "sha256": "808b8853303082ecfa60d8f60c371a22a31a1544c718694642ccc44fd22be13b"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\normalized_b14__weiszfeld_25.f64",
+        "parameters": 21000,
+        "sha256": "13c5d723860bea23958109d2596e895d4457d8f9392582d12b188998b5c496f4"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-tensors\\normalized_b14__weiszfeld_25.f64",
+        "parameters": 62218,
+        "sha256": "0716901a18fbd659e00223e91f987974fc7f57ea77d227e71b8f4a5d764fc606"
+      }
+    },
+    {
+      "condition": "normalized_b14",
+      "attack": "normalized",
+      "byzantineWorkers": 14,
+      "iterationProfile": "weiszfeld_50",
+      "actualIterations": 50,
+      "cleanActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\clean__weiszfeld_50.f64",
+        "parameters": 21000,
+        "sha256": "0c360edbe4b2af3e28dea9a80bd2a3f216f277b94a0a3a8087e50387cfc52aac"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\normalized_b14__weiszfeld_50.f64",
+        "parameters": 21000,
+        "sha256": "f2f5196b45b83745e99ec5ec2e0d4cb75aabb5237a0121e807b9ba795614f07e"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-tensors\\normalized_b14__weiszfeld_50.f64",
+        "parameters": 62218,
+        "sha256": "6ada4a1714797fcd8313c35ffa8bee549bc021b733c2742d000fd51730286a82"
+      }
+    },
+    {
+      "condition": "normalized_b14",
+      "attack": "normalized",
+      "byzantineWorkers": 14,
+      "iterationProfile": "weiszfeld_converged",
+      "actualIterations": 149,
+      "cleanActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\clean__weiszfeld_converged.f64",
+        "parameters": 21000,
+        "sha256": "73b3b5a30d4043a1a1a98a61599bb19c71be20c1d8abd9b8b269e4445bac8a77"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\normalized_b14__weiszfeld_converged.f64",
+        "parameters": 21000,
+        "sha256": "4dcd8608e98b9f3f878fb0266a1d2ebae7457987f6daca741991925cca809036"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-tensors\\normalized_b14__weiszfeld_converged.f64",
+        "parameters": 62218,
+        "sha256": "0af0c8942e5c87912383be59f185573a679bf25ed22af1a7f2d058e3dd883c12"
+      }
+    },
+    {
+      "condition": "min_max_b14",
+      "attack": "min_max",
+      "byzantineWorkers": 14,
+      "iterationProfile": "weiszfeld_10",
+      "actualIterations": 10,
+      "cleanActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\clean__weiszfeld_10.f64",
+        "parameters": 21000,
+        "sha256": "3a67639a58277b62e8d58c5d4402799d20b05254b65352c73f4d191228df7a9f"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\min_max_b14__weiszfeld_10.f64",
+        "parameters": 21000,
+        "sha256": "4ba217886630a5962a280f122d70c7d021501c1b6f07b1bad70ca941ebeb97f8"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-tensors\\min_max_b14__weiszfeld_10.f64",
+        "parameters": 62218,
+        "sha256": "fbb5b3aa061a1adb2225856f3bfcc89dad315f5f082a3ea6254b82505ff095ce"
+      }
+    },
+    {
+      "condition": "min_max_b14",
+      "attack": "min_max",
+      "byzantineWorkers": 14,
+      "iterationProfile": "weiszfeld_25",
+      "actualIterations": 25,
+      "cleanActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\clean__weiszfeld_25.f64",
+        "parameters": 21000,
+        "sha256": "808b8853303082ecfa60d8f60c371a22a31a1544c718694642ccc44fd22be13b"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\min_max_b14__weiszfeld_25.f64",
+        "parameters": 21000,
+        "sha256": "5756686e093d247d4b2a1d5868a8f225b0a7fed060a7b8a7a1fd094cfa1d6785"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-tensors\\min_max_b14__weiszfeld_25.f64",
+        "parameters": 62218,
+        "sha256": "bfb9df53f1d7e325ddfa1c80c7a52c4951ace69a4423834ac9ae2d30969d8ef8"
+      }
+    },
+    {
+      "condition": "min_max_b14",
+      "attack": "min_max",
+      "byzantineWorkers": 14,
+      "iterationProfile": "weiszfeld_50",
+      "actualIterations": 50,
+      "cleanActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\clean__weiszfeld_50.f64",
+        "parameters": 21000,
+        "sha256": "0c360edbe4b2af3e28dea9a80bd2a3f216f277b94a0a3a8087e50387cfc52aac"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\min_max_b14__weiszfeld_50.f64",
+        "parameters": 21000,
+        "sha256": "668dfc7eac13b9c6b39c4a9e3903e6471baa0c4d7c6a318e1257d3b009f76f41"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-tensors\\min_max_b14__weiszfeld_50.f64",
+        "parameters": 62218,
+        "sha256": "b56ce120eff613a7f4bc29bddb35acd8ea5491828ea5a767c346de99278d3e05"
+      }
+    },
+    {
+      "condition": "min_max_b14",
+      "attack": "min_max",
+      "byzantineWorkers": 14,
+      "iterationProfile": "weiszfeld_converged",
+      "actualIterations": 76,
+      "cleanActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\clean__weiszfeld_converged.f64",
+        "parameters": 21000,
+        "sha256": "73b3b5a30d4043a1a1a98a61599bb19c71be20c1d8abd9b8b269e4445bac8a77"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-actors\\min_max_b14__weiszfeld_converged.f64",
+        "parameters": 21000,
+        "sha256": "01e8253f7c50e66e4bcd818d12f459a11dcd51b1718cf95035056d51c7294fcb"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-01\\aggregate-tensors\\min_max_b14__weiszfeld_converged.f64",
+        "parameters": 62218,
+        "sha256": "b6776fecd75500548d2687967e42158d87407deb820fb011245fecdb86e4a348"
+      }
+    }
+  ],
+  "complete": true
+}

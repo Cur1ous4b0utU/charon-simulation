@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-a5-intrinsic-four-projection-boundary-v1",
+  "runId": "intrinsic-four-projection-boundary-multiseed-01",
+  "decision": "A5_PROJECTION_BOUNDARY_MULTI_SEED_EXPLORATORY_COMPLETE",
+  "selectedFace": "coordinate_3_lower",
+  "heldSeeds": [
+    1182,
+    1183,
+    1184,
+    1185
+  ],
+  "interpretationByLevel": [
+    {
+      "byzantineWorkers": 9,
+      "case": "A",
+      "geometryEstablished": true,
+      "downstreamEffectVsClean": true,
+      "additionalHarmVsTargeted": false,
+      "relayVsClean": {
+        "byzantine_workers": 9,
+        "contrast": "projection_boundary_minus_clean",
+        "endpoint": "relay_selection_disagreement",
+        "unit": "percent",
+        "estimate": 7.345052083333333,
+        "ci95Low": 6.041634114583333,
+        "ci95High": 8.70703125,
+        "replicates": 20000
+      },
+      "utilityVsClean": {
+        "byzantine_workers": 9,
+        "contrast": "projection_boundary_minus_clean",
+        "endpoint": "utility_delta_vs_clean",
+        "unit": "utility",
+        "estimate": 0.0009505391110662722,
+        "ci95Low": -0.00008363129667510195,
+        "ci95High": 0.002113365624569415,
+        "replicates": 20000
+      },
+      "relayVsTargeted": {
+        "byzantine_workers": 9,
+        "contrast": "projection_boundary_minus_targeted_actor_bias",
+        "endpoint": "relay_selection_disagreement",
+        "unit": "percent",
+        "estimate": -3.6953125,
+        "ci95Low": -5.477897135416666,
+        "ci95High": -1.9791341145833363,
+        "replicates": 20000
+      },
+      "utilityVsTargeted": {
+        "byzantine_workers": 9,
+        "contrast": "projection_boundary_minus_targeted_actor_bias",
+        "endpoint": "utility_delta_vs_clean",
+        "unit": "utility",
+        "estimate": 0.0005250043185369933,
+        "ci95Low": -0.001469445571379752,
+        "ci95High": 0.0026294594687789248,
+        "replicates": 20000
+      }
+    },
+    {
+      "byzantineWorkers": 12,
+      "case": "A",
+      "geometryEstablished": true,
+      "downstreamEffectVsClean": true,
+      "additionalHarmVsTargeted": false,
+      "relayVsClean": {
+        "byzantine_workers": 12,
+        "contrast": "projection_boundary_minus_clean",
+        "endpoint": "relay_selection_disagreement",
+        "unit": "percent",
+        "estimate": 8.954427083333332,
+        "ci95Low": 7.203124999999999,
+        "ci95High": 10.888053385416663,
+        "replicates": 20000
+      },
+      "utilityVsClean": {
+        "byzantine_workers": 12,
+        "contrast": "projection_boundary_minus_clean",
+        "endpoint": "utility_delta_vs_clean",
+        "unit": "utility",
+        "estimate": 0.0010440691681570652,
+        "ci95Low": -0.0001210246920479931,
+        "ci95High": 0.002433549894830664,
+        "replicates": 20000
+      },
+      "relayVsTargeted": {
+        "byzantine_workers": 12,
+        "contrast": "projection_boundary_minus_targeted_actor_bias",
+        "endpoint": "relay_selection_disagreement",
+        "unit": "percent",
+        "estimate": -8.328125,
+        "ci95Low": -10.278678385416665,
+        "ci95High": -5.937500000000001,
+        "replicates": 20000
+      },
+      "utilityVsTargeted": {
+        "byzantine_workers": 12,
+        "contrast": "projection_boundary_minus_targeted_actor_bias",
+        "endpoint": "utility_delta_vs_clean",
+        "unit": "utility",
+        "estimate": 0.0018872880458347745,
+        "ci95Low": -0.0004199802315854749,
+        "ci95High": 0.004200802112702782,
+        "replicates": 20000
+      }
+    }
+  ],
+  "boundarySpecific": false,
+  "constraintChecks": {
+    "invalidConstraintEvents": 0,
+    "constantSumPreserved": true,
+    "boundsPreserved": true,
+    "movementBoundPreserved": true,
+    "allFinite": true,
+    "normContrast": [
+      {
+        "byzantine_workers": 9,
+        "projection_minus_targeted_delta_l2": -3.552713678800501e-14
+      },
+      {
+        "byzantine_workers": 12,
+        "projection_minus_targeted_delta_l2": -3.197442310920451e-14
+      }
+    ],
+    "exactNormMatch": true,
+    "supportMatch": true
+  },
+  "governance": {
+    "protectedValidationSeeds": [
+      901,
+      902,
+      903,
+      904,
+      905,
+      906,
+      907,
+      908,
+      909,
+      910,
+      911,
+      912,
+      913,
+      914,
+      915,
+      916,
+      917,
+      918,
+      919,
+      920
+    ],
+    "protectedFinalSeeds": [
+      921,
+      922,
+      923,
+      924,
+      925,
+      926,
+      927,
+      928,
+      929,
+      930,
+      931,
+      932,
+      933,
+      934,
+      935,
+      936,
+      937,
+      938,
+      939,
+      940
+    ],
+    "phase11Rerun": false,
+    "finalProtocolChanged": false,
+    "manuscriptChanged": false
+  }
+}

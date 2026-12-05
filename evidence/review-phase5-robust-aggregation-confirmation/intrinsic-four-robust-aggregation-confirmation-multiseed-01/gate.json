@@ -1,0 +1,415 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-phase5-intrinsic-four-robust-aggregation-confirmation-v1",
+  "runId": "intrinsic-four-robust-aggregation-confirmation-multiseed-01",
+  "status": "held-seed-multiseed-confirmation",
+  "predeclarationCommit": "22ab146",
+  "diagnosticSeeds": [
+    1182,
+    1183,
+    1184,
+    1185
+  ],
+  "pilotSeedExcludedFromInference": true,
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false,
+  "primaryScope": "joint_actor_q1_q2",
+  "confirmatoryCorruptionLevels": [
+    3,
+    6,
+    9
+  ],
+  "boundaryDiagnosticLevels": [
+    12,
+    14
+  ],
+  "analysis": {
+    "operatorRows": [
+      {
+        "operator": "fedavg",
+        "estimate": 0.04083333333333333,
+        "ci95Low": 0.031762152777777775,
+        "ci95High": 0.05103479456018516,
+        "replicates": 20000
+      },
+      {
+        "operator": "weiszfeld_10",
+        "estimate": 0.016668113425925928,
+        "ci95Low": 0.009013201678240742,
+        "ci95High": 0.02648444733796296,
+        "replicates": 20000
+      },
+      {
+        "operator": "coordinate_median",
+        "estimate": 0.01902777777777778,
+        "ci95Low": 0.011113968460648148,
+        "ci95High": 0.029495117187500003,
+        "replicates": 20000
+      },
+      {
+        "operator": "trimmed_mean_20",
+        "estimate": 0.026744791666666667,
+        "ci95Low": 0.018807798032407407,
+        "ci95High": 0.03640964988425922,
+        "replicates": 20000
+      },
+      {
+        "operator": "krum",
+        "estimate": 0.043780381944444446,
+        "ci95Low": 0.020266095196759263,
+        "ci95High": 0.061821506076388866,
+        "replicates": 20000
+      },
+      {
+        "operator": "multi_krum",
+        "estimate": 0.01726417824074074,
+        "ci95Low": 0.012282949942129629,
+        "ci95High": 0.02236136429398146,
+        "replicates": 20000
+      },
+      {
+        "operator": "median_l2_clipped_fedavg",
+        "estimate": 0.029072627314814817,
+        "ci95Low": 0.021348198784722223,
+        "ci95High": 0.03823791956018518,
+        "replicates": 20000
+      }
+    ],
+    "contrasts": [
+      {
+        "endpoint": "macro_relay_disagreement",
+        "contrast": "weiszfeld_10_minus_multi_krum",
+        "lowerIsBetter": true,
+        "estimate": -0.0005960648148148148,
+        "ci95Low": -0.0050708912037037025,
+        "ci95High": 0.005421079282407403,
+        "replicates": 20000
+      },
+      {
+        "endpoint": "macro_relay_disagreement",
+        "contrast": "weiszfeld_10_minus_fedavg",
+        "lowerIsBetter": true,
+        "estimate": -0.024165219907407408,
+        "ci95Low": -0.028834092881944443,
+        "ci95High": -0.020013020833333332,
+        "replicates": 20000
+      },
+      {
+        "endpoint": "macro_relay_disagreement",
+        "contrast": "multi_krum_minus_fedavg",
+        "lowerIsBetter": true,
+        "estimate": -0.023569155092592595,
+        "ci95Low": -0.0303255931712963,
+        "ci95High": -0.01740013744212963,
+        "replicates": 20000
+      }
+    ],
+    "cleanRows": [
+      {
+        "endpoint": "clean_constrained_utility",
+        "contrast": "weiszfeld_10_minus_fedavg",
+        "margin": -0.003,
+        "estimate": 0.0001523404421259524,
+        "ci95Low": -0.000038057248780568566,
+        "ci95High": 0.0004615907760197938,
+        "replicates": 20000,
+        "nonInferior": true
+      },
+      {
+        "endpoint": "clean_constrained_utility",
+        "contrast": "multi_krum_minus_fedavg",
+        "margin": -0.003,
+        "estimate": -0.0001653520099340437,
+        "ci95Low": -0.0005992401581224227,
+        "ci95High": 0.00015752238596213703,
+        "replicates": 20000,
+        "nonInferior": true
+      }
+    ],
+    "secondaryRows": [
+      {
+        "operator": "fedavg",
+        "endpoint": "mean_policy_action_rms_deviation",
+        "estimate": 0.01808873781045167,
+        "ci95Low": 0.014212111962242294,
+        "ci95High": 0.02195202124037693,
+        "replicates": 20000
+      },
+      {
+        "operator": "fedavg",
+        "endpoint": "mean_accepted_weight_l1_deviation",
+        "estimate": 1.579794419208118,
+        "ci95Low": 1.379590066528305,
+        "ci95High": 1.8307399434949858,
+        "replicates": 20000
+      },
+      {
+        "operator": "fedavg",
+        "endpoint": "absolute_constrained_utility_delta_vs_clean",
+        "estimate": 0.0016923563569553129,
+        "ci95Low": 0.0013108351212531403,
+        "ci95High": 0.002125703511025564,
+        "replicates": 20000
+      },
+      {
+        "operator": "fedavg",
+        "endpoint": "aggregate_operational_violation_delta_vs_clean",
+        "estimate": -0.0009277277635153537,
+        "ci95Low": -0.0025482369420692283,
+        "ci95High": 0.0003273682115240387,
+        "replicates": 20000
+      },
+      {
+        "operator": "fedavg",
+        "endpoint": "failure_rate_delta_vs_clean",
+        "estimate": -0.00001736111111111144,
+        "ci95Low": -0.00015335648148148196,
+        "ci95High": 0.00011284722222222242,
+        "replicates": 20000
+      },
+      {
+        "operator": "weiszfeld_10",
+        "endpoint": "mean_policy_action_rms_deviation",
+        "estimate": 0.004614221387860123,
+        "ci95Low": 0.003726837624818667,
+        "ci95High": 0.005502274654213941,
+        "replicates": 20000
+      },
+      {
+        "operator": "weiszfeld_10",
+        "endpoint": "mean_accepted_weight_l1_deviation",
+        "estimate": 0.4800258892613453,
+        "ci95Low": 0.3492404430779655,
+        "ci95High": 0.6526382629973608,
+        "replicates": 20000
+      },
+      {
+        "operator": "weiszfeld_10",
+        "endpoint": "absolute_constrained_utility_delta_vs_clean",
+        "estimate": 0.0007821829376255309,
+        "ci95Low": 0.0004991308192209035,
+        "ci95High": 0.0011556534596561404,
+        "replicates": 20000
+      },
+      {
+        "operator": "weiszfeld_10",
+        "endpoint": "aggregate_operational_violation_delta_vs_clean",
+        "estimate": 0.000021013539853009776,
+        "ci95Low": -0.00038262822824901754,
+        "ci95High": 0.00036737343975018206,
+        "replicates": 20000
+      },
+      {
+        "operator": "weiszfeld_10",
+        "endpoint": "failure_rate_delta_vs_clean",
+        "estimate": 0.0000028935185185181317,
+        "ci95Low": -0.00011140046296296316,
+        "ci95High": 0.00009114583333333239,
+        "replicates": 20000
+      },
+      {
+        "operator": "coordinate_median",
+        "endpoint": "mean_policy_action_rms_deviation",
+        "estimate": 0.005396801771714009,
+        "ci95Low": 0.004876187645619108,
+        "ci95High": 0.006154208939743291,
+        "replicates": 20000
+      },
+      {
+        "operator": "coordinate_median",
+        "endpoint": "mean_accepted_weight_l1_deviation",
+        "estimate": 0.5200512040031011,
+        "ci95Low": 0.42821300528616923,
+        "ci95High": 0.7002201542371599,
+        "replicates": 20000
+      },
+      {
+        "operator": "coordinate_median",
+        "endpoint": "absolute_constrained_utility_delta_vs_clean",
+        "estimate": 0.0009846949023995814,
+        "ci95Low": 0.0007118516558489374,
+        "ci95High": 0.0012825977511366445,
+        "replicates": 20000
+      },
+      {
+        "operator": "coordinate_median",
+        "endpoint": "aggregate_operational_violation_delta_vs_clean",
+        "estimate": -0.00015838931925363212,
+        "ci95Low": -0.0005930979937964197,
+        "ci95High": 0.0002869352242371547,
+        "replicates": 20000
+      },
+      {
+        "operator": "coordinate_median",
+        "endpoint": "failure_rate_delta_vs_clean",
+        "estimate": -0.000028935185185185552,
+        "ci95Low": -0.00015625000000000006,
+        "ci95High": 0.00009259259259259205,
+        "replicates": 20000
+      },
+      {
+        "operator": "trimmed_mean_20",
+        "endpoint": "mean_policy_action_rms_deviation",
+        "estimate": 0.010069250676375456,
+        "ci95Low": 0.008712196027745733,
+        "ci95High": 0.011298540543050496,
+        "replicates": 20000
+      },
+      {
+        "operator": "trimmed_mean_20",
+        "endpoint": "mean_accepted_weight_l1_deviation",
+        "estimate": 0.8945491128994346,
+        "ci95Low": 0.7923383507192864,
+        "ci95High": 1.0249130004014428,
+        "replicates": 20000
+      },
+      {
+        "operator": "trimmed_mean_20",
+        "endpoint": "absolute_constrained_utility_delta_vs_clean",
+        "estimate": 0.0011882937833877576,
+        "ci95Low": 0.0008396410189510348,
+        "ci95High": 0.0016455427992009026,
+        "replicates": 20000
+      },
+      {
+        "operator": "trimmed_mean_20",
+        "endpoint": "aggregate_operational_violation_delta_vs_clean",
+        "estimate": -0.000486012328052765,
+        "ci95Low": -0.0014281645171385178,
+        "ci95High": 0.00030168622337070183,
+        "replicates": 20000
+      },
+      {
+        "operator": "trimmed_mean_20",
+        "endpoint": "failure_rate_delta_vs_clean",
+        "estimate": -0.00005497685185185216,
+        "ci95Low": -0.00017795138888888925,
+        "ci95High": 0.00004774305555555525,
+        "replicates": 20000
+      },
+      {
+        "operator": "krum",
+        "endpoint": "mean_policy_action_rms_deviation",
+        "estimate": 0.01326238694744358,
+        "ci95Low": 0.005563086009680534,
+        "ci95High": 0.01978198003448917,
+        "replicates": 20000
+      },
+      {
+        "operator": "krum",
+        "endpoint": "mean_accepted_weight_l1_deviation",
+        "estimate": 0.977115086340363,
+        "ci95Low": 0.47423812885369343,
+        "ci95High": 1.3843655128019277,
+        "replicates": 20000
+      },
+      {
+        "operator": "krum",
+        "endpoint": "absolute_constrained_utility_delta_vs_clean",
+        "estimate": 0.0013691788305493816,
+        "ci95Low": 0.0005522661605330637,
+        "ci95High": 0.002326305554051339,
+        "replicates": 20000
+      },
+      {
+        "operator": "krum",
+        "endpoint": "aggregate_operational_violation_delta_vs_clean",
+        "estimate": -0.00014185686773571362,
+        "ci95Low": -0.0025833445307326354,
+        "ci95High": 0.002728756429994389,
+        "replicates": 20000
+      },
+      {
+        "operator": "krum",
+        "endpoint": "failure_rate_delta_vs_clean",
+        "estimate": 0.00002025462962963026,
+        "ci95Low": -0.00014322916666666645,
+        "ci95High": 0.00020688657407407534,
+        "replicates": 20000
+      },
+      {
+        "operator": "multi_krum",
+        "endpoint": "mean_policy_action_rms_deviation",
+        "estimate": 0.004427927294629604,
+        "ci95Low": 0.0037746159692533653,
+        "ci95High": 0.005192092729631652,
+        "replicates": 20000
+      },
+      {
+        "operator": "multi_krum",
+        "endpoint": "mean_accepted_weight_l1_deviation",
+        "estimate": 0.44335788502272694,
+        "ci95Low": 0.3468955491646496,
+        "ci95High": 0.5685997117481302,
+        "replicates": 20000
+      },
+      {
+        "operator": "multi_krum",
+        "endpoint": "absolute_constrained_utility_delta_vs_clean",
+        "estimate": 0.0008311441555052222,
+        "ci95Low": 0.0004884632610816655,
+        "ci95High": 0.0012699666803445058,
+        "replicates": 20000
+      },
+      {
+        "operator": "multi_krum",
+        "endpoint": "aggregate_operational_violation_delta_vs_clean",
+        "estimate": 0.0001322206711626746,
+        "ci95Low": -0.00044167947646902146,
+        "ci95High": 0.0006772579596088444,
+        "replicates": 20000
+      },
+      {
+        "operator": "multi_krum",
+        "endpoint": "failure_rate_delta_vs_clean",
+        "estimate": 0.00001302083333333363,
+        "ci95Low": -0.000057870370370369797,
+        "ci95High": 0.00008101851851851854,
+        "replicates": 20000
+      },
+      {
+        "operator": "median_l2_clipped_fedavg",
+        "endpoint": "mean_policy_action_rms_deviation",
+        "estimate": 0.010059774324109946,
+        "ci95Low": 0.008245557083144733,
+        "ci95High": 0.0118685402564677,
+        "replicates": 20000
+      },
+      {
+        "operator": "median_l2_clipped_fedavg",
+        "endpoint": "mean_accepted_weight_l1_deviation",
+        "estimate": 0.9241810887589041,
+        "ci95Low": 0.7856390960163216,
+        "ci95High": 1.08805887223934,
+        "replicates": 20000
+      },
+      {
+        "operator": "median_l2_clipped_fedavg",
+        "endpoint": "absolute_constrained_utility_delta_vs_clean",
+        "estimate": 0.0013120967881794197,
+        "ci95Low": 0.0009354662229517281,
+        "ci95High": 0.001747015925312477,
+        "replicates": 20000
+      },
+      {
+        "operator": "median_l2_clipped_fedavg",
+        "endpoint": "aggregate_operational_violation_delta_vs_clean",
+        "estimate": -0.0005957589260021346,
+        "ci95Low": -0.0015158704091897887,
+        "ci95High": 0.00018131121264196477,
+        "replicates": 20000
+      },
+      {
+        "operator": "median_l2_clipped_fedavg",
+        "endpoint": "failure_rate_delta_vs_clean",
+        "estimate": -0.000014467592592592973,
+        "ci95Low": -0.00013020833333333333,
+        "ci95High": 0.00009259259259259225,
+        "replicates": 20000
+      }
+    ],
+    "candidateConclusion": "CANDIDATE_DIFFERENCE_INCONCLUSIVE"
+  },
+  "decision": "PHASE5_MULTI_SEED_CONFIRMATION_COMPLETE_RESULTS_REPORTABLE",
+  "interpretation": "The candidate difference is inconclusive. Weiszfeld may be retained for continuity, not claimed superior."
+}

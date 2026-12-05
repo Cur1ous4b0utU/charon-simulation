@@ -27,10 +27,32 @@ async function main() {
     // Save
     const dir = `./deployments/${hre.network.name}`;
     if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(`${dir}/Groth16Verifier.json`, JSON.stringify({ address: verifier.target }, null, 2));
-    fs.writeFileSync(`${dir}/TargetReceiver.json`, JSON.stringify({ address: target.target }, null, 2));
+    await saveDeployment(dir, "Groth16Verifier", verifier);
+    await saveDeployment(dir, "TargetReceiver", target);
 
     console.log(`\n🎉 Destination chain deployment complete!\n`);
+}
+
+async function saveDeployment(dir, name, contract) {
+    const deploymentTx = contract.deploymentTransaction();
+    const receipt = await deploymentTx.wait();
+    const chain = await hre.ethers.provider.getNetwork();
+    const block = await hre.ethers.provider.getBlock(receipt.blockNumber);
+    const gasPrice = receipt.gasPrice || 0n;
+    fs.writeFileSync(`${dir}/${name}.json`, JSON.stringify({
+        schemaVersion: 2,
+        address: await contract.getAddress(),
+        network: hre.network.name,
+        chainId: Number(chain.chainId),
+        deploymentTransactionHash: receipt.hash,
+        deployer: receipt.from,
+        blockNumber: receipt.blockNumber,
+        blockHash: receipt.blockHash,
+        blockTimestampUtc: block ? new Date(Number(block.timestamp) * 1000).toISOString() : null,
+        gasUsed: receipt.gasUsed.toString(),
+        effectiveGasPriceWei: gasPrice.toString(),
+        transactionCostWei: (receipt.gasUsed * gasPrice).toString()
+    }, null, 2));
 }
 
 main().catch(e => { console.error(e); process.exitCode = 1; });

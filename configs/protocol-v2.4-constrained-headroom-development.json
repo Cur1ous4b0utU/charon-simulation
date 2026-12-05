@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.4.0-gate-a-development",
+  "status": "predeclared-development-headroom-audit-no-learning",
+  "objectiveOrder": ["security", "latency", "cost", "load", "reliability"],
+  "seedGovernance": {
+    "trainingSeeds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+    "staticBaselineTuningSeeds": [21, 22, 23, 24, 25, 26, 27, 28, 29, 30],
+    "developmentGateSeeds": [31, 32, 33, 34, 35, 36, 37, 38, 39, 40],
+    "lockedFinalSeeds": [41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60],
+    "lockedValidationSeeds": [61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80]
+  },
+  "workload": {
+    "transactions": 1000,
+    "epochRequests": 100,
+    "families": ["cost_budget", "failure_budget", "sla_mix", "joint_constraints"],
+    "familyConstraints": {
+      "cost_budget": {"costBudgetPerRequest": 22.5, "failureBudgetRate": 0.010, "deadlineBaseMs": 380, "reliabilityTargetBase": 0.990},
+      "failure_budget": {"costBudgetPerRequest": 28.0, "failureBudgetRate": 0.004, "deadlineBaseMs": 380, "reliabilityTargetBase": 0.996},
+      "sla_mix": {"costBudgetPerRequest": 25.0, "failureBudgetRate": 0.007, "deadlineBaseMs": 300, "reliabilityTargetBase": 0.993},
+      "joint_constraints": {"costBudgetPerRequest": 23.5, "failureBudgetRate": 0.005, "deadlineBaseMs": 320, "reliabilityTargetBase": 0.995}
+    }
+  },
+  "timing": {
+    "decisionAtEpochBoundary": true,
+    "activationDelayEpochs": 1,
+    "fastLoopBlocksOnController": false,
+    "nextEpochContractAnnounced": true,
+    "futureRelayTelemetryVisible": false,
+    "futureOutcomeDrawsVisible": false
+  },
+  "weightSpace": {"min": 12, "max": 38, "total": 100, "gridStep": 4, "maxCoordinateDeltaPerEpoch": 8},
+  "routing": {"latencyScaleMs": 1000, "costScaleGwei": 75},
+  "utility": {
+    "evaluationUtilityWeights": [20, 20, 20, 20, 20],
+    "latencyScaleMs": 1000,
+    "costScaleGwei": 75,
+    "queueDelayScaleMs": 1000,
+    "lambdaQueue": 1,
+    "lambdaFailure": 2
+  },
+  "constraintPenalties": {
+    "costOvershootFraction": 0.25,
+    "failureBudgetExcessRate": 4.0,
+    "latencyViolationArea": 0.20,
+    "reliabilityShortfallArea": 2.0
+  },
+  "baselines": {
+    "tunedAcheronWeights": [14.666666666666666, 28, 14.666666666666666, 14.666666666666666, 28],
+    "simpleProfiles": {
+      "hold": [14.666666666666666, 28, 14.666666666666666, 14.666666666666666, 28],
+      "latency": [12, 38, 12, 12, 26],
+      "cost": [12, 20, 38, 18, 12],
+      "reliability": [12, 26, 12, 12, 38]
+    },
+    "primalDual": {"stepSize": 10, "decay": 0.85}
+  },
+  "gateA": {
+    "minimumOracleGainOverTunedAcheron": 0.005,
+    "minimumOracleGainOverBestSimpleAdaptive": 0.005,
+    "minimumFamiliesWithPositiveGain": 3,
+    "requireLowerAggregateOperationalViolation": true,
+    "advanceOnlyIfAllCriteriaPass": true
+  },
+  "gateA1": {
+    "minimumHindsightWitnessGainOverBestStatic": 0.005,
+    "minimumCausalMpcGainOverBestStatic": 0.005,
+    "minimumCausalMpcGainOverBestSimpleAdaptive": 0.005,
+    "interpretHindsightAsFeasibleLowerBoundNotUpperBound": true
+  },
+  "gateA2": {
+    "candidateShortlistSize": 32,
+    "empiricalForecastTuningGrid": {
+      "windowRequests": [50, 100],
+      "ensembleBlocks": [4],
+      "riskPenalty": [0, 0.5, 1],
+      "improvementMargin": [0, 0.001]
+    },
+    "minimumExpectedTelemetryWitnessGainOverBestStatic": 0.005,
+    "minimumSafeEmpiricalMpcGainOverBestStatic": 0.005,
+    "minimumSafeEmpiricalMpcGainOverBestSimpleAdaptive": 0.005,
+    "futureSuccessDrawsForbidden": true
+  }
+}

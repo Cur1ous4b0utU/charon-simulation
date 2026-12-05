@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "runId": "centered-five-public-base-ethereum-attested-deployment-01",
+  "createdAtUtc": "2026-08-11T14:56:19.194Z",
+  "profile": "centered-five-trust-v3-threshold-attested-public-v1",
+  "config": {
+    "path": "configs/centered-five-public-attested-base-ethereum-v1.json",
+    "sha256": "96e54c64be8bdfa0f2e70fb1b5e7bf2e48083914e44b1161ca956825f6f70320"
+  },
+  "sourceStack": {
+    "path": "deployments/centered-five-public/baseSepolia-ethereumSepolia-hyperlane-v1.json",
+    "sha256": "3e0d4bbcc02c12aa25c9bc8f91a8a3c26a85f034cffb43d1876ae188f91e2246"
+  },
+  "actor": {
+    "algorithmSeed": 801,
+    "parameterCount": 21258,
+    "architecture": [
+      26,
+      128,
+      128,
+      10
+    ],
+    "actionCoordinates": 5,
+    "fixedModel": "evidence/e2e-e0/centered-five-fixed-runtime-equivalence-canonical-01/models/algorithm-seed-801.fixed.json",
+    "fixedModelSha256": "62146bd85ee0df7c93429bd3b5313e4fdbaa8115a0ef2a8323a2eb099ff7da8a",
+    "canonicalModelCommitment": "0x2b4c843c1fa13dc1929d7f2686e7b7e7600bd05d5c87dcae2bc8abdc5a4735b7",
+    "modelNeuronRoot": "0xd42945af3bb99f796f47265ea69f9ce4dd082510b1834c3df11c641858aae62e",
+    "modelBindingHash": "0x4efa7c3cfbc7900441b68f0e5f962c8f2819cdf9330b87f7ecf0d88671a3bf7e"
+  },
+  "scenario3": {
+    "jointParameterCount": 62732,
+    "localEvidence": "evidence/scenario3/scenario3-centered-five-geometric-median-fraud-proof-canonical-02/summary.json",
+    "localEvidenceSha256": "098fa8ffbcc5343f22e80c7de9e0191a15357bac1362ccdd49b53324fd2ece48",
+    "verifiedProofs": 120,
+    "registryContract": "CenteredFiveGeometricMedianFraudProofRegistry",
+    "numBlocks": 3921
+  },
+  "source": {
+    "network": "baseSepolia",
+    "chainId": 84532,
+    "signer": "0x55D6d835Ac23490885055eB872b6b524Df84A833",
+    "verifier": "0x2b74E383dfcE286E2a781121fecD2C2EF50e1F77",
+    "registry": "0xb0EB4db23173BF83E502807298cd2379E31eEc52",
+    "router": "0x483e601C36890bFF4F617BDA601371d67697c407",
+    "adapter": "0x871f9Ff2c9528dbC96D9657685eCaE611C0068a8",
+    "adapterId": "0x87820f9da905fd5210c0cb5886cb7ee1aacfed7a1f0312e0869860808951562e"
+  },
+  "destination": {
+    "network": "ethereumSepolia",
+    "chainId": 11155111,
+    "receiver": "0x1E12aEDcF5505FEB6E26e83f02106B55580B0985",
+    "application": "0x1C8Aa750A501215a62dBbD26138BFCE4cC5D2a78",
+    "revertingTarget": "0xd5FF1c3241D7566b330bb1b504691d7040434d58"
+  },
+  "attestation": {
+    "reporters": [
+      "0x8c52DEc60F48cF60ed11809649d032B9f590B4a8",
+      "0x457EBacabDe1BB78CbB4F5FbD214B4401fDf43F5",
+      "0xAccC67E8a5fA3440531B20Ae38A0f91cb690F5dd"
+    ],
+    "threshold": 2,
+    "minimumConfirmations": 12
+  },
+  "bindingChecks": {
+    "routerRegistry": true,
+    "modelRoot": true,
+    "modelBinding": true
+  },
+  "transactions": {
+    "receiverDeployment": {
+      "transactionHash": "0xd61d7958a586e648c34b138076b4f5ce9398dfac62368ba34ac82ed942502ffe",
+      "status": 1,
+      "blockNumber": 11466899,
+      "blockHash": "0x3ee75861831792e82d214704fbff9ce3254eea04b65e1bc92650bbf3907a1ab7",
+      "blockTimestampUtc": "2026-08-11T14:55:36.000Z",
+      "gasUsed": "734747",
+      "gasPriceWei": "1003827891",
+      "costWei": "737559531428577"
+    },
+    "applicationDeployment": {
+      "transactionHash": "0x90cb7041e393b24ef8b236b11af3b3f66feef556f208307ec0c9cf0a2d41346b",
+      "status": 1,
+      "blockNumber": 11466900,
+      "blockHash": "0xe54887079c6d3b43d9a599c9bc4c7007ff2b42f68a19551ac39814b01fedbb48",
+      "blockTimestampUtc": "2026-08-11T14:55:48.000Z",
+      "gasUsed": "199989",
+      "gasPriceWei": "961569898",
+      "costWei": "192303402331122"
+    },
+    "revertingTargetDeployment": {
+      "transactionHash": "0x04747944b64a8999adeb1226787deadd1e01033d9afca2894e8a36195516210e",
+      "status": 1,
+      "blockNumber": 11466901,
+      "blockHash": "0xa5e18f0bdce0c94b00564a401e35ecca5880b66e1ef281721a41412d5d8aaf04",
+      "blockTimestampUtc": "2026-08-11T14:56:00.000Z",
+      "gasUsed": "69215",
+      "gasPriceWei": "1081590128",
+      "costWei": "74862260709520"
+    },
+    "adapterDeployment": {
+      "transactionHash": "0xc274da0293d96ea5b38cb8e878f2f1a1bf20112e773bbd3e0581e19f90cfcee4",
+      "status": 1,
+      "blockNumber": 45345939,
+      "blockHash": "0x4e9003783cee53fb8ee2bbf750eb0c94cbd38313bc6544e3de8f47c87054d7a5",
+      "blockTimestampUtc": "2026-08-11T14:56:06.000Z",
+      "gasUsed": "1293746",
+      "gasPriceWei": "6000000",
+      "costWei": "7762476000000"
+    },
+    "receiverBinding": {
+      "transactionHash": "0xb53bfeaf5db729e23067c685505ddc7df22b1a2cfb9fa534f8c740637c510815",
+      "status": 1,
+      "blockNumber": 11466902,
+      "blockHash": "0x36613ecc1a73f50aa436f597e781d60d80f12024294edad6b75d3863e48a0176",
+      "blockTimestampUtc": "2026-08-11T14:56:12.000Z",
+      "gasUsed": "44236",
+      "gasPriceWei": "1037610443",
+      "costWei": "45899735556548"
+    },
+    "routerAuthorization": {
+      "transactionHash": "0xe365e4fcfb1ad3d2798e65e9bf71db450193d7568abb1d6be6016322c4908c15",
+      "status": 1,
+      "blockNumber": 45345945,
+      "blockHash": "0x35834bb5c052918a0b03f5b11fed6574669090d650f285b35a894d9146e29411",
+      "blockTimestampUtc": "2026-08-11T14:56:18.000Z",
+      "gasUsed": "46317",
+      "gasPriceWei": "6000000",
+      "costWei": "277902000000"
+    }
+  },
+  "claimScope": {
+    "positive": "A frozen centered-five actor, Trust V3 decision, selected adapter, destination execution receipt, and finality receipt are bound end to end under a fixed 2-of-3 reporter quorum.",
+    "limitations": [
+      "This provider profile is operationally independent of Hyperlane but is not a destination light client.",
+      "The locally held reporter keys demonstrate threshold enforcement, not organizational independence.",
+      "Testnet evidence is not a mainnet-economic security result."
+    ]
+  },
+  "status": "CENTERED_FIVE_V3_THRESHOLD_ATTESTED_PROVIDER_DEPLOYED_AND_BOUND"
+}

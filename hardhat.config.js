@@ -3,6 +3,10 @@ require('dotenv').config();
 
 const { BASE_SEPOLIA_RPC_URL, MY_PRIVATE_KEY, ETHEREUM_SEPOLIA_RPC_URL } = process.env;
 
+function configuredAccounts(key) {
+  return key ? [`0x${key.replace(/^0x/i, '')}`] : [];
+}
+
 if (!BASE_SEPOLIA_RPC_URL) {
   throw new Error('Missing BASE_SEPOLIA_RPC_URL in .env');
 }
@@ -86,11 +90,11 @@ module.exports = {
     // === SOURCE / DESTINATION ===
     sourceChain: {
       url: "http://127.0.0.1:8548",
-      accounts: ['0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80']
+      accounts: configuredAccounts(process.env.PRIVATE_KEY_SC1)
     },
     destinationChain: {
       url: "http://127.0.0.1:8549",
-      accounts: ['0x701b615bbdfb9de65240bc28bd21bbc0d996645a3dd57e7b12bc2bdf6f192c82']
+      accounts: configuredAccounts(process.env.PRIVATE_KEY_DC1 || process.env.PRIVATE_KEY)
     }
   },
 

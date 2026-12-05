@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "runId": "safe-gate-ood-checkpoint-smoke-20260808",
+  "scenario": "post_final_safe_gate_ood",
+  "seed": "601",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-08T15:20:39.683Z",
+  "config": {
+    "runId": "safe-gate-ood-checkpoint-smoke-20260808",
+    "smoke": true,
+    "configPath": "configs\\post-final-safe-gate-ood-v1.json",
+    "actors": [
+      351
+    ],
+    "seeds": [
+      601
+    ],
+    "schedules": [
+      "persistent_blocks"
+    ],
+    "profiles": [
+      "trace_grounded"
+    ],
+    "oodCells": [
+      "nominal",
+      "latency_shift"
+    ],
+    "noRetuning": true
+  },
+  "files": [
+    "decision-calibration.csv",
+    "episode-outcomes.csv",
+    "calibration-bins.csv",
+    "summary.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

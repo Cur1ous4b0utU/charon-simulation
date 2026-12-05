@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-a4-intrinsic-four-weiszfeld-convergence-v1",
+  "status": "post-review-diagnostic-frozen-before-a4-downstream-outcomes",
+  "researchQuestion": "Is the 12/30 degradation in the retained Phase-5 terminal tensors materially caused by truncating joint Weiszfeld aggregation at ten iterations?",
+  "sourcePhase5Config": "configs/review-phase5-robust-aggregation-v1.json",
+  "sourcePhase5Evidence": "evidence/review-phase5-robust-aggregation/intrinsic-four-robust-aggregation-corruption-sweep-pilot-01",
+  "sourceTensorSha256": "ec3edc5d8210442660e19f7aaeb9f07cd493e51bed1477c05aa9f49562386786",
+  "sourceDiagnosticSeed": 1181,
+  "architecture": {
+    "actionMapping": "intrinsic_four",
+    "actorParameters": 21000,
+    "fullTensorParameters": 62218,
+    "aggregationScope": "joint_actor_q1_q2",
+    "initialization": "arithmetic_mean_of_submitted_worker_tensors"
+  },
+  "campaign": {
+    "attacks": [
+      {"id": "model_replacement", "replacementScale": 10},
+      {"id": "normalized", "normalizedScale": 2},
+      {"id": "min_max", "adaptiveBoundaryFraction": 1}
+    ],
+    "maliciousWorkers": [9, 12, 14],
+    "iterationProfiles": [10, 25, 50],
+    "convergedProfile": {
+      "maximumIterations": 1000,
+      "distanceTolerance": 0.000001,
+      "movementTolerance": 1e-12,
+      "stationarityEpsilon": 1e-12,
+      "stoppingRule": "first movement below 1e-12, or exact-worker coincidence below the Phase-5 distance tolerance 1e-6"
+    },
+    "reusePhase5Workloads": true,
+    "retrain": false,
+    "coordinateMedianInitialization": false
+  },
+  "materiality": {
+    "relaySelectionDisagreementAbsoluteReduction": 0.005,
+    "absoluteUtilityEffectReduction": 0.003,
+    "role": "descriptive diagnostic thresholds fixed before A4 downstream evaluation; not a confirmatory statistical gate"
+  },
+  "knownBeforeRun": {
+    "cleanTenStepMovement": 7.194752839809484e-11,
+    "attackedMovementExamplesObservedInExistingPhase5Diagnostics": true,
+    "downstreamIteration25Iteration50AndConvergedOutcomesInspected": false
+  },
+  "claimBoundary": {
+    "allowed": "A frozen-tensor diagnostic of whether additional Weiszfeld iterations materially change the named Phase-5 attack outcomes at 9/30, 12/30, and 14/30.",
+    "disallowed": "No retraining claim, no universal Byzantine guarantee, no new locked-final inference, and no claim that coordinate-median initialization was evaluated."
+  },
+  "outputDefaults": {
+    "folder": "review-a4-weiszfeld-convergence",
+    "runId": "intrinsic-four-weiszfeld-iteration-sensitivity-02"
+  }
+}

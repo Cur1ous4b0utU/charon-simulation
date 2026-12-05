@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.8.1-demonstration-warmstarted-cumulative-sac-development",
+  "canonical": false,
+  "smoke": true,
+  "algorithmSeeds": [
+    161
+  ],
+  "episodes": 6,
+  "transactions": 400,
+  "completedModels": 1,
+  "actorHashes": [
+    {
+      "algorithmSeed": 161,
+      "sha256": "fc346d3cef9193f0b784d3c2af95e893b9388d28de5c5f262b949c5f957a796a"
+    }
+  ],
+  "daoRuntimeActions": false,
+  "mpcRuntimeActions": false,
+  "teacherRuntimeActions": false,
+  "trainingOnlyTeacher": true,
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

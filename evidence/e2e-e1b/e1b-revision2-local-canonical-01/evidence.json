@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "charon-e2e-e1b-revision2-v1",
+  "runId": "e1b-revision2-local-canonical-01",
+  "createdAtUtc": "2026-08-04T09:12:35.049Z",
+  "execution": {
+    "network": "hardhat",
+    "chainId": 31337
+  },
+  "source": {
+    "actorFile": "evidence\\e2e-e0\\e0-fixed-actor-canonical-01\\models\\algorithm-seed-351.fixed.json",
+    "actorFileSha256": "8c6263db2ceb287998825eaf41ceea350fa20d989d5fd08cab2f07fdd2781a85",
+    "sourceArtifactFile": "evidence\\e2e-e1b\\e1b-optimistic-inference-local-02\\data-availability-artifact.json",
+    "sourceArtifactSha256": "a87e8bfc9b478ca10e5425b3a4fab31df2bf7c67102949c7e99683e0aa837f35",
+    "modelCommitmentSha256": "769cd8951ad92e0ded16be64f6ff21efee0a7643cecaf3b8281e08ee5dcc2ebb"
+  },
+  "commitments": {
+    "parameterCount": 21000,
+    "neuronBlocks": 264,
+    "modelNeuronRoot": "0x6e3980abb27c1466b145c4cc95ea06229aa0703da186e8633bde55da1815fd1a",
+    "artifactHash": "0x65e713b32d2e9e53ac5dd12d11fbb977b8f904e29083f448647bbb2f37b9ff79",
+    "artifactChunkRoot": "0x9995be9e90a33e0ae20bbf5949959ab8b63ea140d6db92ce77dce228acd8d770",
+    "artifactBytes": 249843,
+    "artifactChunks": 244,
+    "currentWeightHash": "0x87fb30f1ad8cc80a1de329cbb50e53317f8911fed5aa6f26bd9977cfb5fbd84a",
+    "projectedWeightHash": "0xc13abbecad443b64d8c8988be3f498a15f29c1cf3f5b8fc5758ecf3b9b209502",
+    "acceptedWeightHash": "0xc13abbecad443b64d8c8988be3f498a15f29c1cf3f5b8fc5758ecf3b9b209502"
+  },
+  "policy": {
+    "currentWeights": [
+      "20000000000",
+      "28000000000",
+      "28000000000",
+      "12000000000",
+      "12000000000"
+    ],
+    "action": [
+      "383744920",
+      "-138080494",
+      "-447732513",
+      "141283839"
+    ],
+    "projectedWeights": [
+      "21534979680",
+      "27447678024",
+      "26209069948",
+      "12565135356",
+      "12243136992"
+    ],
+    "acceptedWeights": [
+      "21534979680",
+      "27447678024",
+      "26209069948",
+      "12565135356",
+      "12243136992"
+    ],
+    "holdExpectedScore": "500000000",
+    "proposedExpectedScore": "496000000",
+    "maximumDegradation": "5000000",
+    "accepted": true,
+    "scoreBindingBoundary": "Committed scalar gate scores; E2 must recompute them from authenticated telemetry and candidate state."
+  },
+  "contracts": {
+    "inferenceVerifier": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "policyVerifier": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+    "registry": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+    "proposer": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "challenger": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+    "proposerBondWei": "10000000000000000",
+    "challengerBondWei": "1000000000000000",
+    "challengeWindowBlocks": 2000,
+    "responseBlocks": 20
+  },
+  "checks": {
+    "validPolicyFraudulent": false,
+    "projectionFraudDetected": true,
+    "unavailableProposalRejected": true
+  },
+  "receipts": [
+    {
+      "operation": "deploy_inference_verifier",
+      "gasUsed": "956102",
+      "transactionHash": "0x654e1d9569bd7d72b5ff0f37d52f384d106a912e47c916ed414a36571b14e719"
+    },
+    {
+      "operation": "deploy_policy_verifier",
+      "gasUsed": "916187",
+      "transactionHash": "0x585cc5bed215c4ab2ede1539dd358abb896ab349d28401eaf4bbb81ef80b4729"
+    },
+    {
+      "operation": "deploy_registry_v2",
+      "gasUsed": "2491685",
+      "transactionHash": "0xaed7a0c0ce8e4a60decf4d4216ad12060fb461ec621fba318563b42f3a0206dc"
+    },
+    {
+      "operation": "authorize_model",
+      "gasUsed": "46073",
+      "transactionHash": "0xcc37786c42c54b44b2d8fb14d368782da29fd289d6d07b2e9440a913aa2e9020"
+    },
+    {
+      "operation": "propose_valid",
+      "gasUsed": "566897",
+      "transactionHash": "0xbe46a9872ad80e7e55e151a513449f6122c7655c0efe17d071fba58b6a588444",
+      "proposalId": "0xd7a66dc129ddf753e54e68863fb0556d95b566d30d1394bdb0b10ab0de739fd0"
+    },
+    {
+      "operation": "challenge_valid_policy",
+      "gasUsed": "223435",
+      "transactionHash": "0x3e594ae91689e080529a8e7fd15cfee6557f92bda0f631d8d46919916d4c2957",
+      "fraudulent": false
+    },
+    {
+      "operation": "request_action_preimage",
+      "gasUsed": "121936",
+      "transactionHash": "0x828bf9cae15673cff7b2df731d42f640f049402afb8de78cd25040de468b2130"
+    },
+    {
+      "operation": "reveal_action_preimage",
+      "gasUsed": "51452",
+      "transactionHash": "0xe7321e7b6c45d137b66f758045af8da1f143dce133262bdba6134627b7e7c709"
+    },
+    {
+      "operation": "request_neuron_preimage",
+      "gasUsed": "141864",
+      "transactionHash": "0x6592b8ef73c5de991413609466786cd28f86acd7a7ea6deba353fb9c4c14e53c"
+    },
+    {
+      "operation": "reveal_neuron_preimage",
+      "gasUsed": "142840",
+      "transactionHash": "0xfe6406790c12971bd4f7b4509771a0da70b4f17becf4c6c09df338e4a952bce9"
+    },
+    {
+      "operation": "request_last_artifact_chunk",
+      "gasUsed": "121168",
+      "transactionHash": "0x420f9ff18e9ffb6838fe6938564b75785553080627d1da4e8b952be3258d9bde"
+    },
+    {
+      "operation": "reveal_last_artifact_chunk",
+      "gasUsed": "78976",
+      "transactionHash": "0x437ee9e34b4fbb2832f6331e24b349d478f165d3b583613692431fead0cd4bb6"
+    },
+    {
+      "operation": "propose_projection_fraud",
+      "gasUsed": "549797",
+      "transactionHash": "0xa26c3a79de4263c724dc69239cddd2b904d27dc5122ea7dd0e56ccc61bd24db5",
+      "proposalId": "0xe0402d91f0215072766ec07a6c29084d5291398e59d857d79f3aa314a7ae48df"
+    },
+    {
+      "operation": "challenge_projection_fraud",
+      "gasUsed": "223008",
+      "transactionHash": "0xfe4c05857b29d8abc06e29b3bbf46d023047911ca48143655f3ed5e6be3a208b",
+      "fraudulent": true
+    },
+    {
+      "operation": "propose_unavailable",
+      "gasUsed": "549797",
+      "transactionHash": "0xc126302ee74c799dd8d9df702aa53a921a76b2e3a2429055ca8363e1c8eb0299",
+      "proposalId": "0x0cafc5ecd87115987189f2c8f4fdb1bcaaa1fc7c7f92fe0036c5b46964aee964"
+    },
+    {
+      "operation": "request_unavailable_observation",
+      "gasUsed": "102012",
+      "transactionHash": "0x4730e4e91cd9b17da5b2f2ef713403fd0afd9f62255f97da5d0778ae83a55f9b"
+    },
+    {
+      "operation": "expire_unavailable_observation",
+      "gasUsed": "45456",
+      "transactionHash": "0x4492e3ca98140e20d0f251677fd8c69f4e71a0023a6dcaa7ddb04bb716e7f061"
+    }
+  ],
+  "decision": "E1B_REVISION2_LOCAL_TRUST_BINDINGS_PASS",
+  "remainingBoundary": [
+    "Causal recomputation of gate scores",
+    "Candidate authorization and route selection",
+    "Adapter dispatch and destination finality"
+  ]
+}

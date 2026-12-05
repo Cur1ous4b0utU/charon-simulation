@@ -1,0 +1,316 @@
+{
+  "schemaVersion": 1,
+  "status": "diagnostic-not-advancement-evidence",
+  "sourceAuditFile": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\representational-audit\\weight-space-ceiling-coarse-canonical-01\\audit.json",
+  "seeds": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40
+  ],
+  "transactions": 1000,
+  "cells": [
+    "nominal",
+    "latency",
+    "capacity",
+    "reliability",
+    "cost",
+    "eligibility",
+    "security"
+  ],
+  "candidates": [
+    {
+      "id": "14.666666666667|28.000000000000|14.666666666667|14.666666666667|28.000000000000",
+      "weights": [
+        14.666666666666666,
+        28,
+        14.666666666666666,
+        14.666666666666666,
+        28
+      ],
+      "roles": [
+        "tuned_acheron"
+      ]
+    },
+    {
+      "id": "12.000000000000|32.000000000000|16.000000000000|12.000000000000|28.000000000000",
+      "weights": [
+        12,
+        32,
+        16,
+        12,
+        28
+      ],
+      "roles": [
+        "global_best"
+      ]
+    },
+    {
+      "id": "20.000000000000|36.000000000000|16.000000000000|12.000000000000|16.000000000000",
+      "weights": [
+        20,
+        36,
+        16,
+        12,
+        16
+      ],
+      "roles": [
+        "cell_best:nominal"
+      ]
+    },
+    {
+      "id": "12.000000000000|36.000000000000|16.000000000000|12.000000000000|24.000000000000",
+      "weights": [
+        12,
+        36,
+        16,
+        12,
+        24
+      ],
+      "roles": [
+        "cell_best:latency",
+        "cell_best:security"
+      ]
+    },
+    {
+      "id": "12.000000000000|36.000000000000|20.000000000000|12.000000000000|20.000000000000",
+      "weights": [
+        12,
+        36,
+        20,
+        12,
+        20
+      ],
+      "roles": [
+        "cell_best:capacity"
+      ]
+    },
+    {
+      "id": "12.000000000000|28.000000000000|16.000000000000|12.000000000000|32.000000000000",
+      "weights": [
+        12,
+        28,
+        16,
+        12,
+        32
+      ],
+      "roles": [
+        "cell_best:reliability"
+      ]
+    },
+    {
+      "id": "12.000000000000|36.000000000000|16.000000000000|16.000000000000|20.000000000000",
+      "weights": [
+        12,
+        36,
+        16,
+        16,
+        20
+      ],
+      "roles": [
+        "cell_best:cost"
+      ]
+    },
+    {
+      "id": "24.000000000000|36.000000000000|16.000000000000|12.000000000000|12.000000000000",
+      "weights": [
+        24,
+        36,
+        16,
+        12,
+        12
+      ],
+      "roles": [
+        "cell_best:eligibility"
+      ]
+    }
+  ],
+  "ceiling": [
+    {
+      "disturbance_cell": "nominal",
+      "phase": "pre",
+      "best_candidate_id": "24.000000000000|36.000000000000|16.000000000000|12.000000000000|12.000000000000",
+      "best_candidate_roles": "cell_best:eligibility",
+      "best_mean_reward": 0.8006394141800002,
+      "acheron_mean_reward": 0.79992334642,
+      "paired_headroom_mean": 0.0007160677600000276,
+      "paired_headroom_sd": 0.004353496319523221,
+      "paired_headroom_ci95_low_normal": -0.0011919361272087893,
+      "paired_headroom_ci95_high_normal": 0.0026240716472088446
+    },
+    {
+      "disturbance_cell": "nominal",
+      "phase": "post",
+      "best_candidate_id": "12.000000000000|32.000000000000|16.000000000000|12.000000000000|28.000000000000",
+      "best_candidate_roles": "global_best",
+      "best_mean_reward": 0.8020985791666666,
+      "acheron_mean_reward": 0.80063309904,
+      "paired_headroom_mean": 0.0014654801266665463,
+      "paired_headroom_sd": 0.002315634432425432,
+      "paired_headroom_ci95_low_normal": 0.00045060859028583423,
+      "paired_headroom_ci95_high_normal": 0.002480351663047258
+    },
+    {
+      "disturbance_cell": "latency",
+      "phase": "pre",
+      "best_candidate_id": "24.000000000000|36.000000000000|16.000000000000|12.000000000000|12.000000000000",
+      "best_candidate_roles": "cell_best:eligibility",
+      "best_mean_reward": 0.8006433121200001,
+      "acheron_mean_reward": 0.79993365058,
+      "paired_headroom_mean": 0.0007096615400000339,
+      "paired_headroom_sd": 0.004356979361650538,
+      "paired_headroom_ci95_low_normal": -0.0011998688577259577,
+      "paired_headroom_ci95_high_normal": 0.0026191919377260256
+    },
+    {
+      "disturbance_cell": "latency",
+      "phase": "post",
+      "best_candidate_id": "12.000000000000|36.000000000000|16.000000000000|12.000000000000|24.000000000000",
+      "best_candidate_roles": "cell_best:latency;cell_best:security",
+      "best_mean_reward": 0.799167778813333,
+      "acheron_mean_reward": 0.7974679829,
+      "paired_headroom_mean": 0.0016997959133331574,
+      "paired_headroom_sd": 0.0038320128026159616,
+      "paired_headroom_ci95_low_normal": 0.00002034225434259778,
+      "paired_headroom_ci95_high_normal": 0.003379249572323717
+    },
+    {
+      "disturbance_cell": "capacity",
+      "phase": "pre",
+      "best_candidate_id": "24.000000000000|36.000000000000|16.000000000000|12.000000000000|12.000000000000",
+      "best_candidate_roles": "cell_best:eligibility",
+      "best_mean_reward": 0.80063439418,
+      "acheron_mean_reward": 0.79991650642,
+      "paired_headroom_mean": 0.00071788776000003,
+      "paired_headroom_sd": 0.004352979823526768,
+      "paired_headroom_ci95_low_normal": -0.0011898897628577847,
+      "paired_headroom_ci95_high_normal": 0.0026256652828578445
+    },
+    {
+      "disturbance_cell": "capacity",
+      "phase": "post",
+      "best_candidate_id": "12.000000000000|36.000000000000|20.000000000000|12.000000000000|20.000000000000",
+      "best_candidate_roles": "cell_best:capacity",
+      "best_mean_reward": 0.7982991001399999,
+      "acheron_mean_reward": 0.7956850563133334,
+      "paired_headroom_mean": 0.002614043826666651,
+      "paired_headroom_sd": 0.004281498535732856,
+      "paired_headroom_ci95_low_normal": 0.0007375943594596132,
+      "paired_headroom_ci95_high_normal": 0.004490493293873688
+    },
+    {
+      "disturbance_cell": "reliability",
+      "phase": "pre",
+      "best_candidate_id": "24.000000000000|36.000000000000|16.000000000000|12.000000000000|12.000000000000",
+      "best_candidate_roles": "cell_best:eligibility",
+      "best_mean_reward": 0.8006415121200001,
+      "acheron_mean_reward": 0.7999357543266666,
+      "paired_headroom_mean": 0.0007057577933333615,
+      "paired_headroom_sd": 0.004354257836767043,
+      "paired_headroom_ci95_low_normal": -0.0012025798435228077,
+      "paired_headroom_ci95_high_normal": 0.0026140954301895306
+    },
+    {
+      "disturbance_cell": "reliability",
+      "phase": "post",
+      "best_candidate_id": "12.000000000000|28.000000000000|16.000000000000|12.000000000000|32.000000000000",
+      "best_candidate_roles": "cell_best:reliability",
+      "best_mean_reward": 0.7843697080133333,
+      "acheron_mean_reward": 0.7760647244333332,
+      "paired_headroom_mean": 0.008304983580000026,
+      "paired_headroom_sd": 0.006025015597705448,
+      "paired_headroom_ci95_low_normal": 0.005664404069374708,
+      "paired_headroom_ci95_high_normal": 0.010945563090625342
+    },
+    {
+      "disturbance_cell": "cost",
+      "phase": "pre",
+      "best_candidate_id": "24.000000000000|36.000000000000|16.000000000000|12.000000000000|12.000000000000",
+      "best_candidate_roles": "cell_best:eligibility",
+      "best_mean_reward": 0.8006383408000002,
+      "acheron_mean_reward": 0.7999308225799999,
+      "paired_headroom_mean": 0.0007075182200000308,
+      "paired_headroom_sd": 0.004353519386805138,
+      "paired_headroom_ci95_low_normal": -0.0012004957768908292,
+      "paired_headroom_ci95_high_normal": 0.002615532216890891
+    },
+    {
+      "disturbance_cell": "cost",
+      "phase": "post",
+      "best_candidate_id": "12.000000000000|36.000000000000|16.000000000000|16.000000000000|20.000000000000",
+      "best_candidate_roles": "cell_best:cost",
+      "best_mean_reward": 0.7928923192199997,
+      "acheron_mean_reward": 0.7907623159199997,
+      "paired_headroom_mean": 0.0021300032999999273,
+      "paired_headroom_sd": 0.0038549488516446645,
+      "paired_headroom_ci95_low_normal": 0.00044049747431573185,
+      "paired_headroom_ci95_high_normal": 0.003819509125684123
+    },
+    {
+      "disturbance_cell": "eligibility",
+      "phase": "pre",
+      "best_candidate_id": "24.000000000000|36.000000000000|16.000000000000|12.000000000000|12.000000000000",
+      "best_candidate_roles": "cell_best:eligibility",
+      "best_mean_reward": 0.8006383408000002,
+      "acheron_mean_reward": 0.7999308225799999,
+      "paired_headroom_mean": 0.0007075182200000308,
+      "paired_headroom_sd": 0.004353519386805138,
+      "paired_headroom_ci95_low_normal": -0.0012004957768908292,
+      "paired_headroom_ci95_high_normal": 0.002615532216890891
+    },
+    {
+      "disturbance_cell": "eligibility",
+      "phase": "post",
+      "best_candidate_id": "24.000000000000|36.000000000000|16.000000000000|12.000000000000|12.000000000000",
+      "best_candidate_roles": "cell_best:eligibility",
+      "best_mean_reward": 0.7909182216399998,
+      "acheron_mean_reward": 0.78909897124,
+      "paired_headroom_mean": 0.0018192503999999443,
+      "paired_headroom_sd": 0.004209526256964306,
+      "paired_headroom_ci95_low_normal": -0.000025655825273972937,
+      "paired_headroom_ci95_high_normal": 0.0036641566252738613
+    },
+    {
+      "disturbance_cell": "security",
+      "phase": "pre",
+      "best_candidate_id": "24.000000000000|36.000000000000|16.000000000000|12.000000000000|12.000000000000",
+      "best_candidate_roles": "cell_best:eligibility",
+      "best_mean_reward": 0.8006421552533334,
+      "acheron_mean_reward": 0.7999331732399999,
+      "paired_headroom_mean": 0.0007089820133333646,
+      "paired_headroom_sd": 0.004355880411510047,
+      "paired_headroom_ci95_low_normal": -0.001200066748257895,
+      "paired_headroom_ci95_high_normal": 0.002618030774924624
+    },
+    {
+      "disturbance_cell": "security",
+      "phase": "post",
+      "best_candidate_id": "12.000000000000|36.000000000000|16.000000000000|12.000000000000|24.000000000000",
+      "best_candidate_roles": "cell_best:latency;cell_best:security",
+      "best_mean_reward": 0.7988136071733332,
+      "acheron_mean_reward": 0.7972579497733333,
+      "paired_headroom_mean": 0.0015556573999999045,
+      "paired_headroom_sd": 0.0033706017031015665,
+      "paired_headroom_ci95_low_normal": 0.0000784260714904179,
+      "paired_headroom_ci95_high_normal": 0.003032888728509391
+    }
+  ],
+  "reservedValidationSeedsUntouched": true,
+  "finalSeedsUntouched": true
+}

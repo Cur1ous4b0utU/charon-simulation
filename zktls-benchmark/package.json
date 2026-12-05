@@ -1,0 +1,19 @@
+{
+  "name": "charon-zktls-benchmark",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reproducible standalone Reclaim zkFetch benchmark for Charon",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "preflight": "node run_reclaim_zktls_benchmark.js",
+    "benchmark": "node run_reclaim_zktls_benchmark.js --run"
+  },
+  "dependencies": {
+    "@reclaimprotocol/js-sdk": "5.8.2",
+    "@reclaimprotocol/zk-fetch": "1.0.0",
+    "dotenv": "17.4.2",
+    "ethers": "6.15.0"
+  }
+}

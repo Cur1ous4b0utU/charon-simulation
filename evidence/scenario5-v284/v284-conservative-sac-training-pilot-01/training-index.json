@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.8.4-conservative-teacher-anchored-sac-development",
+  "canonical": false,
+  "smoke": false,
+  "bcOnly": false,
+  "algorithmSeeds": [
+    221
+  ],
+  "episodes": 600,
+  "transactions": 1600,
+  "completedModels": 1,
+  "actorHashes": [
+    {
+      "algorithmSeed": 221,
+      "sha256": "b4566cefa1399ef85d0fcedea358ab98c4b38e2c06357316108bd402aeb6f659"
+    }
+  ],
+  "daoRuntimeActions": false,
+  "mpcRuntimeActions": false,
+  "teacherRuntimeActions": false,
+  "trainingOnlyTeacher": true,
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

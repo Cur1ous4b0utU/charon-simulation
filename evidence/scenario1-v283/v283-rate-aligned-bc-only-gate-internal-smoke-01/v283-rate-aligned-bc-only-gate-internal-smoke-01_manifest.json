@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "runId": "v283-rate-aligned-bc-only-gate-internal-smoke-01",
+  "scenario": "v283_rate_aligned_continuous_residual_sac_frozen_gate",
+  "seed": "201_211",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-07-31T09:32:55.972Z",
+  "config": {
+    "runId": "v283-rate-aligned-bc-only-gate-internal-smoke-01",
+    "protocolVersion": "2.8.3-rate-aligned-continuous-residual-sac-development",
+    "canonical": false,
+    "smoke": true,
+    "pilot": true,
+    "algorithmSeeds": [
+      201
+    ],
+    "environmentSeeds": [
+      211
+    ],
+    "schedules": [
+      "persistent_blocks",
+      "alternating_blocks"
+    ],
+    "profiles": [
+      "trace_grounded",
+      "pareto_stress"
+    ],
+    "actorDeterministic": true,
+    "onlineUpdates": false,
+    "daoRuntimeActions": false,
+    "mpcRuntimeActions": false,
+    "commonRandomNumbers": true,
+    "teacherRuntimeActions": false,
+    "trainingOnlyTeacher": true,
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false,
+    "proofStackTouched": false
+  },
+  "files": [
+    "environment-seed-211.json",
+    "cell-summary.csv",
+    "sac-decision-trace.csv",
+    "aggregate-summary.csv",
+    "profile-schedule-summary.csv",
+    "gate.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

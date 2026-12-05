@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "charon-e2e-e0-v1",
+  "status": "predeclared-before-first-canonical-fixed-point-audit",
+  "canonicalRuntime": {
+    "modelFormat": "charon.fixed-actor.v1",
+    "architecture": [26, 128, 128, 8],
+    "fixedPointScale": "1000000000",
+    "rounding": "nearest-ties-away-from-zero",
+    "hiddenActivation": "relu",
+    "outputActivation": "canonical-exp-tanh-v1",
+    "deterministicActionCoordinates": 4,
+    "zeroSumLiftCoordinates": 5,
+    "maximumCoordinateDeltaPerEpoch": 4,
+    "minimumWeight": 12,
+    "maximumWeight": 38,
+    "totalWeight": 100
+  },
+  "source": {
+    "evaluationConfig": "configs/protocol-v2.9.4-locked-final-evaluation.json",
+    "trainingDirectory": "evidence/scenario5-v291/v292-byzantine-robustness-training-development-01",
+    "condition": "clean",
+    "algorithmSeeds": [351, 352, 353, 354, 355]
+  },
+  "audit": {
+    "diagnosticSeeds": [401, 402],
+    "scheduleFamilies": ["persistent_blocks", "alternating_blocks", "random_persistent"],
+    "relayProfiles": ["trace_grounded", "pareto_stress"],
+    "transactionsPerCell": 1600,
+    "epochRequests": 100,
+    "thresholds": {
+      "maximumMeanAbsoluteActionError": 0.00002,
+      "maximumAbsoluteActionError": 0.0002,
+      "maximumMeanProjectedWeightL1": 0.002,
+      "maximumProjectedWeightL1": 0.02,
+      "maximumNonDeterministicStatements": 0
+    }
+  },
+  "governance": {
+    "lockedFinalSeedsMayBeReused": false,
+    "existingEvidenceMayBeOverwritten": false,
+    "passingE0DoesNotAuthorizeE1TrustClosureClaims": true,
+    "trainingMayRemainFloat64": true,
+    "deploymentAndPrimaryEvaluationMustConsumeCanonicalFixedPointArtifacts": true
+  }
+}

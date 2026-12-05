@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-intrinsic-four-sac-pilot-v1",
+  "canonical": true,
+  "smoke": false,
+  "bcOnly": false,
+  "algorithmSeeds": [
+    1101,
+    1102,
+    1103,
+    1104,
+    1105
+  ],
+  "episodes": 200,
+  "transactions": 1600,
+  "completedModels": 5,
+  "actorHashes": [
+    {
+      "algorithmSeed": 1101,
+      "sha256": "53e39c3691bed33354e7d3dad1cf75c16f0ff50c991ad5a82f4d00ee26844c2f"
+    },
+    {
+      "algorithmSeed": 1102,
+      "sha256": "8e159513197708584447a671aded4f85c16d3955130d4e2539792d89c46b571f"
+    },
+    {
+      "algorithmSeed": 1103,
+      "sha256": "1a656f8bde8bc95ffebdb40636376e392c941ca10f0b332275c32e65f7221c38"
+    },
+    {
+      "algorithmSeed": 1104,
+      "sha256": "c176e20e4fddfe40ebf96ab7811086962b7707f569f64ba9d7394721a58af282"
+    },
+    {
+      "algorithmSeed": 1105,
+      "sha256": "7ad4c4050fe59835fb622f177c63a406c9e01e7b0a21a62b1017ae18074f90e6"
+    }
+  ],
+  "daoRuntimeActions": false,
+  "mpcRuntimeActions": false,
+  "teacherRuntimeActions": false,
+  "trainingOnlyTeacher": true,
+  "empiricalSafeRlComparator": false,
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

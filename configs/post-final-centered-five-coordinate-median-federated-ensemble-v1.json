@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "extendsProtocolConfig": "configs/post-final-centered-five-coordinate-median-federated-pilot-v1.json",
+  "protocolVersion": "post-final-centered-five-coordinate-median-federated-pilot-v1",
+  "status": "advancement-config-after-passed-centered-five-single-model-federated-pilot-before-full-development-ensemble",
+  "sourcePassedPilotGate": "evidence/scenario1-centered-five-federated/centered-five-coordinate-median-federated-gate-pilot-01/gate.json",
+  "sourcePassedCenteredFivePilot": "evidence/scenario1-centered-five-federated/centered-five-coordinate-median-federated-gate-pilot-01/gate.json",
+  "developmentPilotLock": {
+    "enabled": false,
+    "trainingSeed": 721,
+    "evaluationSeed": 731,
+    "remainingTrainingSeedsBlocked": [],
+    "remainingEvaluationSeedsBlocked": []
+  },
+  "ensemblePromotion": {
+    "enabled": true,
+    "pilotAlgorithmSeed": 721,
+    "sourcePilotTrainingDir": "evidence/scenario5-centered-five-federated/centered-five-coordinate-median-federated-training-pilot-01",
+    "copyExactCompletedArtifact": true,
+    "requireFullCanonicalSeedList": true,
+    "requiresResumeFlag": true
+  },
+  "outputDefaults": {
+    "smokeTrainingRunId": "centered-five-coordinate-median-federated-ensemble-training-smoke-01",
+    "trainingRunId": "centered-five-coordinate-median-federated-training-ensemble-01",
+    "smokeEvaluationRunId": "centered-five-coordinate-median-federated-ensemble-gate-smoke-01",
+    "evaluationRunId": "centered-five-coordinate-median-federated-gate-development-01",
+    "trainingScenario": "post_final_centered_five_coordinate_median_federated_ensemble_training",
+    "evaluationScenario": "post_final_centered_five_coordinate_median_federated_crossed_development_gate"
+  }
+}

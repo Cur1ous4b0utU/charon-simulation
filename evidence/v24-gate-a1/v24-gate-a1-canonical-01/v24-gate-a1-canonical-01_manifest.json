@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "runId": "v24-gate-a1-canonical-01",
+  "scenario": "v24_gate_a1_hindsight_headroom",
+  "seed": "31-32-33-34-35-36-37-38-39-40",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-07-29T17:52:58.995Z",
+  "config": {
+    "schemaVersion": 1,
+    "protocolVersion": "2.4.0-gate-a-development",
+    "sourceDir": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\v24-gate-a\\v24-gate-a-canonical-01",
+    "bestStaticWeights": [
+      12,
+      32,
+      32,
+      12,
+      12
+    ],
+    "smoke": false,
+    "canonical": true,
+    "gateSeeds": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "families": [
+      "cost_budget",
+      "failure_budget",
+      "sla_mix",
+      "joint_constraints"
+    ],
+    "transactions": 1000,
+    "epochRequests": 100,
+    "gridStep": 4,
+    "candidates": 827
+  },
+  "files": [
+    "gate_a1_cells.csv",
+    "gate_a1_epoch_trace.csv",
+    "gate_a1_family_summary.csv",
+    "gate_a1.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

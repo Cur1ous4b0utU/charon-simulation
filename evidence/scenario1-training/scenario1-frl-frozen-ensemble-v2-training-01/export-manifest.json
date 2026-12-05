@@ -1,0 +1,588 @@
+{
+  "schemaVersion": 2,
+  "runId": "scenario1-frl-frozen-ensemble-v2-training-01",
+  "output": "frozen-frl-models.json",
+  "bundleSha256": "94299467ade41366a505976ced795cc4c96c883b44ac6f50e18d6939ee0f6131",
+  "sourceModels": [
+    {
+      "trainingSeed": "1",
+      "checkpointFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_checkpoints_v2_seed1.json",
+      "checkpointFileSha256": "78051e51c943c73719cead39a9ddf6172ee6e8c888ca1988f33e7b841f1c90d1",
+      "convergenceFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_convergence_v2_seed1.csv",
+      "convergenceFileSha256": "0e3c2f2c429ef4aca3e3f8c5107f5e4fc39dacc305d13f3c89b14263482e9227",
+      "summaryFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_summary_v2_seed1.json",
+      "summaryFileSha256": "ddde016556c224300829cebf839b3652a1cc79227a5021e936dc4ed412ff75e8",
+      "finalRound": 200,
+      "finalStep": 2700,
+      "scenario5FlatModelSha256": "be3e4f2761ea33da2f161c145b91b38050e1574f0f525e8ade70de43861a0481",
+      "trainingDynamics": {
+        "controller": {
+          "updateCadenceRequests": 10,
+          "activationDelayRequests": 1,
+          "decisionRewardAggregation": "mean_over_cadence"
+        },
+        "temporalTransformation": "gamma_decision=gamma_request^cadence; epsilon_decay_decision=epsilon_decay_request^cadence; target_updates_scaled_by_cadence",
+        "effectiveReferenceDqn": {
+          "learningRate": 0.0005,
+          "discountFactor": 0.5987369392383786,
+          "epsilonDecay": 0.9801790433519494,
+          "targetUpdateFreq": 5,
+          "stateSize": 15,
+          "clampEpsilon": true
+        }
+      },
+      "brainSha256": "592bdb89e84b4d20602adbbc1943e95a837350e7a0ebef4154afbe6d7fa1ce39"
+    },
+    {
+      "trainingSeed": "2",
+      "checkpointFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_checkpoints_v2_seed2.json",
+      "checkpointFileSha256": "de338458c1c59960dcb03cc187a09f33f03e1d2d6c014c1c7c9cb3a769b27c26",
+      "convergenceFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_convergence_v2_seed2.csv",
+      "convergenceFileSha256": "d203017be2b0b721edd8e3fb7751f04f13a53ee546e7ddc6ce20519687dd669f",
+      "summaryFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_summary_v2_seed2.json",
+      "summaryFileSha256": "8be07f2a5cecccda326e91b483e758f1339127b85b3fbf5f1b5419526c66e13c",
+      "finalRound": 200,
+      "finalStep": 2700,
+      "scenario5FlatModelSha256": "c59e0d391036a5c9660c97446a7285abbef257020c08916492f42621f0e016fe",
+      "trainingDynamics": {
+        "controller": {
+          "updateCadenceRequests": 10,
+          "activationDelayRequests": 1,
+          "decisionRewardAggregation": "mean_over_cadence"
+        },
+        "temporalTransformation": "gamma_decision=gamma_request^cadence; epsilon_decay_decision=epsilon_decay_request^cadence; target_updates_scaled_by_cadence",
+        "effectiveReferenceDqn": {
+          "learningRate": 0.0005,
+          "discountFactor": 0.5987369392383786,
+          "epsilonDecay": 0.9801790433519494,
+          "targetUpdateFreq": 5,
+          "stateSize": 15,
+          "clampEpsilon": true
+        }
+      },
+      "brainSha256": "6c0bcdf0081e2c92b79ac62dbfdbf6614865e88394ac53d0acc11214a3792bdb"
+    },
+    {
+      "trainingSeed": "3",
+      "checkpointFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_checkpoints_v2_seed3.json",
+      "checkpointFileSha256": "2968d0150aea6e8807adf1a4b835883eb147ec8a762e84bc701b39d38cbbbf85",
+      "convergenceFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_convergence_v2_seed3.csv",
+      "convergenceFileSha256": "b7e97f2b99f904b11d5012e6f0e0dbc6aa60a17b3e65a5b5267c447d4c9cf5af",
+      "summaryFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_summary_v2_seed3.json",
+      "summaryFileSha256": "d488ef9042674a9cb255016e0115be4c20444d45b0f0d861739d42d233ba64c3",
+      "finalRound": 200,
+      "finalStep": 2700,
+      "scenario5FlatModelSha256": "5cedb646fd6cce51bb2a3ed0d1ea7f38c2790aed57f1739e5c719510227602a2",
+      "trainingDynamics": {
+        "controller": {
+          "updateCadenceRequests": 10,
+          "activationDelayRequests": 1,
+          "decisionRewardAggregation": "mean_over_cadence"
+        },
+        "temporalTransformation": "gamma_decision=gamma_request^cadence; epsilon_decay_decision=epsilon_decay_request^cadence; target_updates_scaled_by_cadence",
+        "effectiveReferenceDqn": {
+          "learningRate": 0.0005,
+          "discountFactor": 0.5987369392383786,
+          "epsilonDecay": 0.9801790433519494,
+          "targetUpdateFreq": 5,
+          "stateSize": 15,
+          "clampEpsilon": true
+        }
+      },
+      "brainSha256": "f0ddeafa73b2bed62584f5ecf6a1e0ea3fd4e32d059df81e46df11113358e91f"
+    },
+    {
+      "trainingSeed": "4",
+      "checkpointFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_checkpoints_v2_seed4.json",
+      "checkpointFileSha256": "3a6667e174b9e982c85f67587861690b1a58e0b8dc5fd478e32351fdba0e5d7e",
+      "convergenceFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_convergence_v2_seed4.csv",
+      "convergenceFileSha256": "37aa73a43c9d0a21b5bb1a499da14c5ebcdffcece1e70b8ed9991125f851203b",
+      "summaryFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_summary_v2_seed4.json",
+      "summaryFileSha256": "ff29d4145406e4dcbda6352e3bf3f963f92ab6a6540175fff20786679ab537cc",
+      "finalRound": 200,
+      "finalStep": 2700,
+      "scenario5FlatModelSha256": "57c4772eb8554ded7180bce0dc8af7431e5b38b35ff59ff19c72c60f5544c6a2",
+      "trainingDynamics": {
+        "controller": {
+          "updateCadenceRequests": 10,
+          "activationDelayRequests": 1,
+          "decisionRewardAggregation": "mean_over_cadence"
+        },
+        "temporalTransformation": "gamma_decision=gamma_request^cadence; epsilon_decay_decision=epsilon_decay_request^cadence; target_updates_scaled_by_cadence",
+        "effectiveReferenceDqn": {
+          "learningRate": 0.0005,
+          "discountFactor": 0.5987369392383786,
+          "epsilonDecay": 0.9801790433519494,
+          "targetUpdateFreq": 5,
+          "stateSize": 15,
+          "clampEpsilon": true
+        }
+      },
+      "brainSha256": "9c499183c9bffb4905c2038960380f8699ef11b798a0dffef5c7503bccb7e8b2"
+    },
+    {
+      "trainingSeed": "5",
+      "checkpointFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_checkpoints_v2_seed5.json",
+      "checkpointFileSha256": "0dcff6560add41b7baecbd5d088108241ca9c9c46f84719bb671464e2bcc3b83",
+      "convergenceFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_convergence_v2_seed5.csv",
+      "convergenceFileSha256": "cded418054986c4820676b90203cba3865f18323c037ed627322b30c7996b014",
+      "summaryFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_summary_v2_seed5.json",
+      "summaryFileSha256": "b447a955a4f30576e8cf6e1b3b26b89753abe4e994ef85d6d710f3d75d9da644",
+      "finalRound": 200,
+      "finalStep": 2700,
+      "scenario5FlatModelSha256": "fe924c9d541834e45035392452263d67900ab88bd47ba03de646af8761ed3de5",
+      "trainingDynamics": {
+        "controller": {
+          "updateCadenceRequests": 10,
+          "activationDelayRequests": 1,
+          "decisionRewardAggregation": "mean_over_cadence"
+        },
+        "temporalTransformation": "gamma_decision=gamma_request^cadence; epsilon_decay_decision=epsilon_decay_request^cadence; target_updates_scaled_by_cadence",
+        "effectiveReferenceDqn": {
+          "learningRate": 0.0005,
+          "discountFactor": 0.5987369392383786,
+          "epsilonDecay": 0.9801790433519494,
+          "targetUpdateFreq": 5,
+          "stateSize": 15,
+          "clampEpsilon": true
+        }
+      },
+      "brainSha256": "551cb01fe36b8bb7b88fe1600c0682bf8b968b9d35552ec8034804c5a7173a77"
+    },
+    {
+      "trainingSeed": "6",
+      "checkpointFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_checkpoints_v2_seed6.json",
+      "checkpointFileSha256": "f2dcbe5f8f456a843e0a8fdc32dbcc1621bb3a76f1bcbfc792b208809994185f",
+      "convergenceFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_convergence_v2_seed6.csv",
+      "convergenceFileSha256": "a67e842084882c0a5fa2f0b48ffeedf1a351039b429afdde675af6143a08ec4b",
+      "summaryFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_summary_v2_seed6.json",
+      "summaryFileSha256": "f2886c3e62df65c503072ccd65ef90868bf7ac2bf00551a3ab62dbc1cc1a69d8",
+      "finalRound": 200,
+      "finalStep": 2700,
+      "scenario5FlatModelSha256": "1fb42b7461826415cc1d0cd363a5733ca9ffaf5b46488def2df1e2073d5bc3bd",
+      "trainingDynamics": {
+        "controller": {
+          "updateCadenceRequests": 10,
+          "activationDelayRequests": 1,
+          "decisionRewardAggregation": "mean_over_cadence"
+        },
+        "temporalTransformation": "gamma_decision=gamma_request^cadence; epsilon_decay_decision=epsilon_decay_request^cadence; target_updates_scaled_by_cadence",
+        "effectiveReferenceDqn": {
+          "learningRate": 0.0005,
+          "discountFactor": 0.5987369392383786,
+          "epsilonDecay": 0.9801790433519494,
+          "targetUpdateFreq": 5,
+          "stateSize": 15,
+          "clampEpsilon": true
+        }
+      },
+      "brainSha256": "d39b65da6aa99211adcb3f6c0c422160432b00436c55dba4869700667f1080a8"
+    },
+    {
+      "trainingSeed": "7",
+      "checkpointFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_checkpoints_v2_seed7.json",
+      "checkpointFileSha256": "7c22ba21bbf13dc901f8fb59408ff3640dba2c39a2c050e3f254276fc1895726",
+      "convergenceFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_convergence_v2_seed7.csv",
+      "convergenceFileSha256": "3c694458caaf80f0b92fe597995e5cee69bfe861ce34b5886241d95883068054",
+      "summaryFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_summary_v2_seed7.json",
+      "summaryFileSha256": "defd8c080d2b7e8f868b83d5af5ba3f0947ef92c4661e47d419508af81c9a0d6",
+      "finalRound": 200,
+      "finalStep": 2700,
+      "scenario5FlatModelSha256": "eedf0105cd339b787eafba56e656fb95e0c359302e8f3995cddee89891d45e6b",
+      "trainingDynamics": {
+        "controller": {
+          "updateCadenceRequests": 10,
+          "activationDelayRequests": 1,
+          "decisionRewardAggregation": "mean_over_cadence"
+        },
+        "temporalTransformation": "gamma_decision=gamma_request^cadence; epsilon_decay_decision=epsilon_decay_request^cadence; target_updates_scaled_by_cadence",
+        "effectiveReferenceDqn": {
+          "learningRate": 0.0005,
+          "discountFactor": 0.5987369392383786,
+          "epsilonDecay": 0.9801790433519494,
+          "targetUpdateFreq": 5,
+          "stateSize": 15,
+          "clampEpsilon": true
+        }
+      },
+      "brainSha256": "9f930b0515003a030d0689aa6028611609e10f70e4fb3bc3962c8d7e2267d92c"
+    },
+    {
+      "trainingSeed": "8",
+      "checkpointFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_checkpoints_v2_seed8.json",
+      "checkpointFileSha256": "3cc0f9d47c479862fc389b0932c1bbbeeb7aa7d3fda82f6711014a5659a39b4d",
+      "convergenceFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_convergence_v2_seed8.csv",
+      "convergenceFileSha256": "f07ff7fa30e5926edd7c1368304e9c2f1518f155649069e76cb72fa8f5b08f67",
+      "summaryFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_summary_v2_seed8.json",
+      "summaryFileSha256": "86937f5bb1eefea37d33865e235fb584100256d5af25f327e407338c5b0dc91f",
+      "finalRound": 200,
+      "finalStep": 2700,
+      "scenario5FlatModelSha256": "cb142ee5fb1e6234e2b9fe904ba244bd1f3e83c317bbda9f13be04468fcb1c94",
+      "trainingDynamics": {
+        "controller": {
+          "updateCadenceRequests": 10,
+          "activationDelayRequests": 1,
+          "decisionRewardAggregation": "mean_over_cadence"
+        },
+        "temporalTransformation": "gamma_decision=gamma_request^cadence; epsilon_decay_decision=epsilon_decay_request^cadence; target_updates_scaled_by_cadence",
+        "effectiveReferenceDqn": {
+          "learningRate": 0.0005,
+          "discountFactor": 0.5987369392383786,
+          "epsilonDecay": 0.9801790433519494,
+          "targetUpdateFreq": 5,
+          "stateSize": 15,
+          "clampEpsilon": true
+        }
+      },
+      "brainSha256": "8936468c85a788d468b1431484a55119f451a00470ca01f4f0b227b8d00e39f7"
+    },
+    {
+      "trainingSeed": "9",
+      "checkpointFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_checkpoints_v2_seed9.json",
+      "checkpointFileSha256": "f8259fef55b06e202378f1ea1f24eb5ce25ec54e180f3ac3af7f0cb274a64e38",
+      "convergenceFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_convergence_v2_seed9.csv",
+      "convergenceFileSha256": "a17cfd155920d3d7022859eee6bdeb759100f18e2e4039e7cd1287b92b715145",
+      "summaryFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_summary_v2_seed9.json",
+      "summaryFileSha256": "e4c559555031330e81ff5384f9485b8fe1dd557584f8a703a6c3fccd33033d95",
+      "finalRound": 200,
+      "finalStep": 2700,
+      "scenario5FlatModelSha256": "47056951ace32e41184e2f003f0983724daf417983a9b8d7f37adadfeab4705a",
+      "trainingDynamics": {
+        "controller": {
+          "updateCadenceRequests": 10,
+          "activationDelayRequests": 1,
+          "decisionRewardAggregation": "mean_over_cadence"
+        },
+        "temporalTransformation": "gamma_decision=gamma_request^cadence; epsilon_decay_decision=epsilon_decay_request^cadence; target_updates_scaled_by_cadence",
+        "effectiveReferenceDqn": {
+          "learningRate": 0.0005,
+          "discountFactor": 0.5987369392383786,
+          "epsilonDecay": 0.9801790433519494,
+          "targetUpdateFreq": 5,
+          "stateSize": 15,
+          "clampEpsilon": true
+        }
+      },
+      "brainSha256": "c0e4f014c53c07bb2687d74096f5292ea02fa78e95eabd290295da169478f1da"
+    },
+    {
+      "trainingSeed": "10",
+      "checkpointFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_checkpoints_v2_seed10.json",
+      "checkpointFileSha256": "115c4632c1a26711248ba7bc0f1285e7ca317b154215bddb6f02872b160f3ca4",
+      "convergenceFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_convergence_v2_seed10.csv",
+      "convergenceFileSha256": "05711e81d263648ff4f2208e36154e82f6c61f3ea0da5fe803a7c5d61483ab28",
+      "summaryFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_summary_v2_seed10.json",
+      "summaryFileSha256": "2f3b9918a4e678f65248363f40a7b2f060a603fd3f76f2d655957d3195e65548",
+      "finalRound": 200,
+      "finalStep": 2700,
+      "scenario5FlatModelSha256": "abcde6112a173620b480fb7400c1a54fc1e5476b5536b5fc9365d0470e626a41",
+      "trainingDynamics": {
+        "controller": {
+          "updateCadenceRequests": 10,
+          "activationDelayRequests": 1,
+          "decisionRewardAggregation": "mean_over_cadence"
+        },
+        "temporalTransformation": "gamma_decision=gamma_request^cadence; epsilon_decay_decision=epsilon_decay_request^cadence; target_updates_scaled_by_cadence",
+        "effectiveReferenceDqn": {
+          "learningRate": 0.0005,
+          "discountFactor": 0.5987369392383786,
+          "epsilonDecay": 0.9801790433519494,
+          "targetUpdateFreq": 5,
+          "stateSize": 15,
+          "clampEpsilon": true
+        }
+      },
+      "brainSha256": "2df1956f1ad49c525b8dc26096feb992ed17c2b607470c832c61cf586bcc2dc6"
+    },
+    {
+      "trainingSeed": "11",
+      "checkpointFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_checkpoints_v2_seed11.json",
+      "checkpointFileSha256": "a5e32512c21bb4cb4254f342cb5a5624254dda2f9caff835befad4f7e6899c06",
+      "convergenceFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_convergence_v2_seed11.csv",
+      "convergenceFileSha256": "1485d5cb0557165357843fae198546799a84ab92fdf94e600fcecc18a5c1f338",
+      "summaryFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_summary_v2_seed11.json",
+      "summaryFileSha256": "98fb0f4baeac2099237b20ef719f0b9e36246df9f8291e0c49813a772f853084",
+      "finalRound": 200,
+      "finalStep": 2700,
+      "scenario5FlatModelSha256": "ad2195753d5659b8ad9b3b4225264aa3b08d424dcb07ccb9001ee45bd445a997",
+      "trainingDynamics": {
+        "controller": {
+          "updateCadenceRequests": 10,
+          "activationDelayRequests": 1,
+          "decisionRewardAggregation": "mean_over_cadence"
+        },
+        "temporalTransformation": "gamma_decision=gamma_request^cadence; epsilon_decay_decision=epsilon_decay_request^cadence; target_updates_scaled_by_cadence",
+        "effectiveReferenceDqn": {
+          "learningRate": 0.0005,
+          "discountFactor": 0.5987369392383786,
+          "epsilonDecay": 0.9801790433519494,
+          "targetUpdateFreq": 5,
+          "stateSize": 15,
+          "clampEpsilon": true
+        }
+      },
+      "brainSha256": "bb2eeb5484b30e18e5e1caea532c4f3e12503cf46a62bb74ca9358731f4c212c"
+    },
+    {
+      "trainingSeed": "12",
+      "checkpointFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_checkpoints_v2_seed12.json",
+      "checkpointFileSha256": "37735efc847733519167d83a6130340b985aa67bb3793a21d931d707e3b4adbf",
+      "convergenceFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_convergence_v2_seed12.csv",
+      "convergenceFileSha256": "3058ed7de7f9e70021cb9189ce4c6aaeae67c73564f8a520e97632d0e0b752d9",
+      "summaryFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_summary_v2_seed12.json",
+      "summaryFileSha256": "40dac43a81d44a92bf67250bf2c66393afd36c57fe9115d573f5f5be4acbc293",
+      "finalRound": 200,
+      "finalStep": 2700,
+      "scenario5FlatModelSha256": "aa26240fb4a8ee036f3dd26dd7dffaed949c1637193eb1b0b62d535c527d2ab7",
+      "trainingDynamics": {
+        "controller": {
+          "updateCadenceRequests": 10,
+          "activationDelayRequests": 1,
+          "decisionRewardAggregation": "mean_over_cadence"
+        },
+        "temporalTransformation": "gamma_decision=gamma_request^cadence; epsilon_decay_decision=epsilon_decay_request^cadence; target_updates_scaled_by_cadence",
+        "effectiveReferenceDqn": {
+          "learningRate": 0.0005,
+          "discountFactor": 0.5987369392383786,
+          "epsilonDecay": 0.9801790433519494,
+          "targetUpdateFreq": 5,
+          "stateSize": 15,
+          "clampEpsilon": true
+        }
+      },
+      "brainSha256": "25adddfa1bbabc6ca726a7548d4cf2d0ce21ff4883325741eba85f1310652168"
+    },
+    {
+      "trainingSeed": "13",
+      "checkpointFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_checkpoints_v2_seed13.json",
+      "checkpointFileSha256": "57c82871a3fc777cc416859aa8973bca2b48a07cccdd215f4522838617145b18",
+      "convergenceFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_convergence_v2_seed13.csv",
+      "convergenceFileSha256": "2333e0ac6a5cf1d703ce0c32ba706128f629b9c31b5add9978d8ba67888035b5",
+      "summaryFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_summary_v2_seed13.json",
+      "summaryFileSha256": "cd4a3e1bf23922f2d741edeb3db86e4231b70e016bb8e2852e12e1ea39396890",
+      "finalRound": 200,
+      "finalStep": 2700,
+      "scenario5FlatModelSha256": "5b7931451c256d6ba1c526d35bc342f15e70d41c5b5018e791aa6489c9b697d5",
+      "trainingDynamics": {
+        "controller": {
+          "updateCadenceRequests": 10,
+          "activationDelayRequests": 1,
+          "decisionRewardAggregation": "mean_over_cadence"
+        },
+        "temporalTransformation": "gamma_decision=gamma_request^cadence; epsilon_decay_decision=epsilon_decay_request^cadence; target_updates_scaled_by_cadence",
+        "effectiveReferenceDqn": {
+          "learningRate": 0.0005,
+          "discountFactor": 0.5987369392383786,
+          "epsilonDecay": 0.9801790433519494,
+          "targetUpdateFreq": 5,
+          "stateSize": 15,
+          "clampEpsilon": true
+        }
+      },
+      "brainSha256": "36f4d8447b86a46909c50afc4fa26eb7346adcd180bf3356817a8f1cf93c17c2"
+    },
+    {
+      "trainingSeed": "14",
+      "checkpointFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_checkpoints_v2_seed14.json",
+      "checkpointFileSha256": "fbd712449b08dc1f963a22b98ee902412e704d3186262cc1d701fdd0639d6214",
+      "convergenceFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_convergence_v2_seed14.csv",
+      "convergenceFileSha256": "64bbced60a612d471ce84f658d240295f9ba6a5db5e2fcc3d1d742c89fed4574",
+      "summaryFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_summary_v2_seed14.json",
+      "summaryFileSha256": "77cdee223daa45b4db09ba7714bca0737d95638206a6417eded9c3713db640d9",
+      "finalRound": 200,
+      "finalStep": 2700,
+      "scenario5FlatModelSha256": "5cfaaed7f2b4138b214b7b66eb91022b5d51a4afd311f20c1717bc96d764008f",
+      "trainingDynamics": {
+        "controller": {
+          "updateCadenceRequests": 10,
+          "activationDelayRequests": 1,
+          "decisionRewardAggregation": "mean_over_cadence"
+        },
+        "temporalTransformation": "gamma_decision=gamma_request^cadence; epsilon_decay_decision=epsilon_decay_request^cadence; target_updates_scaled_by_cadence",
+        "effectiveReferenceDqn": {
+          "learningRate": 0.0005,
+          "discountFactor": 0.5987369392383786,
+          "epsilonDecay": 0.9801790433519494,
+          "targetUpdateFreq": 5,
+          "stateSize": 15,
+          "clampEpsilon": true
+        }
+      },
+      "brainSha256": "0f2524b89ac7bcd7fb5e7ef52f5b01d88a13a901b64d655bf2ad4d85e97a6602"
+    },
+    {
+      "trainingSeed": "15",
+      "checkpointFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_checkpoints_v2_seed15.json",
+      "checkpointFileSha256": "960e303dd8e50c925707f5a9254d6a4acc4c6b9513519f05e2acb75574d2d416",
+      "convergenceFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_convergence_v2_seed15.csv",
+      "convergenceFileSha256": "e8af3d1010a0be985b7debe77dfe0c7d9c448c840adfda6d3fc26e5d6af88ac7",
+      "summaryFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_summary_v2_seed15.json",
+      "summaryFileSha256": "b2f2055ddef5a09259830aa8a2544da0af81f21e8f843df7ded5f257a637f0c6",
+      "finalRound": 200,
+      "finalStep": 2700,
+      "scenario5FlatModelSha256": "a740b47444895de32476acc9c29b5ddbec86171085602583400cd9e86e7f58a4",
+      "trainingDynamics": {
+        "controller": {
+          "updateCadenceRequests": 10,
+          "activationDelayRequests": 1,
+          "decisionRewardAggregation": "mean_over_cadence"
+        },
+        "temporalTransformation": "gamma_decision=gamma_request^cadence; epsilon_decay_decision=epsilon_decay_request^cadence; target_updates_scaled_by_cadence",
+        "effectiveReferenceDqn": {
+          "learningRate": 0.0005,
+          "discountFactor": 0.5987369392383786,
+          "epsilonDecay": 0.9801790433519494,
+          "targetUpdateFreq": 5,
+          "stateSize": 15,
+          "clampEpsilon": true
+        }
+      },
+      "brainSha256": "ef00950cf49786b24e670f1e8ec3582bffa77b32467cb212e8e14cf90282316e"
+    },
+    {
+      "trainingSeed": "16",
+      "checkpointFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_checkpoints_v2_seed16.json",
+      "checkpointFileSha256": "10d3c5ea783cc2ee1a93623bd425ba1b9bfdd3409da088823fd9054f21bee4c9",
+      "convergenceFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_convergence_v2_seed16.csv",
+      "convergenceFileSha256": "801a51e7dfb5595080efd28aa709b9081cc52908c323799582960e3e8ee5eb1f",
+      "summaryFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_summary_v2_seed16.json",
+      "summaryFileSha256": "c7753527dbb2077aed8606234a1f74afb11aef9e484b6d3e4c4f47c31348eaf0",
+      "finalRound": 200,
+      "finalStep": 2700,
+      "scenario5FlatModelSha256": "1e1645a3658e11bd8a6ce0b21e249bd30f7fd9c9211fcda1255ca44721e1d9f0",
+      "trainingDynamics": {
+        "controller": {
+          "updateCadenceRequests": 10,
+          "activationDelayRequests": 1,
+          "decisionRewardAggregation": "mean_over_cadence"
+        },
+        "temporalTransformation": "gamma_decision=gamma_request^cadence; epsilon_decay_decision=epsilon_decay_request^cadence; target_updates_scaled_by_cadence",
+        "effectiveReferenceDqn": {
+          "learningRate": 0.0005,
+          "discountFactor": 0.5987369392383786,
+          "epsilonDecay": 0.9801790433519494,
+          "targetUpdateFreq": 5,
+          "stateSize": 15,
+          "clampEpsilon": true
+        }
+      },
+      "brainSha256": "6ad5940c0e275e1d4a3f959945624d7263cbbac8a4d73dbaccaa81bca9f9599a"
+    },
+    {
+      "trainingSeed": "17",
+      "checkpointFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_checkpoints_v2_seed17.json",
+      "checkpointFileSha256": "d4deb162d94e84f7b54950fb69dca09be315bf203590a25ce1070314aabb743f",
+      "convergenceFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_convergence_v2_seed17.csv",
+      "convergenceFileSha256": "c53ffe8132ba7cab080ab29aa7aa67d2c659c968d8887debad4ccadd6fd6557e",
+      "summaryFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_summary_v2_seed17.json",
+      "summaryFileSha256": "fecd47f7c2141ac96015c66d9189e78556e22800b8b8a835fe1acb536df08534",
+      "finalRound": 200,
+      "finalStep": 2700,
+      "scenario5FlatModelSha256": "0116f5bc6b46a54c1c353087e8c43ff84b63d2464ab706a969312c0a8ffb7f65",
+      "trainingDynamics": {
+        "controller": {
+          "updateCadenceRequests": 10,
+          "activationDelayRequests": 1,
+          "decisionRewardAggregation": "mean_over_cadence"
+        },
+        "temporalTransformation": "gamma_decision=gamma_request^cadence; epsilon_decay_decision=epsilon_decay_request^cadence; target_updates_scaled_by_cadence",
+        "effectiveReferenceDqn": {
+          "learningRate": 0.0005,
+          "discountFactor": 0.5987369392383786,
+          "epsilonDecay": 0.9801790433519494,
+          "targetUpdateFreq": 5,
+          "stateSize": 15,
+          "clampEpsilon": true
+        }
+      },
+      "brainSha256": "54387ba5e76964b8202074a91e46961b4ec3ca42dd2bbbb2703f535cf9402f2e"
+    },
+    {
+      "trainingSeed": "18",
+      "checkpointFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_checkpoints_v2_seed18.json",
+      "checkpointFileSha256": "91c85cb9c240c704d4ce0b51d0ba19ef674acade3603571135cdd9e30052b45d",
+      "convergenceFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_convergence_v2_seed18.csv",
+      "convergenceFileSha256": "d4c834a38ed7187c441753fa7f5bbf9f0590a9dea6cc8a3e0b59afb83bc68105",
+      "summaryFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_summary_v2_seed18.json",
+      "summaryFileSha256": "a3292853f1f5ec150f973e2eb2ee897f126ed9167e8e60f8100572554b8a5e2d",
+      "finalRound": 200,
+      "finalStep": 2700,
+      "scenario5FlatModelSha256": "1955e326aa225d509241015670e03070ca9b775ec6fbc2be0e4c5139ac7e0723",
+      "trainingDynamics": {
+        "controller": {
+          "updateCadenceRequests": 10,
+          "activationDelayRequests": 1,
+          "decisionRewardAggregation": "mean_over_cadence"
+        },
+        "temporalTransformation": "gamma_decision=gamma_request^cadence; epsilon_decay_decision=epsilon_decay_request^cadence; target_updates_scaled_by_cadence",
+        "effectiveReferenceDqn": {
+          "learningRate": 0.0005,
+          "discountFactor": 0.5987369392383786,
+          "epsilonDecay": 0.9801790433519494,
+          "targetUpdateFreq": 5,
+          "stateSize": 15,
+          "clampEpsilon": true
+        }
+      },
+      "brainSha256": "0d314cef0ac98c86faf4f537412fe45ce9a30819a7acef55602c80ac030106aa"
+    },
+    {
+      "trainingSeed": "19",
+      "checkpointFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_checkpoints_v2_seed19.json",
+      "checkpointFileSha256": "6d6798969375675ac3fb37cffca49fed70a716f78f81d864b634e2c518d5b745",
+      "convergenceFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_convergence_v2_seed19.csv",
+      "convergenceFileSha256": "020146a00ecb58d16086d996f552095c2ac0c9a35fa42e63126f3e97139d8b20",
+      "summaryFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_summary_v2_seed19.json",
+      "summaryFileSha256": "941d53289739212ecaf66a04c125ee5a7cbf0c7b2dbe109a7f30e5bac4603bc4",
+      "finalRound": 200,
+      "finalStep": 2700,
+      "scenario5FlatModelSha256": "4e4007b4d4ae5327793a08d6d7f9864d26e19bae9a9771267ff64b699f877cf2",
+      "trainingDynamics": {
+        "controller": {
+          "updateCadenceRequests": 10,
+          "activationDelayRequests": 1,
+          "decisionRewardAggregation": "mean_over_cadence"
+        },
+        "temporalTransformation": "gamma_decision=gamma_request^cadence; epsilon_decay_decision=epsilon_decay_request^cadence; target_updates_scaled_by_cadence",
+        "effectiveReferenceDqn": {
+          "learningRate": 0.0005,
+          "discountFactor": 0.5987369392383786,
+          "epsilonDecay": 0.9801790433519494,
+          "targetUpdateFreq": 5,
+          "stateSize": 15,
+          "clampEpsilon": true
+        }
+      },
+      "brainSha256": "f1e6d92a01daf4052d65ee964ff7243ced65fa058f47ec0857ef5055331b6fa4"
+    },
+    {
+      "trainingSeed": "20",
+      "checkpointFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_checkpoints_v2_seed20.json",
+      "checkpointFileSha256": "eaca187cd57766d395a698f28c5ec5254ccff5986f962027ca99033c80998bd0",
+      "convergenceFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_frl_convergence_v2_seed20.csv",
+      "convergenceFileSha256": "222d0310030782a37ab49c5891b8cb3bc5299ae6ea4854e49c112e73207b1d35",
+      "summaryFile": "evidence/scenario5-v2/scenario5-v2-training-development-01/scenario5_summary_v2_seed20.json",
+      "summaryFileSha256": "39b50f1c29407786ca3625e6cbe38f50e3a981bcabdc5ebee06830f2b1fd55bd",
+      "finalRound": 200,
+      "finalStep": 2700,
+      "scenario5FlatModelSha256": "0efc305f2c3caaed5a5e7b0d844df27519214e033a38aa1a24d15942a37d211f",
+      "trainingDynamics": {
+        "controller": {
+          "updateCadenceRequests": 10,
+          "activationDelayRequests": 1,
+          "decisionRewardAggregation": "mean_over_cadence"
+        },
+        "temporalTransformation": "gamma_decision=gamma_request^cadence; epsilon_decay_decision=epsilon_decay_request^cadence; target_updates_scaled_by_cadence",
+        "effectiveReferenceDqn": {
+          "learningRate": 0.0005,
+          "discountFactor": 0.5987369392383786,
+          "epsilonDecay": 0.9801790433519494,
+          "targetUpdateFreq": 5,
+          "stateSize": 15,
+          "clampEpsilon": true
+        }
+      },
+      "brainSha256": "e686eb507936e1242b8a2b0783d96d7c02774353b67f5e77d409979ae159fa8f"
+    }
+  ]
+}

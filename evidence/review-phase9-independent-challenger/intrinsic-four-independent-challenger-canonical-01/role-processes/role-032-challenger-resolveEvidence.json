@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "role": "challenger",
+  "action": "resolveEvidence",
+  "pid": 28752,
+  "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+  "rejected": true,
+  "rejection": {
+    "code": "CALL_EXCEPTION",
+    "shortMessage": "transaction execution reverted",
+    "message": "transaction execution reverted (action=\"sendTransaction\", data=null, reason=null, invocation=null, revert=null, transaction={ \"data\": \"\", \"from\": \"0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC\", \"to\": \"0x5FbDB2315678afecb367f032d93F642f64180aa3\" }, receipt={ \"_type\": \"TransactionReceipt\", \"blobGasPrice\": null, \"blobGasUsed\": null, \"blockHash\": \"0xd78652962dc54f15d2ac95a627a9de783f965a6bc50bdcb53af00c7f56c9965a\", \"blockNumber\": 75, \"contractAddress\": null, \"cumulativeGasUsed\": \"39172\", \"from\": \"0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC\", \"gasPrice\": \"1000045308\", \"gasUsed\": \"39172\", \"hash\": \"0xb6067b7c9fb786a09c9960caa35b758494ca43e652737dddca80521305af2a7d\", \"index\": 0, \"logs\": [  ], \"logsBloom\": \"0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\", \"root\": null, \"status\": 0, \"to\": \"0x5FbDB2315678afecb367f032d93F642f64180aa3\" }, code=CALL_EXCEPTION, version=6.16.0)",
+    "transactionHash": "0xb6067b7c9fb786a09c9960caa35b758494ca43e652737dddca80521305af2a7d",
+    "gasUsed": "39172"
+  },
+  "transactionHash": null,
+  "gasUsed": "39172",
+  "blockNumber": null,
+  "elapsedMilliseconds": 4118.7703,
+  "cpuUserMicroseconds": 78000,
+  "cpuSystemMicroseconds": 31000,
+  "peakRssBytes": 55103488,
+  "localAudit": null,
+  "result": null
+}

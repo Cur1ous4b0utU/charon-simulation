@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "runId": "pilot-e2e-01",
+  "provenance": "OBSERVED_HYBRID_TESTNET_LOCAL_PIPELINE",
+  "warning": "This is a Base Sepolia -> local Hardhat relay -> Ethereum Sepolia integration run with synthetic watchtower telemetry. Timing includes public RPC polling, provider delay, block cadence, clock skew, local proving and local relay execution; it is not a physical network-latency claim.",
+  "createdAtUtc": "2026-07-19T21:24:32.429Z",
+  "finishedAtUtc": "2026-07-19T21:25:13.017Z",
+  "requestedTransactions": 3,
+  "completeTransactions": 3,
+  "status": "COMPLETE",
+  "timeoutSeconds": 900,
+  "networks": {
+    "source": {
+      "network": "baseSepolia",
+      "chainId": 84532,
+      "rpcProvider": "https://base-sepolia.g.alchemy.com/<redacted>",
+      "contract": "0x71dc3Dd62f755a8762DFE4F467cc0eE14EFe2eE8",
+      "signer": "0x55D6d835Ac23490885055eB872b6b524Df84A833",
+      "balanceWei": "4001899457060588",
+      "balanceEth": "0.004001899457060588"
+    },
+    "destination": {
+      "network": "ethereumSepolia",
+      "chainId": 11155111,
+      "rpcProvider": "https://eth-sepolia.g.alchemy.com/<redacted>",
+      "contract": "0xDDF2321D1eF18Aa9DdCCc1e1d275AD37eB6A904f",
+      "signer": "0x55D6d835Ac23490885055eB872b6b524Df84A833",
+      "balanceWei": "1600778834951036602",
+      "balanceEth": "1.600778834951036602"
+    }
+  },
+  "localRelays": [
+    {
+      "name": "relayChain1",
+      "port": 8545,
+      "chainId": 31337,
+      "address": "0x10Aeafac83d48E2f9ac4bAAf94311c45fACe1404"
+    },
+    {
+      "name": "relayChain2",
+      "port": 8546,
+      "chainId": 31337,
+      "address": "0xF1478f211F027EBA42ca369ea976F1eB43C6bB53"
+    },
+    {
+      "name": "relayChain3",
+      "port": 8547,
+      "chainId": 31337,
+      "address": "0x9B06D17ce54B06dF4A644900492036E3AC384517"
+    },
+    {
+      "name": "relayChain4",
+      "port": 8553,
+      "chainId": 31337,
+      "address": "0x51Bb5928dDbE14344FB71e5db06974390CEC2Fba"
+    },
+    {
+      "name": "relayChain5",
+      "port": 8554,
+      "chainId": 31337,
+      "address": "0x69DD6F346fF6660ecaFECE53206D661E6b37A8a8"
+    },
+    {
+      "name": "relayChain6",
+      "port": 8566,
+      "chainId": 31337,
+      "address": "0xDAEaB5ef86487b4f777A80dFa9BC0DE6878d7607"
+    },
+    {
+      "name": "relayChain7",
+      "port": 8567,
+      "chainId": 31337,
+      "address": "0xa27bC320252d51EEAA24BCCF6cc003979E485860"
+    },
+    {
+      "name": "relayChain8",
+      "port": 8568,
+      "chainId": 31337,
+      "address": "0x2bC4bda66711B1CEC35AC6492eC2d8d90A17D6e5"
+    },
+    {
+      "name": "relayChain9",
+      "port": 8569,
+      "chainId": 31337,
+      "address": "0x1ACcBD355245AbA93CE46D33ab1D0152CE33Fd00"
+    },
+    {
+      "name": "relayChain10",
+      "port": 8570,
+      "chainId": 31337,
+      "address": "0xB581C9264f59BF0289fA76D61B2D0746dCE3C30D"
+    }
+  ],
+  "files": [
+    "real_e2e_checkpoint.json",
+    "real_e2e_transactions.json",
+    "real_e2e_transactions.csv"
+  ],
+  "validatedAtUtc": "2026-07-19T21:30:18.541Z",
+  "validation": {
+    "status": "VALIDATED_ALL_RECEIPTS",
+    "records": 3,
+    "sourceBalanceAfterWei": "4001158463145312",
+    "destinationBalanceAfterWei": "1600491313694884191"
+  }
+}

@@ -1,0 +1,4 @@
+frontier_type,budget_label,cells,mean_constrained_utility,median_decision_ms,p95_decision_ms,p99_decision_ms,mean_evaluations_per_decision,maximum_budget_overrun_ms
+candidate_count,4,1,0.4755396524672625,5.7027,5.7027,5.7027,4,0
+candidate_count,full,1,0.5155482674147306,33.6045,33.6045,33.6045,39,0
+wall_clock,1x,1,0.4755396524672625,4.1591,4.1591,4.1591,6,0

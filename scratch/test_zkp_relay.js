@@ -77,7 +77,8 @@ async function test() {
         console.error("Direct Verifier verifyProof ERROR:", e.message);
     }
 
-    const key = process.env.RELAYER_KEY_ON_RC5 || "0xc526ee95bf44d8fc405a158bb884d9d1238d99f0612e9f33d006bb0789009aaa";
+    const key = process.env.RELAYER_KEY_ON_RC5;
+    if (!key) throw new Error("Missing RELAYER_KEY_ON_RC5 in .env");
     const signer = new ethers.Wallet(key, prov);
     const reg = new ethers.Contract(regAddr, RelayABI, signer);
     try {

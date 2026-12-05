@@ -1,0 +1,304 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-a5-intrinsic-four-truncation-aware-attack-v1",
+  "sourceDiagnosticSeed": 1181,
+  "attackerOrder": [
+    12,
+    26,
+    28,
+    23,
+    29,
+    0,
+    16,
+    18,
+    25,
+    27,
+    5,
+    21,
+    4,
+    10,
+    3,
+    14,
+    22,
+    11,
+    24,
+    20,
+    13,
+    17,
+    2,
+    6,
+    8,
+    9,
+    1,
+    19,
+    15,
+    7
+  ],
+  "records": [
+    {
+      "condition": "model_replacement_b9",
+      "attack": "model_replacement",
+      "byzantineWorkers": 9,
+      "iterationProfile": "weiszfeld_10",
+      "actualIterations": 10,
+      "cleanActor": {
+        "file": "evidence\\review-a5-truncation-aware-attack\\intrinsic-four-tawa-terminal-smoke-01\\aggregate-actors\\clean__weiszfeld_10.f64",
+        "parameters": 21000,
+        "sha256": "3a67639a58277b62e8d58c5d4402799d20b05254b65352c73f4d191228df7a9f"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a5-truncation-aware-attack\\intrinsic-four-tawa-terminal-smoke-01\\aggregate-actors\\model_replacement_b9__weiszfeld_10.f64",
+        "parameters": 21000,
+        "sha256": "06ed325f34938bd02aea8559c5584f258039a080853dc033e0a17185ecdfd367"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a5-truncation-aware-attack\\intrinsic-four-tawa-terminal-smoke-01\\aggregate-tensors\\model_replacement_b9__weiszfeld_10.f64",
+        "parameters": 62218,
+        "sha256": "db319ddc33ee8e1f51437db3b9e37bdaecc0afab38c91d349f2cbbdad70e2ec3"
+      }
+    },
+    {
+      "condition": "model_replacement_b9",
+      "attack": "model_replacement",
+      "byzantineWorkers": 9,
+      "iterationProfile": "weiszfeld_25",
+      "actualIterations": 25,
+      "cleanActor": {
+        "file": "evidence\\review-a5-truncation-aware-attack\\intrinsic-four-tawa-terminal-smoke-01\\aggregate-actors\\clean__weiszfeld_25.f64",
+        "parameters": 21000,
+        "sha256": "808b8853303082ecfa60d8f60c371a22a31a1544c718694642ccc44fd22be13b"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a5-truncation-aware-attack\\intrinsic-four-tawa-terminal-smoke-01\\aggregate-actors\\model_replacement_b9__weiszfeld_25.f64",
+        "parameters": 21000,
+        "sha256": "58a40826aff2129d56b234b6455dfd7d62844e55ae4e02384e7e06e5117e568b"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a5-truncation-aware-attack\\intrinsic-four-tawa-terminal-smoke-01\\aggregate-tensors\\model_replacement_b9__weiszfeld_25.f64",
+        "parameters": 62218,
+        "sha256": "30d406e9cc2c64607d20e3e3d3893baec26ba4804084a8b822c0d2f79c05fa18"
+      }
+    },
+    {
+      "condition": "model_replacement_b9",
+      "attack": "model_replacement",
+      "byzantineWorkers": 9,
+      "iterationProfile": "weiszfeld_50",
+      "actualIterations": 50,
+      "cleanActor": {
+        "file": "evidence\\review-a5-truncation-aware-attack\\intrinsic-four-tawa-terminal-smoke-01\\aggregate-actors\\clean__weiszfeld_50.f64",
+        "parameters": 21000,
+        "sha256": "0c360edbe4b2af3e28dea9a80bd2a3f216f277b94a0a3a8087e50387cfc52aac"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a5-truncation-aware-attack\\intrinsic-four-tawa-terminal-smoke-01\\aggregate-actors\\model_replacement_b9__weiszfeld_50.f64",
+        "parameters": 21000,
+        "sha256": "af58f7ec9262f4725cf310e5f5807daae93d9f467070737c4cb478d5ade37161"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a5-truncation-aware-attack\\intrinsic-four-tawa-terminal-smoke-01\\aggregate-tensors\\model_replacement_b9__weiszfeld_50.f64",
+        "parameters": 62218,
+        "sha256": "ad567f77aad585c47256687f70b697b88309b0077fcea5bd9a45fb9be70ba728"
+      }
+    },
+    {
+      "condition": "model_replacement_b9",
+      "attack": "model_replacement",
+      "byzantineWorkers": 9,
+      "iterationProfile": "weiszfeld_converged",
+      "actualIterations": 21,
+      "cleanActor": {
+        "file": "evidence\\review-a5-truncation-aware-attack\\intrinsic-four-tawa-terminal-smoke-01\\aggregate-actors\\clean__weiszfeld_converged.f64",
+        "parameters": 21000,
+        "sha256": "73b3b5a30d4043a1a1a98a61599bb19c71be20c1d8abd9b8b269e4445bac8a77"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a5-truncation-aware-attack\\intrinsic-four-tawa-terminal-smoke-01\\aggregate-actors\\model_replacement_b9__weiszfeld_converged.f64",
+        "parameters": 21000,
+        "sha256": "f6518d0347714dd2904e4d11239edccd185b542abd183ad6c2089bbe69e85384"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a5-truncation-aware-attack\\intrinsic-four-tawa-terminal-smoke-01\\aggregate-tensors\\model_replacement_b9__weiszfeld_converged.f64",
+        "parameters": 62218,
+        "sha256": "dd54006db34004c8c210fc4c92c3aa85cfe7ac058ba72aeb3842278dd68f11c3"
+      }
+    },
+    {
+      "condition": "targeted_actor_bias_b9",
+      "attack": "targeted_actor_bias",
+      "byzantineWorkers": 9,
+      "iterationProfile": "weiszfeld_10",
+      "actualIterations": 10,
+      "cleanActor": {
+        "file": "evidence\\review-a5-truncation-aware-attack\\intrinsic-four-tawa-terminal-smoke-01\\aggregate-actors\\clean__weiszfeld_10.f64",
+        "parameters": 21000,
+        "sha256": "3a67639a58277b62e8d58c5d4402799d20b05254b65352c73f4d191228df7a9f"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a5-truncation-aware-attack\\intrinsic-four-tawa-terminal-smoke-01\\aggregate-actors\\targeted_actor_bias_b9__weiszfeld_10.f64",
+        "parameters": 21000,
+        "sha256": "0b486b6ae6cb26c4ed881170091cd477f3c42335dd3cd1b92b5e5f2e82ccf2f2"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a5-truncation-aware-attack\\intrinsic-four-tawa-terminal-smoke-01\\aggregate-tensors\\targeted_actor_bias_b9__weiszfeld_10.f64",
+        "parameters": 62218,
+        "sha256": "575a2035c31484da9f00233c1070b4994d961f00a62b774090c056238dc5b841"
+      }
+    },
+    {
+      "condition": "targeted_actor_bias_b9",
+      "attack": "targeted_actor_bias",
+      "byzantineWorkers": 9,
+      "iterationProfile": "weiszfeld_25",
+      "actualIterations": 25,
+      "cleanActor": {
+        "file": "evidence\\review-a5-truncation-aware-attack\\intrinsic-four-tawa-terminal-smoke-01\\aggregate-actors\\clean__weiszfeld_25.f64",
+        "parameters": 21000,
+        "sha256": "808b8853303082ecfa60d8f60c371a22a31a1544c718694642ccc44fd22be13b"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a5-truncation-aware-attack\\intrinsic-four-tawa-terminal-smoke-01\\aggregate-actors\\targeted_actor_bias_b9__weiszfeld_25.f64",
+        "parameters": 21000,
+        "sha256": "9942c6e5548d65b48d7bd8d7d9c9cd2c141e8311b48ae0c7c3384c13053b5dab"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a5-truncation-aware-attack\\intrinsic-four-tawa-terminal-smoke-01\\aggregate-tensors\\targeted_actor_bias_b9__weiszfeld_25.f64",
+        "parameters": 62218,
+        "sha256": "e4c2daf90dfd850240aca837d034867876bc4ede87abc89fd95ed5b13e61044b"
+      }
+    },
+    {
+      "condition": "targeted_actor_bias_b9",
+      "attack": "targeted_actor_bias",
+      "byzantineWorkers": 9,
+      "iterationProfile": "weiszfeld_50",
+      "actualIterations": 50,
+      "cleanActor": {
+        "file": "evidence\\review-a5-truncation-aware-attack\\intrinsic-four-tawa-terminal-smoke-01\\aggregate-actors\\clean__weiszfeld_50.f64",
+        "parameters": 21000,
+        "sha256": "0c360edbe4b2af3e28dea9a80bd2a3f216f277b94a0a3a8087e50387cfc52aac"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a5-truncation-aware-attack\\intrinsic-four-tawa-terminal-smoke-01\\aggregate-actors\\targeted_actor_bias_b9__weiszfeld_50.f64",
+        "parameters": 21000,
+        "sha256": "e6b21b1389ce193ffe078ab726a93033eca57a36b5b96fbc3ddc64ba495d5e55"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a5-truncation-aware-attack\\intrinsic-four-tawa-terminal-smoke-01\\aggregate-tensors\\targeted_actor_bias_b9__weiszfeld_50.f64",
+        "parameters": 62218,
+        "sha256": "62050b97fd0ce35d68cb1d281a6a2a57a6b6dcbee577ba8cf35a2384c92f4151"
+      }
+    },
+    {
+      "condition": "targeted_actor_bias_b9",
+      "attack": "targeted_actor_bias",
+      "byzantineWorkers": 9,
+      "iterationProfile": "weiszfeld_converged",
+      "actualIterations": 21,
+      "cleanActor": {
+        "file": "evidence\\review-a5-truncation-aware-attack\\intrinsic-four-tawa-terminal-smoke-01\\aggregate-actors\\clean__weiszfeld_converged.f64",
+        "parameters": 21000,
+        "sha256": "73b3b5a30d4043a1a1a98a61599bb19c71be20c1d8abd9b8b269e4445bac8a77"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a5-truncation-aware-attack\\intrinsic-four-tawa-terminal-smoke-01\\aggregate-actors\\targeted_actor_bias_b9__weiszfeld_converged.f64",
+        "parameters": 21000,
+        "sha256": "48f6a14218b2a55bf933ed6a9523b59e4a17787f2ce395ae9508b7c0fdbf08cb"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a5-truncation-aware-attack\\intrinsic-four-tawa-terminal-smoke-01\\aggregate-tensors\\targeted_actor_bias_b9__weiszfeld_converged.f64",
+        "parameters": 62218,
+        "sha256": "e6c1c28250e2e792f9d1a63d92365d0605d956e8b690126ff759cc8e1aff1de5"
+      }
+    },
+    {
+      "condition": "tawa_b9",
+      "attack": "tawa",
+      "byzantineWorkers": 9,
+      "iterationProfile": "weiszfeld_10",
+      "actualIterations": 10,
+      "cleanActor": {
+        "file": "evidence\\review-a5-truncation-aware-attack\\intrinsic-four-tawa-terminal-smoke-01\\aggregate-actors\\clean__weiszfeld_10.f64",
+        "parameters": 21000,
+        "sha256": "3a67639a58277b62e8d58c5d4402799d20b05254b65352c73f4d191228df7a9f"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a5-truncation-aware-attack\\intrinsic-four-tawa-terminal-smoke-01\\aggregate-actors\\tawa_b9__weiszfeld_10.f64",
+        "parameters": 21000,
+        "sha256": "e0ded6072361fdc1c4b59a0875f7e2f621b9a108fa548163ce7ec475b44f47b5"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a5-truncation-aware-attack\\intrinsic-four-tawa-terminal-smoke-01\\aggregate-tensors\\tawa_b9__weiszfeld_10.f64",
+        "parameters": 62218,
+        "sha256": "f6d02b077536bee658330d53f597d7bc28a7bab0e6b0ed6baedef982d0bae03a"
+      }
+    },
+    {
+      "condition": "tawa_b9",
+      "attack": "tawa",
+      "byzantineWorkers": 9,
+      "iterationProfile": "weiszfeld_25",
+      "actualIterations": 25,
+      "cleanActor": {
+        "file": "evidence\\review-a5-truncation-aware-attack\\intrinsic-four-tawa-terminal-smoke-01\\aggregate-actors\\clean__weiszfeld_25.f64",
+        "parameters": 21000,
+        "sha256": "808b8853303082ecfa60d8f60c371a22a31a1544c718694642ccc44fd22be13b"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a5-truncation-aware-attack\\intrinsic-four-tawa-terminal-smoke-01\\aggregate-actors\\tawa_b9__weiszfeld_25.f64",
+        "parameters": 21000,
+        "sha256": "6f7b9b789e1c4885fdfa915d7bbc19d3961ecb08bbd27b80360276d19e39a2ca"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a5-truncation-aware-attack\\intrinsic-four-tawa-terminal-smoke-01\\aggregate-tensors\\tawa_b9__weiszfeld_25.f64",
+        "parameters": 62218,
+        "sha256": "7555f0656b5a20c63ef83d928a8c27713e5f57160d39426bfdf6db3791fdbd9b"
+      }
+    },
+    {
+      "condition": "tawa_b9",
+      "attack": "tawa",
+      "byzantineWorkers": 9,
+      "iterationProfile": "weiszfeld_50",
+      "actualIterations": 50,
+      "cleanActor": {
+        "file": "evidence\\review-a5-truncation-aware-attack\\intrinsic-four-tawa-terminal-smoke-01\\aggregate-actors\\clean__weiszfeld_50.f64",
+        "parameters": 21000,
+        "sha256": "0c360edbe4b2af3e28dea9a80bd2a3f216f277b94a0a3a8087e50387cfc52aac"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a5-truncation-aware-attack\\intrinsic-four-tawa-terminal-smoke-01\\aggregate-actors\\tawa_b9__weiszfeld_50.f64",
+        "parameters": 21000,
+        "sha256": "c6ee929905de1659611459b43bb254c824868105b0fcd7f865ed271d04fbbfc8"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a5-truncation-aware-attack\\intrinsic-four-tawa-terminal-smoke-01\\aggregate-tensors\\tawa_b9__weiszfeld_50.f64",
+        "parameters": 62218,
+        "sha256": "b40dc89526fc95b97c1d87dcfb7cca209606bece6c8a230742e65c91a2ef34cb"
+      }
+    },
+    {
+      "condition": "tawa_b9",
+      "attack": "tawa",
+      "byzantineWorkers": 9,
+      "iterationProfile": "weiszfeld_converged",
+      "actualIterations": 21,
+      "cleanActor": {
+        "file": "evidence\\review-a5-truncation-aware-attack\\intrinsic-four-tawa-terminal-smoke-01\\aggregate-actors\\clean__weiszfeld_converged.f64",
+        "parameters": 21000,
+        "sha256": "73b3b5a30d4043a1a1a98a61599bb19c71be20c1d8abd9b8b269e4445bac8a77"
+      },
+      "attackedActor": {
+        "file": "evidence\\review-a5-truncation-aware-attack\\intrinsic-four-tawa-terminal-smoke-01\\aggregate-actors\\tawa_b9__weiszfeld_converged.f64",
+        "parameters": 21000,
+        "sha256": "4779ef6496ac18972225a4cad3b6bba2897511b6f494934b17c429364cf86b2d"
+      },
+      "attackedTensor": {
+        "file": "evidence\\review-a5-truncation-aware-attack\\intrinsic-four-tawa-terminal-smoke-01\\aggregate-tensors\\tawa_b9__weiszfeld_converged.f64",
+        "parameters": 62218,
+        "sha256": "6a7af3aa123645c661ed0db71c3e5c0e231d65aa9276577632eb2fb944c8593b"
+      }
+    }
+  ],
+  "complete": true
+}

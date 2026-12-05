@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "status": "development-diagnostic-not-confirmatory-evidence",
+  "protocolVersion": "2.4.0-gate-a-development",
+  "canonical": false,
+  "smoke": true,
+  "sources": {
+    "gateA": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\v24-gate-a\\v24-gate-a-canonical-01",
+    "gateA1": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\v24-gate-a1\\v24-gate-a1-canonical-01",
+    "gateA1HindsightGain": 0.010041043393227284
+  },
+  "seedGovernance": {
+    "tuningSeeds": [
+      21
+    ],
+    "gateSeeds": [
+      31
+    ],
+    "validationSeedsUntouched": true,
+    "finalSeedsUntouched": true
+  },
+  "fairInitializationWeights": [
+    12,
+    32,
+    32,
+    12,
+    12
+  ],
+  "shortlistSize": 12,
+  "selectedEmpiricalConfig": {
+    "configId": 1,
+    "empiricalConfig": {
+      "windowRequests": 50,
+      "ensembleBlocks": 4,
+      "riskPenalty": 0,
+      "improvementMargin": 0.001
+    },
+    "cells": 2,
+    "meanConstrainedUtility": 0.7513033591602095
+  },
+  "aggregate": {
+    "retuned_best_static": {
+      "policy": "retuned_best_static",
+      "cells": 2,
+      "meanConstrainedUtility": 0.6901410426211259,
+      "meanOperationalViolation": 0.15936857058822312,
+      "meanSuccessRate": 0.9875,
+      "meanCostGwei": 26.12932,
+      "meanP95E2eMs": 296.3499999999997
+    },
+    "primal_dual_best_static_init": {
+      "policy": "primal_dual_best_static_init",
+      "cells": 2,
+      "meanConstrainedUtility": 0.6754145363304189,
+      "meanOperationalViolation": 0.22675431824743203,
+      "meanSuccessRate": 0.9875,
+      "meanCostGwei": 27.779305,
+      "meanP95E2eMs": 290.025
+    },
+    "last_snapshot_mpc": {
+      "policy": "last_snapshot_mpc",
+      "cells": 2,
+      "meanConstrainedUtility": 0.6774838488546271,
+      "meanOperationalViolation": 0.2064603023107898,
+      "meanSuccessRate": 0.9875,
+      "meanCostGwei": 27.1215325,
+      "meanP95E2eMs": 307.99999999999983
+    },
+    "safe_empirical_mpc": {
+      "policy": "safe_empirical_mpc",
+      "cells": 2,
+      "meanConstrainedUtility": 0.686294694916159,
+      "meanOperationalViolation": 0.18549498848657986,
+      "meanSuccessRate": 0.9875,
+      "meanCostGwei": 26.820410000000003,
+      "meanP95E2eMs": 288.59999999999997
+    },
+    "expected_telemetry_witness": {
+      "policy": "expected_telemetry_witness",
+      "cells": 2,
+      "meanConstrainedUtility": 0.6925368799951443,
+      "meanOperationalViolation": 0.14852439812711463,
+      "meanSuccessRate": 0.9875,
+      "meanCostGwei": 25.956467500000006,
+      "meanP95E2eMs": 300.7999999999997
+    }
+  },
+  "gains": {
+    "expectedTelemetryWitnessOverBestStatic": 0.00239583737401855,
+    "safeEmpiricalMpcOverBestStatic": -0.0038463477049667794,
+    "safeEmpiricalMpcOverBestSimpleAdaptive": 0.010880158585740152
+  },
+  "pairedBootstrap95": {
+    "expectedTelemetryWitnessOverBestStatic": {
+      "low": 0.00010039055555566279,
+      "high": 0.0046912841924814375
+    },
+    "safeEmpiricalMpcOverBestStatic": {
+      "low": -0.004397686659697975,
+      "high": -0.003295008750235584
+    },
+    "safeEmpiricalMpcOverBestSimpleAdaptive": {
+      "low": 0.007991180234687145,
+      "high": 0.013769136936793158
+    }
+  },
+  "familySummary": [
+    {
+      "family": "cost_budget",
+      "best_static": 0.68786908639654,
+      "primal_dual": 0.6697022628000489,
+      "last_snapshot_mpc": 0.6657704153088211,
+      "safe_empirical_mpc": 0.683471399736842,
+      "expected_telemetry_witness": 0.6879694769520956,
+      "expected_witness_minus_static": 0.00010039055555566279,
+      "safe_mpc_minus_static": -0.004397686659697975
+    },
+    {
+      "family": "joint_constraints",
+      "best_static": 0.6924129988457116,
+      "primal_dual": 0.6811268098607889,
+      "last_snapshot_mpc": 0.689197282400433,
+      "safe_empirical_mpc": 0.689117990095476,
+      "expected_telemetry_witness": 0.697104283038193,
+      "expected_witness_minus_static": 0.0046912841924814375,
+      "safe_mpc_minus_static": -0.003295008750235584
+    }
+  ],
+  "thresholds": {
+    "candidateShortlistSize": 32,
+    "empiricalForecastTuningGrid": {
+      "windowRequests": [
+        50,
+        100
+      ],
+      "ensembleBlocks": [
+        4
+      ],
+      "riskPenalty": [
+        0,
+        0.5,
+        1
+      ],
+      "improvementMargin": [
+        0,
+        0.001
+      ]
+    },
+    "minimumExpectedTelemetryWitnessGainOverBestStatic": 0.005,
+    "minimumSafeEmpiricalMpcGainOverBestStatic": 0.005,
+    "minimumSafeEmpiricalMpcGainOverBestSimpleAdaptive": 0.005,
+    "futureSuccessDrawsForbidden": true
+  },
+  "criteria": {
+    "structuralTelemetryHeadroom": false,
+    "safeCausalMpcBeatsStatic": false,
+    "safeCausalMpcBeatsSimple": true
+  },
+  "decision": "HEADROOM_NOT_SEPARABLE_FROM_OUTCOME_RANDOMNESS_OR_FUTURE_TELEMETRY",
+  "interpretation": "The expected-telemetry witness is non-causal in future telemetry but integrates out future outcome draws; safe empirical MPC is fully causal."
+}

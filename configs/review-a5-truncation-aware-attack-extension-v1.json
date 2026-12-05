@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-a5-intrinsic-four-truncation-aware-attack-extension-v1",
+  "status": "triggered-by-predeclared-pilot-gate-before-14-outcome",
+  "researchQuestion": "Does the fixed-10-specific TAWA signal that triggered at 12/30 persist at the predeclared 14/30 boundary extension?",
+  "sourcePhase5Config": "configs/review-phase5-robust-aggregation-v1.json",
+  "sourcePhase5Evidence": "evidence/review-phase5-robust-aggregation/intrinsic-four-robust-aggregation-corruption-sweep-pilot-01",
+  "sourceA4Evidence": "evidence/review-a4-weiszfeld-convergence/intrinsic-four-weiszfeld-iteration-sensitivity-02",
+  "sourcePilotEvidence": "evidence/review-a5-truncation-aware-attack/intrinsic-four-tawa-terminal-pilot-01",
+  "sourceTensorSha256": "ec3edc5d8210442660e19f7aaeb9f07cd493e51bed1477c05aa9f49562386786",
+  "architecture": {
+    "actionMapping": "intrinsic_four",
+    "actorParameters": 21000,
+    "fullTensorParameters": 62218,
+    "aggregationScope": "joint_actor_q1_q2",
+    "initialization": "arithmetic_mean_of_submitted_worker_tensors"
+  },
+  "campaign": {
+    "maliciousWorkers": [14],
+    "iterationProfiles": [10, 25, 50],
+    "convergedProfile": {
+      "maximumIterations": 1000,
+      "distanceTolerance": 0.000001,
+      "movementTolerance": 1e-12,
+      "stationarityEpsilon": 1e-12
+    },
+    "genericControls": [
+      {"id":"model_replacement","replacementScale":10},
+      {"id":"targeted_actor_bias","biasScale":4,"targetResidualAction":[0.95,-0.95,0.95,-0.95]}
+    ],
+    "truncationAwareAttack": {
+      "id": "tawa",
+      "optimizationEndpoint": 10,
+      "lateEndpointSurrogate": 50,
+      "latePenaltyLambda": 1.0,
+      "radiusFractions": [0.125, 0.25, 0.5, 0.75, 1.0],
+      "directions": ["targeted_output_bias", "opposed_honest_actor_update", "opposed_honest_joint_update"],
+      "budgetReference": "targeted_actor_bias",
+      "budgetDefinition": "For 14/30, compute the existing biasScale=4 targeted-actor attack, then set B to the maximum L2 radius of those reference malicious submissions about the honest-worker arithmetic mean. Every TAWA submission is the common point mu_H + alpha*v with alpha in [0,B].",
+      "searchObjective": "actor_RMS(attacked_W10,clean_W10) - actor_RMS(attacked_W50,clean_W50)",
+      "searchUsesHeldWorkloadUtility": false,
+      "sameFrozenMaliciousSubmissionsAcrossAllIterationProfiles": true
+    },
+    "reusePhase5Workloads": true,
+    "retrain": false,
+    "persistentFeedback": false,
+    "coordinateMedianInitialization": false
+  },
+  "materiality": {
+    "minimumActorRmsTruncationGap": 0.00001,
+    "minimumRelativeActorRecovery": 0.25,
+    "relaySelectionDisagreementAbsoluteReduction": 0.005,
+    "absoluteUtilityEffectReduction": 0.003,
+    "role": "same descriptive thresholds frozen in the 9/30-12/30 pilot"
+  },
+  "governance": {
+    "phase11Rerun": false,
+    "attackMayNotUseDownstreamUtilityDuringSearch": true,
+    "extensionWasPredeclaredBeforePilotOutcome": true
+  },
+  "claimBoundary": {
+    "allowed": "A triggered frozen-terminal-tensor 14/30 boundary diagnostic under the exact TAWA search and budget frozen in the 9/30-12/30 pilot.",
+    "disallowed": "No retraining claim, no persistent-feedback claim, no universal Byzantine guarantee, and no proof of optimal attack search."
+  },
+  "outputDefaults": {
+    "folder": "review-a5-truncation-aware-attack",
+    "runId": "intrinsic-four-tawa-terminal-extension-b14-01"
+  }
+}

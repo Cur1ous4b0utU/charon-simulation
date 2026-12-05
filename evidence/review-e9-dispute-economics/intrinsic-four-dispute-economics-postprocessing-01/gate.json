@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-e9-intrinsic-four-dispute-economics-v1",
+  "runId": "intrinsic-four-dispute-economics-postprocessing-01",
+  "noNewTransactions": true,
+  "frozenSourcesVerified": true,
+  "decision": "E9_DISPUTE_ECONOMICS_POSTPROCESSING_COMPLETE",
+  "claimBoundary": {
+    "allowed": "Post-processing of observed Base Sepolia proposal, challenge, valid-resolution, and finalization gas plus measured proving times; algebraic gas-price and dispute-frequency sensitivity.",
+    "disallowed": "No calibrated token economics, permissionless challenger equilibrium, invalid-proof detection probability, response-timeout gas, adversarial censorship, mainnet fee forecast, or deployment gas claim."
+  }
+}

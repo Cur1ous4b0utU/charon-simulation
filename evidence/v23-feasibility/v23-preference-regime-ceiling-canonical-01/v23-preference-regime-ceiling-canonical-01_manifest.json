@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "runId": "v23-preference-regime-ceiling-canonical-01",
+  "scenario": "v23_contextual_preference_ceiling",
+  "seed": "21-22-23-24-25-26-27-28-29-30-31-32-33-34-35-36-37-38-39-40",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-07-28T11:25:21.237Z",
+  "config": {
+    "runId": "v23-preference-regime-ceiling-canonical-01",
+    "seeds": [
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "transactions": 1000,
+    "contextNames": [
+      "nominal",
+      "reliability_critical",
+      "security_critical",
+      "cost_constrained"
+    ],
+    "gridStep": 4,
+    "candidates": 827,
+    "status": "selected-development-ceiling-not-confirmatory-evidence",
+    "reservedValidationSeedsUntouched": true,
+    "finalSeedsUntouched": true
+  },
+  "files": [
+    "preference_candidate_seed.csv",
+    "preference_context_summary.csv",
+    "preference_global_summary.csv",
+    "audit.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

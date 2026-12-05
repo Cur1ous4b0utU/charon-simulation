@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "runId": "v24-gate-a2-smoke-codex-01",
+  "scenario": "v24_gate_a2_predictable_headroom",
+  "seed": "21_31",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-07-29T18:17:17.445Z",
+  "config": {
+    "schemaVersion": 1,
+    "protocolVersion": "2.4.0-gate-a-development",
+    "smoke": true,
+    "canonical": false,
+    "sourceGateADir": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\v24-gate-a\\v24-gate-a-canonical-01",
+    "sourceGateA1Dir": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\v24-gate-a1\\v24-gate-a1-canonical-01",
+    "bestStaticWeights": [
+      12,
+      32,
+      32,
+      12,
+      12
+    ],
+    "tuningSeeds": [
+      21
+    ],
+    "gateSeeds": [
+      31
+    ],
+    "families": [
+      "cost_budget",
+      "joint_constraints"
+    ],
+    "transactions": 200,
+    "epochRequests": 50,
+    "gridStep": 8,
+    "shortlist": [
+      [
+        12,
+        32,
+        32,
+        12,
+        12
+      ],
+      [
+        12,
+        32,
+        28,
+        12,
+        16
+      ],
+      [
+        16,
+        32,
+        28,
+        12,
+        12
+      ],
+      [
+        12,
+        28,
+        32,
+        12,
+        16
+      ],
+      [
+        16,
+        28,
+        28,
+        12,
+        16
+      ],
+      [
+        12,
+        36,
+        28,
+        12,
+        12
+      ],
+      [
+        16,
+        28,
+        32,
+        12,
+        12
+      ],
+      [
+        20,
+        28,
+        28,
+        12,
+        12
+      ],
+      [
+        14.666666666666666,
+        28,
+        14.666666666666666,
+        14.666666666666666,
+        28
+      ],
+      [
+        12,
+        38,
+        12,
+        12,
+        26
+      ],
+      [
+        12,
+        20,
+        38,
+        18,
+        12
+      ],
+      [
+        12,
+        26,
+        12,
+        12,
+        38
+      ]
+    ],
+    "tuningConfigs": [
+      {
+        "windowRequests": 50,
+        "ensembleBlocks": 4,
+        "riskPenalty": 0,
+        "improvementMargin": 0
+      },
+      {
+        "windowRequests": 50,
+        "ensembleBlocks": 4,
+        "riskPenalty": 0,
+        "improvementMargin": 0.001
+      }
+    ],
+    "fullCandidateCount": 103
+  },
+  "files": [
+    "empirical_tuning.csv",
+    "gate_a2_cells.csv",
+    "gate_a2_epoch_trace.csv",
+    "gate_a2_family_summary.csv",
+    "gate_a2.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

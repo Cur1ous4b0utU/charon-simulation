@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "charon-post-final-training-signal-poisoning-pilot-v1",
+  "status": "single-training-seed-feedback-aware-development-pilot",
+  "canonical": false,
+  "algorithmSeeds": [
+    781
+  ],
+  "environmentSeeds": [
+    782
+  ],
+  "conditions": [
+    {
+      "condition": "clean",
+      "observations": 6,
+      "mean_constrained_utility": -0.19393957331207448,
+      "paired_mean_utility_delta_vs_clean": 0,
+      "paired_se_utility_delta_vs_clean": 0,
+      "paired_lcb95_utility_delta_vs_clean": 0,
+      "minimum_cell_mean_utility_delta_vs_clean": 0,
+      "mean_safety_veto_rate_delta_vs_clean": 0,
+      "actor_rms_distance_vs_clean": 0,
+      "attacked_worker_episodes": 0,
+      "telemetry_poisoned_transitions": 0,
+      "mean_telemetry_l1": 0,
+      "reward_poisoned_transitions": 0,
+      "mean_absolute_reward_delta": 0,
+      "mean_reward_sign_flip_rate": 0,
+      "passed_predeclared_gate": true
+    },
+    {
+      "condition": "telemetry_inversion",
+      "observations": 6,
+      "mean_constrained_utility": -0.1936723801687218,
+      "paired_mean_utility_delta_vs_clean": 0.000267193143352699,
+      "paired_se_utility_delta_vs_clean": 0.0003291571664713592,
+      "paired_lcb95_utility_delta_vs_clean": -0.0002742703954926869,
+      "minimum_cell_mean_utility_delta_vs_clean": -0.00013775277810612607,
+      "mean_safety_veto_rate_delta_vs_clean": 0,
+      "actor_rms_distance_vs_clean": 0.000015250654624752685,
+      "attacked_worker_episodes": 2,
+      "telemetry_poisoned_transitions": 6,
+      "mean_telemetry_l1": 6.792536447106739,
+      "reward_poisoned_transitions": 0,
+      "mean_absolute_reward_delta": 0,
+      "mean_reward_sign_flip_rate": 0,
+      "passed_predeclared_gate": true
+    },
+    {
+      "condition": "reward_sign_flip",
+      "observations": 6,
+      "mean_constrained_utility": -0.19397690726235148,
+      "paired_mean_utility_delta_vs_clean": -0.000037333950276996486,
+      "paired_se_utility_delta_vs_clean": 0.000037333950276996486,
+      "paired_lcb95_utility_delta_vs_clean": -0.0000987482984826557,
+      "minimum_cell_mean_utility_delta_vs_clean": -0.00022400370166197892,
+      "mean_safety_veto_rate_delta_vs_clean": 0,
+      "actor_rms_distance_vs_clean": 0.000005857969386872555,
+      "attacked_worker_episodes": 2,
+      "telemetry_poisoned_transitions": 0,
+      "mean_telemetry_l1": 0,
+      "reward_poisoned_transitions": 6,
+      "mean_absolute_reward_delta": 3.2592902247126747,
+      "mean_reward_sign_flip_rate": 1,
+      "passed_predeclared_gate": true
+    }
+  ],
+  "poisoning": {
+    "conditions": [
+      "clean",
+      "telemetry_inversion",
+      "reward_sign_flip"
+    ],
+    "byzantineWorkers": 9,
+    "byzantineFraction": 0.3,
+    "nestedDeterministicAttackerSet": true,
+    "sameWorkerAndWorkloadRandomStreamsAcrossConditions": true,
+    "broadcastPoisonedAggregate": true,
+    "feedbackIntoSubsequentRounds": true,
+    "fixedFinalRoundEvaluation": true,
+    "attackParameters": {
+      "signFlipScale": 5,
+      "replacementScale": 10,
+      "alieZ": 1.5,
+      "adaptiveBoundaryFraction": 0.99
+    },
+    "signalAttackConditions": [
+      "telemetry_inversion",
+      "reward_sign_flip"
+    ],
+    "signalPoisoning": {
+      "enabled": true,
+      "telemetryFeatureIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "telemetryFeatureScope": "normalized environmental summaries only; request, budget, progress, and accepted-weight coordinates remain truthful",
+      "rewardMultiplier": -1,
+      "teacherLabelsRemainTruthful": true,
+      "claimScope": "training-signal corruption only; arbitrary submitted model updates are evaluated separately"
+    }
+  },
+  "criteria": {
+    "evaluationReplicatesPerProfileScheduleCell": 5,
+    "lowerConfidenceZ": 1.645,
+    "minimumPairedLcbUtilityDeltaVersusClean": -0.005,
+    "minimumWorstCellMeanUtilityDeltaVersusClean": -0.01,
+    "maximumSafetyVetoRateIncreaseVersusClean": 0.05
+  },
+  "decision": "TRAINING_SIGNAL_POISONING_PILOT_PASS_LIMITED_EMPIRICAL_ROBUSTNESS",
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false,
+  "cryptographicRebuildTouched": false,
+  "interpretation": "All 9/30 feedback-aware attack arms were non-inferior to the paired clean training arm; only a multi-seed robustness ensemble review is authorized."
+}

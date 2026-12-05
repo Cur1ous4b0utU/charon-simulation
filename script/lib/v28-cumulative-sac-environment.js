@@ -421,6 +421,8 @@ class V28CumulativeSacEnvironment {
         if (!action || !Array.isArray(action.rawLatent) || !Array.isArray(action.residualAction)) {
             throw new TypeError("Complete V2.8 audited action is required");
         }
+        const measureControlDecisionLatency = this.config.instrumentation?.measureControlDecisionLatency === true;
+        const controlDecisionStarted = measureControlDecisionLatency ? process.hrtime.bigint() : null;
         const previousWeights = [...this.weights];
         const floatingMapping = residualActionToUpdate(previousWeights, action.residualAction, this.config);
         let mapped = floatingMapping;
@@ -452,6 +454,7 @@ class V28CumulativeSacEnvironment {
             ?? -this.config.safetyShield.maximumExpectedScoreDegradationVersusHold;
         const accepted = !shieldEnabled || proposedExpectedScore - holdExpectedScore >= minimumImprovement;
         this.weights = accepted ? [...mapped.proposedWeights] : previousWeights;
+        const controlDecisionEnded = measureControlDecisionLatency ? process.hrtime.bigint() : null;
         const routed = this._routeEpoch(this.completedEpoch + 1, this.weights);
         const done = this.completedEpoch === this.epochCount - 1; let terminalPenalty = 0;
         if (done) { this.finalMetrics = endpoint(this.accounting, this.workload, this.protocol);
@@ -472,6 +475,8 @@ class V28CumulativeSacEnvironment {
             maxCoordinateChange: mapped.maxCoordinateChange, holdExpectedScore, proposedExpectedScore,
             externallyAuditedProjection: mapped.externallyAuditedProjection === true,
             projectionMismatch: mapped.projectionMismatch ?? 0,
+            controlDecisionLatencyNs: measureControlDecisionLatency
+                ? Number(controlDecisionEnded - controlDecisionStarted) : null,
             unscaledReward, scaledReward: unscaledReward * this.config.training.rewardScale,
             terminalPenalty, movementPenalty, actorLogProbability: action.logProbability };
         row.nextHighValueFractionNormalized = normalize(nextContext.highValueFraction,

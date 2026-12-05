@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-a5-intrinsic-four-projection-boundary-v1",
+  "status": "held-seed-exploratory",
+  "seed": 1183,
+  "selectedFace": {
+    "id": "coordinate_3_lower",
+    "coordinate": 3,
+    "side": "lower",
+    "bound": 12,
+    "targetAction": [
+      0,
+      0,
+      0.9983419926488963,
+      -0.7239474737685053
+    ]
+  },
+  "selectionFile": "evidence\\review-a5-projection-boundary\\intrinsic-four-projection-boundary-development-01\\selection.json",
+  "selectionSha256": "275f9b0a53974757b27a03fa9ddbc5e5683b53d11f218928cb7173b6e3b232be",
+  "cells": 12,
+  "corruptionLevels": [
+    9,
+    12
+  ],
+  "invalidConstraintEvents": 0,
+  "exactNormMatchToTargetedActorBias": true,
+  "decision": "A5_PROJECTION_HELD_SEED_COMPLETE_AWAIT_MULTI_SEED_ANALYSIS",
+  "governance": {
+    "retrainingPerformed": false,
+    "heldDataUsedForTargetSelection": false,
+    "phase11Rerun": false,
+    "validationOrFinalSeedsTouched": false
+  }
+}

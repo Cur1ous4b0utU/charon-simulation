@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.6.0-centralized-sac-characterization",
+  "status": "predeclared-centralized-sac-characterization-before-canonical-training",
+  "sourceObjectiveProtocol": "configs/protocol-v2.5-application-objectives-development.json",
+  "sourceNegativeGate": "evidence/v25-gate-a/v25-gate-a-canonical-01/gate.json",
+  "researchQuestion": "Can a continuous centralized SAC controller learn causally announced V2.5 application objectives without being practically inferior to fair deployable comparators?",
+  "seedGovernance": {
+    "environmentDevelopmentSeeds": [101, 102, 103, 104, 105, 106, 107, 108, 109, 110],
+    "frozenDevelopmentGateSeeds": [111, 112, 113, 114, 115, 116, 117, 118, 119, 120],
+    "canonicalAlgorithmSeeds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+    "lockedValidationSeeds": [61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80],
+    "lockedFinalSeeds": [41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60],
+    "historicalDevelopmentSeeds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100]
+  },
+  "environment": {
+    "stateDimension": 24,
+    "stateLayout": [
+      "mean_security", "mean_latency", "latency_dispersion", "mean_load", "overloaded_ratio",
+      "mean_cost", "mean_reliability", "service_capacity", "eligible_ratio", "utility_gap",
+      "next_deadline", "next_max_cost", "next_required_reliability", "next_required_security",
+      "next_high_value_fraction", "next_payload_multiplier", "cost_budget_remaining",
+      "risk_budget_remaining", "episode_progress", "current_security_weight", "current_latency_weight",
+      "current_cost_weight", "current_load_weight", "current_reliability_weight"
+    ],
+    "initialWeights": [20, 28, 28, 12, 12],
+    "fixedNormalization": {
+      "security": [0.985, 1.0],
+      "latencyMs": [0, 1000],
+      "latencyDispersionMs": [0, 500],
+      "load": [0, 1],
+      "costGwei": [0, 75],
+      "reliability": [0.97, 1.0],
+      "serviceCapacity": [0, 100],
+      "utilityGap": [0, 100]
+    },
+    "controllerSeesRegimeLabel": false,
+    "firstEpochUsesInitialWeights": true,
+    "nextApplicationContractAnnounced": true,
+    "futureTelemetryVisible": false,
+    "futureOutcomeDrawsVisible": false
+  },
+  "action": {
+    "rawLatentDimension": 4,
+    "targetWeightDimension": 5,
+    "bounds": {"min": 12, "max": 38, "total": 100},
+    "smoothingBeta": 0.30,
+    "maxCoordinateDeltaPerEpoch": 8,
+    "activationDelayEpochs": 1,
+    "criticAction": "effective_applied_weights",
+    "replayAuditFields": ["raw_actor_action", "target_weights", "effective_applied_weights"],
+    "atomicAcceptance": true
+  },
+  "training": {
+    "episodesPerAlgorithmSeed": 600,
+    "epochTransitionsPerEpisode": 9,
+    "expectedTransitionsPerAlgorithmSeed": 5400,
+    "fixedBudgetNoEarlyStopping": true,
+    "families": ["smooth_tradeoff", "risk_ramp", "budget_tightening", "compound_cycle"],
+    "actorHiddenUnits": [128, 128],
+    "criticHiddenUnits": [128, 128],
+    "actorLearningRate": 0.0003,
+    "criticLearningRate": 0.0003,
+    "discountFactorPerEpoch": 1.0,
+    "batchSize": 128,
+    "replayCapacity": 50000,
+    "replayWarmupTransitions": 500,
+    "updateToDataRatio": 1,
+    "targetPolyakTau": 0.005,
+    "automaticEntropyTuning": true,
+    "initialTemperatureAlpha": 0.10,
+    "targetEntropy": -4,
+    "alphaLearningRate": 0.0003,
+    "logStdBounds": [-5, 1],
+    "rewardScale": 10,
+    "evaluationCadenceEpisodes": 50,
+    "maximumHyperparameterConfigurations": 1
+  },
+  "evaluation": {
+    "deterministicActorMean": true,
+    "explorationDisabled": true,
+    "onlineGradientUpdates": false,
+    "normalizationUpdates": false,
+    "commonRandomNumbers": true,
+    "comparators": ["retuned_best_static", "continuous_sla_rule", "primal_dual", "causal_mpc", "centralized_sac"],
+    "historicalDqnInCanonicalTable": false,
+    "expectedWitnessRole": "non_deployable_opportunity_reference"
+  },
+  "decisionRules": {
+    "nonInferiorityMargin": 0.002,
+    "marginRationale": "0.002 is 0.2 percentage points on the normalized constrained-utility scale and is smaller than the predeclared 0.005 practical-superiority threshold used by V2.5 Gate A.",
+    "primary": "two_way_paired_bootstrap_lcb95(sac_minus_retuned_static) > -0.002",
+    "secondary": "two_way_paired_bootstrap_lcb95(sac_minus_causal_mpc) > -0.002",
+    "maximumMeanFamilyDegradation": 0.005,
+    "maximumBoundSaturationRate": 0.90,
+    "minimumMeanActionL1Movement": 0.05,
+    "minimumMeanTargetCoordinateStdDev": 0.05,
+    "requireFiniteTrainingAndEvaluation": true,
+    "bootstrapReplicates": 10000,
+    "advanceOnlyIfAllCriteriaPass": true,
+    "possibleDecisions": [
+      "CENTRALIZED_SAC_NON_INFERIOR",
+      "CENTRALIZED_SAC_INFERIOR_STOP",
+      "CENTRALIZED_SAC_UNSTABLE_STOP",
+      "ADVANCE_TO_FEDERATED_SAC"
+    ]
+  },
+  "federation": {
+    "authorizedBeforeCentralizedGatePasses": false,
+    "initialAggregationObjectIfAuthorized": "actor_parameters_only",
+    "localOnlyObjects": ["critics", "target_critics", "replay", "optimizer_state", "entropy_temperature"]
+  },
+  "downstream": {
+    "controllerDependentScenariosBlockedUntilFreeze": [1, 5, 6, "local_e2e", "inference_and_communication_overhead"],
+    "scenario4RequiresRegressionFirst": true,
+    "cryptographicRebuildBlockedUntilActorAndFederationObjectFreeze": true,
+    "validationAndFinalBlockedUntilDevelopmentAdvancementReview": true
+  }
+}

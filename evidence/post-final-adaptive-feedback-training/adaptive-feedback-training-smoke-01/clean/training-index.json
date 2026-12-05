@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "charon-post-final-adaptive-feedback-byzantine-pilot-v1",
+  "canonical": false,
+  "smoke": true,
+  "federationSeeds": [
+    771
+  ],
+  "poisonCondition": "clean",
+  "byzantineWorkers": 0,
+  "broadcastPoisonedAggregate": true,
+  "feedbackIntoSubsequentRounds": true,
+  "initializationAlgorithmSeeds": [
+    243
+  ],
+  "workers": 6,
+  "rounds": 2,
+  "completedModels": 1,
+  "actorHashes": [
+    {
+      "algorithmSeed": 771,
+      "initializationAlgorithmSeed": 243,
+      "sha256": "55137aacb773e7f31eda10010ecc8a78fb99e91e4e084159817bb3e270bdfbc6"
+    }
+  ],
+  "daoRuntimeActions": false,
+  "mpcRuntimeActions": false,
+  "teacherRuntimeActions": false,
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

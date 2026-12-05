@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "seed": "13",
+  "provenance": "SYNTHETIC_NON_IID_MULTIWORKER_DQN_AND_CONTROLLED_FULL_TENSOR_ATTACK_REPLAY",
+  "dqn": [
+    {
+      "seed": "13",
+      "config": "reference",
+      "steps": 2700,
+      "meanReward": 0.7906752848888892,
+      "tailMeanReward": 0.8020718837037043,
+      "medianLatencyMs": 157,
+      "p95LatencyMs": 346.0499999999997,
+      "relayEntropy": 1.7616723185421244,
+      "finalEpsilon": 0.009985630741373389,
+      "finalWeights": [
+        37.7,
+        19,
+        12,
+        19.3,
+        12
+      ]
+    },
+    {
+      "seed": "13",
+      "config": "lr_low",
+      "steps": 2700,
+      "meanReward": 0.7805585721234556,
+      "tailMeanReward": 0.7903545355555557,
+      "medianLatencyMs": 167,
+      "p95LatencyMs": 443.1999999999989,
+      "relayEntropy": 1.7592776958211092,
+      "finalEpsilon": 0.009985630741373389,
+      "finalWeights": [
+        37.8,
+        12.5,
+        12.5,
+        12.5,
+        24.7
+      ]
+    },
+    {
+      "seed": "13",
+      "config": "lr_high",
+      "steps": 2700,
+      "meanReward": 0.795872378049383,
+      "tailMeanReward": 0.8069169479012347,
+      "medianLatencyMs": 164,
+      "p95LatencyMs": 299.09999999999945,
+      "relayEntropy": 1.7682642164034903,
+      "finalEpsilon": 0.009985630741373389,
+      "finalWeights": [
+        26.6,
+        22.3,
+        25.2,
+        12,
+        13.9
+      ]
+    },
+    {
+      "seed": "13",
+      "config": "epsilon_fast",
+      "steps": 2700,
+      "meanReward": 0.7926697542222221,
+      "tailMeanReward": 0.7735005945679012,
+      "medianLatencyMs": 167,
+      "p95LatencyMs": 371.09999999999945,
+      "relayEntropy": 1.778116362710915,
+      "finalEpsilon": 0.00998645168764533,
+      "finalWeights": [
+        12,
+        12,
+        12,
+        28.7,
+        35.3
+      ]
+    },
+    {
+      "seed": "13",
+      "config": "epsilon_slow",
+      "steps": 2700,
+      "meanReward": 0.791290324592594,
+      "tailMeanReward": 0.7858848690123457,
+      "medianLatencyMs": 170.5,
+      "p95LatencyMs": 382.0499999999997,
+      "relayEntropy": 1.8257713749977746,
+      "finalEpsilon": 0.06929830097785661,
+      "finalWeights": [
+        14.3,
+        12,
+        14.4,
+        21.8,
+        37.5
+      ]
+    },
+    {
+      "seed": "13",
+      "config": "discount_low",
+      "steps": 2700,
+      "meanReward": 0.797858676419753,
+      "tailMeanReward": 0.8026034977777783,
+      "medianLatencyMs": 160,
+      "p95LatencyMs": 296,
+      "relayEntropy": 1.790649299260546,
+      "finalEpsilon": 0.009985630741373389,
+      "finalWeights": [
+        21,
+        27.2,
+        12,
+        12,
+        27.8
+      ]
+    },
+    {
+      "seed": "13",
+      "config": "discount_high",
+      "steps": 2700,
+      "meanReward": 0.7786880859259253,
+      "tailMeanReward": 0.7963823966666669,
+      "medianLatencyMs": 166.5,
+      "p95LatencyMs": 431.24999999999864,
+      "relayEntropy": 1.760867380007205,
+      "finalEpsilon": 0.009985630741373389,
+      "finalWeights": [
+        16.9,
+        18.9,
+        12,
+        32.6,
+        19.6
+      ]
+    }
+  ],
+  "mautUpdateReplay": {
+    "rounds": 200,
+    "attacks": [
+      "clean",
+      "sign_flip",
+      "model_replacement",
+      "little_is_enough",
+      "in_distribution"
+    ],
+    "strategies": [
+      "fedavg",
+      "median",
+      "trimmed_mean",
+      "geometric_median"
+    ],
+    "workers": 30,
+    "byzantineWorkers": 9
+  },
+  "federatedDqn": {
+    "workers": 30,
+    "byzantineWorkers": 9,
+    "rounds": 200,
+    "polyakTau": 0.3,
+    "aggregation": "coordinate_median_full_dqn_tensor",
+    "mautAggregation": "commitment_bound_quantized_coordinate_median_v1",
+    "tensorParameters": 4869,
+    "robustnessEvery": 10,
+    "probeCount": 32,
+    "attacksInjectedIntoTraining": false,
+    "robustnessDesign": "one-round deterministic replay over honest Non-IID DQN worker updates",
+    "attackerKnowledge": "static Byzantine set with white-box coordinate moments",
+    "attackSuccessPolicyDiversion": 0.1,
+    "attackSuccessMeanCleanPolicyRegret": 0.01
+  },
+  "runtime": {
+    "elapsedSeconds": 1040.679135,
+    "clock": "process.hrtime.bigint",
+    "excludesExternalServiceWaits": true
+  },
+  "limitations": [
+    "Synthetic deterministic relay observations rather than public-chain wall-clock telemetry",
+    "Adaptive poisoning is evaluated by one-round trace replay and is not fed back into later worker training",
+    "No privacy, secure-aggregation, or production-network claim"
+  ]
+}

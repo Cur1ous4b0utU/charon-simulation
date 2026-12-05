@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "post-final-centered-five-geometric-feedback-development-multiseed-v1",
+  "canonical": false,
+  "smoke": false,
+  "federationSeeds": [
+    861,
+    862,
+    863,
+    864,
+    865
+  ],
+  "poisonCondition": "sign_flip",
+  "byzantineWorkers": 9,
+  "broadcastPoisonedAggregate": true,
+  "feedbackIntoSubsequentRounds": true,
+  "initializationAlgorithmSeeds": [
+    801,
+    802,
+    803,
+    804,
+    805
+  ],
+  "workers": 30,
+  "rounds": 20,
+  "completedModels": 5,
+  "actorHashes": [
+    {
+      "algorithmSeed": 861,
+      "initializationAlgorithmSeed": 801,
+      "sha256": "e497459e6442230e95479ed9635e8c1d1732966ac5410f27e22bd8458c8913ba"
+    },
+    {
+      "algorithmSeed": 862,
+      "initializationAlgorithmSeed": 802,
+      "sha256": "f1563e1345875baa4b8ffd7d183a1cb14163bef67cdc1382594060997d09de41"
+    },
+    {
+      "algorithmSeed": 863,
+      "initializationAlgorithmSeed": 803,
+      "sha256": "111914af7653c47c20f9dc6a68884e06165388273c61d62298d494a1e9abe6f1"
+    },
+    {
+      "algorithmSeed": 864,
+      "initializationAlgorithmSeed": 804,
+      "sha256": "2e0bfe836925e6c8a01a257d8f259d85e49ab6f022f7c0709b423be03179a2e6"
+    },
+    {
+      "algorithmSeed": 865,
+      "initializationAlgorithmSeed": 805,
+      "sha256": "10ef3f2b3ff6f949419c15297e2ebf969706ce0f8eb036dfb94c965a0a5db4bf"
+    }
+  ],
+  "daoRuntimeActions": false,
+  "mpcRuntimeActions": false,
+  "teacherRuntimeActions": false,
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

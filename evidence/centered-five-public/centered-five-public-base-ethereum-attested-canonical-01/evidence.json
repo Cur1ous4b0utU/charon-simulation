@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 1,
+  "runId": "centered-five-public-base-ethereum-attested-canonical-01",
+  "createdAtUtc": "2026-08-11T15:01:44.649Z",
+  "profile": "centered-five-trust-v3-threshold-attested-public-v1",
+  "deployment": {
+    "path": "deployments/centered-five-public/baseSepolia-ethereumSepolia-threshold-attested-v1.json",
+    "sha256": "7a847345261fe32d9c0612b263b0fe31d064825a5974ab2338544b9e150871e6"
+  },
+  "actor": {
+    "algorithmSeed": 801,
+    "parameterCount": 21258,
+    "architecture": [
+      26,
+      128,
+      128,
+      10
+    ],
+    "actionCoordinates": 5,
+    "fixedModel": "evidence/e2e-e0/centered-five-fixed-runtime-equivalence-canonical-01/models/algorithm-seed-801.fixed.json",
+    "fixedModelSha256": "62146bd85ee0df7c93429bd3b5313e4fdbaa8115a0ef2a8323a2eb099ff7da8a",
+    "canonicalModelCommitment": "0x2b4c843c1fa13dc1929d7f2686e7b7e7600bd05d5c87dcae2bc8abdc5a4735b7",
+    "modelNeuronRoot": "0xd42945af3bb99f796f47265ea69f9ce4dd082510b1834c3df11c641858aae62e",
+    "modelBindingHash": "0x4efa7c3cfbc7900441b68f0e5f962c8f2819cdf9330b87f7ecf0d88671a3bf7e"
+  },
+  "scenario3": {
+    "jointParameterCount": 62732,
+    "localEvidence": "evidence/scenario3/scenario3-centered-five-geometric-median-fraud-proof-canonical-02/summary.json",
+    "localEvidenceSha256": "098fa8ffbcc5343f22e80c7de9e0191a15357bac1362ccdd49b53324fd2ece48",
+    "verifiedProofs": 120,
+    "registryContract": "CenteredFiveGeometricMedianFraudProofRegistry",
+    "numBlocks": 3921
+  },
+  "bindingChecks": {
+    "routerRegistry": true,
+    "modelRoot": true,
+    "modelBinding": true,
+    "adapter": true,
+    "adapterRouter": true,
+    "receiverSourceAdapter": true
+  },
+  "bindings": {
+    "routerRegistry": "0xb0EB4db23173BF83E502807298cd2379E31eEc52",
+    "authorizedModelRoot": "0xd42945af3bb99f796f47265ea69f9ce4dd082510b1834c3df11c641858aae62e",
+    "authorizedModelBinding": "0x4efa7c3cfbc7900441b68f0e5f962c8f2819cdf9330b87f7ecf0d88671a3bf7e",
+    "authorizedAdapter": "0x871f9Ff2c9528dbC96D9657685eCaE611C0068a8",
+    "adapterRouter": "0x483e601C36890bFF4F617BDA601371d67697c407",
+    "receiverSourceAdapter": "0x871f9Ff2c9528dbC96D9657685eCaE611C0068a8"
+  },
+  "observation": {
+    "values": [
+      0.9183333333333334,
+      0.11583333333333333,
+      0.16,
+      0.29333333333333333,
+      0,
+      0.15666666666666665,
+      0.981,
+      0.75,
+      1,
+      0.08,
+      0.2,
+      0.28,
+      0.28,
+      0.12,
+      0.12,
+      0.15,
+      0.2,
+      0.05,
+      0.9,
+      0.4,
+      0.1,
+      0.7,
+      0.3,
+      0.2,
+      0.6,
+      0.5
+    ],
+    "provenance": "Deterministic integration fixture; not a performance sample."
+  },
+  "route": {
+    "routeDecisionHash": "0xcda5acda9c63d2cf3b521a1860b0c0a13a7788918dd8c3a3004eae38144e9eba",
+    "messageId": "0x0aca8f209556c37fb8fcfba8d719bd649802b6084863527cb0da8a4afe4d44c5",
+    "relayId": "0xe2c2856b76b72ce81945e37bb1a5e291f4e5130180e33a5bca2b7ca43fadd0fb",
+    "adapterId": "0x87820f9da905fd5210c0cb5886cb7ee1aacfed7a1f0312e0869860808951562e",
+    "sourceReceiptHash": "0x9f59c189eb5b67d16912be7431cb64067400396b71cc43c93144e068b90642f6",
+    "destinationReceiptHash": "0xe0632a3b070d35d13c3f8bd0f612c31eaa88a838a504f8314996d4b42505561e",
+    "finalityReceiptHash": "0x9b2edcd72311a08a64c553e788d1e30084d15abe2319dd4e0fca99a50cdbb74a",
+    "status": 5
+  },
+  "provider": {
+    "name": "Fixed 2-of-3 threshold-attested executor",
+    "threshold": 2,
+    "reporterCount": 3,
+    "minimumConfirmations": 12,
+    "destinationMatched": true
+  },
+  "negativeLifecycle": {
+    "checks": [
+      {
+        "expected": "InvalidAttestation",
+        "actual": "InvalidAttestation",
+        "pass": true
+      },
+      {
+        "expected": "TargetExecutionFailed",
+        "actual": "TargetExecutionFailed",
+        "pass": true
+      },
+      {
+        "expected": "InvalidAttestation",
+        "actual": "InvalidAttestation",
+        "pass": true
+      },
+      {
+        "expected": "InsufficientFinality",
+        "actual": "InsufficientFinality",
+        "pass": true
+      },
+      {
+        "expected": "AlreadyExecuted",
+        "actual": "AlreadyExecuted",
+        "pass": true
+      }
+    ],
+    "insufficientQuorumRejected": true,
+    "prematureFinalityRejected": true,
+    "destinationReplayRejected": true,
+    "destinationExecutionRevertObserved": true,
+    "retryAfterDestinationRevertSucceeded": true,
+    "failedExecutionReplayMarkerRolledBack": true
+  },
+  "transportSemantics": {
+    "liquidityConstraints": "not_applicable_message_transport_no_liquidity_pool",
+    "publicReorgExperiment": false,
+    "publicFinalityPolicyObserved": "12 destination confirmations",
+    "controlledReorgRegression": "required separately in the local deterministic campaign"
+  },
+  "transactions": [
+    {
+      "chain": "source",
+      "component": "snapshot_authorization",
+      "transactionHash": "0x27b3edd47335a76936b765f05d813befc1095ddb782c8020238b93f2fc1e16a7",
+      "status": 1,
+      "blockNumber": 45345985,
+      "blockHash": "0xc1da4b616c9cad21bd4002396f6a38df965ce70494fde39a28018de7314033e2",
+      "blockTimestampUtc": "2026-08-11T14:57:38.000Z",
+      "gasUsed": "116384",
+      "gasPriceWei": "6000000",
+      "costWei": "698304000000"
+    },
+    {
+      "chain": "source",
+      "component": "valid_proposal",
+      "transactionHash": "0xf7986637b4a3b70fe34cd8f229bdf26507b25292370389b395beb93f0141690b",
+      "status": 1,
+      "blockNumber": 45345987,
+      "blockHash": "0x5f9d0e1e6b8b8e7f503fda7c6ac6bc8ba5cc4d3900f75f77b412eaeacfc9e492",
+      "blockTimestampUtc": "2026-08-11T14:57:42.000Z",
+      "gasUsed": "623678",
+      "gasPriceWei": "6000000",
+      "costWei": "3742068000000"
+    },
+    {
+      "chain": "source",
+      "component": "valid_finalization",
+      "transactionHash": "0xeb275ad535bc615c6aa199f182fb52e92bd9233acb8b3bbcbbf58e20f29e9876",
+      "status": 1,
+      "blockNumber": 45346020,
+      "blockHash": "0x2c4996d413e8e99f1d8219eea402458e22eb28bfb210d02799292028c8c0f21a",
+      "blockTimestampUtc": "2026-08-11T14:58:48.000Z",
+      "gasUsed": "38516",
+      "gasPriceWei": "6000000",
+      "costWei": "231096000000"
+    },
+    {
+      "chain": "source",
+      "component": "route_selection",
+      "transactionHash": "0x3a328da4b2bfccd0dd62cdadaf08dd374dad0a84925abfe08daef17440bd053c",
+      "status": 1,
+      "blockNumber": 45346023,
+      "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "blockTimestampUtc": "2026-08-11T14:58:54.000Z",
+      "gasUsed": "344227",
+      "gasPriceWei": "6000000",
+      "costWei": "2065362000000"
+    },
+    {
+      "chain": "source",
+      "component": "dispatch",
+      "transactionHash": "0xdbd295a0392eb43707a1554ee31cbf27d2ea53fa69bb1adeb825dab22a62ede1",
+      "status": 1,
+      "blockNumber": 45346024,
+      "blockHash": "0x9b0d830a060eca77bb46a60ca8128c130634180d0a197eecb5f5d76824414ffd",
+      "blockTimestampUtc": "2026-08-11T14:58:56.000Z",
+      "gasUsed": "170806",
+      "gasPriceWei": "6000000",
+      "costWei": "1024836000000"
+    },
+    {
+      "chain": "source",
+      "component": "confirm_source",
+      "transactionHash": "0x87ea9477227cd16567559ad10f956d073dc0710bba04ef5bf0cdf61ac7ee43d4",
+      "status": 1,
+      "blockNumber": 45346027,
+      "blockHash": "0x72ce6e029a4a9104a93e244b3652ba9f2069ad6c04138d9a748e46d2e23c7f6e",
+      "blockTimestampUtc": "2026-08-11T14:59:02.000Z",
+      "gasUsed": "106874",
+      "gasPriceWei": "6000000",
+      "costWei": "641244000000"
+    },
+    {
+      "chain": "destination",
+      "component": "intentional_destination_revert",
+      "transactionHash": "0xa7e1920bfbec5360ff49cad3c31cd9c12b59c9b0491b722d0c817e23b74ccbeb",
+      "status": 0,
+      "blockNumber": 11466917,
+      "blockHash": "0x468783178080a1648794431520c2cde878743a7415ef75e2f0368846da7716cb",
+      "blockTimestampUtc": "2026-08-11T14:59:12.000Z",
+      "gasUsed": "69504",
+      "gasPriceWei": "1091157837",
+      "costWei": "75839834302848"
+    },
+    {
+      "chain": "destination",
+      "component": "destination_execute",
+      "transactionHash": "0xbf988291b718ef61263bb41ebdb90cf30ebe2efbec77a21f1764eac038bd4f59",
+      "status": 1,
+      "blockNumber": 11466918,
+      "blockHash": "0xf9cfa30dcf7b05e033ff179686b6246f0687d922bdac3af8c37a97645fcf9cc2",
+      "blockTimestampUtc": "2026-08-11T14:59:24.000Z",
+      "gasUsed": "119558",
+      "gasPriceWei": "1055243146",
+      "costWei": "126162760049468"
+    },
+    {
+      "chain": "source",
+      "component": "confirm_destination_execution",
+      "transactionHash": "0xcee936e2ee99c00e27c95b084a2e6094a9b9a395872860be4f0ef28ad6977221",
+      "status": 1,
+      "blockNumber": 45346040,
+      "blockHash": "0x640f1a9594cfa62bcb8b8d0f422d1728fc62885731f1f4bf1c07f9f2f82f9905",
+      "blockTimestampUtc": "2026-08-11T14:59:28.000Z",
+      "gasUsed": "107051",
+      "gasPriceWei": "6000000",
+      "costWei": "642306000000"
+    },
+    {
+      "chain": "source",
+      "component": "confirm_destination_finality",
+      "transactionHash": "0x21ede7cb000b2b8f5753ce7e7587d8cb446529283a01112f0841e370edad70c1",
+      "status": 1,
+      "blockNumber": 45346109,
+      "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "blockTimestampUtc": "2026-08-11T15:01:46.000Z",
+      "gasUsed": "107642",
+      "gasPriceWei": "6000000",
+      "costWei": "645852000000"
+    }
+  ],
+  "claimScope": {
+    "positive": "A frozen centered-five actor, Trust V3 decision, selected adapter, destination execution receipt, and finality receipt are bound end to end under a fixed 2-of-3 reporter quorum.",
+    "limitations": [
+      "This provider profile is operationally independent of Hyperlane but is not a destination light client.",
+      "The locally held reporter keys demonstrate threshold enforcement, not organizational independence.",
+      "Testnet evidence is not a mainnet-economic security result."
+    ]
+  },
+  "decision": "CENTERED_FIVE_V3_PUBLIC_THRESHOLD_ATTESTED_VERTICAL_SLICE_PASS"
+}

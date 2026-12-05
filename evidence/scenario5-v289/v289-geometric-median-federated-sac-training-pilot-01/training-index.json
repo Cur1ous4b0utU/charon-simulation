@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.8.9-geometric-median-coverage-federated-dagger-sac-development",
+  "canonical": false,
+  "smoke": false,
+  "federationSeeds": [
+    311
+  ],
+  "initializationAlgorithmSeeds": [
+    241
+  ],
+  "workers": 30,
+  "rounds": 20,
+  "completedModels": 1,
+  "actorHashes": [
+    {
+      "algorithmSeed": 311,
+      "initializationAlgorithmSeed": 241,
+      "sha256": "014723f526a8c280c1bcbbd7d437e902ac94def9adeb4a3ede6964266a94e90b"
+    }
+  ],
+  "daoRuntimeActions": false,
+  "mpcRuntimeActions": false,
+  "teacherRuntimeActions": false,
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

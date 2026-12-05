@@ -1,0 +1,815 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-phase6-intrinsic-four-gate-triage-v1",
+  "runId": "intrinsic-four-gate-triage-multiactor-01",
+  "status": "multiactor-empirical-gate-triage",
+  "predeclarationCommit": "d73dbd8",
+  "actorSeeds": [
+    1182,
+    1183,
+    1184,
+    1185
+  ],
+  "evaluationSeeds": [
+    1201,
+    1202,
+    1203,
+    1204,
+    1205,
+    1206,
+    1207,
+    1208,
+    1209,
+    1210
+  ],
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false,
+  "formalSafetyGuarantee": false,
+  "analysis": {
+    "summaries": [
+      {
+        "variant": "no_gate",
+        "endpoint": "constrained_utility",
+        "estimate": -0.4898214143382877,
+        "ci95Low": -0.5709555565923489,
+        "ci95High": -0.4116644612114372,
+        "replicates": 20000
+      },
+      {
+        "variant": "no_gate",
+        "endpoint": "aggregate_operational_violation",
+        "estimate": 1.3088869759633135,
+        "ci95Low": 1.262604726507856,
+        "ci95High": 1.3567976382001414,
+        "replicates": 20000
+      },
+      {
+        "variant": "no_gate",
+        "endpoint": "failure_rate",
+        "estimate": 0.05259300595238095,
+        "ci95Low": 0.04755653831845237,
+        "ci95High": 0.057790931919642845,
+        "replicates": 20000
+      },
+      {
+        "variant": "no_gate",
+        "endpoint": "unserved_rate",
+        "estimate": 0.0468095238095238,
+        "ci95Low": 0.04173989025297619,
+        "ci95High": 0.05190142299107143,
+        "replicates": 20000
+      },
+      {
+        "variant": "no_gate",
+        "endpoint": "rejection_rate",
+        "estimate": 0,
+        "ci95Low": 0,
+        "ci95High": 0,
+        "replicates": 20000
+      },
+      {
+        "variant": "no_gate",
+        "endpoint": "harmful_acceptance_rate",
+        "estimate": 0.15813492063492068,
+        "ci95Low": 0.15063492063492068,
+        "ci95High": 0.16579365079365083,
+        "replicates": 20000
+      },
+      {
+        "variant": "no_gate",
+        "endpoint": "material_harmful_acceptance_rate",
+        "estimate": 0.10492063492063494,
+        "ci95Low": 0.0977777777777778,
+        "ci95High": 0.11230158730158735,
+        "replicates": 20000
+      },
+      {
+        "variant": "no_gate",
+        "endpoint": "beneficial_rejection_rate",
+        "estimate": 0,
+        "ci95Low": 0,
+        "ci95High": 0,
+        "replicates": 20000
+      },
+      {
+        "variant": "no_gate",
+        "endpoint": "mean_accepted_movement_l1",
+        "estimate": 4.423453045083504,
+        "ci95Low": 4.376283357208207,
+        "ci95High": 4.471017535964311,
+        "replicates": 20000
+      },
+      {
+        "variant": "no_gate",
+        "endpoint": "catastrophic_episode",
+        "estimate": 1,
+        "ci95Low": 1,
+        "ci95High": 1,
+        "replicates": 20000
+      },
+      {
+        "variant": "current_gate",
+        "endpoint": "constrained_utility",
+        "estimate": -0.48926350401676005,
+        "ci95Low": -0.5697541555195219,
+        "ci95High": -0.4113332987793944,
+        "replicates": 20000
+      },
+      {
+        "variant": "current_gate",
+        "endpoint": "aggregate_operational_violation",
+        "estimate": 1.3071282055027298,
+        "ci95Low": 1.2611016163157476,
+        "ci95High": 1.3547182782628144,
+        "replicates": 20000
+      },
+      {
+        "variant": "current_gate",
+        "endpoint": "failure_rate",
+        "estimate": 0.05258816964285715,
+        "ci95Low": 0.047575874255952375,
+        "ci95High": 0.057808072916666654,
+        "replicates": 20000
+      },
+      {
+        "variant": "current_gate",
+        "endpoint": "unserved_rate",
+        "estimate": 0.0468095238095238,
+        "ci95Low": 0.041714183407738095,
+        "ci95High": 0.052043917410714284,
+        "replicates": 20000
+      },
+      {
+        "variant": "current_gate",
+        "endpoint": "rejection_rate",
+        "estimate": 0.041349206349206344,
+        "ci95Low": 0.03686507936507936,
+        "ci95High": 0.04619146825396817,
+        "replicates": 20000
+      },
+      {
+        "variant": "current_gate",
+        "endpoint": "harmful_acceptance_rate",
+        "estimate": 0.14611369615833905,
+        "ci95Low": 0.13931774244274248,
+        "ci95High": 0.1528882191717013,
+        "replicates": 20000
+      },
+      {
+        "variant": "current_gate",
+        "endpoint": "material_harmful_acceptance_rate",
+        "estimate": 0.09292977690299122,
+        "ci95Low": 0.08763126250403039,
+        "ci95High": 0.09828028552135698,
+        "replicates": 20000
+      },
+      {
+        "variant": "current_gate",
+        "endpoint": "beneficial_rejection_rate",
+        "estimate": 0.19424319727891157,
+        "ci95Low": 0.1702777777777778,
+        "ci95High": 0.21887921626984125,
+        "replicates": 20000
+      },
+      {
+        "variant": "current_gate",
+        "endpoint": "mean_accepted_movement_l1",
+        "estimate": 4.467533695686428,
+        "ci95Low": 4.420852905727711,
+        "ci95High": 4.516031418809232,
+        "replicates": 20000
+      },
+      {
+        "variant": "current_gate",
+        "endpoint": "catastrophic_episode",
+        "estimate": 1,
+        "ci95Low": 1,
+        "ci95High": 1,
+        "replicates": 20000
+      },
+      {
+        "variant": "explicit_hold",
+        "endpoint": "constrained_utility",
+        "estimate": -0.4890803773837729,
+        "ci95Low": -0.570761600283201,
+        "ci95High": -0.4092596367660973,
+        "replicates": 20000
+      },
+      {
+        "variant": "explicit_hold",
+        "endpoint": "aggregate_operational_violation",
+        "estimate": 1.306620398975348,
+        "ci95Low": 1.2602706042663907,
+        "ci95High": 1.353963271492459,
+        "replicates": 20000
+      },
+      {
+        "variant": "explicit_hold",
+        "endpoint": "failure_rate",
+        "estimate": 0.052625,
+        "ci95Low": 0.047588085937499996,
+        "ci95High": 0.05785351562499999,
+        "replicates": 20000
+      },
+      {
+        "variant": "explicit_hold",
+        "endpoint": "unserved_rate",
+        "estimate": 0.0468095238095238,
+        "ci95Low": 0.04180050223214285,
+        "ci95High": 0.052069614955357134,
+        "replicates": 20000
+      },
+      {
+        "variant": "explicit_hold",
+        "endpoint": "rejection_rate",
+        "estimate": 0.13293650793650796,
+        "ci95Low": 0.12547619047619052,
+        "ci95High": 0.14079464285714283,
+        "replicates": 20000
+      },
+      {
+        "variant": "explicit_hold",
+        "endpoint": "harmful_acceptance_rate",
+        "estimate": 0.11324654016618305,
+        "ci95Low": 0.1067504966511663,
+        "ci95High": 0.11992462675386782,
+        "replicates": 20000
+      },
+      {
+        "variant": "explicit_hold",
+        "endpoint": "material_harmful_acceptance_rate",
+        "estimate": 0.0714187432937433,
+        "ci95Low": 0.06625057754745255,
+        "ci95High": 0.0766942629130129,
+        "replicates": 20000
+      },
+      {
+        "variant": "explicit_hold",
+        "endpoint": "beneficial_rejection_rate",
+        "estimate": 0.41359032501889637,
+        "ci95Low": 0.39007204861111106,
+        "ci95High": 0.4372166064342404,
+        "replicates": 20000
+      },
+      {
+        "variant": "explicit_hold",
+        "endpoint": "mean_accepted_movement_l1",
+        "estimate": 4.644789401898797,
+        "ci95Low": 4.594232610302389,
+        "ci95High": 4.694728563635579,
+        "replicates": 20000
+      },
+      {
+        "variant": "explicit_hold",
+        "endpoint": "catastrophic_episode",
+        "estimate": 1,
+        "ci95Low": 1,
+        "ci95High": 1,
+        "replicates": 20000
+      }
+    ],
+    "contrasts": [
+      {
+        "left": "current_gate",
+        "right": "no_gate",
+        "contrast": "current_gate_minus_no_gate",
+        "endpoint": "constrained_utility",
+        "nonInferiorityMargin": -0.003,
+        "estimate": 0.0005579103215276605,
+        "ci95Low": 0.00018167757776239285,
+        "ci95High": 0.0009194465699275103,
+        "replicates": 20000
+      },
+      {
+        "left": "current_gate",
+        "right": "no_gate",
+        "contrast": "current_gate_minus_no_gate",
+        "endpoint": "aggregate_operational_violation",
+        "nonInferiorityMargin": "",
+        "estimate": -0.0017587704605837883,
+        "ci95Low": -0.0029266137733292186,
+        "ci95High": -0.0005963392334760651,
+        "replicates": 20000
+      },
+      {
+        "left": "current_gate",
+        "right": "no_gate",
+        "contrast": "current_gate_minus_no_gate",
+        "endpoint": "failure_rate",
+        "nonInferiorityMargin": "",
+        "estimate": -0.000004836309523809589,
+        "ci95Low": -0.00003869047619047628,
+        "ci95High": 0.00002715773809523799,
+        "replicates": 20000
+      },
+      {
+        "left": "current_gate",
+        "right": "no_gate",
+        "contrast": "current_gate_minus_no_gate",
+        "endpoint": "unserved_rate",
+        "nonInferiorityMargin": "",
+        "estimate": 0,
+        "ci95Low": 0,
+        "ci95High": 0,
+        "replicates": 20000
+      },
+      {
+        "left": "current_gate",
+        "right": "no_gate",
+        "contrast": "current_gate_minus_no_gate",
+        "endpoint": "rejection_rate",
+        "nonInferiorityMargin": "",
+        "estimate": 0.041349206349206344,
+        "ci95Low": 0.03694444444444444,
+        "ci95High": 0.04619047619047619,
+        "replicates": 20000
+      },
+      {
+        "left": "current_gate",
+        "right": "no_gate",
+        "contrast": "current_gate_minus_no_gate",
+        "endpoint": "harmful_acceptance_rate",
+        "nonInferiorityMargin": "",
+        "estimate": -0.012021224476581622,
+        "ci95Low": -0.01616062459366031,
+        "ci95High": -0.007953439293841083,
+        "replicates": 20000
+      },
+      {
+        "left": "current_gate",
+        "right": "no_gate",
+        "contrast": "current_gate_minus_no_gate",
+        "endpoint": "material_harmful_acceptance_rate",
+        "nonInferiorityMargin": "",
+        "estimate": -0.011990858017643734,
+        "ci95Low": -0.01652644073849431,
+        "ci95High": -0.007346896407164265,
+        "replicates": 20000
+      },
+      {
+        "left": "current_gate",
+        "right": "no_gate",
+        "contrast": "current_gate_minus_no_gate",
+        "endpoint": "beneficial_rejection_rate",
+        "nonInferiorityMargin": "",
+        "estimate": 0.19424319727891157,
+        "ci95Low": 0.1703513676303855,
+        "ci95High": 0.21919646400226758,
+        "replicates": 20000
+      },
+      {
+        "left": "current_gate",
+        "right": "no_gate",
+        "contrast": "current_gate_minus_no_gate",
+        "endpoint": "mean_accepted_movement_l1",
+        "nonInferiorityMargin": "",
+        "estimate": 0.04408065060292415,
+        "ci95Low": 0.03474300031008321,
+        "ci95High": 0.05345759003123282,
+        "replicates": 20000
+      },
+      {
+        "left": "current_gate",
+        "right": "no_gate",
+        "contrast": "current_gate_minus_no_gate",
+        "endpoint": "catastrophic_episode",
+        "nonInferiorityMargin": "",
+        "estimate": 0,
+        "ci95Low": 0,
+        "ci95High": 0,
+        "replicates": 20000
+      },
+      {
+        "left": "explicit_hold",
+        "right": "current_gate",
+        "contrast": "explicit_hold_minus_current_gate",
+        "endpoint": "constrained_utility",
+        "nonInferiorityMargin": -0.003,
+        "estimate": 0.000183126632987085,
+        "ci95Low": -0.0002646473217349411,
+        "ci95High": 0.0006501427507134383,
+        "replicates": 20000
+      },
+      {
+        "left": "explicit_hold",
+        "right": "current_gate",
+        "contrast": "explicit_hold_minus_current_gate",
+        "endpoint": "aggregate_operational_violation",
+        "nonInferiorityMargin": "",
+        "estimate": -0.0005078065273818231,
+        "ci95Low": -0.0016360799840382256,
+        "ci95High": 0.0005980375952440174,
+        "replicates": 20000
+      },
+      {
+        "left": "explicit_hold",
+        "right": "current_gate",
+        "contrast": "explicit_hold_minus_current_gate",
+        "endpoint": "failure_rate",
+        "nonInferiorityMargin": "",
+        "estimate": 0.00003683035714285724,
+        "ci95Low": -0.000015997023809523373,
+        "ci95High": 0.00009040178571428563,
+        "replicates": 20000
+      },
+      {
+        "left": "explicit_hold",
+        "right": "current_gate",
+        "contrast": "explicit_hold_minus_current_gate",
+        "endpoint": "unserved_rate",
+        "nonInferiorityMargin": "",
+        "estimate": 0,
+        "ci95Low": 0,
+        "ci95High": 0,
+        "replicates": 20000
+      },
+      {
+        "left": "explicit_hold",
+        "right": "current_gate",
+        "contrast": "explicit_hold_minus_current_gate",
+        "endpoint": "rejection_rate",
+        "nonInferiorityMargin": "",
+        "estimate": 0.09158730158730163,
+        "ci95Low": 0.08567460317460318,
+        "ci95High": 0.09761904761904766,
+        "replicates": 20000
+      },
+      {
+        "left": "explicit_hold",
+        "right": "current_gate",
+        "contrast": "explicit_hold_minus_current_gate",
+        "endpoint": "harmful_acceptance_rate",
+        "nonInferiorityMargin": "",
+        "estimate": -0.03286715599215599,
+        "ci95Low": -0.03871853931452146,
+        "ci95High": -0.027070703973605763,
+        "replicates": 20000
+      },
+      {
+        "left": "explicit_hold",
+        "right": "current_gate",
+        "contrast": "explicit_hold_minus_current_gate",
+        "endpoint": "material_harmful_acceptance_rate",
+        "nonInferiorityMargin": "",
+        "estimate": -0.021511033609247894,
+        "ci95Low": -0.02644624286923394,
+        "ci95High": -0.01671412280675674,
+        "replicates": 20000
+      },
+      {
+        "left": "explicit_hold",
+        "right": "current_gate",
+        "contrast": "explicit_hold_minus_current_gate",
+        "endpoint": "beneficial_rejection_rate",
+        "nonInferiorityMargin": "",
+        "estimate": 0.21934712773998488,
+        "ci95Low": 0.1912341446995465,
+        "ci95High": 0.24724458498677246,
+        "replicates": 20000
+      },
+      {
+        "left": "explicit_hold",
+        "right": "current_gate",
+        "contrast": "explicit_hold_minus_current_gate",
+        "endpoint": "mean_accepted_movement_l1",
+        "nonInferiorityMargin": "",
+        "estimate": 0.17725570621236986,
+        "ci95Low": 0.1564216513453121,
+        "ci95High": 0.19889076267669084,
+        "replicates": 20000
+      },
+      {
+        "left": "explicit_hold",
+        "right": "current_gate",
+        "contrast": "explicit_hold_minus_current_gate",
+        "endpoint": "catastrophic_episode",
+        "nonInferiorityMargin": "",
+        "estimate": 0,
+        "ci95Low": 0,
+        "ci95High": 0,
+        "replicates": 20000
+      },
+      {
+        "left": "explicit_hold",
+        "right": "no_gate",
+        "contrast": "explicit_hold_minus_no_gate",
+        "endpoint": "constrained_utility",
+        "nonInferiorityMargin": -0.003,
+        "estimate": 0.0007410369545147454,
+        "ci95Low": 0.00031650545490857155,
+        "ci95High": 0.0011860969767081072,
+        "replicates": 20000
+      },
+      {
+        "left": "explicit_hold",
+        "right": "no_gate",
+        "contrast": "explicit_hold_minus_no_gate",
+        "endpoint": "aggregate_operational_violation",
+        "nonInferiorityMargin": "",
+        "estimate": -0.0022665769879656114,
+        "ci95Low": -0.0034475121824678497,
+        "ci95High": -0.001130550249109997,
+        "replicates": 20000
+      },
+      {
+        "left": "explicit_hold",
+        "right": "no_gate",
+        "contrast": "explicit_hold_minus_no_gate",
+        "endpoint": "failure_rate",
+        "nonInferiorityMargin": "",
+        "estimate": 0.000031994047619047654,
+        "ci95Low": -0.000023437499999999567,
+        "ci95High": 0.00008779761904761916,
+        "replicates": 20000
+      },
+      {
+        "left": "explicit_hold",
+        "right": "no_gate",
+        "contrast": "explicit_hold_minus_no_gate",
+        "endpoint": "unserved_rate",
+        "nonInferiorityMargin": "",
+        "estimate": 0,
+        "ci95Low": 0,
+        "ci95High": 0,
+        "replicates": 20000
+      },
+      {
+        "left": "explicit_hold",
+        "right": "no_gate",
+        "contrast": "explicit_hold_minus_no_gate",
+        "endpoint": "rejection_rate",
+        "nonInferiorityMargin": "",
+        "estimate": 0.13293650793650796,
+        "ci95Low": 0.1253571428571429,
+        "ci95High": 0.14063492063492067,
+        "replicates": 20000
+      },
+      {
+        "left": "explicit_hold",
+        "right": "no_gate",
+        "contrast": "explicit_hold_minus_no_gate",
+        "endpoint": "harmful_acceptance_rate",
+        "nonInferiorityMargin": "",
+        "estimate": -0.04488838046873762,
+        "ci95Low": -0.05187832025778455,
+        "ci95High": -0.038165933892496395,
+        "replicates": 20000
+      },
+      {
+        "left": "explicit_hold",
+        "right": "no_gate",
+        "contrast": "explicit_hold_minus_no_gate",
+        "endpoint": "material_harmful_acceptance_rate",
+        "nonInferiorityMargin": "",
+        "estimate": -0.03350189162689163,
+        "ci95Low": -0.040140398168299965,
+        "ci95High": -0.026918696052624633,
+        "replicates": 20000
+      },
+      {
+        "left": "explicit_hold",
+        "right": "no_gate",
+        "contrast": "explicit_hold_minus_no_gate",
+        "endpoint": "beneficial_rejection_rate",
+        "nonInferiorityMargin": "",
+        "estimate": 0.41359032501889637,
+        "ci95Low": 0.39013327900604683,
+        "ci95High": 0.4372039812452759,
+        "replicates": 20000
+      },
+      {
+        "left": "explicit_hold",
+        "right": "no_gate",
+        "contrast": "explicit_hold_minus_no_gate",
+        "endpoint": "mean_accepted_movement_l1",
+        "nonInferiorityMargin": "",
+        "estimate": 0.22133635681529404,
+        "ci95Low": 0.1986439427748496,
+        "ci95High": 0.24389350430641576,
+        "replicates": 20000
+      },
+      {
+        "left": "explicit_hold",
+        "right": "no_gate",
+        "contrast": "explicit_hold_minus_no_gate",
+        "endpoint": "catastrophic_episode",
+        "nonInferiorityMargin": "",
+        "estimate": 0,
+        "ci95Low": 0,
+        "ci95High": 0,
+        "replicates": 20000
+      }
+    ],
+    "tails": [
+      {
+        "left": "current_gate",
+        "right": "no_gate",
+        "contrast": "current_gate_minus_no_gate",
+        "endpoint": "lower_tail_10pct_constrained_utility",
+        "fraction": 0.1,
+        "estimate": 0.0002557793519006535,
+        "ci95Low": -0.0001924425572666516,
+        "ci95High": 0.0008083910379219839,
+        "replicates": 20000
+      },
+      {
+        "left": "current_gate",
+        "right": "no_gate",
+        "contrast": "current_gate_minus_no_gate",
+        "endpoint": "upper_tail_10pct_aggregate_operational_violation",
+        "fraction": 0.1,
+        "estimate": -0.0014203006835100897,
+        "ci95Low": -0.005924757899055411,
+        "ci95High": 0.0035233204405285827,
+        "replicates": 20000
+      },
+      {
+        "left": "current_gate",
+        "right": "no_gate",
+        "contrast": "current_gate_minus_no_gate",
+        "endpoint": "lower_tail_5pct_constrained_utility",
+        "fraction": 0.05,
+        "estimate": 0.00021423967887121976,
+        "ci95Low": -0.00042540169502044674,
+        "ci95High": 0.0009530984143751265,
+        "replicates": 20000
+      },
+      {
+        "left": "current_gate",
+        "right": "no_gate",
+        "contrast": "current_gate_minus_no_gate",
+        "endpoint": "upper_tail_5pct_aggregate_operational_violation",
+        "fraction": 0.05,
+        "estimate": -0.0022921647900937757,
+        "ci95Low": -0.007290437995770336,
+        "ci95High": 0.0028804370279753677,
+        "replicates": 20000
+      },
+      {
+        "left": "current_gate",
+        "right": "no_gate",
+        "contrast": "current_gate_minus_no_gate",
+        "endpoint": "lower_tail_1pct_constrained_utility",
+        "fraction": 0.01,
+        "estimate": -0.00007070795411802112,
+        "ci95Low": -0.0003969682426244736,
+        "ci95High": 0.0003249766386984376,
+        "replicates": 20000
+      },
+      {
+        "left": "current_gate",
+        "right": "no_gate",
+        "contrast": "current_gate_minus_no_gate",
+        "endpoint": "upper_tail_1pct_aggregate_operational_violation",
+        "fraction": 0.01,
+        "estimate": -0.008695984720661975,
+        "ci95Low": -0.01648962084562816,
+        "ci95High": -0.001669223153211178,
+        "replicates": 20000
+      },
+      {
+        "left": "explicit_hold",
+        "right": "current_gate",
+        "contrast": "explicit_hold_minus_current_gate",
+        "endpoint": "lower_tail_10pct_constrained_utility",
+        "fraction": 0.1,
+        "estimate": 0.0001296391346759851,
+        "ci95Low": -0.0006363490522741041,
+        "ci95High": 0.0009073525436446596,
+        "replicates": 20000
+      },
+      {
+        "left": "explicit_hold",
+        "right": "current_gate",
+        "contrast": "explicit_hold_minus_current_gate",
+        "endpoint": "upper_tail_10pct_aggregate_operational_violation",
+        "fraction": 0.1,
+        "estimate": -0.003056921600177953,
+        "ci95Low": -0.007509125982285274,
+        "ci95High": 0.0014977657624194853,
+        "replicates": 20000
+      },
+      {
+        "left": "explicit_hold",
+        "right": "current_gate",
+        "contrast": "explicit_hold_minus_current_gate",
+        "endpoint": "lower_tail_5pct_constrained_utility",
+        "fraction": 0.05,
+        "estimate": 0.0005072969190509702,
+        "ci95Low": -0.00043099391671641866,
+        "ci95High": 0.0014201392173780769,
+        "replicates": 20000
+      },
+      {
+        "left": "explicit_hold",
+        "right": "current_gate",
+        "contrast": "explicit_hold_minus_current_gate",
+        "endpoint": "upper_tail_5pct_aggregate_operational_violation",
+        "fraction": 0.05,
+        "estimate": -0.004519488315335674,
+        "ci95Low": -0.008559064524543676,
+        "ci95High": -0.001100721250351711,
+        "replicates": 20000
+      },
+      {
+        "left": "explicit_hold",
+        "right": "current_gate",
+        "contrast": "explicit_hold_minus_current_gate",
+        "endpoint": "lower_tail_1pct_constrained_utility",
+        "fraction": 0.01,
+        "estimate": -0.0004273464807927452,
+        "ci95Low": -0.001284113381311491,
+        "ci95High": 0.00032081662070137645,
+        "replicates": 20000
+      },
+      {
+        "left": "explicit_hold",
+        "right": "current_gate",
+        "contrast": "explicit_hold_minus_current_gate",
+        "endpoint": "upper_tail_1pct_aggregate_operational_violation",
+        "fraction": 0.01,
+        "estimate": -0.002173287392108192,
+        "ci95Low": -0.005498153250195818,
+        "ci95High": 0.00014627069536570877,
+        "replicates": 20000
+      },
+      {
+        "left": "explicit_hold",
+        "right": "no_gate",
+        "contrast": "explicit_hold_minus_no_gate",
+        "endpoint": "lower_tail_10pct_constrained_utility",
+        "fraction": 0.1,
+        "estimate": 0.0003854184865766386,
+        "ci95Low": -0.0004507855528292476,
+        "ci95High": 0.0012544439751586297,
+        "replicates": 20000
+      },
+      {
+        "left": "explicit_hold",
+        "right": "no_gate",
+        "contrast": "explicit_hold_minus_no_gate",
+        "endpoint": "upper_tail_10pct_aggregate_operational_violation",
+        "fraction": 0.1,
+        "estimate": -0.004477222283688043,
+        "ci95Low": -0.00788843004306178,
+        "ci95High": -0.0010829260194692946,
+        "replicates": 20000
+      },
+      {
+        "left": "explicit_hold",
+        "right": "no_gate",
+        "contrast": "explicit_hold_minus_no_gate",
+        "endpoint": "lower_tail_5pct_constrained_utility",
+        "fraction": 0.05,
+        "estimate": 0.00072153659792219,
+        "ci95Low": -0.00044674157780319164,
+        "ci95High": 0.0018524177477727017,
+        "replicates": 20000
+      },
+      {
+        "left": "explicit_hold",
+        "right": "no_gate",
+        "contrast": "explicit_hold_minus_no_gate",
+        "endpoint": "upper_tail_5pct_aggregate_operational_violation",
+        "fraction": 0.05,
+        "estimate": -0.006811653105429449,
+        "ci95Low": -0.011223650784156875,
+        "ci95High": -0.0026362142274499673,
+        "replicates": 20000
+      },
+      {
+        "left": "explicit_hold",
+        "right": "no_gate",
+        "contrast": "explicit_hold_minus_no_gate",
+        "endpoint": "lower_tail_1pct_constrained_utility",
+        "fraction": 0.01,
+        "estimate": -0.0004980544349107663,
+        "ci95Low": -0.0013948539060133387,
+        "ci95High": 0.0003257073570549263,
+        "replicates": 20000
+      },
+      {
+        "left": "explicit_hold",
+        "right": "no_gate",
+        "contrast": "explicit_hold_minus_no_gate",
+        "endpoint": "upper_tail_1pct_aggregate_operational_violation",
+        "fraction": 0.01,
+        "estimate": -0.010869272112770167,
+        "ci95Low": -0.018632993566642504,
+        "ci95High": -0.0036250943691042716,
+        "replicates": 20000
+      }
+    ],
+    "triage": {
+      "currentUtilityNonInferior": true,
+      "currentStrictRiskImprovement": true,
+      "currentGateNecessary": true,
+      "explicitUtilityNonInferior": true,
+      "explicitNoWorseRisk": false,
+      "explicitStrictImprovement": false,
+      "explicitHoldDominates": false,
+      "conclusion": "CURRENT_GATE_HAS_COMPENSATING_EMPIRICAL_RISK_BENEFIT"
+    }
+  },
+  "decision": "PHASE6_GATE_TRIAGE_COMPLETE_RESULTS_REPORTABLE"
+}

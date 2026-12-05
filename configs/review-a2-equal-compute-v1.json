@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-a2-intrinsic-four-equal-compute-v1",
+  "status": "predeclared-post-review-diagnostic-before-a2-outcomes",
+  "researchQuestion": "How does frozen CHARON compare with the same-authority finite causal MPC as online decision latency and MPC search budget vary?",
+  "sourceBindings": {
+    "v27Protocol": {"file":"configs/protocol-v2.7-governance-gate0.json","sha256":"d98620aff65310bbeca8387587386656d82f4a5082a83f08f781567337991f7d"},
+    "phase11Runtime": {"file":"configs/review-phase11-charon-federation-v1.json","sha256":"c08ba740ed2445a8fdf7a0a8b7260aa84ca8c581d533eba511814bbb2c5111c9"},
+    "phase11Config": {"file":"configs/review-phase11-final-statistical-expansion-v1.json","sha256":"9a2b72480185b400e61ab8000e05c78900e36efd331f23644c074b93a68501d6"},
+    "phase3Config": {"file":"configs/review-phase3-objective-matched-causal-v1.json","sha256":"9bdaf0c58588df4ac8068e270b5190b663979ccf078de94039f5da7691bc1a15"},
+    "phase11Checkpoint": {"file":"evidence/review-phase11-final-statistics/intrinsic-four-final-statistical-expansion-canonical-01/cell-checkpoint.jsonl","sha256":"8f7a1113dd42ab11a5c6cf857b42666139025c7aee614fb079ee76a6ffb73ee2"},
+    "phase11Gate": {"file":"evidence/review-phase11-final-statistics/intrinsic-four-final-statistical-expansion-canonical-01/gate.json","sha256":"a8a218c3faa54093b67aee3d06fc0f8351d2718238e59396467541942af95d5e"},
+    "phase11aCheckpoint": {"file":"evidence/review-phase11-mpc-rate-alignment-audit/intrinsic-four-mpc-rate-init-factorial-01/mpc-checkpoint.jsonl","sha256":"e26cb54b8add872575aa97a2251bba19e1b1b46e886a9c27503fad1910826b3c"},
+    "timingActor": {"file":"evidence/review-phase11-charon-federated-training/intrinsic-four-final-charon-training-20seed-01/algorithm-seed-7031/frozen-actor.json","sha256":"152e4e86a106d02612e8ee2fa6f619eab76ebb089497f3f463a753477e459b6f"},
+    "sourceGate": {"file":"evidence/v27-gate0/v271-gate0-canonical-01/gate.json","sha256":"029de8e1fd6f48c6ddbca02151f4132356c070a6099cd8a9ee716b20a730c3bf"},
+    "environmentInstrumentation": {"file":"script/lib/v28-cumulative-sac-environment.js","sha256":"991a36538bfe33b596e6aaa11b3f23b94f9f90e590207bc62cf17da52d3a36ab"},
+    "finiteMpcImplementation": {"file":"script/lib/review-phase3-causal.js","sha256":"1c0752171663d31ff0494db3bab70ba9a246009bc977dd86467c637d77b0ea4a"},
+    "actorImplementation": {"file":"script/SACResidualAgentV28.js","sha256":"a48a105c7f6f7de75cafd333f03d38da8632456684a8b41fef4b487fbeebfff2"}
+  },
+  "frozenDomain": {
+    "actorSeeds": [7031,7032,7033,7034,7035,7036,7037,7038,7039,7040,7041,7042,7043,7044,7045,7046,7047,7048,7049,7050],
+    "timingActorSeed": 7031,
+    "workloadSeeds": [7091,7092,7093,7094,7095,7096,7097,7098,7099,7100,7101,7102,7103,7104,7105,7106,7107,7108,7109,7110],
+    "scheduleFamilies": ["persistent_blocks","alternating_blocks","random_persistent"],
+    "relayProfiles": ["trace_grounded","pareto_stress"],
+    "transactionsPerCell": 1600,
+    "epochRequests": 100,
+    "commonRandomNumbers": true
+  },
+  "authority": {
+    "maximumCoordinateDeltaPerEpoch": 4,
+    "initialWeights": [12,31.6,24.5,12,19.9],
+    "finiteTargetSet": "same ordered 38-target Phase-11 shortlist",
+    "futureTelemetryOrOutcomes": false
+  },
+  "timingBoundary": {
+    "charon": "prepared 26D state to accepted weights: deterministic actor inference plus intrinsic mapping, feasible projection, two-option empirical-gate scoring, and accept/hold decision",
+    "mpc": "prepared causal context to selected weights: causal-prototype construction plus target evaluation and best admissible rate-4 transition selection",
+    "excludedFromBoth": ["workload generation","request routing after the control decision","common accepted-policy persistence or cryptographic binding","public transport latency"],
+    "interleaving": "alternate whether MPC kernel or actor inference runs first at successive control epochs",
+    "clock": "process.hrtime.bigint",
+    "warmupEpisodes": 3,
+    "budgetStatistic": "median CHARON control-decision kernel latency over the timing actor and full frozen workload domain"
+  },
+  "frontier": {
+    "deterministicEvaluationLimits": [4,8,16,24,"full"],
+    "wallBudgetFactors": [0.5,1,2,4],
+    "wallClockReplicatesPerCell": 3,
+    "primaryEqualWallFactor": 1,
+    "candidateOrder": "unchanged insertion order: current hold first, then the frozen Phase-11 shortlist",
+    "nonPreemptibleCandidatePolicy": "always complete the first evaluation; thereafter reserve 125% of the slowest observed candidate-evaluation time before starting another",
+    "deterministicFrontierRole": "portable reproducibility anchor",
+    "wallClockFrontierRole": "hardware-and-runtime-specific engineering diagnostic"
+  },
+  "statistics": {
+    "bootstrap": "same two-way actor and workload-seed bootstrap structure as Phase 11/11A",
+    "replicates": 20000,
+    "confidenceLevel": 0.95,
+    "nonInferiorityMargin": -0.003,
+    "primaryContrast": "CHARON minus MPC at the 1x CHARON median wall-clock budget",
+    "classification": {
+      "superior": "95% lower bound above zero",
+      "nonInferior": "not superior and 95% lower bound at or above -0.003",
+      "inconclusive": "95% interval crosses -0.003",
+      "inferior": "95% upper bound below -0.003"
+    }
+  },
+  "reproductionGate": {
+    "maximumAbsoluteCharonUtilityError": 1e-12,
+    "maximumCharonRelayDisagreement": 0,
+    "maximumAbsoluteFullMpcUtilityError": 1e-12,
+    "maximumFullMpcRelayDisagreement": 0
+  },
+  "governance": {
+    "noRetraining": true,
+    "noFederationRerun": true,
+    "noCandidateReordering": true,
+    "noBudgetSelectionFromUtilityOutcomes": true,
+    "doNotReuseObjectiveEqualWallLabel": true,
+    "noRetuningAfterOutcomes": true
+  },
+  "output": {
+    "folder": "review-a2-equal-compute",
+    "runId": "intrinsic-four-charon-mpc-equal-compute-canonical-01",
+    "smokeRunId": "intrinsic-four-charon-mpc-equal-compute-smoke-01"
+  }
+}

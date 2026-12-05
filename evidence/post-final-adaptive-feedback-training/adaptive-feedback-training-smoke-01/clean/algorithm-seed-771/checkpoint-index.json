@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "algorithmSeed": 771,
+  "checkpointRows": [
+    {
+      "episode": 2,
+      "federationRound": 2,
+      "meanDeterministicTrainingUtility": -2.1465182992496685,
+      "deterministicTrainingUtilityStandardError": 1.657460476129314,
+      "centralizedInitializationUtility": -2.150067777942588,
+      "pairedMeanImprovement": 0.003549478692919291,
+      "pairedImprovementStandardError": 0.0033747601197031876,
+      "pairedImprovementLcb": -0.0020020017039924522,
+      "minimumCellMeanDelta": -0.0001114460391455907,
+      "checkpointSelectionScore": -0.0020020017039924522,
+      "selectionWorkloads": 6,
+      "file": "checkpoint-round-2-actor.json",
+      "actorSha256": "55137aacb773e7f31eda10010ecc8a78fb99e91e4e084159817bb3e270bdfbc6"
+    }
+  ],
+  "modelSelection": {
+    "method": "fixed final federation round; intermediate checkpoints are diagnostics only",
+    "selectedEpisode": 2,
+    "selectedFederationRound": 2,
+    "selectedUtility": -2.1465182992496685,
+    "selectedUtilityStandardError": 1.657460476129314,
+    "centralizedInitializationUtility": -2.150067777942588,
+    "pairedMeanImprovement": 0.003549478692919291,
+    "pairedImprovementStandardError": 0.0033747601197031876,
+    "pairedImprovementLcb": -0.0020020017039924522,
+    "minimumCellMeanDelta": -0.0001114460391455907,
+    "selectedCheckpointScore": -0.0020020017039924522,
+    "estimatedSacGradientUpdatesAtSelection": 29,
+    "selectionWorkloads": 6,
+    "selectedFile": "checkpoint-round-2-actor.json",
+    "centralizedInitializationFile": "centralized-initialization-actor.json",
+    "evaluationSeedRoleTouched": false
+  }
+}

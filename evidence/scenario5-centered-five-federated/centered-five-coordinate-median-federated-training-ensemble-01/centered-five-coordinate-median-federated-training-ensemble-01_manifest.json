@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "runId": "centered-five-coordinate-median-federated-training-ensemble-01",
+  "scenario": "post_final_centered_five_coordinate_median_federated_ensemble_training",
+  "seed": "721-722-723-724-725-726-727-728-729-730",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-09T15:03:38.605Z",
+  "config": {
+    "runId": "centered-five-coordinate-median-federated-training-ensemble-01",
+    "protocolVersion": "post-final-centered-five-coordinate-median-federated-pilot-v1",
+    "canonical": true,
+    "smoke": false,
+    "federationSeeds": [
+      721,
+      722,
+      723,
+      724,
+      725,
+      726,
+      727,
+      728,
+      729,
+      730
+    ],
+    "initializationAlgorithmSeeds": [
+      661,
+      662,
+      663,
+      664,
+      665,
+      666,
+      667,
+      668,
+      669,
+      670
+    ],
+    "workers": 30,
+    "rounds": 20,
+    "transactions": 1600,
+    "aggregation": "coordinate_median_actor_q1_q2_online_parameters",
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false,
+    "proofStackTouched": false
+  },
+  "files": [
+    "training-index.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

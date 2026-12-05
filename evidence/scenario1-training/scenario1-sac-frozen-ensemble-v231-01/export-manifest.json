@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "runId": "scenario1-sac-frozen-ensemble-v231-01",
+  "bundleSha256": "d0d9ffd2ef08d3dbfe166eaa995c00e19203f205a2a01e8ab11ea3f83135c7d1",
+  "sourceModels": [
+    {
+      "trainingSeed": "1",
+      "modelSha256": "368fb2087efe94c093ba398b07588346159c0e30f3b14b141526b876fa900a87"
+    },
+    {
+      "trainingSeed": "2",
+      "modelSha256": "289d6ee4b1fd69a26ff006908a899bb904c88e4b830b45cd9afb2abc20dbc399"
+    },
+    {
+      "trainingSeed": "3",
+      "modelSha256": "5ac70489fe1d2f8c5e1b53bd7d802d61406447bda07e55c5a06a70208083321a"
+    },
+    {
+      "trainingSeed": "4",
+      "modelSha256": "e6a10f1bd78a18409edfa717350ded5e72dab13a8f36094eae6c2ef1489e7472"
+    },
+    {
+      "trainingSeed": "5",
+      "modelSha256": "52c61ee209951f5c3ada87a9c84cce276bb087bbcc6a3f90768c7cbdab4c0622"
+    },
+    {
+      "trainingSeed": "6",
+      "modelSha256": "819e980d1585c5ff919c1169ea11bda2c71159bba279635ee9886fe1f66cc3a9"
+    },
+    {
+      "trainingSeed": "7",
+      "modelSha256": "d19578bd1fba5a0fd53453f63aed51347a3a9ada479c88fe7b409f2f1ecc525d"
+    },
+    {
+      "trainingSeed": "8",
+      "modelSha256": "19f649c5b205deda93cf877eb12a714d18b5712946ced11bec91c757519702c0"
+    },
+    {
+      "trainingSeed": "9",
+      "modelSha256": "6f79f2eed8693370352c94efef3a2d76981bb4068e9d5a34f243513a5648a7a4"
+    },
+    {
+      "trainingSeed": "10",
+      "modelSha256": "3594eeb7a2b3026736b886b28b04690e43e6a7fee21f1f7a598ed7832878b8e3"
+    },
+    {
+      "trainingSeed": "11",
+      "modelSha256": "59c7ea3c4a5e8000f4d16617ff022db69df32aadb40889d2df1d568c8ad5e413"
+    },
+    {
+      "trainingSeed": "12",
+      "modelSha256": "2ac5465602fe9630f39deea524ba1985f2dfab57310463f18431fcfd3413d56e"
+    },
+    {
+      "trainingSeed": "13",
+      "modelSha256": "412d4586fe48a0d3aabb904ca8f7b2e071bdeac2d8a12adf7a75f31ec7e74485"
+    },
+    {
+      "trainingSeed": "14",
+      "modelSha256": "64f80c8593f49115cf04b46a33cf357e61e737e9799fc1587b2e07c4bb9c625d"
+    },
+    {
+      "trainingSeed": "15",
+      "modelSha256": "bfb38b07391eb6f5f05de8f054f984bbe332d12c87042a5ff1abfb1c249960a9"
+    },
+    {
+      "trainingSeed": "16",
+      "modelSha256": "935023422a6b6a945b3a305b80e3e2fda0595172aae9da2e55e8a1bef845c795"
+    },
+    {
+      "trainingSeed": "17",
+      "modelSha256": "7f3da87c1d9c939aee8cf10f85f4afb150c677dbe1af0ba92ec49ab301a8370c"
+    },
+    {
+      "trainingSeed": "18",
+      "modelSha256": "3d34d50e2e4cce45f22b990af9c391bde333424080defe517b02b24b7248f741"
+    },
+    {
+      "trainingSeed": "19",
+      "modelSha256": "11aecb34b35a1d3c7a56db6a589a0ddb82f2d42471c0c52b3591a0aeee10aa61"
+    },
+    {
+      "trainingSeed": "20",
+      "modelSha256": "1396a8346a84e529467d7ee020b9167f6256399032bf9a0cdf040707137acad5"
+    }
+  ],
+  "output": "frozen-sac-models.json"
+}

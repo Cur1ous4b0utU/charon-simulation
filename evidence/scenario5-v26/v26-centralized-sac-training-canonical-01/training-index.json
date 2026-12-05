@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.6.0-centralized-sac-characterization",
+  "canonical": true,
+  "smoke": false,
+  "algorithmSeeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "episodes": 600,
+  "environmentSeeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110
+  ],
+  "families": [
+    "smooth_tradeoff",
+    "risk_ramp",
+    "budget_tightening",
+    "compound_cycle"
+  ],
+  "completedModels": 20,
+  "actorHashes": [
+    {
+      "algorithmSeed": 1,
+      "sha256": "00a62924aee97e944511d9d7dfcc5479628786c857d6ca98d2a73f6e1f06f403"
+    },
+    {
+      "algorithmSeed": 2,
+      "sha256": "18cc2e77d9b366579a8fd05243db60166f3a734b2d941d9c3518d4d3954e186b"
+    },
+    {
+      "algorithmSeed": 3,
+      "sha256": "05d043e327228c2ee0801f8a04af67809d2ff33af5f144509a05575dcab7dda4"
+    },
+    {
+      "algorithmSeed": 4,
+      "sha256": "0754346e707c22de0cd6c75f3233256999859f1f0521044c3e8a554f657d6a65"
+    },
+    {
+      "algorithmSeed": 5,
+      "sha256": "c60aa8b699980291793f7915bef9ff4c34e9ae12948145829cac2072ea10ef9c"
+    },
+    {
+      "algorithmSeed": 6,
+      "sha256": "d115ac77927244556e15d3d481382dec461dd8355d13ba1d59e78166b4394c8c"
+    },
+    {
+      "algorithmSeed": 7,
+      "sha256": "69a358463f540d6fc9bc885e38b871afd5b94b84eab7cd286920446360f4d5a5"
+    },
+    {
+      "algorithmSeed": 8,
+      "sha256": "86f2035e5204156c5005e162fbb54ec0d3651a85fe56ab3f57a75134dd9db4a1"
+    },
+    {
+      "algorithmSeed": 9,
+      "sha256": "cc55cbfd67c66b35bf201e735052f04a83a7d58b40f5473f9eabbf155b951751"
+    },
+    {
+      "algorithmSeed": 10,
+      "sha256": "cc609edfbe46ed958d603e7ae14cefb14852c273db83eb66222c5b6a5212d83c"
+    },
+    {
+      "algorithmSeed": 11,
+      "sha256": "d05e79bc357d89800bd12ac92779c2e0a5dcea936d9581b7b145b05373f7bf30"
+    },
+    {
+      "algorithmSeed": 12,
+      "sha256": "f1a6375142c3490a7f2d5603cf790dadeab0c2f5dd3e857a2927f6daee8cfd04"
+    },
+    {
+      "algorithmSeed": 13,
+      "sha256": "9a4ed10ab46587687532e3d3f6fc00d02d3ef03cb5b5a5201e3e80208a13ca1f"
+    },
+    {
+      "algorithmSeed": 14,
+      "sha256": "2856ded2fa8c495417c039c2f22ccc5bd5e30e8f41c9e54a257ff1ff98f17598"
+    },
+    {
+      "algorithmSeed": 15,
+      "sha256": "2dece8371cc61a91ce26864bdbe52e29fd5fa317ae9e7086f4a4f96f6fdfaf08"
+    },
+    {
+      "algorithmSeed": 16,
+      "sha256": "3b5909b236821f395f9046489d14296078390000ea8c6a8817cdb51ce7e788ca"
+    },
+    {
+      "algorithmSeed": 17,
+      "sha256": "3d5e2f9c61a101d9b08831f5f2a12719fd651600bc3c0856064323b811c0a53d"
+    },
+    {
+      "algorithmSeed": 18,
+      "sha256": "466301a87595daed2c410a750b753140f78126b1f148304c6bc1a787008f2e31"
+    },
+    {
+      "algorithmSeed": 19,
+      "sha256": "097f853b947aeca46ce9d20439aece8985bdc334ad135652270be0bb0c986dd7"
+    },
+    {
+      "algorithmSeed": 20,
+      "sha256": "406fe56c3a5229391d96db829e9013a4e2f72b73e04c72bfacecbaf43ee7c5eb"
+    }
+  ],
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

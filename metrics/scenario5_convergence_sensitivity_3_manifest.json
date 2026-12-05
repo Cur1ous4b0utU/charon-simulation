@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "runId": "scenario5_convergence_sensitivity_3",
+  "scenario": "scenario5_convergence_sensitivity",
+  "seed": "3",
+  "provenance": "SYNTHETIC_NON_IID_MULTIWORKER_DQN_AND_CONTROLLED_FULL_TENSOR_ATTACK_REPLAY",
+  "createdAtUtc": "2026-07-23T09:38:13.765Z",
+  "config": {
+    "provenance": "SYNTHETIC_NON_IID_MULTIWORKER_DQN_AND_CONTROLLED_FULL_TENSOR_ATTACK_REPLAY",
+    "steps": 2700,
+    "rounds": 200,
+    "configs": [
+      "reference",
+      "lr_low",
+      "lr_high",
+      "epsilon_fast",
+      "epsilon_slow",
+      "discount_low",
+      "discount_high"
+    ],
+    "attacks": [
+      "clean",
+      "sign_flip",
+      "model_replacement",
+      "little_is_enough",
+      "in_distribution"
+    ],
+    "strategies": [
+      "fedavg",
+      "median",
+      "trimmed_mean",
+      "geometric_median"
+    ],
+    "frlWorkers": 30,
+    "byzantineWorkers": 9,
+    "polyakTau": 0.3,
+    "robustnessEvery": 10,
+    "probeCount": 32,
+    "fullTensorFederation": true,
+    "fullSystemRequired": false,
+    "wallClockDelayExcluded": true,
+    "measuredRunDurationSeconds": 881.6866065
+  },
+  "files": [
+    "scenario5_dqn_sensitivity_seed3.csv",
+    "scenario5_aggregation_robustness_seed3.csv",
+    "scenario5_frl_convergence_seed3.csv",
+    "scenario5_worker_trace_seed3.csv",
+    "scenario5_tensor_robustness_seed3.csv",
+    "scenario5_frl_checkpoints_seed3.json",
+    "scenario5_summary_seed3.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

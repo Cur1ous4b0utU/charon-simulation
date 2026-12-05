@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "runId": "intrinsic-four-byzpg-port-smoke-02",
+  "scenario": "byzpg-faithful-intrinsic-four-port",
+  "seed": "7391",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-25T07:05:56.259Z",
+  "config": {
+    "configPath": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\configs\\review-frl-baseline-persistent-closure-v1.json",
+    "variant": {
+      "id": "transition_aligned",
+      "largeBatchN": 8,
+      "smallBatchB": 2,
+      "maximumTrajectoriesPerWorker": 20,
+      "role": "equal-order simulator-transition diagnostic; domain-adapted N/B, not an exact published hyperparameter reproduction"
+    },
+    "condition": {
+      "id": "targeted_actor_bias_b9",
+      "attack": "targeted_actor_bias",
+      "byzantineWorkers": 9,
+      "biasScale": 4,
+      "targetResidualAction": [
+        0.95,
+        -0.95,
+        0.95,
+        -0.95
+      ]
+    },
+    "exactByzpg": false,
+    "authorValidated": false
+  },
+  "files": [
+    "iterations.csv",
+    "evaluation.csv",
+    "frozen-policy.json",
+    "complete.json"
+  ],
+  "git": {
+    "commit": "bd7d5843e7b6c6b463d84f00cd7ede2d303f9f6e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

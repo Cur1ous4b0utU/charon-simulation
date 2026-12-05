@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-phase11-intrinsic-four-final-statistical-expansion-v1",
+  "smoke": false,
+  "seeds": {
+    "actors": [
+      7031,
+      7032,
+      7033,
+      7034,
+      7035,
+      7036,
+      7037,
+      7038,
+      7039,
+      7040,
+      7041,
+      7042,
+      7043,
+      7044,
+      7045,
+      7046,
+      7047,
+      7048,
+      7049,
+      7050
+    ],
+    "learned": [
+      7061,
+      7062,
+      7063,
+      7064,
+      7065,
+      7066,
+      7067,
+      7068,
+      7069,
+      7070,
+      7071,
+      7072,
+      7073,
+      7074,
+      7075,
+      7076,
+      7077,
+      7078,
+      7079,
+      7080
+    ],
+    "workloads": [
+      7091,
+      7092,
+      7093,
+      7094,
+      7095,
+      7096,
+      7097,
+      7098,
+      7099,
+      7100,
+      7101,
+      7102,
+      7103,
+      7104,
+      7105,
+      7106,
+      7107,
+      7108,
+      7109,
+      7110
+    ],
+    "canonicalSeedsTouched": true
+  },
+  "causalComparator": {
+    "primary": "finite_causal_mpc",
+    "shortlistSize": 38,
+    "secondary": "objective_equal_transitions",
+    "secondaryControlsGoNoGo": false
+  },
+  "learnedComparator": {
+    "label": "ByzPG-inspired robust federated RL baseline",
+    "exactByzPG": false,
+    "exactDecByzPG": false,
+    "authorValidated": false,
+    "implementationEquivalenceEstablished": false
+  },
+  "contrasts": {
+    "charon_minus_continuous_refined_static": {
+      "estimate": 0.014033187889558036,
+      "lower": 0.013265181036996913,
+      "upper": 0.014790922666086231,
+      "confidence": 0.9833333333333333
+    },
+    "charon_minus_finite_causal_mpc": {
+      "estimate": -0.01146573460145436,
+      "lower": -0.012050681193482486,
+      "upper": -0.010900814850425062,
+      "confidence": 0.9833333333333333
+    },
+    "charon_minus_byzpg_inspired": {
+      "estimate": 0.010778951434723558,
+      "lower": 0.009988496895283382,
+      "upper": 0.01163580217223757,
+      "confidence": 0.9833333333333333
+    },
+    "charon_minus_objective_equal_transitions": {
+      "estimate": -0.005559683650800408,
+      "lower": -0.006082646281348459,
+      "upper": -0.005030736315099666,
+      "confidence": 0.95
+    },
+    "current_gate_minus_no_gate_utility": {
+      "estimate": 0.000018986049158995587,
+      "lower": -0.000025754719248375337,
+      "upper": 0.00006665232868682226,
+      "confidence": 0.95
+    }
+  },
+  "varianceComponents": {
+    "actorMeanVariance": 4.468645457337439e-7,
+    "workloadMeanVariance": 0.23644014540893635,
+    "actorMeans": [
+      -0.07139982484535067,
+      -0.07096318788852123,
+      -0.07064118814981932,
+      -0.07046766175355548,
+      -0.07185622397229695,
+      -0.07168446961838777,
+      -0.07158767400199852,
+      -0.07102239896128833,
+      -0.07198585402453248,
+      -0.0705508647131071,
+      -0.07158929963268132,
+      -0.07159797295454515,
+      -0.07148779432319494,
+      -0.0726927029108213,
+      -0.07035649643790486,
+      -0.07085736003999105,
+      -0.07032981731210883,
+      -0.07005465998823883,
+      -0.07091714608894259,
+      -0.07146971914858423
+    ],
+    "workloadMeans": [
+      -0.1509077362392595,
+      0.47362514837786907,
+      0.5259306661232678,
+      -0.2906613384817098,
+      -0.43528298704179963,
+      -0.6694930892404601,
+      0.4773176593860346,
+      -0.5508733300865134,
+      -0.11313287279897528,
+      0.511636982536263,
+      -0.20878518422961004,
+      0.5333014563951715,
+      -0.3655608062555385,
+      0.509474540966248,
+      0.523739930816064,
+      -0.3611722733516324,
+      0.19855326622835623,
+      -0.7048348255381446,
+      -0.6552335953958671,
+      -0.6711539289356352
+    ]
+  },
+  "operationalInterpretation": {
+    "targetAbsoluteUtilityDifference": 0.003,
+    "selectedPairs": 100,
+    "selection": "100_nearest_matched_policy_pairs_then_linear_scaling",
+    "notUniversalConversion": true,
+    "summary": {
+      "failed_requests_per_1600": {
+        "median": 0,
+        "lower95": -3.922651425770762,
+        "upper95": 3.097555539253778
+      },
+      "unserved_requests_per_1600": {
+        "median": 0,
+        "lower95": 0,
+        "upper95": 0
+      },
+      "p95_e2e_ms": {
+        "median": -2.3509572814363655,
+        "lower95": -55.97888377105829,
+        "upper95": 35.0583261579777
+      },
+      "mean_cost_gwei": {
+        "median": -0.3198892274027248,
+        "lower95": -4.949979583887124,
+        "upper95": 3.161697006168212
+      },
+      "aggregate_operational_violation": {
+        "median": 0.011133016249500131,
+        "lower95": -0.04267494962722599,
+        "upper95": 0.052022916021062016
+      },
+      "cost_budget_overshoot": {
+        "median": 0,
+        "lower95": -0.031483258898518114,
+        "upper95": 0.0346624058476905
+      },
+      "risk_budget_excess": {
+        "median": 0,
+        "lower95": -0.0025203124814126053,
+        "upper95": 0.0027507983004347904
+      }
+    }
+  },
+  "gateRisk": {
+    "utility": {
+      "estimate": 0.000018986049158995587,
+      "lower": -0.000025754719248375337,
+      "upper": 0.00006665232868682226,
+      "confidence": 0.95
+    },
+    "aggregateOperationalViolation": {
+      "estimate": -0.00013214941636679873,
+      "lower": -0.0002668909267050047,
+      "upper": -0.000029784317781267614,
+      "confidence": 0.95
+    },
+    "classification": {
+      "decisions": 36000,
+      "vetoRate": 0.004722222222222222,
+      "harmfulAcceptanceRate": 0.08277777777777778,
+      "beneficialRejectionRate": 0
+    },
+    "unusedGeneric": {
+      "estimate": 0.000018986049158995587,
+      "lower": -0.000026580621869183074,
+      "upper": 0.00006617955833972576,
+      "confidence": 0.95
+    }
+  },
+  "terminalRoundRobustness": {
+    "operators": {
+      "fedavg": {
+        "meanRelayDisagreement": 0.02448151041666669,
+        "meanUtilityDelta": -0.0000761306178062406
+      },
+      "weiszfeld_10": {
+        "meanRelayDisagreement": 0.014472569444444206,
+        "meanUtilityDelta": -0.000020617887888431322
+      }
+    },
+    "contrasts": {
+      "weiszfeld_minus_fedavg_relay_disagreement": {
+        "estimate": -0.010008940972222224,
+        "lower": -0.012670833333333338,
+        "upper": -0.007576041666666669,
+        "confidence": 0.95
+      },
+      "weiszfeld_minus_fedavg_clean_utility": {
+        "estimate": 0.000025285201021373256,
+        "lower": -0.000017535293681282036,
+        "upper": 0.00006772620432111105,
+        "confidence": 0.95
+      }
+    },
+    "decisionPass": true
+  },
+  "primaryDecisionPass": false,
+  "empiricalGateDecisionPass": true,
+  "decision": "PHASE11_FINAL_STATISTICAL_EXPANSION_REPORT_AND_NARROW_NO_RETUNING"
+}

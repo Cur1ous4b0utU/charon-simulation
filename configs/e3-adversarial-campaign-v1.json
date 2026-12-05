@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "charon-e3-adversarial-campaign-v1",
+  "status": "predeclared-before-first-canonical-campaign",
+  "source": {
+    "e0RunId": "e0-fixed-actor-decision-equivalence-canonical-01",
+    "actorSeed": 351,
+    "e1DataAvailabilityArtifact": "evidence/e2e-e1b/e1b-optimistic-inference-local-02/data-availability-artifact.json"
+  },
+  "execution": {
+    "network": "hardhat",
+    "chainId": 31337,
+    "sourceChainId": 84532,
+    "destinationChainId": 11155111,
+    "reporterCount": 3,
+    "reporterThreshold": 2,
+    "minimumDestinationConfirmations": 12
+  },
+  "cases": [
+    { "id": "wrong_model_hash", "expected": "UnknownModel" },
+    { "id": "wrong_action", "expected": "fraud challenge succeeds" },
+    { "id": "wrong_projected_weights", "expected": "fraud challenge succeeds" },
+    { "id": "wrong_candidate_root", "expected": "InvalidCandidateMaterial" },
+    { "id": "wrong_selected_relay", "expected": "InvalidRouteStatus" },
+    { "id": "proposal_replay", "expected": "StatementAlreadyUsed" },
+    { "id": "insufficient_reporter_quorum", "expected": "InvalidAttestation" },
+    { "id": "wrong_source_receipt_binding", "expected": "InvalidAttestation" },
+    { "id": "destination_revert", "expected": "TargetExecutionFailed" },
+    { "id": "destination_replay", "expected": "AlreadyExecuted" },
+    { "id": "wrong_destination_receipt_binding", "expected": "InvalidAttestation" },
+    { "id": "insufficient_finality_depth", "expected": "InsufficientFinality" }
+  ],
+  "governance": {
+    "publicTransactionsRequired": false,
+    "existingEvidenceMayBeOverwritten": false,
+    "allCasesMustPass": true,
+    "reporterQuorumTruthfulnessIsAnExplicitTrustAssumption": true
+  }
+}

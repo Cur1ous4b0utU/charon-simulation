@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "operation": "typography-only regeneration from frozen evidence",
+  "trainingOrEvaluationPerformed": false,
+  "finalPrintTypography": {
+    "figures3To5LatexWidth": "0.8\\textwidth",
+    "figures3To5ArtworkLabelsPt": 10.0,
+    "figures3To5ArtworkTicksPt": 9.0,
+    "figures3To5ApproxFinalLabelsPt": 8.0,
+    "figures3To5ApproxFinalTicksPt": 7.2,
+    "figure10LabelsPt": 8.0,
+    "figure10TicksAndLegendPt": 7.0
+  },
+  "sources": [
+    {
+      "path": "evidence/review-phase11-charon-federated-training/intrinsic-four-final-charon-training-20seed-01/algorithm-seed-7031/federation-rounds.csv",
+      "sha256": "0c328c9e78858e27ce2146a33897dddd5a69a79d553adf3f3e3340d135b39bf8"
+    },
+    {
+      "path": "evidence/review-phase11-charon-federated-training/intrinsic-four-final-charon-training-20seed-01/algorithm-seed-7032/federation-rounds.csv",
+      "sha256": "4e57d9363283025d0d9fb2cc18d4ca5da896bd5c5bf31f74f3d29cfa19c711d2"
+    },
+    {
+      "path": "evidence/review-phase11-charon-federated-training/intrinsic-four-final-charon-training-20seed-01/algorithm-seed-7033/federation-rounds.csv",
+      "sha256": "9072ec5f55bc51f60d6d3fceece2da5e087b43ce44536495d65d290a6b56617e"
+    },
+    {
+      "path": "evidence/review-phase11-charon-federated-training/intrinsic-four-final-charon-training-20seed-01/algorithm-seed-7034/federation-rounds.csv",
+      "sha256": "b466915fbe71025afddbf895df2bfeaf8c3c1de95257ae24bb83051f96d16108"
+    },
+    {
+      "path": "evidence/review-phase11-charon-federated-training/intrinsic-four-final-charon-training-20seed-01/algorithm-seed-7035/federation-rounds.csv",
+      "sha256": "2e710297762fe6c2320a6bbffe55fdf48cde59cf5a768a7e6055ba238de1b044"
+    },
+    {
+      "path": "evidence/review-phase11-charon-federated-training/intrinsic-four-final-charon-training-20seed-01/algorithm-seed-7036/federation-rounds.csv",
+      "sha256": "a8ad96df1a4cae37864e370bb01b6ffda2ad8351378ba519ede39cba8e980ac0"
+    },
+    {
+      "path": "evidence/review-phase11-charon-federated-training/intrinsic-four-final-charon-training-20seed-01/algorithm-seed-7037/federation-rounds.csv",
+      "sha256": "3852a9b3b4b049ddcdfaa540242cac3cb50aa98158fbdb0063d150006e512739"
+    },
+    {
+      "path": "evidence/review-phase11-charon-federated-training/intrinsic-four-final-charon-training-20seed-01/algorithm-seed-7038/federation-rounds.csv",
+      "sha256": "73d2d6a591173232eb9780260a766ea5b0b8e58cf1d17c215850f0904318951f"
+    },
+    {
+      "path": "evidence/review-phase11-charon-federated-training/intrinsic-four-final-charon-training-20seed-01/algorithm-seed-7039/federation-rounds.csv",
+      "sha256": "ec9cc02cc1ad8e647d41cdea2a3a7b2319104eaeffdb716986d82d209ac21941"
+    },
+    {
+      "path": "evidence/review-phase11-charon-federated-training/intrinsic-four-final-charon-training-20seed-01/algorithm-seed-7040/federation-rounds.csv",
+      "sha256": "277e6045b15eab81aef14b6e379f79a20d7fd59d6246d49685068f555d2a4d55"
+    },
+    {
+      "path": "evidence/review-phase11-charon-federated-training/intrinsic-four-final-charon-training-20seed-01/algorithm-seed-7041/federation-rounds.csv",
+      "sha256": "b4831378e44f0d68fa1f74bfdd9a2bf4b68ff06d755665c0484821968ec585c3"
+    },
+    {
+      "path": "evidence/review-phase11-charon-federated-training/intrinsic-four-final-charon-training-20seed-01/algorithm-seed-7042/federation-rounds.csv",
+      "sha256": "205c0cfdacd38a155e708817717e2b8395b345c8b52da7bf0efa8d5d368bb921"
+    },
+    {
+      "path": "evidence/review-phase11-charon-federated-training/intrinsic-four-final-charon-training-20seed-01/algorithm-seed-7043/federation-rounds.csv",
+      "sha256": "b260e8de1f87c74ea51e2ead15f19e3dc8c5c3813112a246155a32062868ce92"
+    },
+    {
+      "path": "evidence/review-phase11-charon-federated-training/intrinsic-four-final-charon-training-20seed-01/algorithm-seed-7044/federation-rounds.csv",
+      "sha256": "f8829e3f38d7a33cedf9ba90d2ce7faa25257fab3f5a390dae3a5daf05736e35"
+    },
+    {
+      "path": "evidence/review-phase11-charon-federated-training/intrinsic-four-final-charon-training-20seed-01/algorithm-seed-7045/federation-rounds.csv",
+      "sha256": "763b036dde587449eedb3b162b46ebf827ae3a90669755bd3f2335fdb69cbcd9"
+    },
+    {
+      "path": "evidence/review-phase11-charon-federated-training/intrinsic-four-final-charon-training-20seed-01/algorithm-seed-7046/federation-rounds.csv",
+      "sha256": "ee9444442789b93df12349163a29b750ca7d47692eb816dfd4830fe8b7bcaf16"
+    },
+    {
+      "path": "evidence/review-phase11-charon-federated-training/intrinsic-four-final-charon-training-20seed-01/algorithm-seed-7047/federation-rounds.csv",
+      "sha256": "0d2b61075077c7f4e1d507fef03b19df050c40ff9e6bc473b2457eb3b0ea6715"
+    },
+    {
+      "path": "evidence/review-phase11-charon-federated-training/intrinsic-four-final-charon-training-20seed-01/algorithm-seed-7048/federation-rounds.csv",
+      "sha256": "b721a03443b11ca209f07e24350199d07c3c28a989495287d258c393ed00d646"
+    },
+    {
+      "path": "evidence/review-phase11-charon-federated-training/intrinsic-four-final-charon-training-20seed-01/algorithm-seed-7049/federation-rounds.csv",
+      "sha256": "739ede518d64deadc566242f1fad74873887726ec0a466e6145c994a16a3bb58"
+    },
+    {
+      "path": "evidence/review-phase11-charon-federated-training/intrinsic-four-final-charon-training-20seed-01/algorithm-seed-7050/federation-rounds.csv",
+      "sha256": "b6153d541d1a6167a8af743641f8fc7f8e0be809255fa13601ee19b450e138e2"
+    },
+    {
+      "path": "evidence/review-intrinsic-four/intrinsic-four-action-comparison-pilot-01/gate.json",
+      "sha256": "8e87f9fd83c756a136db954164906cd8fb3d1914f24d362d988aa45bad485e7e"
+    },
+    {
+      "path": "evidence/review-phase2-static-fairness/intrinsic-four-static-baseline-fairness-development-01/gate.json",
+      "sha256": "ac6b69b2a435372dcffcfeca685dd3194d413d5283c89447a8f695b4f09b4fb3"
+    },
+    {
+      "path": "evidence/review-phase3-causal-fairness/intrinsic-four-objective-matched-causal-development-01/gate.json",
+      "sha256": "c515af54864b0a0f561cbb21903da6212b0fd03172d543de35e2e6c62c086495"
+    },
+    {
+      "path": "assets/current/q1_centralized_training_stability.csv",
+      "sha256": "267f4367ffaffb69980123b910a19804f97041da49a07dbf50b41eb3aacd5490"
+    },
+    {
+      "path": "assets/current/q1_persistent_primary_sweep.csv",
+      "sha256": "d77e4a69212940b56b239ef80750ca0a0219548c2cf2c8abf151c6cf8f8528e8"
+    }
+  ],
+  "outputs": [
+    "scenario5_intrinsic_four_federated_training.pdf",
+    "q1_methods_evidence.pdf",
+    "q1_centralized_training_stability.pdf",
+    "q1_persistent_feedback_robustness.pdf"
+  ]
+}

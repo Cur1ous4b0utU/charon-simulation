@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "profile": "threshold_attested_two_chain",
+  "source": {
+    "network": "baseSepolia",
+    "chainId": 84532,
+    "rpcEnv": "BASE_SEPOLIA_RPC_URL"
+  },
+  "destination": {
+    "network": "ethereumSepolia",
+    "chainId": 11155111,
+    "rpcEnv": "ETHEREUM_SEPOLIA_RPC_URL",
+    "minimumConfirmations": 12
+  },
+  "adapterIdLabel": "CHARON_E2C_BASE_SEPOLIA_ETHEREUM_SEPOLIA_V1",
+  "reporterThreshold": 2,
+  "reporterAddressesEnv": "E2C_REPORTER_ADDRESSES",
+  "trustStatement": "Source, execution, and finality facts require a fixed reporter quorum. This profile is not a destination light client and does not prove consensus finality on the source chain.",
+  "claimScope": "Operational Base Sepolia to Ethereum Sepolia vertical-slice evidence with explicit threshold-attestation trust assumptions."
+}

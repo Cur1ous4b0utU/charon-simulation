@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "charon-post-final-safe-gate-ood-v1",
+  "runId": "safe-gate-ood-calibration-canonical-01",
+  "canonical": true,
+  "observations": 63000,
+  "accepted": 60444,
+  "meanAbsoluteCalibrationError": 0.018195960166562383,
+  "rootMeanSquaredCalibrationError": 0.065368210256928,
+  "signAccuracy": 0.7532698412698413,
+  "harmfulAcceptanceRate": 0.1463503408113295,
+  "materialHarmfulAcceptanceRate": 0.09463304877241745,
+  "beneficialRejectionRate": 0.4350547730829421,
+  "meanUtilityDeltaGateMinusNoGate": 0.0012713756520793672,
+  "meanViolationDeltaGateMinusNoGate": -0.004797247911059939,
+  "calibrationBins": [
+    {
+      "bin": 1,
+      "n": 6300,
+      "predicted_mean": -0.019298465381973332,
+      "realized_mean": 0.0004609256373896075,
+      "accepted_rate": 0.5942857142857143,
+      "harmful_acceptance_rate": 0.43135683760683763
+    },
+    {
+      "bin": 2,
+      "n": 6300,
+      "predicted_mean": -0.00009291471819612479,
+      "realized_mean": 0.0016634432546728298,
+      "accepted_rate": 1,
+      "harmful_acceptance_rate": 0.1980952380952381
+    },
+    {
+      "bin": 3,
+      "n": 6300,
+      "predicted_mean": 0,
+      "realized_mean": 0.001805432885278487,
+      "accepted_rate": 1,
+      "harmful_acceptance_rate": 0.11793650793650794
+    },
+    {
+      "bin": 4,
+      "n": 6300,
+      "predicted_mean": 0.0002774158650579562,
+      "realized_mean": 0.0019200071047062008,
+      "accepted_rate": 1,
+      "harmful_acceptance_rate": 0.2246031746031746
+    },
+    {
+      "bin": 5,
+      "n": 6300,
+      "predicted_mean": 0.0024705614038513183,
+      "realized_mean": 0.004788303056492074,
+      "accepted_rate": 1,
+      "harmful_acceptance_rate": 0.2617460317460317
+    },
+    {
+      "bin": 6,
+      "n": 6300,
+      "predicted_mean": 0.006493193084593091,
+      "realized_mean": 0.011950152417169815,
+      "accepted_rate": 1,
+      "harmful_acceptance_rate": 0.16126984126984126
+    },
+    {
+      "bin": 7,
+      "n": 6300,
+      "predicted_mean": 0.012677558208977917,
+      "realized_mean": 0.01804556038257479,
+      "accepted_rate": 1,
+      "harmful_acceptance_rate": 0.08428571428571428
+    },
+    {
+      "bin": 8,
+      "n": 6300,
+      "predicted_mean": 0.022516694364887457,
+      "realized_mean": 0.025598205732331607,
+      "accepted_rate": 1,
+      "harmful_acceptance_rate": 0.047142857142857146
+    },
+    {
+      "bin": 9,
+      "n": 6300,
+      "predicted_mean": 0.041350142234303,
+      "realized_mean": 0.04152919325762766,
+      "accepted_rate": 1,
+      "harmful_acceptance_rate": 0.029682539682539682
+    },
+    {
+      "bin": 10,
+      "n": 6300,
+      "predicted_mean": 0.14640450321207601,
+      "realized_mean": 0.11412593517455712,
+      "accepted_rate": 1,
+      "harmful_acceptance_rate": 0.023015873015873017
+    }
+  ],
+  "thresholds": {
+    "freshSeeds": [
+      601,
+      602,
+      603,
+      604,
+      605,
+      606,
+      607,
+      608,
+      609,
+      610,
+      611,
+      612,
+      613,
+      614,
+      615,
+      616,
+      617,
+      618,
+      619,
+      620
+    ],
+    "scheduleFamilies": [
+      "persistent_blocks",
+      "alternating_blocks",
+      "random_persistent"
+    ],
+    "relayProfiles": [
+      "trace_grounded",
+      "pareto_stress"
+    ],
+    "transactionsPerCell": 1600,
+    "epochRequests": 100,
+    "oodCells": [
+      {
+        "id": "nominal",
+        "kind": "nominal"
+      },
+      {
+        "id": "latency_shift",
+        "kind": "latency_scale",
+        "factor": 1.75
+      },
+      {
+        "id": "fee_shift",
+        "kind": "fee_scale",
+        "factor": 2
+      },
+      {
+        "id": "reduced_population",
+        "kind": "disable_relays",
+        "count": 3
+      },
+      {
+        "id": "telemetry_dropout",
+        "kind": "telemetry_dropout",
+        "fraction": 0.3
+      },
+      {
+        "id": "high_load",
+        "kind": "load_stress",
+        "loadScale": 1.45,
+        "capacityScale": 0.7,
+        "arrivalScale": 0.6
+      },
+      {
+        "id": "unannounced_joint_shift",
+        "kind": "joint_unannounced",
+        "onsetFraction": 0.5
+      }
+    ],
+    "calibrationBins": 10,
+    "materialHarmThreshold": -0.001,
+    "minimumSignAccuracy": 0.55,
+    "maximumHarmfulAcceptanceRate": 0.1,
+    "maximumMaterialHarmfulAcceptanceRate": 0.03
+  },
+  "decision": "POST_FINAL_SAFE_GATE_CALIBRATION_REPORTED_NO_RETUNING",
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

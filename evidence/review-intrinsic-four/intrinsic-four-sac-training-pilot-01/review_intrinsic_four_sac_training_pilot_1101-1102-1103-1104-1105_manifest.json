@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "runId": "review_intrinsic_four_sac_training_pilot_1101-1102-1103-1104-1105",
+  "scenario": "review_intrinsic_four_sac_training_pilot",
+  "seed": "1101-1102-1103-1104-1105",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-13T14:22:33.904Z",
+  "config": {
+    "runId": "intrinsic-four-sac-training-pilot-01",
+    "protocolVersion": "review-intrinsic-four-sac-pilot-v1",
+    "canonical": true,
+    "smoke": false,
+    "bcOnly": false,
+    "algorithmSeeds": [
+      1101,
+      1102,
+      1103,
+      1104,
+      1105
+    ],
+    "episodes": 200,
+    "transactions": 1600,
+    "daoRuntimeActions": false,
+    "mpcRuntimeActions": false,
+    "teacherRuntimeActions": false,
+    "trainingOnlyTeacher": true,
+    "empiricalSafeRlComparator": false,
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false,
+    "proofStackTouched": false
+  },
+  "files": [
+    "training-index.json"
+  ],
+  "git": {
+    "commit": "2a2ffcbc92bd4549ce315aa06e5a311efbd3cdda",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

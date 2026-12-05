@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "extendsProtocolConfig": "configs/post-final-centered-five-federated-base-v1.json",
+  "protocolVersion": "post-final-centered-five-coordinate-median-federated-pilot-v1",
+  "status": "predeclared-conservative-reference-fallback-after-centered-five-operator-stop",
+  "sourceStoppedAggregationDiagnostic": "evidence/post-final-centered-five-aggregation/centered-five-aggregation-operator-pilot-01/diagnostic-seed-701/gate.json",
+  "researchQuestion": "Can the non-inferior coordinate-median reference preserve the passed centered-five centralized policy when trained and broadcast cumulatively across 30 non-IID workers?",
+  "seedGovernance": {
+    "initializationAlgorithmSeeds": [661,662,663,664,665,666,667,668,669,670],
+    "canonicalAlgorithmAndTrainingSeeds": [721,722,723,724,725,726,727,728,729,730],
+    "frozenDevelopmentGateSeeds": [731,732,733,734,735,736,737,738,739,740],
+    "consumedDevelopmentSeeds": [641,642,643,644,645,661,662,663,664,665,666,667,668,669,670,671,681,682,683,684,685,686,687,688,689,690,701],
+    "lockedValidationSeeds": [61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80],
+    "lockedFinalSeeds": [41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60]
+  },
+  "developmentPilotLock": {
+    "enabled": true,
+    "trainingSeed": 721,
+    "evaluationSeed": 731,
+    "remainingTrainingSeedsBlocked": [722,723,724,725,726,727,728,729,730],
+    "remainingEvaluationSeedsBlocked": [732,733,734,735,736,737,738,739,740]
+  },
+  "federation": {
+    "aggregation": "coordinate_median_actor_q1_q2_online_parameters",
+    "aggregationStrategy": "median",
+    "aggregationSelectionSource": "non-inferior reference fallback from preserved centered-five operator diagnostic",
+    "broadcastBlendTau": 1.0
+  },
+  "decisionRules": {
+    "passDecision": "ADVANCE_TO_CENTERED_FIVE_FEDERATED_ENSEMBLE_REVIEW",
+    "failDecisions": [
+      "CENTERED_FIVE_COORDINATE_MEDIAN_FEDERATED_SAC_INFERIOR_STOP",
+      "CENTERED_FIVE_COORDINATE_MEDIAN_FEDERATED_SAC_UNSTABLE_STOP"
+    ]
+  },
+  "outputDefaults": {
+    "seedDomain": "CENTERED5-FED-MEDIAN-V1",
+    "trainingFolder": "scenario5-centered-five-federated",
+    "evaluationFolder": "scenario1-centered-five-federated",
+    "smokeTrainingRunId": "centered-five-coordinate-median-federated-training-smoke-01",
+    "trainingRunId": "centered-five-coordinate-median-federated-training-pilot-01",
+    "smokeEvaluationRunId": "centered-five-coordinate-median-federated-gate-smoke-01",
+    "evaluationRunId": "centered-five-coordinate-median-federated-gate-pilot-01",
+    "trainingScenario": "post_final_centered_five_coordinate_median_federated_training",
+    "evaluationScenario": "post_final_centered_five_coordinate_median_federated_frozen_gate"
+  },
+  "blockedUntilFederatedGatePasses": {
+    "remainingFederatedTrainingSeeds": true,
+    "remainingFrozenDevelopmentSeeds": true,
+    "byzantineFederationAudit": true,
+    "cryptographicRebuild": true,
+    "validationSeeds": true,
+    "finalSeeds": true,
+    "fullSystem": true,
+    "publicationClaim": true
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "runId": "scenario3-centered-five-geometric-median-testnet-canonical-01",
+  "status": "COMPLETE",
+  "profileId": "centered-five-geometric-median-fraud-proof-v1",
+  "protocolVersion": "post-final-centered-five-geometric-median-fixed-point-deployment-v1",
+  "registryContract": "CenteredFiveGeometricMedianFraudProofRegistry",
+  "jointVector": {
+    "ordering": [
+      "actor",
+      "q1Online",
+      "q2Online"
+    ],
+    "actorParameters": 21258,
+    "q1OnlineParameters": 20737,
+    "q2OnlineParameters": 20737,
+    "modelSize": 62732
+  },
+  "modelSize": 62732,
+  "numBlocks": 3921,
+  "provenance": "OBSERVED_BASE_SEPOLIA_GEOMETRIC_MEDIAN_CHALLENGE_RESOLUTION_RECEIPTS",
+  "startedAtUtc": "2026-08-11T13:44:55.550Z",
+  "finishedAtUtc": "2026-08-11T14:20:01.015Z",
+  "network": "baseSepolia",
+  "chainId": 84532,
+  "rpcProvider": "https://base-sepolia.g.alchemy.com/<redacted>",
+  "signer": "0x55D6d835Ac23490885055eB872b6b524Df84A833",
+  "signerRoles": [
+    "proposer",
+    "test challenger"
+  ],
+  "signerBalanceBeforeWei": "74930534676934628",
+  "signerBalanceAfterWei": "64880868230770362",
+  "signerBalanceDeltaWei": "10049666446164266",
+  "proposalBondWei": "10000000000000000",
+  "proposalBondState": "RETAINED_PENDING_FINALIZATION",
+  "totalObservedFeeWei": "49666446164266",
+  "accountingResidualWei": "0",
+  "resumed": true,
+  "proposalId": "0",
+  "contractAddresses": {
+    "initial": "0x48275C05d93436a188A2bd03db47212C1a24e9dc",
+    "distance": "0x203F4eD26d547285CCD9856acc8B7E6332d43B0C",
+    "inverse": "0xeA3B36d603F4c77311AB9C28B0F044DD7EC17947",
+    "coordinate": "0x5752C4056cd19ec12c86BEb582a7938EDEC16Ba1",
+    "registry": "0xAA8D74b80cBF8241509f982e2a3971D25F670154"
+  },
+  "preparationMs": 1261708.7256,
+  "countPerChallengeType": 3,
+  "verifiedProofs": 12,
+  "expectedProofs": 12,
+  "transactionReceipts": 25,
+  "deploymentTransactions": 5,
+  "deployments": [
+    {
+      "component": "initial_verifier_deployment",
+      "contractAddress": "0x48275C05d93436a188A2bd03db47212C1a24e9dc",
+      "transactionHash": "0xb2cb38d0805d0fbc7144efc531da0db9ad84b527f29554886219636077ca8bd1",
+      "blockNumber": 45343806,
+      "blockHash": "0xeea643b823f8cb213987467ab1ea53ac9841d8e483dc7f916ee9f91e3bbd1a66",
+      "blockTimestampUtc": "2026-08-11T13:45:00.000Z",
+      "status": 1,
+      "gasUsed": 407149,
+      "effectiveGasPriceWei": "6000000",
+      "executionFeeWei": "2442894000000",
+      "l1FeeWei": "67896954101",
+      "totalFeeWei": "2510790954101",
+      "runtimeBytecodeHash": "0x78b3f68a341a84b836f4bea2de74ef81f3ef37cd7f82243cb6e2b3cac807a551",
+      "executionConfirmedByReceipt": true
+    },
+    {
+      "component": "distance_verifier_deployment",
+      "contractAddress": "0x203F4eD26d547285CCD9856acc8B7E6332d43B0C",
+      "transactionHash": "0x12c6bd8b5731dc64b5c9b93dc0b27dcf19ad26a1f10d0758efe658f4effda38d",
+      "blockNumber": 45343808,
+      "blockHash": "0xd04df41d3549bcf55f9976f1228ebf8789a984ff6c1120376d9d243c6cd82cd9",
+      "blockTimestampUtc": "2026-08-11T13:45:04.000Z",
+      "status": 1,
+      "gasUsed": 504200,
+      "effectiveGasPriceWei": "6000000",
+      "executionFeeWei": "3025200000000",
+      "l1FeeWei": "78781936109",
+      "totalFeeWei": "3103981936109",
+      "runtimeBytecodeHash": "0xe8b8a7dbd6828fcc10e72eea73e74fc6dc884b6c6ab714c20ae5e8f7a2abad1b",
+      "executionConfirmedByReceipt": true
+    },
+    {
+      "component": "inverse_verifier_deployment",
+      "contractAddress": "0xeA3B36d603F4c77311AB9C28B0F044DD7EC17947",
+      "transactionHash": "0x604fc8c0a74ecd4c6c18fde230c3f9a448d7713a4bc4122c6601c27db29a6ee3",
+      "blockNumber": 45343811,
+      "blockHash": "0x781a97844872c5020cc9b6bbd558ddc00ff3a81845ff300dbbb572be782dbfd5",
+      "blockTimestampUtc": "2026-08-11T13:45:10.000Z",
+      "status": 1,
+      "gasUsed": 435466,
+      "effectiveGasPriceWei": "6000000",
+      "executionFeeWei": "2612796000000",
+      "l1FeeWei": "69764123640",
+      "totalFeeWei": "2682560123640",
+      "runtimeBytecodeHash": "0xd38ffae7111b97b0b60daaf33eca94193042e93890dcae96109415777d0357b1",
+      "executionConfirmedByReceipt": true
+    },
+    {
+      "component": "coordinate_verifier_deployment",
+      "contractAddress": "0x5752C4056cd19ec12c86BEb582a7938EDEC16Ba1",
+      "transactionHash": "0xcabace4a587c8be75f65762b5291f3a7184fe7c380fc5237456dd064a0785967",
+      "blockNumber": 45343813,
+      "blockHash": "0xa040b8de752b421824485f1429829a923e17c2deef21fb8b7628a7edf60d3a53",
+      "blockTimestampUtc": "2026-08-11T13:45:14.000Z",
+      "status": 1,
+      "gasUsed": 504020,
+      "effectiveGasPriceWei": "6000000",
+      "executionFeeWei": "3024120000000",
+      "l1FeeWei": "77560564091",
+      "totalFeeWei": "3101680564091",
+      "runtimeBytecodeHash": "0x586dc3b04a9998623ca16119b1a84d90553ea0db0b4cf02c35592c16d9fb37d9",
+      "executionConfirmedByReceipt": true
+    },
+    {
+      "component": "geometric_median_registry_deployment",
+      "contractAddress": "0xAA8D74b80cBF8241509f982e2a3971D25F670154",
+      "transactionHash": "0x59269874dc022beb205231227934af3d6751a66bc3be60472a935d9f11db07b6",
+      "blockNumber": 45343816,
+      "blockHash": "0xa9c2b15de7c4c155cc94b6c7ed5c0d222b27c4d85f7d1a2ba9f25f1b86486d24",
+      "blockTimestampUtc": "2026-08-11T13:45:20.000Z",
+      "status": 1,
+      "gasUsed": 1310464,
+      "effectiveGasPriceWei": "6000000",
+      "executionFeeWei": "7862784000000",
+      "l1FeeWei": "218119594200",
+      "totalFeeWei": "8080903594200",
+      "runtimeBytecodeHash": "0x9a69ea75fe7cc4571cae4f472b2f8e86aac1a063c4fd4d52fd882823e5260762",
+      "executionConfirmedByReceipt": true
+    }
+  ],
+  "challengeGas": {
+    "initial": {
+      "count": 3,
+      "mean": 76241,
+      "median": 76241,
+      "sampleStandardDeviation": 0,
+      "min": 76241,
+      "max": 76241
+    },
+    "distance": {
+      "count": 3,
+      "mean": 76312,
+      "median": 76312,
+      "sampleStandardDeviation": 0,
+      "min": 76312,
+      "max": 76312
+    },
+    "inverse": {
+      "count": 3,
+      "mean": 56405,
+      "median": 56405,
+      "sampleStandardDeviation": 0,
+      "min": 56405,
+      "max": 56405
+    },
+    "coordinate": {
+      "count": 3,
+      "mean": 76291,
+      "median": 76291,
+      "sampleStandardDeviation": 0,
+      "min": 76291,
+      "max": 76291
+    }
+  },
+  "resolutionGas": {
+    "initial": {
+      "count": 3,
+      "mean": 258691,
+      "median": 258695,
+      "sampleStandardDeviation": 6.928203230275509,
+      "min": 258683,
+      "max": 258695
+    },
+    "distance": {
+      "count": 3,
+      "mean": 281046,
+      "median": 281042,
+      "sampleStandardDeviation": 18.33030277982336,
+      "min": 281030,
+      "max": 281066
+    },
+    "inverse": {
+      "count": 3,
+      "mean": 267501,
+      "median": 267505,
+      "sampleStandardDeviation": 6.928203230275509,
+      "min": 267493,
+      "max": 267505
+    },
+    "coordinate": {
+      "count": 3,
+      "mean": 283293,
+      "median": 283293,
+      "sampleStandardDeviation": 12,
+      "min": 283281,
+      "max": 283305
+    }
+  },
+  "limitations": [
+    "Public-testnet evidence measures deployment and receipt gas, not throughput or blockchain-independent latency.",
+    "The proof targets the deterministic fixed-point deployment profile, not bit-identical JavaScript float64 aggregation.",
+    "Soundness assumes data availability and at least one honest challenger during the challenge window.",
+    "The configured signer acts as both proposer and test challenger; this validates contract execution but is not an adversarial economic experiment.",
+    "The local phase-2 contributions are development trusted setups, not a production multi-party ceremony."
+  ]
+}

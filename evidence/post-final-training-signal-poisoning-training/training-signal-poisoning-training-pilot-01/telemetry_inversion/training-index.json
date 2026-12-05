@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "charon-post-final-training-signal-poisoning-pilot-v1",
+  "canonical": false,
+  "smoke": false,
+  "federationSeeds": [
+    781
+  ],
+  "poisonCondition": "telemetry_inversion",
+  "byzantineWorkers": 9,
+  "broadcastPoisonedAggregate": true,
+  "feedbackIntoSubsequentRounds": true,
+  "initializationAlgorithmSeeds": [
+    244
+  ],
+  "workers": 30,
+  "rounds": 20,
+  "completedModels": 1,
+  "actorHashes": [
+    {
+      "algorithmSeed": 781,
+      "initializationAlgorithmSeed": 244,
+      "sha256": "d2fa1d83234d7a61cce1baf36dff7985b581f7d98451890272dc87f790c29f03"
+    }
+  ],
+  "daoRuntimeActions": false,
+  "mpcRuntimeActions": false,
+  "teacherRuntimeActions": false,
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

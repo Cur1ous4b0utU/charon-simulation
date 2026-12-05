@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "runId": "v27-gate0-canonical-01",
+  "scenario": "v27_automated_governance_gate0",
+  "seed": "121-122-123-124-125-126-127-128-129-130_131-132-133-134-135-136-137-138-139-140",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-07-30T18:13:26.283Z",
+  "config": {
+    "schemaVersion": 1,
+    "protocolVersion": "2.7.0-governance-gate0-development",
+    "protocolPath": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\configs\\protocol-v2.7-governance-gate0.json",
+    "smoke": false,
+    "canonical": true,
+    "developmentSeeds": [
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130
+    ],
+    "gateSeeds": [
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140
+    ],
+    "schedules": [
+      "persistent_blocks",
+      "alternating_blocks",
+      "random_persistent"
+    ],
+    "profiles": [
+      "trace_grounded",
+      "pareto_stress"
+    ],
+    "regimes": [
+      "latency_critical",
+      "cost_critical",
+      "trust_critical",
+      "capacity_critical"
+    ],
+    "transactions": 1600,
+    "regimeTransactions": 800,
+    "epochRequests": 100,
+    "gridStep": 4,
+    "candidateCount": 826
+  },
+  "files": [
+    "static_tuning.csv",
+    "regime_optima.csv",
+    "regime_optimal_distances.csv",
+    "gate_cells.csv",
+    "epoch_trace.csv",
+    "policy_summary.csv",
+    "profile_summary.csv",
+    "schedule_profile_summary.csv",
+    "delay_summary.csv",
+    "action_relevance.csv",
+    "pareto_audit.csv",
+    "gate.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

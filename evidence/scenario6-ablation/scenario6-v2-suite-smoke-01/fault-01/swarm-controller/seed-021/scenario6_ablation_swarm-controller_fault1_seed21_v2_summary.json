@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 3,
+  "protocolVersion": "2.0.0-pre-final-lock",
+  "seedRole": "development",
+  "stateSchema": {
+    "dimension": 15,
+    "parameterCount": 5509
+  },
+  "developmentCandidateConfig": "configs/protocol-v2-development-candidate.json",
+  "seed": "21",
+  "arm": "swarm-controller",
+  "provenance": "SYNTHETIC_NON_IID_30_DQN_CONTROLLED_ABLATION",
+  "design": {
+    "workers": 30,
+    "faultyWorkers": 1,
+    "faultyWorkerIds": [
+      8
+    ],
+    "faultProfiles": [
+      {
+        "workerId": 8,
+        "rank": 0,
+        "weights": [
+          40,
+          10,
+          30,
+          10,
+          10
+        ]
+      }
+    ],
+    "steps": 40,
+    "federationRounds": 20,
+    "federation": true,
+    "aggregation": "coordinate_median_full_DQN_tensor_and_MAUT",
+    "federationTau": 0.3,
+    "controller": true,
+    "controllerActivation": "target-informed convex stabilization toward declared balanced target, every step from step 1",
+    "controllerAlpha": 0.15,
+    "localActionAlpha": 0.1,
+    "recoveryThreshold": 5,
+    "recoveryWindow": 20,
+    "relapseThreshold": 7,
+    "commonRandomNumbers": true,
+    "nestedFaultSetsAcrossFaultCounts": true
+  },
+  "outcome": {
+    "finalHealthyConsensus": [
+      20,
+      20.1,
+      20,
+      20,
+      19.9
+    ],
+    "finalFaultyMeanTargetDeviation": 0.30114553434844904,
+    "finalFaultyP95TargetDeviation": 0.30114553434844904,
+    "finalFaultyMeanConsensusGap": 0.20468181099308805,
+    "finalFaultyP95ConsensusGap": 0.20468181099308805,
+    "recoveredFaultyWorkers": 1,
+    "sustainedRecoveredFaultyWorkers": 1,
+    "faultyWorkers": [
+      {
+        "workerId": 8,
+        "finalTargetDeviation": 0.30114553434844904,
+        "finalConsensusGap": 0.20468181099308805,
+        "firstRecoveryStep": 6,
+        "sustainedRecoveryStep": 25,
+        "firstSustainedRecoveryStep": 25,
+        "recoveryStatus": "RECOVERED",
+        "censoredRecoveryTime": 25,
+        "currentlyStable": true,
+        "relapses": 0
+      }
+    ]
+  },
+  "runtime": {
+    "elapsedSeconds": 1.9112821,
+    "clock": "process.hrtime.bigint",
+    "excludesExternalServiceWaits": true
+  },
+  "primaryEndpoint": "L2 distance from each faulty client's MAUT vector to the coordinate-wise median of labeled healthy clients",
+  "secondaryEndpoint": "L2 distance to the configured balanced vector [20,20,20,20,20]",
+  "claimScope": "Controlled synthetic configuration-recovery ablation; controller arms use an explicit declared-target prior and are not evidence of purely emergent self-healing; healthy labels are available only to analysis; no public-chain, physical-latency, Byzantine-client, or production-E2E claim"
+}

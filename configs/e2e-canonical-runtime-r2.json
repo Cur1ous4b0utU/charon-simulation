@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "protocolVersion": "charon-e2e-e0-r2",
+  "status": "predeclared-before-first-decision-level-fixed-point-audit",
+  "canonicalRuntime": {
+    "modelFormat": "charon.fixed-actor.v1",
+    "architecture": [26, 128, 128, 8],
+    "fixedPointScale": "1000000000",
+    "rounding": "nearest-ties-away-from-zero",
+    "hiddenActivation": "relu",
+    "outputActivation": "canonical-exp-tanh-v1",
+    "deterministicActionCoordinates": 4,
+    "zeroSumLiftCoordinates": 5,
+    "maximumCoordinateDeltaPerEpoch": 4,
+    "minimumWeight": 12,
+    "maximumWeight": 38,
+    "totalWeight": 100
+  },
+  "source": {
+    "evaluationConfig": "configs/protocol-v2.9.4-locked-final-evaluation.json",
+    "trainingDirectory": "evidence/scenario5-v291/v292-byzantine-robustness-training-development-01",
+    "condition": "clean",
+    "algorithmSeeds": [351, 352, 353, 354, 355]
+  },
+  "audit": {
+    "diagnosticSeeds": [403, 404, 405, 406, 407],
+    "scheduleFamilies": ["persistent_blocks", "alternating_blocks", "random_persistent"],
+    "relayProfiles": ["trace_grounded", "pareto_stress"],
+    "transactionsPerCell": 1600,
+    "epochRequests": 100,
+    "thresholds": {
+      "maximumMeanParameterAbsoluteError": 5.1e-10,
+      "maximumParameterAbsoluteError": 5.1e-10,
+      "maximumParameterRmse": 5.1e-10,
+      "maximumMeanAbsoluteActionError": 0.00002,
+      "maximumAbsoluteActionError": 0.0002,
+      "maximumMeanProjectedWeightL1": 0.002,
+      "maximumProjectedWeightL1": 0.02,
+      "maximumMeanAcceptedWeightTrajectoryL1": 0.002,
+      "maximumAcceptedWeightTrajectoryL1": 0.02,
+      "maximumGateDecisionDisagreementRate": 0,
+      "maximumRelaySelectionDisagreementRate": 0,
+      "maximumMeanAbsoluteGateScoreDrift": 1e-12,
+      "maximumCellAbsoluteUtilityDelta": 1e-12,
+      "maximumNonDeterministicStatements": 0
+    }
+  },
+  "governance": {
+    "lockedFinalSeedsMayBeReused": false,
+    "existingEvidenceMayBeOverwritten": false,
+    "thresholdsMayBeRelaxedAfterObservation": false,
+    "trainingMayRemainFloat64": true,
+    "passingDecisionLevelEquivalenceMayBridgeExistingFloatEvaluationOnlyWithinAuditedCells": true,
+    "passingE0DoesNotAuthorizeE1TrustClosureClaims": true
+  }
+}

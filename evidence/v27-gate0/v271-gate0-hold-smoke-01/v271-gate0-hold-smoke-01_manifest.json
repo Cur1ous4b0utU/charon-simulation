@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "runId": "v271-gate0-hold-smoke-01",
+  "scenario": "v27_automated_governance_gate0",
+  "seed": "121_131",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-07-31T02:34:29.536Z",
+  "config": {
+    "schemaVersion": 1,
+    "protocolVersion": "2.7.1-governance-gate0-hold-enabled-development",
+    "protocolPath": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\configs\\protocol-v2.7-governance-gate0.json",
+    "smoke": true,
+    "canonical": false,
+    "developmentSeeds": [
+      121
+    ],
+    "gateSeeds": [
+      131
+    ],
+    "schedules": [
+      "persistent_blocks",
+      "alternating_blocks"
+    ],
+    "profiles": [
+      "trace_grounded",
+      "pareto_stress"
+    ],
+    "regimes": [
+      "latency_critical",
+      "cost_critical",
+      "trust_critical",
+      "capacity_critical"
+    ],
+    "transactions": 400,
+    "regimeTransactions": 200,
+    "epochRequests": 100,
+    "gridStep": 8,
+    "candidateCount": 101
+  },
+  "files": [
+    "static_tuning.csv",
+    "regime_optima.csv",
+    "regime_optimal_distances.csv",
+    "gate_cells.csv",
+    "epoch_trace.csv",
+    "policy_summary.csv",
+    "profile_summary.csv",
+    "schedule_profile_summary.csv",
+    "delay_summary.csv",
+    "action_relevance.csv",
+    "pareto_audit.csv",
+    "gate.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

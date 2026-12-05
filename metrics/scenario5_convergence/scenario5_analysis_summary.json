@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "independentUnit": "seed",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "trainingSemantics": "synthetic non-IID 30-client DQN federation with coordinate-wise median",
+  "robustnessSemantics": "one-round deterministic attack replay; attacks are not fed back into later training",
+  "claimScope": [
+    "training stability and hyperparameter sensitivity",
+    "parameter-update contraction and worker-model alignment",
+    "one-round robust aggregation at 30% Byzantine workers"
+  ],
+  "unsupportedClaims": [
+    "monotonic reward convergence or optimal-policy convergence",
+    "persistent or adaptive poisoning resistance over subsequent training rounds",
+    "public-chain wall-clock training performance"
+  ],
+  "rowCounts": {
+    "dqn": 378000,
+    "mautReplay": 80000,
+    "frl": 4000,
+    "workers": 120000,
+    "tensorReplay": 8000
+  }
+}

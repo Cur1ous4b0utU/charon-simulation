@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "runId": "scenario1_baseline_suite_17",
+  "scenario": "scenario1_baseline_suite",
+  "seed": "17",
+  "provenance": "SYNTHETIC_COMMON_WORKLOAD_AND_PROTOCOL_ABSTRACTIONS",
+  "createdAtUtc": "2026-07-20T11:10:07.345Z",
+  "config": {
+    "transactions": 1000,
+    "provenance": "SYNTHETIC_COMMON_WORKLOAD_AND_PROTOCOL_ABSTRACTIONS",
+    "workloadVersion": 1,
+    "policies": [
+      "random",
+      "oracle",
+      "layerzero_static",
+      "layerzero_reconfigured",
+      "zkbridge",
+      "contextual_bandit"
+    ],
+    "operatorReconfigurationWindow": 100,
+    "substrateLifecycleOverheadIncluded": false,
+    "limitation": "LayerZero and zkBridge rows are documented routing/path abstractions. DVN verification, proof generation, chain confirmation and finality are excluded for every policy and must be evaluated separately"
+  },
+  "files": [
+    "scenario1_common_workload_seed17.json",
+    "scenario1_random_routing_seed17.csv",
+    "scenario1_oracle_routing_seed17.csv",
+    "scenario1_layerzero_static_routing_seed17.csv",
+    "scenario1_layerzero_reconfigured_routing_seed17.csv",
+    "scenario1_zkbridge_routing_seed17.csv",
+    "scenario1_contextual_bandit_routing_seed17.csv"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-e6-measured-trace-competitiveness-v1",
+  "status": "frozen-diagnostic-protocol-before-e6-result-extraction",
+  "researchQuestion": "Why did the three frozen policies select the same provider on every clean held-out measured-trace epoch, and are there measured competitive windows in which the top two candidates are close?",
+  "sourcePhase7Config": "configs/review-phase7-external-trace-replay-r3.json",
+  "sourceReplayDirectory": "evidence/review-phase7-external-trace-replay/intrinsic-four-external-trace-replay-heldout-r3-01",
+  "sourceTraceDirectory": "evidence/review-phase7-external-trace-replay/public-provider-traces-20260801-20260805-v1",
+  "sourceFilesSha256": {
+    "policy-decisions.csv": "6b6d023cfc75c97fe4acb4d21e8924c721852b8d4e654ea1a9c1136f6b0d3776",
+    "summary.json": "388999b38f201d3483167d04b09b96c686496203b3b87846c44c9e25a12eef2d",
+    "gate.json": "2f7b8021f1d5db6ed60a4ec3a209fadc840ab7ddab8797b5d229a2af929e9bc1",
+    "canonical-records.jsonl": "51715203f640c772d14aa76eca21d2edd7d67c0a4fce21f04891231757de7e70"
+  },
+  "analysis": {
+    "condition": "clean",
+    "policies": ["strongest_static", "charon", "objective_matched_causal"],
+    "marginDefinition": "selection-time MAUT(top-1) minus selection-time MAUT(top-2), using each frozen decision row's weights_after and causal EWMA telemetry through t-1",
+    "descriptiveThresholds": [0.01, 0.02, 0.05],
+    "primaryCompetitiveThreshold": 0.02,
+    "primaryWindowReference": "strongest_static",
+    "primaryWindowReason": "The refined static weights are frozen, are also the common realized reporting weights, and define one policy-independent reference series without selecting the minimum over multiple policies.",
+    "utilityReproductionTolerance": 1e-12,
+    "requireEveryRecomputedTop1ToMatchPhase7": true,
+    "requireEveryRecomputedUtilityToMatchPhase7": true
+  },
+  "governance": {
+    "retrain": false,
+    "rerunFederation": false,
+    "testnetTransactions": false,
+    "changeCanonicalResults": false,
+    "inferentialRole": "post-hoc descriptive external-validity diagnostic",
+    "notAConfirmatoryHypothesisTest": true
+  },
+  "claimBoundary": {
+    "allowed": "Descriptive competitiveness of the two measured providers on the frozen Phase-7 held-out replay under the three already-frozen policy trajectories.",
+    "notAllowed": [
+      "prospective production competitiveness",
+      "causal benefit of adaptive switching",
+      "universal provider ranking",
+      "simulation-to-public-trace distributional equivalence",
+      "comparative provider security"
+    ]
+  },
+  "outputDefaults": {
+    "folder": "review-e6-measured-trace-competitiveness",
+    "runId": "intrinsic-four-measured-trace-competitiveness-diagnostic-01"
+  }
+}

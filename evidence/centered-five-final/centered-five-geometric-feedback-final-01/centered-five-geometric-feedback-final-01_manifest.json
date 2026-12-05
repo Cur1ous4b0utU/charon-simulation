@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "runId": "centered-five-geometric-feedback-final-01",
+  "scenario": "centered_five_locked_feedback_byzantine_final",
+  "seed": "861-862-863-864-865_921-922-923-924-925-926-927-928-929-930-931-932-933-934-935-936-937-938-939-940",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-11T10:37:16.548Z",
+  "config": {
+    "runId": "centered-five-geometric-feedback-final-01",
+    "protocolVersion": "centered-five-geometric-feedback-final-v1",
+    "oneTimeValidation": false,
+    "oneTimeFinalEvaluation": true,
+    "architectureAndThresholdsFrozen": true,
+    "validationSeedsTouched": true,
+    "finalSeedsTouched": true,
+    "proofStackTouched": false
+  },
+  "files": [
+    "final-seed-921.json",
+    "final-seed-922.json",
+    "final-seed-923.json",
+    "final-seed-924.json",
+    "final-seed-925.json",
+    "final-seed-926.json",
+    "final-seed-927.json",
+    "final-seed-928.json",
+    "final-seed-929.json",
+    "final-seed-930.json",
+    "final-seed-931.json",
+    "final-seed-932.json",
+    "final-seed-933.json",
+    "final-seed-934.json",
+    "final-seed-935.json",
+    "final-seed-936.json",
+    "final-seed-937.json",
+    "final-seed-938.json",
+    "final-seed-939.json",
+    "final-seed-940.json",
+    "paired-cell-results.csv",
+    "comparator-cell-results.csv",
+    "profile-schedule-summary.csv",
+    "gate.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

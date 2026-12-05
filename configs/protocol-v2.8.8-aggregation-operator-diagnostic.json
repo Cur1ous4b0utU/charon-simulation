@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.8.8-federated-aggregation-operator-diagnostic",
+  "status": "predeclared-after-preserved-v2.8.7-pilot-failure-before-v2.8.8-diagnostic",
+  "sourceBaseProtocol": "configs/protocol-v2.8.7-coverage-aware-federated-sac-development.json",
+  "sourceFailedCoveragePilot": "evidence/scenario1-v287/v287-coverage-federated-sac-gate-pilot-01/gate.json",
+  "sourceCentralizedTrainingDir": "evidence/scenario5-v285/v285-dagger-conservative-sac-training-pilot-01",
+  "researchQuestion": "Which robust server operator best preserves the paired V2.8.5 centralized initialization when every operator receives exactly the same coverage-aware local SAC models?",
+  "seedGovernance": {
+    "initializationAlgorithmSeeds": [241,242,243,244,245,246,247,248,249,250],
+    "diagnosticSeeds": [301,302,303,304,305,306,307,308,309,310],
+    "pilotDiagnosticSeed": 301,
+    "consumedDevelopmentSeeds": [141,151,161,171,181,191,201,211,221,231,241,242,243,244,245,246,247,248,249,250,251,261,271,281,291],
+    "retiredWithoutExecution": [252,253,254,255,256,257,258,259,260,262,263,264,265,266,267,268,269,270,272,273,274,275,276,277,278,279,280,282,283,284,285,286,287,288,289,290,292,293,294,295,296,297,298,299,300],
+    "lockedValidationSeeds": [61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80],
+    "lockedFinalSeeds": [41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60]
+  },
+  "diagnostic": {
+    "workers": 30,
+    "rounds": 20,
+    "localEpisodesPerRound": 1,
+    "transactionsPerWorkerEpisode": 1600,
+    "evaluationRounds": [5,10,15,20],
+    "replicatesPerProfileScheduleCell": 5,
+    "commonLocalModelsAcrossCandidates": true,
+    "candidateBroadcastDisabled": true,
+    "roundAnchor": "exact paired V2.8.5 centralized actor plus common fresh critics",
+    "preservePrivateReplayAcrossRounds": true,
+    "resetNetworkAndOptimizerToAnchorAfterEveryRound": true,
+    "candidates": [
+      {"id":"coordinate_median","strategy":"median"},
+      {"id":"clipped_fedavg","strategy":"clipped_fedavg","clipMultiplier":2.0},
+      {"id":"trimmed_mean_20","strategy":"trimmed_mean","trimRatio":0.20},
+      {"id":"geometric_median","strategy":"geometric_median","iterations":10,"tolerance":1e-6}
+    ],
+    "referenceCandidate": "coordinate_median",
+    "lowerConfidenceZ": 1.645,
+    "selectionRule": "maximize the minimum of paired LCB versus centralized anchor plus its margin, worst-cell mean versus anchor plus its margin, and paired LCB versus coordinate median",
+    "advanceCriteria": {
+      "minimumPairedLcbVersusCoordinateMedian": 0.0,
+      "centralizedNonInferiorityMargin": 0.003,
+      "maximumWorstCellMeanDegradationVersusCentralized": 0.005
+    }
+  },
+  "outputDefaults": {
+    "seedDomain": "V288-AGG",
+    "folder": "v288-aggregation-audit",
+    "smokeRunId": "v288-aggregation-operator-smoke-01",
+    "pilotRunId": "v288-aggregation-operator-pilot-01",
+    "scenario": "v288_federated_aggregation_operator_diagnostic"
+  },
+  "blockedUntilDiagnosticPasses": {
+    "federatedTrainingEnsemble": true,
+    "frozenDevelopmentEvaluation": true,
+    "validationSeeds": true,
+    "finalSeeds": true,
+    "cryptographicRebuild": true,
+    "fullSystem": true,
+    "publicationClaim": true
+  }
+}

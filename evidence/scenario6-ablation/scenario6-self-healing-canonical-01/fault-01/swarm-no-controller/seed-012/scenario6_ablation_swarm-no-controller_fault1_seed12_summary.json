@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 2,
+  "seed": "12",
+  "arm": "swarm-no-controller",
+  "provenance": "SYNTHETIC_NON_IID_30_DQN_CONTROLLED_ABLATION",
+  "design": {
+    "workers": 30,
+    "faultyWorkers": 1,
+    "faultyWorkerIds": [
+      19
+    ],
+    "faultProfiles": [
+      {
+        "workerId": 19,
+        "rank": 0,
+        "weights": [
+          40,
+          10,
+          30,
+          10,
+          10
+        ]
+      }
+    ],
+    "steps": 250,
+    "federationRounds": 125,
+    "federation": true,
+    "aggregation": "coordinate_median_full_DQN_tensor_and_MAUT",
+    "federationTau": 0.3,
+    "controller": false,
+    "controllerActivation": "disabled",
+    "controllerAlpha": 0,
+    "localActionAlpha": 0.1,
+    "recoveryThreshold": 5,
+    "recoveryWindow": 20,
+    "relapseThreshold": 7,
+    "commonRandomNumbers": true,
+    "nestedFaultSetsAcrossFaultCounts": true
+  },
+  "outcome": {
+    "finalHealthyConsensus": [
+      29.3,
+      17.7,
+      18.1,
+      17.8,
+      17.1
+    ],
+    "finalFaultyMeanTargetDeviation": 10.351325868688262,
+    "finalFaultyP95TargetDeviation": 10.351325868688262,
+    "finalFaultyMeanConsensusGap": 0.17872455146670327,
+    "finalFaultyP95ConsensusGap": 0.17872455146670327,
+    "recoveredFaultyWorkers": 1,
+    "sustainedRecoveredFaultyWorkers": 1,
+    "faultyWorkers": [
+      {
+        "workerId": 19,
+        "finalTargetDeviation": 10.351325868688262,
+        "finalConsensusGap": 0.17872455146670327,
+        "firstRecoveryStep": 10,
+        "sustainedRecoveryStep": 29,
+        "firstSustainedRecoveryStep": 29,
+        "currentlyStable": true,
+        "relapses": 0
+      }
+    ]
+  },
+  "runtime": {
+    "elapsedSeconds": 78.1689197,
+    "clock": "process.hrtime.bigint",
+    "excludesExternalServiceWaits": true
+  },
+  "primaryEndpoint": "L2 distance from each faulty client's MAUT vector to the coordinate-wise median of labeled healthy clients",
+  "secondaryEndpoint": "L2 distance to the configured balanced vector [20,20,20,20,20]",
+  "claimScope": "Controlled synthetic configuration-recovery ablation; healthy labels are available only to analysis; no public-chain, physical-latency, Byzantine-client, or production-E2E claim"
+}

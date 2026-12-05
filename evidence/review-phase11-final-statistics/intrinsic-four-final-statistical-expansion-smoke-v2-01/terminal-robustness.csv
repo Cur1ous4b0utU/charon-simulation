@@ -1,0 +1,7 @@
+actor_seed,workload_seed,schedule,profile,operator,attack,byzantine_workers,utility_delta_attacked_minus_clean,clean_utility,attacked_utility,relay_selection_disagreement
+7192,7194,persistent_blocks,trace_grounded,fedavg,model_replacement,1,0,0.09767186574427833,0.09767186574427833,0
+7192,7194,persistent_blocks,trace_grounded,fedavg,normalized,1,0,0.09767186574427833,0.09767186574427833,0
+7192,7194,persistent_blocks,trace_grounded,fedavg,min_max,1,0,0.09767186574427833,0.09767186574427833,0
+7192,7194,persistent_blocks,trace_grounded,weiszfeld_10,model_replacement,1,0,0.09767186574427833,0.09767186574427833,0
+7192,7194,persistent_blocks,trace_grounded,weiszfeld_10,normalized,1,0,0.09767186574427833,0.09767186574427833,0
+7192,7194,persistent_blocks,trace_grounded,weiszfeld_10,min_max,1,0,0.09767186574427833,0.09767186574427833,0

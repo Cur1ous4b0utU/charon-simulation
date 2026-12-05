@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "runId": "centered-five-systems-closure-canonical-01",
+  "createdAtUtc": "2026-08-11T15:16:39.179Z",
+  "checks": {
+    "lockedFinalImmutable": true,
+    "e0OodExact": true,
+    "e0FeedbackExact": true,
+    "trustLocalCurrent": true,
+    "aggregationLocalCurrent": true,
+    "aggregationPublicCurrent": true,
+    "baseEthereumCurrent": true,
+    "baseEthereumAttestedCurrent": true,
+    "arbitrumBaseCurrent": true,
+    "orderedPairsDistinct": true,
+    "providerModelsDistinct": true,
+    "negativeLifecyclePublic": true
+  },
+  "sources": {
+    "lockedFinal": {
+      "path": "evidence/centered-five-final/centered-five-final-composite-01/gate.json",
+      "sha256": "6d030a887c61212edebfe8a8e8adee080b7bdbd90f4bcbcbc827380dcd3dcce8"
+    },
+    "e0Ood": {
+      "path": "evidence/e2e-e0-stress/centered-five-fixed-runtime-ood-stress-canonical-01/audit.json",
+      "sha256": "bad20a80a279896d224857d384b1b4f9ade75f4083cdc36d55716921f80d122f"
+    },
+    "e0Feedback": {
+      "path": "evidence/e2e-e0-stress/centered-five-fixed-runtime-feedback-stress-canonical-01/audit.json",
+      "sha256": "c321b32982d526ba7513c6dafef99419fe4cb0ceadfbbb2b3f2151a7adb82686"
+    },
+    "trustLocal": {
+      "path": "evidence/e2e-centered-five-trust-v3-local/centered-five-e1-e3-trust-v3-failure-campaign-03/summary.json",
+      "sha256": "5f51eb3582b66a2332165e7fed10d39f0ddeec07f7e008f206416bb74bcb92ef"
+    },
+    "aggregationLocal": {
+      "path": "evidence/scenario3/scenario3-centered-five-geometric-median-fraud-proof-canonical-02/summary.json",
+      "sha256": "098fa8ffbcc5343f22e80c7de9e0191a15357bac1362ccdd49b53324fd2ece48"
+    },
+    "aggregationPublic": {
+      "path": "evidence/scenario3/scenario3-centered-five-geometric-median-testnet-canonical-01/manifest.json",
+      "sha256": "24b034d628ab19975a0cf8ee98ce0da953fb8365105b38010d17c37cb437bd36"
+    },
+    "baseEthereum": {
+      "path": "evidence/centered-five-public/centered-five-public-base-ethereum-canonical-01/evidence.json",
+      "sha256": "7adcfe589ead871958a05d83afbfb5137ab029bf453a4adf4225e4f40dc65664"
+    },
+    "baseEthereumAttested": {
+      "path": "evidence/centered-five-public/centered-five-public-base-ethereum-attested-canonical-01/evidence.json",
+      "sha256": "c5ceef30fad279b8defecf6a2d3adaba225f78491c137ada042c302794777046"
+    },
+    "arbitrumBase": {
+      "path": "evidence/centered-five-public/centered-five-public-arbitrum-base-canonical-01/evidence.json",
+      "sha256": "a787d9ab68d75bdd31344a49e3668df38471943a9941a92e47a76866a8081f33"
+    }
+  },
+  "contributionScope": "End-to-end systems contribution: frozen federated controller, exact fixed runtime, optimistic adjudication and DA, deterministic route binding, and observed public cross-chain execution.",
+  "nonClaims": [
+    "No individual SAC, geometric-median, Hyperlane, or MAUT primitive is claimed as novel.",
+    "No formal safe-RL guarantee is claimed.",
+    "No destination light-client proof of source consensus is claimed.",
+    "Testnet evidence is not a mainnet-economic security result."
+  ],
+  "decision": "CENTERED_FIVE_SYSTEMS_CONTRIBUTION_EVIDENCE_CLOSED"
+}

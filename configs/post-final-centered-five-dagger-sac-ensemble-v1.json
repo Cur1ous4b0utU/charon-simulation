@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "extendsProtocolConfig": "configs/post-final-centered-five-dagger-sac-development-v1.json",
+  "protocolVersion": "post-final-centered-five-dagger-sac-development-v1",
+  "status": "predeclared-post-pilot-centered-five-development-ensemble",
+  "sourcePassedCenteredFivePilot": "evidence/scenario1-centered-five/centered-five-dagger-sac-gate-pilot-02/gate.json",
+  "seedGovernance": {
+    "canonicalAlgorithmAndTrainingSeeds": [661,662,663,664,665,666,667,668,669,670],
+    "frozenDevelopmentGateSeeds": [681,682,683,684,685,686,687,688,689,690],
+    "consumedDiagnosticSeeds": [641,642,643,644,645,671],
+    "lockedValidationSeeds": [61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80],
+    "lockedFinalSeeds": [41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60]
+  },
+  "developmentPilotLock": {
+    "enabled": false,
+    "trainingSeed": 661,
+    "evaluationSeed": 671,
+    "noEnsembleBeforePilotReview": false
+  },
+  "outputDefaults": {
+    "seedDomain": "CENTERED5_ENSEMBLE_V1",
+    "trainingFolder": "scenario5-centered-five",
+    "evaluationFolder": "scenario1-centered-five",
+    "smokeTrainingRunId": "centered-five-dagger-sac-ensemble-training-smoke-01",
+    "trainingRunId": "centered-five-dagger-sac-training-ensemble-01",
+    "smokeEvaluationRunId": "centered-five-dagger-sac-ensemble-gate-smoke-01",
+    "evaluationRunId": "centered-five-dagger-sac-gate-development-01",
+    "trainingScenario": "post_final_centered_five_dagger_sac_ensemble_training",
+    "evaluationScenario": "post_final_centered_five_dagger_sac_ensemble_frozen_development_gate"
+  }
+}

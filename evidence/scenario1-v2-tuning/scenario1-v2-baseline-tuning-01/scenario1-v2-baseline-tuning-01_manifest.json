@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "runId": "scenario1-v2-baseline-tuning-01",
+  "scenario": "scenario1_v2_baseline_tuning",
+  "seed": "21-22-23-24-25-26-27-28-29-30-31-32-33-34-35-36-37-38-39-40",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-07-27T11:04:36.861Z",
+  "config": {
+    "runId": "scenario1-v2-baseline-tuning-01",
+    "protocolVersion": "2.0.0-pre-final-lock",
+    "configFile": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\configs\\protocol-v2-development-candidate.json",
+    "configSha256": "0d3467262a9110a883e15af416ec0ae4935156802160b495196677c0a63303ff",
+    "developmentSeeds": [
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "37",
+      "38",
+      "39",
+      "40"
+    ],
+    "transactions": 1000,
+    "tuningPlan": {
+      "partition": "development_seeds_21_40",
+      "transactionsPerSeedCell": 1000,
+      "cells": [
+        "nominal",
+        "latency",
+        "capacity",
+        "reliability",
+        "cost",
+        "eligibility",
+        "security"
+      ],
+      "objective": "equal_weight_mean_realized_reward_across_seed_cell_units",
+      "tieBreak": [
+        "lower_unserved_rate",
+        "lower_mean_queue_wait_ms",
+        "lexicographic_candidate_id"
+      ],
+      "acheron": {
+        "design": "center_plus_five_single_emphasis_plus_ten_pair_emphasis",
+        "center": [
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "singleEmphasis": 36,
+        "singleRemainder": 16,
+        "pairEmphasis": 28,
+        "pairRemainder": 14.666666666666666,
+        "candidateCount": 16
+      },
+      "layerzeroInspired": {
+        "reconfigurationWindows": [
+          25,
+          50,
+          100,
+          200
+        ],
+        "configuredPath": "RC1",
+        "candidateCount": 4
+      }
+    },
+    "futureInformation": "none"
+  },
+  "files": [
+    "baseline_tuning_seed_cell.csv",
+    "acheron_ranking.csv",
+    "layerzero_inspired_ranking.csv",
+    "selected_baselines.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

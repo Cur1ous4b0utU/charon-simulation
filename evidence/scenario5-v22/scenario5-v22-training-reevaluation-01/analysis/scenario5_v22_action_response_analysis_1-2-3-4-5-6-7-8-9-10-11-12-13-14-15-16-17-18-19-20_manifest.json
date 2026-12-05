@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "runId": "scenario5_v22_action_response_analysis_1-2-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-18-19-20",
+  "scenario": "scenario5_v22_action_response_analysis",
+  "seed": "1-2-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-18-19-20",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-07-27T15:20:58.623Z",
+  "config": {
+    "inputDir": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\scenario5-v22\\scenario5-v22-training-reevaluation-01",
+    "trainingSeeds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20"
+    ],
+    "independentUnit": "training_seed",
+    "recoveryRateAloneSupportsSelfHealing": false
+  },
+  "files": [
+    "action_distribution_summary.csv",
+    "regime_diagnostics_summary.csv",
+    "regime_jsd_summary.csv",
+    "analysis.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

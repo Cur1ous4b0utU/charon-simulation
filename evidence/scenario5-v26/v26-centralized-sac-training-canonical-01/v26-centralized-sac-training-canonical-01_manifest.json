@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "runId": "v26-centralized-sac-training-canonical-01",
+  "scenario": "v26_centralized_sac_training",
+  "seed": "1-2-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-18-19-20",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-07-30T11:43:37.498Z",
+  "config": {
+    "runId": "v26-centralized-sac-training-canonical-01",
+    "protocolVersion": "2.6.0-centralized-sac-characterization",
+    "canonical": true,
+    "smoke": false,
+    "algorithmSeeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "episodes": 600,
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false,
+    "proofStackTouched": false
+  },
+  "files": [
+    "training-index.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

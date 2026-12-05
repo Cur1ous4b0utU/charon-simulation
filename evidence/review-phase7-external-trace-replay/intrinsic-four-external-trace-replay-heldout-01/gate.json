@@ -1,0 +1,13 @@
+{
+  "protocolVersion": "review-phase7-external-trace-replay-v1",
+  "decision": "PHASE7_EXTERNAL_TRACE_REPLAY_COMPLETE_RESULTS_REPORTABLE",
+  "complete": true,
+  "independentMeasuredSources": [
+    "hyperlane_explorer_graphql",
+    "layerzero_scan_api"
+  ],
+  "temporalHoldout": true,
+  "eligibleHeldoutEpochs": 42,
+  "formalSafetyGuarantee": false,
+  "comparativeSecurityClaim": false
+}

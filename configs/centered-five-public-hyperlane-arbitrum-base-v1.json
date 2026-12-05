@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "profile": "centered-five-trust-v3-hyperlane-public-v1",
+  "source": {
+    "network": "arbitrumSepolia",
+    "chainId": 421614,
+    "domain": 421614,
+    "rpcEnv": "ARBITRUM_SEPOLIA_RPC_URL",
+    "mailbox": "0x598facE78a4302f11E3de0bee1894Da0b2Cb71F8"
+  },
+  "destination": {
+    "network": "baseSepolia",
+    "chainId": 84532,
+    "domain": 84532,
+    "rpcEnv": "BASE_SEPOLIA_RPC_URL",
+    "mailbox": "0x6966b0E55883d49BFB24539356a2f8A673E02039"
+  },
+  "actor": {
+    "algorithmSeed": 801,
+    "fixedModel": "evidence/e2e-e0/centered-five-fixed-runtime-equivalence-canonical-01/models/algorithm-seed-801.fixed.json",
+    "e0Audit": "evidence/e2e-e0/centered-five-fixed-runtime-equivalence-canonical-01/audit.json",
+    "requiredE0Decision": "CENTERED_FIVE_E0_DECISION_LEVEL_FIXED_POINT_EQUIVALENCE_PASS",
+    "parameterCount": 21258,
+    "architecture": [26, 128, 128, 10],
+    "actionCoordinates": 5
+  },
+  "scenario3": {
+    "profile": "configs/scenario3-centered-five-geometric-median-fraud-proof-v1.json",
+    "localEvidence": "evidence/scenario3/scenario3-centered-five-geometric-median-fraud-proof-canonical-02/summary.json",
+    "requiredVerifiedProofs": 120,
+    "jointParameterCount": 62732
+  },
+  "trust": {
+    "proposerBondEther": "0.001",
+    "challengerBondEther": "0.0001",
+    "challengeWindowBlocks": 30,
+    "availabilityResponseBlocks": 5,
+    "adapterIdLabel": "CHARON_CENTERED_FIVE_V3_HYPERLANE_ARBITRUM_TO_BASE_V1"
+  },
+  "provider": {
+    "forwardGasLimit": 400000,
+    "acknowledgementGasLimit": 400000,
+    "defaultSourceFundingEther": "0.003",
+    "defaultDestinationFundingEther": "0.003"
+  },
+  "failureCampaign": {
+    "publicUnderfundedDispatchRetry": true,
+    "retryFundingEther": "0.0005",
+    "controlledLocalProviderUnavailableRetryRequired": true,
+    "controlledLocalReorgRollbackAndReplayRequired": true,
+    "liquiditySemantics": "not_applicable_message_transport_no_liquidity_pool"
+  },
+  "deploymentOutput": "deployments/centered-five-public/arbitrumSepolia-baseSepolia-hyperlane-v1.json",
+  "governance": {
+    "historicalActor351DeploymentsRemainImmutable": true,
+    "lockedMlSeedsAreNotReadOrRerun": true,
+    "publicDeploymentDoesNotRetuneTheFrozenActor": true,
+    "existingEvidenceMayBeOverwritten": false
+  },
+  "claimScope": {
+    "establishes": "A second ordered public chain pair for the same frozen centered-five Trust V3 architecture and Hyperlane acknowledgement lifecycle.",
+    "doesNotEstablish": [
+      "formal safe-RL guarantees",
+      "permissionless telemetry truth",
+      "source-chain consensus verification by a destination light client",
+      "mainnet economics",
+      "general Hyperlane security beyond the configured testnet ISM and relayer path"
+    ]
+  }
+}

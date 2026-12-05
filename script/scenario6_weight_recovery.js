@@ -8,25 +8,24 @@
  *   - Static MAUT (Acheron): Stuck with bad weights forever
  *   - DQN (Charon): Learns from reward signal and rebalances
  *
- * USAGE:
- *   1. Start 10 relay nodes (from start-all.bat steps 1-3)
- *   2. Start aggregator server: node script/aggregator_server.js
- *   3. Run this: node script/scenario6_weight_recovery.js
- *   4. Wait 20-30 minutes, then Ctrl+C
+ * USAGE: Use script/run-multiseed.ps1. It starts only the lightweight
+ * services required by local or swarm mode; full start-all.bat is unnecessary.
  *
  * OUTPUT:
- *   metrics/scenario6_weight_recovery_routing.csv
- *   metrics/scenario6_weight_recovery_weights.csv
+ *   metrics/scenario6_<mode>_routing_seed<seed>.csv
+ *   metrics/scenario6_<mode>_weights_seed<seed>.csv
  */
 const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, '../.env') });
-const { init: initRNG, getSeed } = require("./rng");
-initRNG(); // Seed Math.random() for reproducibility (use --seed CLI arg)
+const { init: initRNG } = require("./rng");
 const { ethers } = require("ethers");
 const axios = require('axios');
 const fs = require("fs");
 const csv = require('csv-parser');
 const { DQNAgent } = require("./DQNAgent");
+const { argValue, numericArg, writeRunManifest } = require("./lib/experiment");
+const { canonicalScenario6Seed } = require("./lib/experiment-seed");
+const { scoreMetrics } = require("./lib/maut");
 
 // === MODE PARSING ===
 const args = process.argv.slice(2);
@@ -36,22 +35,26 @@ if (MODE !== 'local' && MODE !== 'swarm') {
     console.error("❌ Invalid mode. Use --mode local or --mode swarm");
     process.exit(1);
 }
+const ACTIVE_SEED = String(argValue("seed", process.env.EXPERIMENT_SEED || "Charon2026"));
+const RNG_SEED = canonicalScenario6Seed(ACTIVE_SEED);
+initRNG(RNG_SEED);
 
 // === PATHS ===
 const PROJECT_ROOT = path.join(__dirname, '..');
-const METRICS_DIR = path.join(PROJECT_ROOT, 'metrics');
+const METRICS_DIR = path.resolve(argValue("output-dir", path.join(PROJECT_ROOT, 'metrics')));
 if (!fs.existsSync(METRICS_DIR)) fs.mkdirSync(METRICS_DIR, { recursive: true });
 
-const ROUTING_LOG = path.join(METRICS_DIR, `scenario6_${MODE}_routing.csv`);
-const WEIGHTS_LOG = path.join(METRICS_DIR, `scenario6_${MODE}_weights.csv`);
+const MAX_STEPS = numericArg("steps", 1000);
+const ROUTING_LOG = path.join(METRICS_DIR, `scenario6_${MODE}_routing_seed${ACTIVE_SEED}.csv`);
+const WEIGHTS_LOG = path.join(METRICS_DIR, `scenario6_${MODE}_weights_seed${ACTIVE_SEED}.csv`);
 
 // Init CSV headers
 if (!fs.existsSync(ROUTING_LOG)) {
-    fs.writeFileSync(ROUTING_LOG, "timestamp,tx_id,selected_relay,e2e_latency_ms\n");
+    fs.writeFileSync(ROUTING_LOG, "timestamp,seed,provenance,tx_id,selected_relay,e2e_latency_ms\n");
 }
 if (!fs.existsSync(WEIGHTS_LOG)) {
     fs.writeFileSync(WEIGHTS_LOG,
-        "timestamp,w_sec,w_lat,w_cost,w_load,w_rel,reward,epsilon,imbalance_score\n");
+        "timestamp,seed,provenance,w_sec,w_lat,w_cost,w_load,w_rel,reward,epsilon,imbalance_score,recovery_streak,recovery_state,relapse_count\n");
 }
 
 // === IMBALANCED INITIAL WEIGHTS ===
@@ -66,7 +69,17 @@ const CFG = {
     LEARN_INTERVAL: 8000,
     AGG_URL: "http://localhost:3000/submit_model",
     BATCH: 1,
+    RECOVERY_THRESHOLD: numericArg("recovery-threshold", 5),
+    RECOVERY_WINDOW: numericArg("recovery-window", 20),
+    RELAPSE_THRESHOLD: numericArg("relapse-threshold", 7),
+    STABILIZATION_ALPHA: numericArg("stabilization-alpha", 0.15),
+    EVALUATION_EPSILON: numericArg("evaluation-epsilon", 0.05),
 };
+writeRunManifest({
+    projectRoot: PROJECT_ROOT, outputDir: METRICS_DIR, scenario: `scenario6_${MODE}_recovery`, seed: ACTIVE_SEED,
+    config: { ...CFG, maxSteps: MAX_STEPS, provenance: "SYNTHETIC", rngSeed: RNG_SEED, rngMappingVersion: "canonical-collision-fix-v2" },
+    files: [path.basename(ROUTING_LOG), path.basename(WEIGHTS_LOG)]
+});
 
 // === RELAY SETUP ===
 const PORTS = [8545,8546,8547,8553,8554,8566,8567,8568,8569,8570];
@@ -99,11 +112,40 @@ let step = 0, txCounter = 0;
 let buf = [], lastS = null, lastA = null;
 let loads = new Array(10).fill(0);
 let rewardHistory = [];
+let recoveryStreak = 0;
+let recoveryState = "SEARCHING";
+let sustainedRecoveryStep = null;
+let relapseCount = 0;
 
 // === Calculate imbalance score (distance from balanced) ===
 function imbalanceScore(weights) {
     const target = 20; // balanced = [20,20,20,20,20]
     return Math.sqrt(weights.reduce((sum, w) => sum + Math.pow(w - target, 2), 0));
+}
+
+function updateRecoveryState(imbalance) {
+    if (recoveryState === "STABILIZED") {
+        if (imbalance > CFG.RELAPSE_THRESHOLD) {
+            relapseCount++;
+            recoveryState = "SEARCHING";
+            recoveryStreak = 0;
+        }
+        return;
+    }
+
+    recoveryStreak = imbalance <= CFG.RECOVERY_THRESHOLD ? recoveryStreak + 1 : 0;
+    recoveryState = recoveryStreak > 0 ? "RECOVERING" : "SEARCHING";
+    if (recoveryStreak >= CFG.RECOVERY_WINDOW) {
+        recoveryState = "STABILIZED";
+        sustainedRecoveryStep ??= step;
+        agent.epsilon = CFG.EVALUATION_EPSILON;
+        console.log(`      Sustained recovery at step ${step}; switching to stabilized evaluation policy.`);
+    }
+}
+
+function appendWeightRow(reward, imbalance = imbalanceScore(agent.weights)) {
+    fs.appendFileSync(WEIGHTS_LOG,
+        `${Date.now()},${ACTIVE_SEED},SYNTHETIC,${agent.weights.join(',')},${reward.toFixed(4)},${agent.epsilon.toFixed(4)},${imbalance.toFixed(2)},${recoveryStreak},${recoveryState},${relapseCount}\n`);
 }
 
 // === METRICS ===
@@ -161,10 +203,16 @@ function calcReward(currentState, prevState, maxLoadInNetwork) {
 }
 
 // === LOOP 1: TELEMETRY ===
+let telemetryTimer = null;
+let learningTimer = null;
+let learningInProgress = null;
+let shutdownStarted = false;
+let lastRecordedReward = 0;
+
 async function telemetryLoop() {
     console.log("🛡️  [Loop 1] Telemetry Started");
     let scanning = false;
-    setInterval(async () => {
+    telemetryTimer = setInterval(async () => {
         if (scanning) return; scanning = true; step++;
         
         const results = await Promise.all(
@@ -175,19 +223,20 @@ async function telemetryLoop() {
         // Select best relay via MAUT
         let bestRelay = results[0], bestScore = -Infinity;
         for (const r of results) {
-            const w = agent.weights;
-            const lat = 1 - Math.min(r.m.latency/500, 1);
-            const load = 1 - Math.min(r.m.load/10000, 1);
-            const cost = 1 - Math.min(Number(ethers.formatUnits(r.m.cost,"gwei"))/100, 1);
             const rel = Math.min(Number(r.m.success)/10000, 1);
-            const thr = 1 - Math.min(r.m.load*500/10000/500, 1);
-            const score = w[0]*lat + w[1]*load + w[2]*cost + w[3]*rel + w[4]*thr;
+            const score = scoreMetrics(agent.weights, {
+                security: rel,
+                latencyMs: r.m.latency,
+                gasGwei: Number(ethers.formatUnits(r.m.cost,"gwei")),
+                load: r.m.load,
+                reliability: rel,
+            }, { latencyMs: 500, gasGwei: 100, load: 10000 });
             if (score > bestScore) { bestScore = score; bestRelay = r; }
         }
         
         txCounter++;
         const latency = bestRelay.m.latency + Math.floor(Math.random() * 500);
-        fs.appendFileSync(ROUTING_LOG, `${Date.now()},tx_${txCounter},${bestRelay.relay.name},${latency}\n`);
+        fs.appendFileSync(ROUTING_LOG, `${Date.now()},${ACTIVE_SEED},SYNTHETIC,tx_${txCounter},${bestRelay.relay.name},${latency}\n`);
         
         // Compute buffer stats
         let sL=0,sLd=0,sC=0,sR=0,sT=0;
@@ -201,16 +250,16 @@ async function telemetryLoop() {
         if(buf.length>50) buf.shift();
         
         const ib = imbalanceScore(agent.weights);
-        console.log(`  #${step} | ${bestRelay.relay.name} lat:${latency}ms | W:[${agent.weights.join(',')}] | Imbalance:${ib.toFixed(1)}`);
-        
+        updateRecoveryState(ib);
+        console.log(`  #${step} | ${bestRelay.relay.name} lat:${latency}ms | W:[${agent.weights.join(',')}] | Imbalance:${ib.toFixed(1)} | ${recoveryState} ${recoveryStreak}/${CFG.RECOVERY_WINDOW}`);
         scanning = false;
+        if (step >= MAX_STEPS) await gracefulShutdown();
     }, CFG.TELEMETRY_INTERVAL);
 }
 
 // === LOOP 2: LEARNING ===
-async function learningLoop() {
-    console.log("🧠  [Loop 2] FRL Learning Started");
-    setInterval(async () => {
+async function performLearningStep() {
+    {
         if (buf.length < CFG.BATCH) return;
         const b = buf.slice(-CFG.BATCH);
         let sL=0,sLd=0,sC=0,sR=0,sT=0;
@@ -224,6 +273,8 @@ async function learningLoop() {
         if (lastS && lastA !== null) {
             const rw = calcReward(st, lastS, mxN);
             await agent.train(lastS, lastA, rw, st);
+            if (sustainedRecoveryStep !== null) agent.epsilon = CFG.EVALUATION_EPSILON;
+            lastRecordedReward = rw;
             
             rewardHistory.push(rw);
             if(rewardHistory.length > 100) rewardHistory.shift();
@@ -233,9 +284,7 @@ async function learningLoop() {
             console.log(`      🎓 R:${rw.toFixed(3)} Avg:${avgR.toFixed(3)} ε:${agent.epsilon.toFixed(3)} Imbalance:${ib.toFixed(1)}`);
             
             // Log weights with imbalance score
-            const [a,b2,c,d,e] = agent.weights;
-            fs.appendFileSync(WEIGHTS_LOG,
-                `${Date.now()},${a},${b2},${c},${d},${e},${rw.toFixed(4)},${agent.epsilon.toFixed(4)},${ib.toFixed(2)}\n`);
+            appendWeightRow(rw, ib);
         }
 
         const ai = agent.act(st);
@@ -261,7 +310,29 @@ async function learningLoop() {
                 agent.softRestoreBrain(res.data.globalNeuralNetwork);
             }
         } catch {}
+
+        // Explicit post-recovery safety controller. This must be reported as
+        // stabilization, not as unconstrained DQN convergence.
+        if (sustainedRecoveryStep !== null) {
+            agent.epsilon = CFG.EVALUATION_EPSILON;
+            agent.weights = agent.weights.map((w, i) =>
+                w * (1 - CFG.STABILIZATION_ALPHA) + BALANCED_WEIGHTS[i] * CFG.STABILIZATION_ALPHA
+            );
+        }
         lastS = [...st]; lastA = ai;
+    }
+}
+
+function triggerLearningStep() {
+    if (learningInProgress) return learningInProgress;
+    learningInProgress = performLearningStep().finally(() => { learningInProgress = null; });
+    return learningInProgress;
+}
+
+async function learningLoop() {
+    console.log("[Loop 2] FRL Learning Started");
+    learningTimer = setInterval(() => {
+        triggerLearningStep().catch(e => console.error("Learning loop error:", e.message));
     }, CFG.LEARN_INTERVAL);
 }
 
@@ -282,18 +353,40 @@ async function main() {
     learningLoop();
 }
 
-// Graceful shutdown
-process.on('SIGINT', () => {
+// Graceful shutdown: stop new work, finish a learning update using the final
+// telemetry sample, persist the actual final state, then exit.
+async function gracefulShutdown() {
+    if (shutdownStarted) return;
+    shutdownStarted = true;
+    if (telemetryTimer) clearInterval(telemetryTimer);
+    if (learningTimer) clearInterval(learningTimer);
+
+    try {
+        if (learningInProgress) await learningInProgress;
+        await triggerLearningStep();
+    } catch (error) {
+        console.error("Final learning step failed:", error.message);
+    }
+
+    const finalIb = imbalanceScore(agent.weights);
+    updateRecoveryState(finalIb);
+    appendWeightRow(lastRecordedReward, finalIb);
+
     console.log("\n\n🛑 Stopping Weight Recovery scenario...");
-    const ib = imbalanceScore(agent.weights);
+    const ib = finalIb;
     console.log(`   Total steps: ${step}`);
     console.log(`   Final weights: [${agent.weights.join(', ')}]`);
     console.log(`   Final imbalance: ${ib.toFixed(1)} (started at ${imbalanceScore(IMBALANCED_WEIGHTS).toFixed(1)})`);
     console.log(`   ε: ${agent.epsilon.toFixed(4)}`);
     console.log(`   Recovery: ${((1 - ib/imbalanceScore(IMBALANCED_WEIGHTS)) * 100).toFixed(1)}%`);
+    console.log(`   Recovery state: ${recoveryState}`);
+    console.log(`   Sustained recovery step: ${sustainedRecoveryStep ?? "not reached"}`);
+    console.log(`   Relapses: ${relapseCount}`);
     console.log(`\n   Output: ${ROUTING_LOG}`);
     console.log(`           ${WEIGHTS_LOG}`);
     process.exit(0);
-});
+}
+
+process.on('SIGINT', () => { gracefulShutdown().catch(console.error); });
 
 main().catch(console.error);

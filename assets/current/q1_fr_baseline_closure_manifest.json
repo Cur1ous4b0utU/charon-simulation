@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "persistentRows": 9180,
+  "byzpgRows": 1800,
+  "persistentConditions": 45,
+  "byzpgArms": 6,
+  "bootstrapReplicates": 20000,
+  "tables": [
+    "q1_persistent_primary_sweep.csv",
+    "q1_persistent_clean_retention.csv",
+    "q1_persistent_diagnostics.csv",
+    "q1_byzpg_port_held.csv",
+    "q1_fr_baseline_closure_tables.md"
+  ],
+  "figures": [
+    "assets/current/q1_persistent_feedback_robustness.png",
+    "assets/q1_persistent_feedback_robustness.png",
+    "assets/current/q1_persistent_feedback_robustness.pdf",
+    "assets/q1_persistent_feedback_robustness.pdf",
+    "assets/current/q1_byzpg_faithful_port_held.png",
+    "assets/q1_byzpg_faithful_port_held.png",
+    "assets/current/q1_byzpg_faithful_port_held.pdf",
+    "assets/q1_byzpg_faithful_port_held.pdf"
+  ],
+  "report": "REVIEW_FRL_BASELINE_PERSISTENT_CLOSURE_RESULTS.md",
+  "claimBoundary": "Named empirical scopes only; ByzPG port is not exact or author-validated."
+}

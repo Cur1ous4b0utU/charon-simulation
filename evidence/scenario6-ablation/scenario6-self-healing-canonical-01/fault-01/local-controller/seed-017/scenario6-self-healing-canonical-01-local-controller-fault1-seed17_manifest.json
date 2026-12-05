@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "runId": "scenario6-self-healing-canonical-01-local-controller-fault1-seed17",
+  "scenario": "scenario6_self_healing_ablation",
+  "seed": "17",
+  "provenance": "SYNTHETIC_NON_IID_30_DQN_CONTROLLED_ABLATION",
+  "createdAtUtc": "2026-07-26T03:46:40.869Z",
+  "config": {
+    "workers": 30,
+    "faultyWorkers": 1,
+    "faultyWorkerIds": [
+      1
+    ],
+    "faultProfiles": [
+      {
+        "workerId": 1,
+        "rank": 0,
+        "weights": [
+          40,
+          10,
+          30,
+          10,
+          10
+        ]
+      }
+    ],
+    "steps": 250,
+    "federationRounds": 0,
+    "federation": false,
+    "aggregation": "none",
+    "federationTau": 0,
+    "controller": true,
+    "controllerActivation": "every step from step 1",
+    "controllerAlpha": 0.15,
+    "localActionAlpha": 0.1,
+    "recoveryThreshold": 5,
+    "recoveryWindow": 20,
+    "relapseThreshold": 7,
+    "commonRandomNumbers": true,
+    "nestedFaultSetsAcrossFaultCounts": true,
+    "arm": "local-controller",
+    "provenance": "SYNTHETIC_NON_IID_30_DQN_CONTROLLED_ABLATION",
+    "fullSystemRequired": false,
+    "synchronizedWorkers": true,
+    "wallClockDelayExcluded": true
+  },
+  "files": [
+    "scenario6_ablation_local-controller_fault1_seed17_steps.csv",
+    "scenario6_ablation_local-controller_fault1_seed17_workers.csv",
+    "scenario6_ablation_local-controller_fault1_seed17_summary.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

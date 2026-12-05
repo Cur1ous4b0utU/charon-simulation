@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "runId": "centered-five-central-learning-ablation-canonical-01",
+  "scenario": "centered_five_mechanism_ablation",
+  "seed": "1061-1062-1063-1064-1065-1066-1067-1068-1069-1070",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-12T05:42:23.798Z",
+  "config": {
+    "runId": "centered-five-central-learning-ablation-canonical-01",
+    "smoke": false,
+    "configSha256": "d172cbf17b57a299832c09d6c8f1013512a5ccf2bd9c9eeddefd29c744e5c73f",
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false
+  },
+  "files": [
+    "cells.csv",
+    "paired-deltas.csv",
+    "summary.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

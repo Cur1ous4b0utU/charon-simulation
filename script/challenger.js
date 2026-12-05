@@ -10,7 +10,8 @@ const CHALLENGE_PROB = 0.1;
 const FINALIZE_DELAY = 130000;
 
 const prov = new ethers.JsonRpcProvider(process.env.LOCAL_RPC_URL || "http://127.0.0.1:8545");
-const key = process.env.PRIVATE_KEY_SC10 || "0x2a871d0798f97d79848a013d4936a73bf4cc922c825d33c1cf7073dff6d409c6";
+const key = process.env.PRIVATE_KEY_SC10;
+if (!key) throw new Error("Missing PRIVATE_KEY_SC10 in .env");
 const wallet = new ethers.Wallet(key, prov);
 
 const ABI = require("../artifacts/contracts/OptimisticModelRegistry.sol/OptimisticModelRegistry.json").abi;
@@ -25,7 +26,7 @@ async function main() {
     console.log(`   Contract: ${addr}`);
     console.log("==========================================");
 
-    contract.on("ModelProposed", async (id, weights) => {
+    contract.on("ModelProposed", async (id, proposer, weights) => {
         const idStr = id.toString();
         if (processed.has(idStr)) return;
         processed.add(idStr);
@@ -44,9 +45,11 @@ async function main() {
                     if (!bond) bond = ethers.parseEther("0.1");
                     opts.value = bond;
                 }
-                try { await contract.challengeModel.staticCall(id, opts); }
+                const modelSize = await contract.MODEL_SIZE();
+                const coordinate = Number(id % modelSize);
+                try { await contract.challengeModel.staticCall(id, coordinate, opts); }
                 catch (e) { console.log(`   ❌ Would revert: ${e.reason || e.message}`); return; }
-                const tx = await contract.challengeModel(id, opts);
+                const tx = await contract.challengeModel(id, coordinate, opts);
                 await tx.wait(1);
                 console.log(`   ⚔️  CHALLENGED! Hash: ${tx.hash}`);
             } catch (e) { console.error("   ❌ Challenge failed:", e.message); }
@@ -55,7 +58,7 @@ async function main() {
             setTimeout(async () => {
                 try {
                     const p = await contract.proposals(id);
-                    if (p.finalized) { console.log(`   Already finalized #${idStr}`); return; }
+                    if (p.status !== 0n) { console.log(`   Proposal #${idStr} is no longer pending`); return; }
                     const tx = await contract.finalizeModel(id, { gasLimit: 500000 });
                     await tx.wait(1);
                     console.log(`   🎉 FINALIZED #${idStr}!`);

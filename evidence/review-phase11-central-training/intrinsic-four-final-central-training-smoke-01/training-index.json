@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-phase11-intrinsic-four-final-v1",
+  "canonical": false,
+  "smoke": true,
+  "bcOnly": false,
+  "algorithmSeeds": [
+    7191
+  ],
+  "episodes": 6,
+  "transactions": 400,
+  "completedModels": 1,
+  "actorHashes": [
+    {
+      "algorithmSeed": 7191,
+      "sha256": "88b6c1a19ec3cd569ac1ec3544719d67190f33c2f1792320f5cb98a10e8f23d5"
+    }
+  ],
+  "daoRuntimeActions": false,
+  "mpcRuntimeActions": false,
+  "teacherRuntimeActions": false,
+  "trainingOnlyTeacher": true,
+  "empiricalSafeRlComparator": false,
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

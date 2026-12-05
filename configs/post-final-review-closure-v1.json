@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "post-final-review-closure-v1",
+  "sourceRuntimeConfig": "configs/protocol-v2.9.4-locked-final-evaluation.json",
+  "environmentSeeds": [741,742,743,744,745,746,747,748,749,750,751,752,753,754,755,756,757,758,759,760],
+  "transactions": 1600,
+  "epochRequests": 100,
+  "bootstrapReplicates": 10000,
+  "onlineMirrorDescentEta": 2.0,
+  "objectiveProfiles": [
+    { "id": "reference" },
+    { "id": "penalty_half", "terminalPenaltyScale": 0.5 },
+    { "id": "penalty_one_half", "terminalPenaltyScale": 1.5 },
+    { "id": "latency_priority", "componentWeights": { "security": 0.15, "latency": 0.40, "cost": 0.15, "load": 0.15, "reliability": 0.15 } },
+    { "id": "cost_priority", "componentWeights": { "security": 0.15, "latency": 0.15, "cost": 0.40, "load": 0.15, "reliability": 0.15 } },
+    { "id": "trust_priority", "componentWeights": { "security": 0.30, "latency": 0.1333333333333333, "cost": 0.1333333333333333, "load": 0.1333333333333333, "reliability": 0.30 } }
+  ],
+  "outputDefaults": {
+    "folder": "post-final-review-closure",
+    "runId": "attribute-sensitivity-adaptive-baselines-canonical-01",
+    "smokeRunId": "attribute-sensitivity-adaptive-baselines-smoke-01"
+  },
+  "governance": {
+    "lockedFinalSeeds": [41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60],
+    "lockedValidationSeeds": [61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80],
+    "lockedEvidenceModified": false,
+    "postFinalNoRetuning": true
+  }
+}

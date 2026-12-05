@@ -1,0 +1,14 @@
+{
+  "address": "0x673F087072D5363D515Baae98d9C04b3F416EfF8",
+  "deploymentTransactionHash": "0x66c247614dc835ea5c249c0ac6ac6b79845e7e8d236e7b478c4b22241834d577",
+  "blockNumber": 45933187,
+  "runtimeBytecodeHash": "0xc21b1ad7488327bfd6cf9c806a58543f355c5348ad45be36e641525e7e1fb820",
+  "verifierAddresses": [
+    "0xf62E42eDFe66D05bbf5A957197bb47965e2aEa1A",
+    "0x27e376984387A6d8de727e209749FaC097fFD320",
+    "0x96e4432731B6d88174D80e6af90bfc3B239b964e",
+    "0x1d4be6c27F7118917382Aa2b36dCe1384Fa6F839"
+  ],
+  "sourceRunId": "intrinsic-four-geometric-median-anchor-v2-testnet-canonical-01",
+  "updatedAtUtc": "2026-08-25T05:11:02.990Z"
+}

@@ -1,0 +1,83 @@
+{
+    "schemaVersion":  1,
+    "benchmarkId":  "e2c-public-benchmark-canonical-01",
+    "status":  "COMPLETE",
+    "requestedTrials":  10,
+    "completedTrials":  10,
+    "updatedAtUtc":  "2026-08-04T13:16:34.1741803Z",
+    "execution":  "sequential",
+    "independentUnit":  "complete public-testnet lifecycle trial",
+    "warning":  "Includes the optimistic inference challenge window and confirmation policy. Not a throughput benchmark or a source-chain light-client proof.",
+    "trials":  [
+                   {
+                       "trial":  1,
+                       "runId":  "e2c-public-benchmark-canonical-01-trial-01",
+                       "status":  "PASS",
+                       "startedAtUtc":  null,
+                       "completedAtUtc":  "2026-08-04T11:17:45.0772424Z"
+                   },
+                   {
+                       "trial":  2,
+                       "runId":  "e2c-public-benchmark-canonical-01-trial-02",
+                       "status":  "PASS",
+                       "startedAtUtc":  null,
+                       "completedAtUtc":  "2026-08-04T11:31:20.4614370Z"
+                   },
+                   {
+                       "trial":  3,
+                       "runId":  "e2c-public-benchmark-canonical-01-trial-03",
+                       "status":  "PASS",
+                       "startedAtUtc":  null,
+                       "completedAtUtc":  "2026-08-04T11:44:22.0391536Z"
+                   },
+                   {
+                       "trial":  4,
+                       "runId":  "e2c-public-benchmark-canonical-01-trial-04",
+                       "status":  "PASS",
+                       "startedAtUtc":  null,
+                       "completedAtUtc":  "2026-08-04T11:57:22.4872164Z"
+                   },
+                   {
+                       "trial":  5,
+                       "runId":  "e2c-public-benchmark-canonical-01-trial-05",
+                       "status":  "PASS",
+                       "startedAtUtc":  null,
+                       "completedAtUtc":  "2026-08-04T12:10:42.8060004Z"
+                   },
+                   {
+                       "trial":  6,
+                       "runId":  "e2c-public-benchmark-canonical-01-trial-06",
+                       "status":  "PASS",
+                       "startedAtUtc":  null,
+                       "completedAtUtc":  "2026-08-04T12:23:53.6178308Z"
+                   },
+                   {
+                       "trial":  7,
+                       "runId":  "e2c-public-benchmark-canonical-01-trial-07",
+                       "status":  "PASS",
+                       "startedAtUtc":  null,
+                       "completedAtUtc":  "2026-08-04T12:37:08.0912929Z"
+                   },
+                   {
+                       "trial":  8,
+                       "runId":  "e2c-public-benchmark-canonical-01-trial-08",
+                       "status":  "PASS",
+                       "startedAtUtc":  null,
+                       "completedAtUtc":  "2026-08-04T12:50:22.2960475Z"
+                   },
+                   {
+                       "trial":  9,
+                       "runId":  "e2c-public-benchmark-canonical-01-trial-09",
+                       "status":  "PASS",
+                       "startedAtUtc":  null,
+                       "completedAtUtc":  "2026-08-04T13:03:33.6306913Z"
+                   },
+                   {
+                       "trial":  10,
+                       "runId":  "e2c-public-benchmark-canonical-01-trial-10",
+                       "status":  "PASS",
+                       "startedAtUtc":  null,
+                       "completedAtUtc":  "2026-08-04T13:16:34.1720877Z"
+                   }
+               ]
+}

@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "post-final-centered-five-mechanism-ablation-evaluation-v1",
+  "runId": "centered-five-central-learning-ablation-canonical-01",
+  "canonical": true,
+  "status": "development-only-mechanism-analysis-no-retuning",
+  "referenceVariant": "central_bc_dagger_sac",
+  "observations": 900,
+  "centralLearningContrasts": [
+    {
+      "variant": "central_bc_sac_no_dagger",
+      "label": "BC + SAC (no DAgger)",
+      "estimand": "J_variant - J_BC+DAgger+SAC",
+      "mean": -0.0015129337973079167,
+      "low": -0.0026172320427483376,
+      "high": -0.00047988257538089993,
+      "models": 5,
+      "cells": 60,
+      "bootstrapReplicates": 10000,
+      "meanViolationDelta": 0.005593909622402599
+    },
+    {
+      "variant": "central_bc_dagger_only",
+      "label": "BC + DAgger only (no SAC)",
+      "estimand": "J_variant - J_BC+DAgger+SAC",
+      "mean": -0.004669951592159382,
+      "low": -0.006284093821089371,
+      "high": -0.0031306539004921077,
+      "models": 5,
+      "cells": 60,
+      "bootstrapReplicates": 10000,
+      "meanViolationDelta": 0.01464008973691213
+    }
+  ],
+  "reusedEvidence": {
+    "federationMinusCentralized": {
+      "mean": 0.0001554282591546699,
+      "low": -0.00027393997015248,
+      "high": 0.0006018709178036139,
+      "models": 10,
+      "cells": 60
+    },
+    "empiricalGateMinusNoGate": {
+      "meanUtilityDelta": -0.004068351398438779,
+      "meanViolationDelta": 0.002020342249350184,
+      "harmfulAcceptanceRate": 0.02727015558698727,
+      "evidencePhase": "locked-one-time-final"
+    },
+    "aggregationOperatorDiagnostic": {
+      "canonical": false,
+      "diagnosticSeeds": [
+        701
+      ],
+      "candidates": [
+        {
+          "candidate": "coordinate_median",
+          "strategy": "median",
+          "observations": 120,
+          "mean_constrained_utility": 0.08202048676997752,
+          "paired_mean_vs_centralized": -0.0011021833549678223,
+          "paired_se_vs_centralized": 0.0004373385838398192,
+          "paired_lcb95_vs_centralized": -0.001821605325384325,
+          "minimum_cell_mean_delta_vs_centralized": -0.0019027734127893298,
+          "paired_mean_vs_coordinate_median": 0,
+          "paired_se_vs_coordinate_median": 0,
+          "paired_lcb95_vs_coordinate_median": 0,
+          "selection_score": 0,
+          "eligible_to_advance": false
+        },
+        {
+          "candidate": "clipped_fedavg",
+          "strategy": "clipped_fedavg",
+          "observations": 120,
+          "mean_constrained_utility": 0.08210593921507467,
+          "paired_mean_vs_centralized": -0.0010167309098707046,
+          "paired_se_vs_centralized": 0.00040114517993085054,
+          "paired_lcb95_vs_centralized": -0.0016766147308569538,
+          "minimum_cell_mean_delta_vs_centralized": -0.001982591956990015,
+          "paired_mean_vs_coordinate_median": 0.00008545244509711771,
+          "paired_se_vs_coordinate_median": 0.00018772347927054794,
+          "paired_lcb95_vs_coordinate_median": -0.00022335267830293364,
+          "selection_score": -0.00022335267830293364,
+          "eligible_to_advance": false
+        },
+        {
+          "candidate": "trimmed_mean_20",
+          "strategy": "trimmed_mean",
+          "observations": 120,
+          "mean_constrained_utility": 0.0820068354455352,
+          "paired_mean_vs_centralized": -0.0011158346794101234,
+          "paired_se_vs_centralized": 0.0004240715705723221,
+          "paired_lcb95_vs_centralized": -0.0018134324130015932,
+          "minimum_cell_mean_delta_vs_centralized": -0.002259638099437547,
+          "paired_mean_vs_coordinate_median": -0.000013651324442300976,
+          "paired_se_vs_coordinate_median": 0.00011558264284115308,
+          "paired_lcb95_vs_coordinate_median": -0.0002037847719159978,
+          "selection_score": -0.0002037847719159978,
+          "eligible_to_advance": false
+        },
+        {
+          "candidate": "geometric_median",
+          "strategy": "geometric_median",
+          "observations": 120,
+          "mean_constrained_utility": 0.08216312914131703,
+          "paired_mean_vs_centralized": -0.0009595409836283158,
+          "paired_se_vs_centralized": 0.00039890433479635904,
+          "paired_lcb95_vs_centralized": -0.0016157386143683264,
+          "minimum_cell_mean_delta_vs_centralized": -0.001862289462447758,
+          "paired_mean_vs_coordinate_median": 0.0001426423713395066,
+          "paired_se_vs_coordinate_median": 0.00018135719211366546,
+          "paired_lcb95_vs_coordinate_median": -0.00015569020968747308,
+          "selection_score": -0.00015569020968747308,
+          "eligible_to_advance": false
+        }
+      ]
+    }
+  },
+  "interpretation": {
+    "noDagger": "single-factor removal; causal demonstrations and BC are retained",
+    "noSac": "episode-0 BC+DAgger checkpoint; no SAC fine-tuning",
+    "federation": "reused paired current centered-five evidence; federation is not assumed to increase nominal utility",
+    "aggregation": "single-seed operator diagnostic only; clipped FedAvg is not a full end-to-end FedAvg ablation",
+    "empiricalGate": "reused same-actor counterfactual; empirical risk/utility trade-off, not a formal safety guarantee"
+  },
+  "decision": "CENTERED_FIVE_MECHANISM_ABLATION_RESULTS_REPORTABLE",
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

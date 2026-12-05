@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "algorithmSeed": 221,
+  "checkpointRows": [
+    {
+      "episode": 0,
+      "meanDeterministicTrainingUtility": -0.6427520659812717,
+      "file": "checkpoint-bc-actor.json",
+      "actorSha256": "84cf8a38ab7a89429fa3d940f7cc76f67cef60251ee46febdbf7b000af08914f"
+    },
+    {
+      "episode": 6,
+      "meanDeterministicTrainingUtility": -0.6428745137985842,
+      "file": "checkpoint-episode-6-actor.json",
+      "actorSha256": "501d41fea539dfe58c54421509894c58646f4436e1338bb71b7135c66e6db86b"
+    }
+  ],
+  "modelSelection": {
+    "method": "maximum fixed training-only deterministic utility",
+    "minimumSelectedEpisode": 1,
+    "selectedEpisode": 6,
+    "selectedUtility": -0.6428745137985842,
+    "selectedFile": "checkpoint-episode-6-actor.json",
+    "bcCheckpointFile": "checkpoint-bc-actor.json",
+    "finalSacActorFile": "final-sac-actor.json",
+    "evaluationSeedRoleTouched": false
+  }
+}

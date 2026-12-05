@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "runId": "action-coordinate-symmetry-centered-five-smoke-01",
+  "scenario": "post_final_action_coordinate_symmetry",
+  "canonical": false,
+  "files": [
+    "summary.json",
+    "cell-metrics.csv",
+    "basis-diagnostics.json",
+    "SHA256SUMS.json"
+  ]
+}

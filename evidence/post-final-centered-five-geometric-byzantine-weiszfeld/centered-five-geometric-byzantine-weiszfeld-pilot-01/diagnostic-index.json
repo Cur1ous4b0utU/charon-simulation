@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "post-final-centered-five-geometric-byzantine-weiszfeld-pilot-v1",
+  "canonical": false,
+  "smoke": false,
+  "diagnosticSeeds": [
+    841
+  ],
+  "completedDiagnostics": 1,
+  "decisions": [
+    {
+      "diagnosticSeed": 841,
+      "decision": "CENTERED_FIVE_GEOMETRIC_BYZANTINE_WEISZFELD_PILOT_PASS_REVIEW_BEFORE_FEEDBACK"
+    }
+  ],
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

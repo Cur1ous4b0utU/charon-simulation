@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "runId": "v293_locked_byzantine_robustness_validation_351-352-353-354-355_61-62-63-64-65-66-67-68-69-70-71-72-73-74-75-76-77-78-79-80",
+  "scenario": "v293_locked_byzantine_robustness_validation",
+  "seed": "351-352-353-354-355_61-62-63-64-65-66-67-68-69-70-71-72-73-74-75-76-77-78-79-80",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-02T00:30:40.956Z",
+  "config": {
+    "runId": "v293-byzantine-robustness-validation-01",
+    "protocolVersion": "2.9.1-feedback-aware-byzantine-geometric-median-pilot",
+    "oneTimeValidation": true,
+    "architectureAndThresholdsFrozen": true,
+    "validationSeedsTouched": true,
+    "finalSeedsTouched": false,
+    "proofStackTouched": false
+  },
+  "files": [
+    "validation-seed-61.json",
+    "validation-seed-62.json",
+    "validation-seed-63.json",
+    "validation-seed-64.json",
+    "validation-seed-65.json",
+    "validation-seed-66.json",
+    "validation-seed-67.json",
+    "validation-seed-68.json",
+    "validation-seed-69.json",
+    "validation-seed-70.json",
+    "validation-seed-71.json",
+    "validation-seed-72.json",
+    "validation-seed-73.json",
+    "validation-seed-74.json",
+    "validation-seed-75.json",
+    "validation-seed-76.json",
+    "validation-seed-77.json",
+    "validation-seed-78.json",
+    "validation-seed-79.json",
+    "validation-seed-80.json",
+    "paired-cell-results.csv",
+    "comparator-cell-results.csv",
+    "profile-schedule-summary.csv",
+    "gate.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

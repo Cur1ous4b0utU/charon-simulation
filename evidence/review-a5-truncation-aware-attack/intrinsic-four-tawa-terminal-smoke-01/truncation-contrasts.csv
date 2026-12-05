@@ -1,0 +1,4 @@
+attack,byzantine_workers,actor_rms_w10,actor_rms_converged,actor_rms_truncation_gap,relative_actor_recovery,relay_disagreement_w10,relay_disagreement_converged,relay_disagreement_reduction,absolute_utility_effect_w10,absolute_utility_effect_converged,absolute_utility_effect_reduction,actor_material,downstream_material,material_truncation_signal
+model_replacement,9,0.00007468401083477327,0.00007468309590605095,9.149287223160366e-10,0.000012250663992058135,0.015,0.015,0,0.0003781902658551717,0.0003781902658551717,0,false,false,false
+targeted_actor_bias,9,0.0008670724822647796,0.0008670064213132337,6.606095154595721e-8,0.00007618849968967651,0.075,0.075,0,0.0027732967613151027,0.0027732967613151027,0,false,false,false
+tawa,9,0.0008672831219525021,0.0008672737130162962,9.408936205894738e-9,0.00001084874819737358,0.075,0.075,0,0.0027732967613151027,0.0027732967613151027,0,false,false,false

@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "charon-post-final-safe-gate-ood-v1",
+  "runId": "safe-gate-ood-smoke-20260808",
+  "canonical": false,
+  "observations": 6,
+  "accepted": 6,
+  "meanAbsoluteCalibrationError": 0,
+  "rootMeanSquaredCalibrationError": 0,
+  "signAccuracy": 1,
+  "harmfulAcceptanceRate": 0,
+  "materialHarmfulAcceptanceRate": 0,
+  "beneficialRejectionRate": 0,
+  "meanUtilityDeltaGateMinusNoGate": 0,
+  "meanViolationDeltaGateMinusNoGate": 0,
+  "calibrationBins": [
+    {
+      "bin": 1,
+      "n": 1,
+      "predicted_mean": 0,
+      "realized_mean": 0,
+      "accepted_rate": 1,
+      "harmful_acceptance_rate": 0
+    },
+    {
+      "bin": 2,
+      "n": 1,
+      "predicted_mean": 0,
+      "realized_mean": 0,
+      "accepted_rate": 1,
+      "harmful_acceptance_rate": 0
+    },
+    {
+      "bin": 3,
+      "n": 1,
+      "predicted_mean": 0,
+      "realized_mean": 0,
+      "accepted_rate": 1,
+      "harmful_acceptance_rate": 0
+    },
+    {
+      "bin": 4,
+      "n": 1,
+      "predicted_mean": 0,
+      "realized_mean": 0,
+      "accepted_rate": 1,
+      "harmful_acceptance_rate": 0
+    },
+    {
+      "bin": 5,
+      "n": 1,
+      "predicted_mean": 0,
+      "realized_mean": 0,
+      "accepted_rate": 1,
+      "harmful_acceptance_rate": 0
+    },
+    {
+      "bin": 6,
+      "n": 1,
+      "predicted_mean": 0,
+      "realized_mean": 0,
+      "accepted_rate": 1,
+      "harmful_acceptance_rate": 0
+    }
+  ],
+  "thresholds": {
+    "freshSeeds": [
+      601,
+      602,
+      603,
+      604,
+      605,
+      606,
+      607,
+      608,
+      609,
+      610,
+      611,
+      612,
+      613,
+      614,
+      615,
+      616,
+      617,
+      618,
+      619,
+      620
+    ],
+    "scheduleFamilies": [
+      "persistent_blocks",
+      "alternating_blocks",
+      "random_persistent"
+    ],
+    "relayProfiles": [
+      "trace_grounded",
+      "pareto_stress"
+    ],
+    "transactionsPerCell": 1600,
+    "epochRequests": 100,
+    "oodCells": [
+      {
+        "id": "nominal",
+        "kind": "nominal"
+      },
+      {
+        "id": "latency_shift",
+        "kind": "latency_scale",
+        "factor": 1.75
+      },
+      {
+        "id": "fee_shift",
+        "kind": "fee_scale",
+        "factor": 2
+      },
+      {
+        "id": "reduced_population",
+        "kind": "disable_relays",
+        "count": 3
+      },
+      {
+        "id": "telemetry_dropout",
+        "kind": "telemetry_dropout",
+        "fraction": 0.3
+      },
+      {
+        "id": "high_load",
+        "kind": "load_stress",
+        "loadScale": 1.45,
+        "capacityScale": 0.7,
+        "arrivalScale": 0.6
+      },
+      {
+        "id": "unannounced_joint_shift",
+        "kind": "joint_unannounced",
+        "onsetFraction": 0.5
+      }
+    ],
+    "calibrationBins": 10,
+    "materialHarmThreshold": -0.001,
+    "minimumSignAccuracy": 0.55,
+    "maximumHarmfulAcceptanceRate": 0.1,
+    "maximumMaterialHarmfulAcceptanceRate": 0.03
+  },
+  "decision": "POST_FINAL_SAFE_GATE_CALIBRATION_REPORTED_NO_RETUNING",
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

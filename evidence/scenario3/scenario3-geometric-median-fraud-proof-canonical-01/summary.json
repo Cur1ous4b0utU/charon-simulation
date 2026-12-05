@@ -1,0 +1,412 @@
+{
+  "schemaVersion": 1,
+  "measuredBundles": 30,
+  "measuredProofs": 120,
+  "verifiedProofs": 120,
+  "preparationMs": 665612.3591,
+  "byType": {
+    "initial": {
+      "proofs": 30,
+      "provingMs": {
+        "count": 30,
+        "mean": 15691.46743,
+        "median": 15994.774249999999,
+        "sampleStandardDeviation": 1727.159527715176,
+        "min": 9700.6334,
+        "max": 18083.2665,
+        "bootstrap95Mean": [
+          15010.673434083335,
+          16214.253736166667
+        ]
+      },
+      "offchainVerificationMs": {
+        "count": 30,
+        "mean": 22.60811,
+        "median": 23.5201,
+        "sampleStandardDeviation": 7.016969970910177,
+        "min": 9.0474,
+        "max": 33.8543,
+        "bootstrap95Mean": [
+          20.068546916666673,
+          25.019658666666665
+        ]
+      },
+      "localEvmGas": {
+        "count": 30,
+        "mean": 235183,
+        "median": 235185,
+        "sampleStandardDeviation": 10.954451150103322,
+        "min": 235161,
+        "max": 235197,
+        "bootstrap95Mean": [
+          235179,
+          235187
+        ]
+      },
+      "registryChallengeGas": {
+        "count": 30,
+        "mean": 76241,
+        "median": 76241,
+        "sampleStandardDeviation": 0,
+        "min": 76241,
+        "max": 76241,
+        "bootstrap95Mean": [
+          76241,
+          76241
+        ]
+      },
+      "registryResolutionGas": {
+        "count": 30,
+        "mean": 258681,
+        "median": 258683,
+        "sampleStandardDeviation": 10.954451150103322,
+        "min": 258659,
+        "max": 258695,
+        "bootstrap95Mean": [
+          258677,
+          258685
+        ]
+      },
+      "peakRssBytes": {
+        "count": 30,
+        "mean": 4912002525.866667,
+        "median": 4918009856,
+        "sampleStandardDeviation": 231013590.4512862,
+        "min": 4483514368,
+        "max": 5260218368,
+        "bootstrap95Mean": [
+          4831198928.213333,
+          4992410221.226666
+        ]
+      },
+      "r1cs": {
+        "curve": "bn128",
+        "constraints": 384844,
+        "wires": 384962,
+        "publicInputs": 4,
+        "privateInputs": 677,
+        "publicOutputs": 0
+      },
+      "deployment": {
+        "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "transactionHash": "0xb27868a6751a74d7048ab900a1d656777dd61cc7f354f15821355465261fb795",
+        "gasUsed": 406919
+      }
+    },
+    "distance": {
+      "proofs": 30,
+      "provingMs": {
+        "count": 30,
+        "mean": 14191.351166666667,
+        "median": 14684.1639,
+        "sampleStandardDeviation": 1927.5600763999848,
+        "min": 8288.9387,
+        "max": 15599.3708,
+        "bootstrap95Mean": [
+          13451.217714416665,
+          14796.046804833335
+        ]
+      },
+      "offchainVerificationMs": {
+        "count": 30,
+        "mean": 20.91298666666667,
+        "median": 18.4506,
+        "sampleStandardDeviation": 7.259145287995681,
+        "min": 6.9585,
+        "max": 34.4855,
+        "bootstrap95Mean": [
+          18.348102416666674,
+          23.41171541666667
+        ]
+      },
+      "localEvmGas": {
+        "count": 30,
+        "mean": 255668.6,
+        "median": 255663,
+        "sampleStandardDeviation": 12.891055439521914,
+        "min": 255639,
+        "max": 255687,
+        "bootstrap95Mean": [
+          255664.2,
+          255673
+        ]
+      },
+      "registryChallengeGas": {
+        "count": 30,
+        "mean": 76309.2,
+        "median": 76312,
+        "sampleStandardDeviation": 5.162196805824916,
+        "min": 76300,
+        "max": 76312,
+        "bootstrap95Mean": [
+          76307.2,
+          76310.8
+        ]
+      },
+      "registryResolutionGas": {
+        "count": 30,
+        "mean": 281055.2,
+        "median": 281054,
+        "sampleStandardDeviation": 9.63613887476686,
+        "min": 281030,
+        "max": 281066,
+        "bootstrap95Mean": [
+          281051.6,
+          281058.4
+        ]
+      },
+      "peakRssBytes": {
+        "count": 30,
+        "mean": 4736397994.666667,
+        "median": 4804376576,
+        "sampleStandardDeviation": 239674614.44269252,
+        "min": 4167503872,
+        "max": 5029449728,
+        "bootstrap95Mean": [
+          4649740711.253333,
+          4817423841.28
+        ]
+      },
+      "r1cs": {
+        "curve": "bn128",
+        "constraints": 316138,
+        "wires": 316069,
+        "publicInputs": 7,
+        "privateInputs": 581,
+        "publicOutputs": 0
+      },
+      "deployment": {
+        "address": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "transactionHash": "0x8ac4e4b2fa806c62a305b688b83a47e93c912c237ef9c23e8e76c2f118c52fb3",
+        "gasUsed": 504200
+      }
+    },
+    "inverse": {
+      "proofs": 30,
+      "provingMs": {
+        "count": 30,
+        "mean": 1082.2821900000001,
+        "median": 1117.4902499999998,
+        "sampleStandardDeviation": 147.88153769806553,
+        "min": 572.7996,
+        "max": 1250.9212,
+        "bootstrap95Mean": [
+          1024.6455755000002,
+          1127.3772274166665
+        ]
+      },
+      "offchainVerificationMs": {
+        "count": 30,
+        "mean": 14.170919999999999,
+        "median": 14.2804,
+        "sampleStandardDeviation": 2.260629414703058,
+        "min": 7.5678,
+        "max": 19.4245,
+        "bootstrap95Mean": [
+          13.350484333333336,
+          14.950764583333335
+        ]
+      },
+      "localEvmGas": {
+        "count": 30,
+        "mean": 241803,
+        "median": 241805,
+        "sampleStandardDeviation": 13.856406460551018,
+        "min": 241763,
+        "max": 241823,
+        "bootstrap95Mean": [
+          241798.19,
+          241807.8
+        ]
+      },
+      "registryChallengeGas": {
+        "count": 30,
+        "mean": 56403,
+        "median": 56405,
+        "sampleStandardDeviation": 4.54858826147342,
+        "min": 56393,
+        "max": 56405,
+        "bootstrap95Mean": [
+          56401.4,
+          56404.6
+        ]
+      },
+      "registryResolutionGas": {
+        "count": 30,
+        "mean": 267491.4,
+        "median": 267493,
+        "sampleStandardDeviation": 12.499931034292509,
+        "min": 267457,
+        "max": 267505,
+        "bootstrap95Mean": [
+          267487,
+          267495.8
+        ]
+      },
+      "peakRssBytes": {
+        "count": 30,
+        "mean": 4425721992.533334,
+        "median": 4561795072,
+        "sampleStandardDeviation": 270135964.70696205,
+        "min": 3881689088,
+        "max": 4692582400,
+        "bootstrap95Mean": [
+          4326555098.453333,
+          4513342518.613334
+        ]
+      },
+      "r1cs": {
+        "curve": "bn128",
+        "constraints": 15224,
+        "wires": 15209,
+        "publicInputs": 5,
+        "privateInputs": 26,
+        "publicOutputs": 0
+      },
+      "deployment": {
+        "address": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+        "transactionHash": "0x5a39e4f61cfc131264d66d3643846f024797043d4638196c384c0994ff1c454e",
+        "gasUsed": 435430
+      }
+    },
+    "coordinate": {
+      "proofs": 30,
+      "provingMs": {
+        "count": 30,
+        "mean": 17917.620899999998,
+        "median": 18372.084,
+        "sampleStandardDeviation": 2121.0379090064826,
+        "min": 10333.6066,
+        "max": 20498.2769,
+        "bootstrap95Mean": [
+          17062.582414083332,
+          18558.04727775
+        ]
+      },
+      "offchainVerificationMs": {
+        "count": 30,
+        "mean": 24.000073333333326,
+        "median": 25.38575,
+        "sampleStandardDeviation": 7.100127220517969,
+        "min": 9.5636,
+        "max": 34.4187,
+        "bootstrap95Mean": [
+          21.446895750000003,
+          26.40591358333333
+        ]
+      },
+      "localEvmGas": {
+        "count": 30,
+        "mean": 256042.6,
+        "median": 256047,
+        "sampleStandardDeviation": 14.262562520640264,
+        "min": 255999,
+        "max": 256059,
+        "bootstrap95Mean": [
+          256037.4,
+          256047.4
+        ]
+      },
+      "registryChallengeGas": {
+        "count": 30,
+        "mean": 76290.2,
+        "median": 76291,
+        "sampleStandardDeviation": 3.044497580429549,
+        "min": 76279,
+        "max": 76291,
+        "bootstrap95Mean": [
+          76289,
+          76291
+        ]
+      },
+      "registryResolutionGas": {
+        "count": 30,
+        "mean": 283291.4,
+        "median": 283293,
+        "sampleStandardDeviation": 15.352411918787814,
+        "min": 283245,
+        "max": 283305,
+        "bootstrap95Mean": [
+          283285.8,
+          283296.6
+        ]
+      },
+      "peakRssBytes": {
+        "count": 30,
+        "mean": 5274002500.266666,
+        "median": 5142923264,
+        "sampleStandardDeviation": 277087037.0755787,
+        "min": 5068480512,
+        "max": 5861941248,
+        "bootstrap95Mean": [
+          5183064562.346666,
+          5378595246.08
+        ]
+      },
+      "r1cs": {
+        "curve": "bn128",
+        "constraints": 499306,
+        "wires": 499542,
+        "publicInputs": 7,
+        "privateInputs": 874,
+        "publicOutputs": 0
+      },
+      "deployment": {
+        "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+        "transactionHash": "0xc3c30ff7e5282e8761e810604112e635c2d70588ce7bafc69f7421839fd26dc0",
+        "gasUsed": 504020
+      }
+    }
+  },
+  "bundle": {
+    "provingMs": {
+      "count": 30,
+      "mean": 48882.72168666668,
+      "median": 50268.57175,
+      "sampleStandardDeviation": 5116.258928738033,
+      "min": 29389.0381,
+      "max": 53109.491200000004,
+      "bootstrap95Mean": [
+        46858.308387083336,
+        50450.895858
+      ]
+    },
+    "localEvmGas": {
+      "count": 30,
+      "mean": 988697.2,
+      "median": 988706,
+      "sampleStandardDeviation": 28.525125041280535,
+      "min": 988634,
+      "max": 988754,
+      "bootstrap95Mean": [
+        988687.2,
+        988707.2
+      ]
+    },
+    "registryChallengeGas": {
+      "count": 30,
+      "mean": 285243.4,
+      "median": 285249,
+      "sampleStandardDeviation": 11.245228873339709,
+      "min": 285213,
+      "max": 285249,
+      "bootstrap95Mean": [
+        285239,
+        285247
+      ]
+    },
+    "registryResolutionGas": {
+      "count": 30,
+      "mean": 1090519,
+      "median": 1090523,
+      "sampleStandardDeviation": 24.880403589142613,
+      "min": 1090463,
+      "max": 1090559,
+      "bootstrap95Mean": [
+        1090510.2,
+        1090527.4
+      ]
+    }
+  },
+  "interpretation": "Each row benchmarks one randomly challenged transition. Total transcript assurance is optimistic and depends on DA plus at least one honest challenger; bundle gas is diagnostic, not per-epoch mandatory gas."
+}

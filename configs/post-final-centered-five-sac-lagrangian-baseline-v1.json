@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "extendsProtocolConfig": "configs/post-final-centered-five-dagger-sac-development-v1.json",
+  "protocolVersion": "centered-five-independent-sac-lagrangian-v1",
+  "status": "predeclared-independent-empirical-constrained-sac-comparator",
+  "researchQuestion": "How does CHARON compare with an independently trained SAC-Lagrangian policy under the identical 26D causal observation, centered-five action mapping, one-epoch activation delay, bounded simplex and +/-4 per-epoch action envelope?",
+  "seedGovernance": {
+    "canonicalAlgorithmAndTrainingSeeds": [941,942,943,944,945],
+    "frozenDevelopmentGateSeeds": [951,952,953,954,955,956,957,958,959,960],
+    "consumedDiagnosticSeeds": [891,892,893,894,895,896,897,898,899,900],
+    "smokeOnlyAlgorithmSeed": 9961,
+    "smokeOnlyEvaluationSeed": 9962,
+    "lockedValidationSeeds": [901,902,903,904,905,906,907,908,909,910,911,912,913,914,915,916,917,918,919,920],
+    "lockedFinalSeeds": [921,922,923,924,925,926,927,928,929,930,931,932,933,934,935,936,937,938,939,940]
+  },
+  "runtimeArchitecture": {
+    "daoSetsWeightsEveryEpoch": false,
+    "mpcProvidesRuntimeActions": false,
+    "teacherProvidesRuntimeActions": false,
+    "initializationOnly": "independent seeded random initialization; no CHARON, DAgger, federated, MPC or DAO checkpoint",
+    "updateEquation": "accepted_w[k+1] = bounded_centered_five(w[k], action[k])",
+    "atomicSwapAfterVerification": false,
+    "rejectedUpdateFallsBackTo": "not applicable; empirical safe-RL comparator does not use the CHARON expected-score shield",
+    "emergencyBootstrapFallbackIsNotRoutineControl": true
+  },
+  "trainingAssistance": {
+    "causalOptimizerDemonstrations": false,
+    "teacherAvailableAtRuntime": false,
+    "demonstrationEpisodesPerAlgorithmSeed": 0,
+    "behaviorCloningPretrainGradientSteps": 0,
+    "behaviorCloningCoefficientAtSacStart": 0,
+    "behaviorCloningCoefficientAtSacEnd": 0,
+    "dagger": {
+      "enabled": false,
+      "rounds": 0,
+      "actorRolloutEpisodesPerRound": 0,
+      "behaviorCloningStepsPerRound": 0
+    }
+  },
+  "safetyShield": {
+    "enabled": false,
+    "mayReplaceActionWithMpc": false,
+    "mayReplaceActionWithDao": false,
+    "mayReplaceActionWithTeacher": false
+  },
+  "empiricalSafeRlComparator": {
+    "enabled": true,
+    "algorithm": "SAC-Lagrangian",
+    "rewardCritics": 2,
+    "constraintCostCritics": 2,
+    "terminalConstraintCostField": "aggregateOperationalViolation",
+    "constraintCostScale": 1,
+    "episodeConstraintCostBudget": 0.25,
+    "constraintCostTiming": "zero on the first 14 controlled transitions and aggregateOperationalViolation on the terminal transition",
+    "primalReward": "dense base-utility contribution minus movement cost; the environment terminal constraint penalty is removed from Q_reward to avoid double counting with lambda*Q_cost",
+    "dualScaleJustification": "uniform replay over 15 transitions uses the equivalent per-transition limit episodeConstraintCostBudget/15",
+    "independentInitialization": true,
+    "charonTeacher": false,
+    "dagger": false,
+    "federatedInitialization": false,
+    "formalSafetyGuarantee": false,
+    "claimScope": "empirical constrained-RL comparator only"
+  },
+  "training": {
+    "episodesPerAlgorithmSeed": 200,
+    "epochTransitionsPerEpisode": 15,
+    "expectedTransitionsPerAlgorithmSeed": 3000,
+    "actorHiddenUnits": [128,128],
+    "criticHiddenUnits": [128,128],
+    "actorLearningRate": 0.00005,
+    "criticLearningRate": 0.0003,
+    "costCriticLearningRate": 0.0003,
+    "lambdaLearningRate": 0.005,
+    "initialLambda": 0.1,
+    "maximumLambda": 100,
+    "constraintCostLimitPerTransition": 0.016666666666666666,
+    "targetEntropy": -4,
+    "maximumHyperparameterConfigurations": 1
+  },
+  "evaluation": {
+    "commonRandomNumbers": true,
+    "onlineGradientUpdates": false,
+    "teacherAvailable": false,
+    "includeTrainingAssistanceOnlyBaseline": false,
+    "includeBcOnlyBaseline": false,
+    "includeCentralizedInitializationBaseline": false,
+    "comparators": ["retuned_best_static","rate_aligned_causal_mpc","sac_lagrangian","rate_aligned_expected_dynamic_witness"],
+    "mpcIsComparatorOnly": true,
+    "witnessIsNonDeployableCeiling": true,
+    "allDynamicPoliciesUseSameActionEnvelope": true
+  },
+  "developmentPilotLock": {
+    "enabled": false,
+    "noEnsembleBeforePilotReview": false
+  },
+  "decisionRules": {
+    "passDecision": "EMPIRICAL_SAC_LAGRANGIAN_DIAGNOSTIC_PASS",
+    "failDecisions": [
+      "EMPIRICAL_SAC_LAGRANGIAN_INFERIOR_STOP",
+      "EMPIRICAL_SAC_LAGRANGIAN_UNSTABLE_STOP"
+    ]
+  },
+  "outputDefaults": {
+    "seedDomain": "CENTERED5_SAC_LAGRANGIAN_V1",
+    "trainingFolder": "scenario5-independent-sac-lagrangian",
+    "evaluationFolder": "scenario1-independent-sac-lagrangian",
+    "smokeTrainingRunId": "centered-five-sac-lagrangian-training-smoke-01",
+    "trainingRunId": "centered-five-independent-sac-lagrangian-training-canonical-01",
+    "smokeEvaluationRunId": "centered-five-sac-lagrangian-gate-smoke-01",
+    "evaluationRunId": "centered-five-independent-sac-lagrangian-gate-diagnostic-01",
+    "trainingScenario": "centered_five_independent_sac_lagrangian_training",
+    "evaluationScenario": "centered_five_independent_sac_lagrangian_frozen_diagnostic_gate"
+  },
+  "governance": {
+    "diagnosticEvaluationSharedAcrossNewBaselines": true,
+    "freezeBeforeReadingSeeds951To960": true,
+    "validationAndFinalHardBlocked": true,
+    "oldEvidenceModified": false
+  }
+}

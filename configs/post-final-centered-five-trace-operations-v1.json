@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "post-final-centered-five-trace-operations-v1",
+  "status": "post-final-operational-diagnostic-no-public-transaction",
+  "fraudProofProfile": "configs/scenario3-centered-five-geometric-median-fraud-proof-v1.json",
+  "localBenchmark": "evidence/scenario3/scenario3-centered-five-geometric-median-fraud-proof-canonical-02/summary.json",
+  "publicTestnetEvidence": "evidence/scenario3/scenario3-centered-five-geometric-median-testnet-canonical-01/manifest.json",
+  "serialization": {
+    "coordinateBytes": 4,
+    "distanceAccumulatorBytes": 16,
+    "distanceBytes": 16,
+    "inverseWeightBytes": 8,
+    "commitmentBytes": 32,
+    "chunkBytes": 65536,
+    "retrievalSamples": 256
+  },
+  "outputDefaults": {
+    "folder": "post-final-centered-five-trace-operations",
+    "runId": "centered-five-trace-operations-canonical-02"
+  },
+  "claimBoundary": {
+    "measured": "deterministic canonical byte-layout materialization, local chunk localization/retrieval, and observed Base Sepolia challenge/resolution gas",
+    "notMeasured": "public DA-provider publication latency/cost, permissionless challenger competition, or economically calibrated bond equilibrium",
+    "dataAvailabilityAssumptionRetained": true
+  }
+}

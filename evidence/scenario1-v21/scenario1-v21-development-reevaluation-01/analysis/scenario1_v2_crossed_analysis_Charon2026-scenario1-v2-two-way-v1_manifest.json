@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "runId": "scenario1_v2_crossed_analysis_Charon2026-scenario1-v2-two-way-v1",
+  "scenario": "scenario1_v2_crossed_analysis",
+  "seed": "Charon2026-scenario1-v2-two-way-v1",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-07-27T14:08:30.680Z",
+  "config": {
+    "inputDir": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\scenario1-v21\\scenario1-v21-development-reevaluation-01",
+    "bootstrapSeed": "Charon2026-scenario1-v2-two-way-v1",
+    "bootstrapRepetitions": 10000,
+    "independentClusters": [
+      "training_model_seed",
+      "evaluation_workload_seed"
+    ]
+  },
+  "files": [
+    "policy_summary.csv",
+    "paired_charon_effects.csv",
+    "charon_model_summary.csv",
+    "recovery_summary.csv",
+    "analysis.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

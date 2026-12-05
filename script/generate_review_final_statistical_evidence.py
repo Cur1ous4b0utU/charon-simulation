@@ -31,6 +31,12 @@ DEFAULT_EVIDENCE = (
     / "review-phase11-final-statistics"
     / "intrinsic-four-final-statistical-expansion-canonical-01"
 )
+DEFAULT_ALIGNMENT_EVIDENCE = (
+    ROOT
+    / "evidence"
+    / "review-phase11-mpc-rate-alignment-audit"
+    / "intrinsic-four-mpc-rate-init-factorial-01"
+)
 DEFAULT_OUTPUT = ROOT / "assets" / "current"
 STEM = "final_statistical_evidence"
 PNG_DPI = 300
@@ -38,6 +44,7 @@ PNG_DPI = 300
 BLUE = "#0072B2"
 ORANGE = "#D55E00"
 GREEN = "#009E73"
+SKY = "#56B4E9"
 PURPLE = "#CC79A7"
 GRAY = "#666666"
 LIGHT = "#D9E2EC"
@@ -132,12 +139,14 @@ def interval(entry):
 def configure_style() -> None:
     plt.rcParams.update(
         {
-            "font.family": "DejaVu Sans",
-            "font.size": 9.5,
-            "axes.titlesize": 11.5,
-            "axes.labelsize": 10,
-            "figure.titlesize": 14,
-            "legend.fontsize": 8.5,
+            "font.family": "serif",
+            "font.serif": ["Times New Roman", "Times", "DejaVu Serif"],
+            "font.size": 8,
+            "axes.titlesize": 8,
+            "axes.labelsize": 8,
+            "xtick.labelsize": 7,
+            "ytick.labelsize": 7,
+            "legend.fontsize": 7,
             "axes.spines.top": False,
             "axes.spines.right": False,
             "pdf.fonttype": 42,
@@ -145,16 +154,35 @@ def configure_style() -> None:
     )
 
 
-def policy_panel(ax, gate) -> None:
+def validate_alignment(gate, alignment) -> None:
+    if alignment.get("decision") != "PHASE11A_RATE_ALIGNED_MPC_NON_INFERIOR_PASS":
+        raise ValueError("Unexpected Phase-11A decision")
+    reproduction = alignment["reproduction"]
+    original = gate["contrasts"]["charon_minus_finite_causal_mpc"]
+    reproduced = reproduction["charonMinusMpc"]
+    for key in ("estimate", "lower", "upper", "confidence"):
+        if not close(float(original[key]), float(reproduced[key])):
+            raise ValueError(f"Phase-11A did not reproduce Phase 11 for {key}")
+    if float(reproduction["maximumAbsoluteCellUtilityError"]) != 0:
+        raise ValueError("Phase-11A cell reproduction is not exact")
+    if int(reproduction["maximumRelaySequenceDisagreement"]) != 0:
+        raise ValueError("Phase-11A relay-sequence reproduction is not exact")
+    if alignment.get("fairPrimaryBranch") != "B" or alignment.get("fairPrimaryClassification") != "PASS_NON_INFERIOR":
+        raise ValueError("Unexpected fair primary branch/classification")
+
+
+def policy_panel(ax, gate, alignment) -> None:
     rows = [
         ("Refined static", "charon_minus_continuous_refined_static", BLUE),
-        ("Finite causal MPC", "charon_minus_finite_causal_mpc", ORANGE),
-        ("ByzPG-inspired RL", "charon_minus_byzpg_inspired", GREEN),
-        ("Objective-matched\ncausal optimizer", "charon_minus_objective_equal_transitions", PURPLE),
+        ("Finite MPC\n(rate 4, matched authority)", "alignment_B", GREEN),
+        ("Finite MPC\n(rate 8, sensitivity)", "charon_minus_finite_causal_mpc", ORANGE),
+        ("ByzPG-inspired\nRFA-SAC", "charon_minus_byzpg_inspired", SKY),
+        ("Objective\nequal-transitions", "charon_minus_objective_equal_transitions", PURPLE),
     ]
     y = np.arange(len(rows))
     for index, (_, key, color) in enumerate(rows):
-        estimate, low, high = interval(gate["contrasts"][key])
+        entry = alignment["charonMinusMpc"]["charon_minus_B"] if key == "alignment_B" else gate["contrasts"][key]
+        estimate, low, high = interval(entry)
         ax.errorbar(
             estimate,
             index,
@@ -171,7 +199,7 @@ def policy_panel(ax, gate) -> None:
     ax.set_xlim(-0.0142, 0.0162)
     ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{x:+.3f}"))
     ax.set_xlabel("CHARON − comparator constrained utility")
-    ax.set_title("(a) Held-out policy contrasts")
+    ax.set_title("(a)", fontweight="bold")
     ax.grid(axis="x", alpha=0.25)
 
 
@@ -196,18 +224,8 @@ def gate_panel(ax, gate) -> None:
     ax.axhline(0, color="#222222", linewidth=1)
     ax.set_xticks(range(len(entries)), [entry[0] for entry in entries])
     ax.set_ylabel("Current gate − no gate (×10⁻⁴)")
-    ax.set_title("(b) Empirical gate trade-off")
+    ax.set_title("(b)", fontweight="bold")
     ax.grid(axis="y", alpha=0.25)
-    ax.text(
-        0.98,
-        0.04,
-        "lower violation is favorable",
-        transform=ax.transAxes,
-        ha="right",
-        va="bottom",
-        fontsize=8,
-        color=GRAY,
-    )
 
 
 def robustness_panel(ax, gate, attack_means) -> None:
@@ -229,54 +247,45 @@ def robustness_panel(ax, gate, attack_means) -> None:
     ax.plot(x, overall_values, marker="D", markersize=6.5, linewidth=2.4, color="#222222", label="Attack macro")
     contrast = gate["terminalRoundRobustness"]["contrasts"]["weiszfeld_minus_fedavg_relay_disagreement"]
     ax.text(
-        0.50,
-        0.96,
+        0.97,
+        0.94,
         f"macro difference: {100 * contrast['estimate']:+.2f} pp\n"
         f"95% CI [{100 * contrast['lower']:+.2f}, {100 * contrast['upper']:+.2f}]",
         transform=ax.transAxes,
-        ha="center",
+        ha="right",
         va="top",
-        fontsize=8.2,
+        fontsize=7,
         color="#222222",
     )
     ax.set_xticks(x, ["FedAvg", "Weiszfeld-10"])
     ax.set_xlim(-0.18, 1.18)
     ax.set_ylabel("Relay-selection disagreement (%)")
-    ax.set_title("(c) Terminal-round robustness")
+    ax.set_title("(c)", fontweight="bold")
     ax.grid(axis="y", alpha=0.25)
     ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=2)
 
 
-def build_figure(gate, validation):
-    fig, axes = plt.subplots(1, 3, figsize=(15.2, 5.0), constrained_layout=True)
-    policy_panel(axes[0], gate)
+def build_figure(gate, alignment, validation):
+    fig, axes = plt.subplots(1, 3, figsize=(7.15, 2.75), constrained_layout=True)
+    policy_panel(axes[0], gate, alignment)
     gate_panel(axes[1], gate)
     robustness_panel(axes[2], gate, validation["attackMeans"])
-    fig.suptitle("Final held-out evidence: control, empirical gate, and aggregation robustness")
-    fig.text(
-        0.5,
-        -0.035,
-        "Points are paired estimates; bars are predeclared confidence intervals. "
-        "Policy intervals are multiplicity-adjusted except the objective-matched diagnostic.",
-        ha="center",
-        va="top",
-        fontsize=8.5,
-        color=GRAY,
-    )
     return fig
 
 
-def summary_rows(gate):
+def summary_rows(gate, alignment):
     rows = []
     policy_labels = [
         ("policy", "CHARON - refined static", "charon_minus_continuous_refined_static", "constrained utility"),
-        ("policy", "CHARON - finite causal MPC", "charon_minus_finite_causal_mpc", "constrained utility"),
-        ("policy", "CHARON - ByzPG-inspired RL", "charon_minus_byzpg_inspired", "constrained utility"),
-        ("policy", "CHARON - objective-matched causal optimizer", "charon_minus_objective_equal_transitions", "constrained utility"),
+        ("policy", "CHARON - finite causal MPC (rate 8 sensitivity)", "charon_minus_finite_causal_mpc", "constrained utility"),
+        ("policy", "CHARON - ByzPG-inspired RFA-SAC", "charon_minus_byzpg_inspired", "constrained utility"),
+        ("policy", "CHARON - objective equal-transitions", "charon_minus_objective_equal_transitions", "constrained utility"),
     ]
     for family, label, key, endpoint in policy_labels:
         entry = gate["contrasts"][key]
         rows.append((family, label, endpoint, entry["estimate"], entry["lower"], entry["upper"], entry["confidence"]))
+    entry = alignment["charonMinusMpc"]["charon_minus_B"]
+    rows.insert(1, ("policy", "CHARON - finite causal MPC (rate 4 matched authority)", "constrained utility", entry["estimate"], entry["lower"], entry["upper"], entry["confidence"]))
     for label, key in [("Current gate - no gate", "utility"), ("Current gate - no gate", "aggregateOperationalViolation")]:
         entry = gate["gateRisk"][key]
         endpoint = "constrained utility" if key == "utility" else "aggregate operational violation"
@@ -288,35 +297,43 @@ def summary_rows(gate):
     return rows
 
 
-def write_table(path: Path, gate) -> None:
+def write_table(path: Path, gate, alignment) -> None:
     with path.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.writer(handle, lineterminator="\n")
         writer.writerow(["family", "contrast", "endpoint", "estimate", "ci_low", "ci_high", "confidence"])
-        writer.writerows(summary_rows(gate))
+        writer.writerows(summary_rows(gate, alignment))
 
 
-def write_provenance(path: Path, evidence: Path, source_hashes: dict, validation: dict) -> None:
+def write_provenance(path: Path, evidence: Path, alignment_evidence: Path, source_hashes: dict, validation: dict) -> None:
     contents = f"""# Final statistical evidence figure
 
-Caption: Held-out comparison of CHARON with static, causal, and independently
-trained learned comparators; the retained empirical gate's utility/risk
+Caption: Held-out comparison of CHARON with static, matched-authority and
+stronger-rate causal MPC, an objective equal-transitions diagnostic, and an
+independently trained learned comparator; the retained empirical gate's utility/risk
 trade-off; and terminal-round relay-selection disagreement under three
 representative model-update attacks. Points are paired estimates and interval
-bars are the predeclared confidence intervals. Confirmatory policy intervals
-are Bonferroni-adjusted 98.3333% intervals; the objective-matched causal
-diagnostic and the gate/robustness intervals are 95% intervals.
+bars are frozen confidence intervals. Policy intervals are Bonferroni-adjusted
+98.3333% intervals; the objective equal-transitions diagnostic and the
+gate/robustness intervals are 95% intervals. The rate-4 MPC comparison is the
+matched-authority primary comparison under the previously frozen -0.003
+non-inferiority margin; the adverse rate-8 result remains visible as a
+stronger-comparator sensitivity.
 
 Data provenance: generated directly from the frozen gate plus raw policy-cell
 and terminal-robustness tables in `{evidence.relative_to(ROOT).as_posix()}`.
 The generator validates 14,400 policy rows (2,400 per policy), 14,400
 robustness rows, all raw policy point estimates, and both raw operator means
 against the gate before writing any artifact.
+The generator also validates exact reproduction of the original finite-MPC
+branch against `{alignment_evidence.relative_to(ROOT).as_posix()}` before adding
+the rate-aligned branch.
 
 Source SHA-256:
 
 - `gate.json`: `{source_hashes['gate.json']}`
 - `policy-cells.csv`: `{source_hashes['policy-cells.csv']}`
 - `terminal-robustness.csv`: `{source_hashes['terminal-robustness.csv']}`
+- `Phase-11A gate.json`: `{source_hashes['phase11a-gate.json']}`
 
 Regenerate from the repository root (the wrapper selects a compatible Python
 runtime without changing package metadata):
@@ -336,10 +353,12 @@ PASS/BOUND dashboard; interpretation remains in the protocol/results text.
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--evidence-dir", type=Path, default=DEFAULT_EVIDENCE)
+    parser.add_argument("--alignment-evidence-dir", type=Path, default=DEFAULT_ALIGNMENT_EVIDENCE)
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT)
     args = parser.parse_args()
 
     evidence = args.evidence_dir.resolve()
+    alignment_evidence = args.alignment_evidence_dir.resolve()
     output = args.output_dir.resolve()
     sources = {
         "gate.json": evidence / "gate.json",
@@ -349,21 +368,27 @@ def main() -> None:
     for path in sources.values():
         if not path.is_file():
             raise FileNotFoundError(path)
+    alignment_gate_path = alignment_evidence / "gate.json"
+    if not alignment_gate_path.is_file():
+        raise FileNotFoundError(alignment_gate_path)
 
     gate = read_json(sources["gate.json"])
     policy_rows = read_csv(sources["policy-cells.csv"])
     robustness_rows = read_csv(sources["terminal-robustness.csv"])
     validation = validate_raw_evidence(gate, policy_rows, robustness_rows)
+    alignment = read_json(alignment_gate_path)
+    validate_alignment(gate, alignment)
     source_hashes = {name: sha256(path) for name, path in sources.items()}
+    source_hashes["phase11a-gate.json"] = sha256(alignment_gate_path)
 
     configure_style()
     output.mkdir(parents=True, exist_ok=True)
-    fig = build_figure(gate, validation)
+    fig = build_figure(gate, alignment, validation)
     for suffix in ("png", "pdf"):
         fig.savefig(output / f"{STEM}.{suffix}", dpi=PNG_DPI, bbox_inches="tight", facecolor="white")
     plt.close(fig)
-    write_table(output / f"{STEM}.csv", gate)
-    write_provenance(output / f"{STEM}.README.md", evidence, source_hashes, validation)
+    write_table(output / f"{STEM}.csv", gate, alignment)
+    write_provenance(output / f"{STEM}.README.md", evidence, alignment_evidence, source_hashes, validation)
 
     alias_dir = ROOT / "assets"
     alias_dir.mkdir(parents=True, exist_ok=True)

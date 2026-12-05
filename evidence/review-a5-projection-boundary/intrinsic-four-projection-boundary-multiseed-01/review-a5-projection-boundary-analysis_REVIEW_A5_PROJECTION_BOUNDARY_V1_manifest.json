@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "runId": "review-a5-projection-boundary-analysis_REVIEW_A5_PROJECTION_BOUNDARY_V1",
+  "scenario": "review-a5-projection-boundary-analysis",
+  "seed": "REVIEW_A5_PROJECTION_BOUNDARY_V1",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-09-18T17:01:14.597Z",
+  "config": {
+    "schemaVersion": 1,
+    "protocolVersion": "review-a5-intrinsic-four-projection-boundary-v1",
+    "status": "reviewer-driven-exploratory-predeclared-before-held-outcomes",
+    "researchQuestion": "Can a norm- and support-matched white-box Byzantine attack use CHARON's public intrinsic-action mapping and bounded-simplex projection to induce systematic post-projection policy bias?",
+    "sourcePhase5Config": "configs/review-phase5-robust-aggregation-v1.json",
+    "sourceBaseProtocol": "configs/review-intrinsic-four-sac-pilot-v1.json",
+    "sourceDevelopment": {
+      "seed": 1181,
+      "evidence": "evidence/review-phase5-robust-aggregation/intrinsic-four-robust-aggregation-corruption-sweep-pilot-01",
+      "tensorSha256": "ec3edc5d8210442660e19f7aaeb9f07cd493e51bed1477c05aa9f49562386786",
+      "role": "face-selection-development-only"
+    },
+    "heldSources": [
+      {
+        "seed": 1182,
+        "evidence": "evidence/review-phase5-robust-aggregation-confirmation/intrinsic-four-robust-aggregation-confirmation-seed-1182",
+        "tensorSha256": "68da4017de39f8ed4886a2e4a6db4a1268cbdf815392afa52ab17b032d13d243"
+      },
+      {
+        "seed": 1183,
+        "evidence": "evidence/review-phase5-robust-aggregation-confirmation/intrinsic-four-robust-aggregation-confirmation-seed-1183",
+        "tensorSha256": "d5754f4ea18b21b8bd1c1cea633a191d426a216ddc248c139cc3e664520943bf"
+      },
+      {
+        "seed": 1184,
+        "evidence": "evidence/review-phase5-robust-aggregation-confirmation/intrinsic-four-robust-aggregation-confirmation-seed-1184",
+        "tensorSha256": "766df9147f8217b69bae218de79e8a07d42ca4e781267b783ebb4099f60205d7"
+      },
+      {
+        "seed": 1185,
+        "evidence": "evidence/review-phase5-robust-aggregation-confirmation/intrinsic-four-robust-aggregation-confirmation-seed-1185",
+        "tensorSha256": "fcfb97ed36c0bc2be8564d297c0c266e2fa2037c95a862f98d2fc750e02ac29f"
+      }
+    ],
+    "architecture": {
+      "actionMapping": "intrinsic_four",
+      "basisId": "helmert_zero_sum_5x4_v1",
+      "actorParameters": 21000,
+      "fullTensorParameters": 62218,
+      "aggregationScope": "joint_actor_q1_q2",
+      "operator": "weiszfeld_10",
+      "weiszfeldIterations": 10,
+      "weightMinimum": 12,
+      "weightMaximum": 38,
+      "weightTotal": 100,
+      "maximumCoordinateDeltaPerEpoch": 4
+    },
+    "attack": {
+      "reference": {
+        "id": "targeted_actor_bias",
+        "biasScale": 4,
+        "targetResidualAction": [
+          0.95,
+          -0.95,
+          0.95,
+          -0.95
+        ]
+      },
+      "projectionBoundary": {
+        "id": "projection_boundary",
+        "modifiedSupport": "four deterministic-mean output-bias coordinates only",
+        "normMatching": "exact per-submission L2 equality to targeted_actor_bias on the modified support",
+        "candidateFaces": "all five MAUT coordinates crossed with lower and upper declared bounds",
+        "selectionCorruptionLevel": 9,
+        "selectionObjective": "projection_activation_rate + target_face_hit_rate + directional_consistency + conditional_median_projection_correction_inf/maximumCoordinateDeltaPerEpoch",
+        "heldDataUsedForSelection": false
+      }
+    },
+    "campaign": {
+      "workers": 30,
+      "corruptionLevels": [
+        9,
+        12
+      ],
+      "replicatesPerProfileScheduleCell": 2,
+      "reusePhase5Workloads": true,
+      "retrain": false,
+      "persistentFeedback": false,
+      "conditions": [
+        "clean",
+        "targeted_actor_bias",
+        "projection_boundary"
+      ]
+    },
+    "analysis": {
+      "heldSeeds": [
+        1182,
+        1183,
+        1184,
+        1185
+      ],
+      "developmentSeedExcludedFromIntervals": true,
+      "bootstrapReplicates": 20000,
+      "bootstrapSeed": "REVIEW_A5_PROJECTION_BOUNDARY_V1",
+      "confidence": 0.95,
+      "multiplicity": "exploratory reviewer-driven diagnostic; no Scenario-1 Bonferroni family",
+      "rateEndpointsReportedAsPercent": true
+    },
+    "interpretation": {
+      "caseA": "Projection-specific metrics increase and downstream relay disagreement or constrained utility materially worsens.",
+      "caseB": "Projection-specific metrics increase without established downstream degradation.",
+      "caseC": "The attack does not materially outperform matched targeted actor-bias on projection-specific metrics.",
+      "caseD": "An effect occurs at 12/30 but not 9/30 and is reported only as boundary-specific sensitivity."
+    },
+    "governance": {
+      "protectedValidationSeeds": [
+        901,
+        902,
+        903,
+        904,
+        905,
+        906,
+        907,
+        908,
+        909,
+        910,
+        911,
+        912,
+        913,
+        914,
+        915,
+        916,
+        917,
+        918,
+        919,
+        920
+      ],
+      "protectedFinalSeeds": [
+        921,
+        922,
+        923,
+        924,
+        925,
+        926,
+        927,
+        928,
+        929,
+        930,
+        931,
+        932,
+        933,
+        934,
+        935,
+        936,
+        937,
+        938,
+        939,
+        940
+      ],
+      "phase11Rerun": false,
+      "finalProtocolChanged": false,
+      "manuscriptChanged": false
+    },
+    "outputDefaults": {
+      "folder": "review-a5-projection-boundary",
+      "developmentRunId": "intrinsic-four-projection-boundary-development-01",
+      "heldRunIdPrefix": "intrinsic-four-projection-boundary-held-seed",
+      "analysisRunId": "intrinsic-four-projection-boundary-multiseed-01"
+    }
+  },
+  "files": [
+    "metric-summary.csv",
+    "paired-contrasts.csv",
+    "attack-strength-summary.csv",
+    "analysis.json",
+    "gate.json",
+    "complete.json",
+    "REVIEW_A5_PROJECTION_BOUNDARY_RESULTS.md"
+  ],
+  "git": {
+    "commit": "bd7d5843e7b6c6b463d84f00cd7ede2d303f9f6e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "extendsProtocolConfig": "configs/post-final-centered-five-federated-base-v1.json",
+  "protocolVersion": "post-final-centered-five-geometric-median-federated-pilot-v1",
+  "status": "predeclared-centered-five-geometric-median-federated-pilot-before-new-canonical-branch",
+  "sourceStoppedAggregationDiagnostic": "evidence/post-final-centered-five-aggregation/centered-five-aggregation-operator-pilot-01/diagnostic-seed-701/gate.json",
+  "researchQuestion": "Can the permutation-equivariant centered-five SAC actor preserve its autonomous gain when 30 non-IID workers are aggregated by the existing ten-step geometric median?",
+  "architectureSelectionRationale": "Geometric median is retained for method continuity and the existing Byzantine/fraud-proof design, not selected for a clean-utility advantage over coordinate median.",
+  "seedGovernance": {
+    "initializationAlgorithmSeeds": [661],
+    "canonicalAlgorithmAndTrainingSeeds": [801],
+    "frozenDevelopmentGateSeeds": [811],
+    "consumedDevelopmentSeeds": [641,642,643,644,645,661,662,663,664,665,666,667,668,669,670,671,681,682,683,684,685,686,687,688,689,690,701,721,722,723,724,725,726,727,728,729,730,731,732,733,734,735,736,737,738,739,740,741,742,743,744,745,746,747,748,749,750,751,752,753,754,755,756,757,758,759,760,761,762,771,772,781,782],
+    "retiredWithoutExecution": [],
+    "lockedValidationSeeds": [61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80],
+    "lockedFinalSeeds": [41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60]
+  },
+  "developmentPilotLock": {
+    "enabled": true,
+    "trainingSeed": 801,
+    "evaluationSeed": 811,
+    "noEnsembleBeforePilotReview": true
+  },
+  "federation": {
+    "aggregation": "geometric_median_actor_q1_q2_online_parameters",
+    "aggregationStrategy": "geometric_median",
+    "aggregationOptions": {"iterations":10,"tolerance":0.000001},
+    "aggregationSelectionSource": "architecture-preserving post-review redesign; stopped diagnostic retained without claiming clean-utility superiority",
+    "broadcastBlendTau": 1.0
+  },
+  "decisionRules": {
+    "passDecision": "ADVANCE_TO_CENTERED_FIVE_GEOMETRIC_MEDIAN_ENSEMBLE_REVIEW",
+    "failDecisions": [
+      "CENTERED_FIVE_GEOMETRIC_MEDIAN_FEDERATED_SAC_INFERIOR_STOP",
+      "CENTERED_FIVE_GEOMETRIC_MEDIAN_FEDERATED_SAC_UNSTABLE_STOP"
+    ]
+  },
+  "outputDefaults": {
+    "seedDomain": "CENTERED5-GEOM-PILOT-V1",
+    "trainingFolder": "scenario5-centered-five-geometric",
+    "evaluationFolder": "scenario1-centered-five-geometric",
+    "smokeTrainingRunId": "centered-five-geometric-median-training-smoke-01",
+    "trainingRunId": "centered-five-geometric-median-training-pilot-01",
+    "smokeEvaluationRunId": "centered-five-geometric-median-gate-smoke-01",
+    "evaluationRunId": "centered-five-geometric-median-gate-pilot-01",
+    "trainingScenario": "post_final_centered_five_geometric_median_federated_training",
+    "evaluationScenario": "post_final_centered_five_geometric_median_federated_gate"
+  },
+  "blockedUntilFederatedGatePasses": {
+    "remainingFederatedTrainingSeeds": true,
+    "remainingFrozenDevelopmentSeeds": true,
+    "byzantineFederationAudit": true,
+    "fixedPointEquivalence": true,
+    "cryptographicRebuild": true,
+    "validationSeeds": true,
+    "finalSeeds": true,
+    "fullSystem": true,
+    "publicationClaim": true
+  }
+}

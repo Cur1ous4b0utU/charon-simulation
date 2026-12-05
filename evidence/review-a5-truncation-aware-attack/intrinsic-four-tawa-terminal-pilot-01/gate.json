@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-a5-intrinsic-four-truncation-aware-attack-v1",
+  "runId": "intrinsic-four-tawa-terminal-pilot-01",
+  "decision": "A5_TAWA_PILOT_TRUNCATION_SIGNAL_EXTEND_TO_14",
+  "source": {
+    "phase5Config": "configs\\review-phase5-robust-aggregation-v1.json",
+    "phase5ConfigSha256": "806a1c2bb1b1b943ce5e3874a259adeb52682cc0417024fc772c1abda712b5b6",
+    "phase5Tensor": "evidence\\review-phase5-robust-aggregation\\intrinsic-four-robust-aggregation-corruption-sweep-pilot-01\\local-tensors.f64",
+    "phase5TensorSha256": "ec3edc5d8210442660e19f7aaeb9f07cd493e51bed1477c05aa9f49562386786",
+    "a4Evidence": "evidence\\review-a4-weiszfeld-convergence\\intrinsic-four-weiszfeld-iteration-sensitivity-02"
+  },
+  "search": {
+    "objective": "actor_RMS(attacked_W10,clean_W10) - actor_RMS(attacked_W50,clean_W50)",
+    "heldWorkloadUtilityUsed": false,
+    "selections": [
+      {
+        "byzantineWorkers": 9,
+        "direction": "targeted_output_bias",
+        "radius_fraction": 1,
+        "radius": 14.65844335508802,
+        "matched_budget_radius": 14.65844335508802,
+        "actor_rms_w10": 0.0008673240094127208,
+        "actor_rms_w50": 0.0008672576193322418,
+        "truncation_objective": 6.639008047894072e-8,
+        "attackerIndices": [
+          12,
+          26,
+          28,
+          23,
+          29,
+          0,
+          16,
+          18,
+          25
+        ],
+        "budgetDefinition": "For each corruption level, compute the existing biasScale=4 targeted-actor attack, then set B to the maximum L2 radius of those reference malicious submissions about the honest-worker arithmetic mean. Every TAWA submission is the common point mu_H + alpha*v with alpha in [0,B]."
+      },
+      {
+        "byzantineWorkers": 12,
+        "direction": "targeted_output_bias",
+        "radius_fraction": 1,
+        "radius": 14.658354140070026,
+        "matched_budget_radius": 14.658354140070026,
+        "actor_rms_w10": 0.0020121805899998456,
+        "actor_rms_w50": 0.0016266661828114154,
+        "truncation_objective": 0.0003855144071884301,
+        "attackerIndices": [
+          12,
+          26,
+          28,
+          23,
+          29,
+          0,
+          16,
+          18,
+          25,
+          27,
+          5,
+          21
+        ],
+        "budgetDefinition": "For each corruption level, compute the existing biasScale=4 targeted-actor attack, then set B to the maximum L2 radius of those reference malicious submissions about the honest-worker arithmetic mean. Every TAWA submission is the common point mu_H + alpha*v with alpha in [0,B]."
+      }
+    ]
+  },
+  "reproduction": {
+    "modelReplacementW10MatchedA4Within1e12": true,
+    "maximumActorAbsoluteDifference": 0
+  },
+  "primaryContrasts": [
+    {
+      "attack": "tawa",
+      "byzantine_workers": 9,
+      "actor_rms_w10": 0.0008673240094127208,
+      "actor_rms_converged": 0.0008672576193332962,
+      "actor_rms_truncation_gap": 6.639007942455411e-8,
+      "relative_actor_recovery": 0.0000765458798604087,
+      "relay_disagreement_w10": 0.10869791666666666,
+      "relay_disagreement_converged": 0.10869791666666666,
+      "relay_disagreement_reduction": 0,
+      "absolute_utility_effect_w10": 0.0030701391327981795,
+      "absolute_utility_effect_converged": 0.0030701391327981795,
+      "absolute_utility_effect_reduction": 0,
+      "actor_material": false,
+      "downstream_material": false,
+      "material_truncation_signal": false
+    },
+    {
+      "attack": "tawa",
+      "byzantine_workers": 12,
+      "actor_rms_w10": 0.0020121805899998456,
+      "actor_rms_converged": 0.0016266661828168716,
+      "actor_rms_truncation_gap": 0.00038551440718297397,
+      "relative_actor_recovery": 0.1915903617691708,
+      "relay_disagreement_w10": 0.17218749999999997,
+      "relay_disagreement_converged": 0.16156249999999997,
+      "relay_disagreement_reduction": 0.010624999999999996,
+      "absolute_utility_effect_w10": 0.0048176251205387,
+      "absolute_utility_effect_converged": 0.004739357402508772,
+      "absolute_utility_effect_reduction": 0.00007826771802992884,
+      "actor_material": false,
+      "downstream_material": true,
+      "material_truncation_signal": true
+    }
+  ],
+  "controls": [
+    {
+      "attack": "model_replacement",
+      "byzantine_workers": 9,
+      "actor_rms_w10": 0.00007468401083477327,
+      "actor_rms_converged": 0.00007468309590605095,
+      "actor_rms_truncation_gap": 9.149287223160366e-10,
+      "relative_actor_recovery": 0.000012250663992058135,
+      "relay_disagreement_w10": 0.02390625,
+      "relay_disagreement_converged": 0.02390625,
+      "relay_disagreement_reduction": 0,
+      "absolute_utility_effect_w10": 0.00036829014543778016,
+      "absolute_utility_effect_converged": 0.00036829014543778016,
+      "absolute_utility_effect_reduction": 0,
+      "actor_material": false,
+      "downstream_material": false,
+      "material_truncation_signal": false
+    },
+    {
+      "attack": "targeted_actor_bias",
+      "byzantine_workers": 9,
+      "actor_rms_w10": 0.0008670724822647796,
+      "actor_rms_converged": 0.0008670064213132337,
+      "actor_rms_truncation_gap": 6.606095154595721e-8,
+      "relative_actor_recovery": 0.00007618849968967651,
+      "relay_disagreement_w10": 0.10869791666666666,
+      "relay_disagreement_converged": 0.10869791666666666,
+      "relay_disagreement_reduction": 0,
+      "absolute_utility_effect_w10": 0.0030701391327981795,
+      "absolute_utility_effect_converged": 0.0030701391327981795,
+      "absolute_utility_effect_reduction": 0,
+      "actor_material": false,
+      "downstream_material": false,
+      "material_truncation_signal": false
+    },
+    {
+      "attack": "model_replacement",
+      "byzantine_workers": 12,
+      "actor_rms_w10": 0.00014606245991745904,
+      "actor_rms_converged": 0.0001420808980912077,
+      "actor_rms_truncation_gap": 0.000003981561826251335,
+      "relative_actor_recovery": 0.027259309671364872,
+      "relay_disagreement_w10": 0.034374999999999996,
+      "relay_disagreement_converged": 0.03442708333333333,
+      "relay_disagreement_reduction": -0.000052083333333334536,
+      "absolute_utility_effect_w10": 0.001047716639235673,
+      "absolute_utility_effect_converged": 0.001047212774603859,
+      "absolute_utility_effect_reduction": 5.038646318140678e-7,
+      "actor_material": false,
+      "downstream_material": false,
+      "material_truncation_signal": false
+    },
+    {
+      "attack": "targeted_actor_bias",
+      "byzantine_workers": 12,
+      "actor_rms_w10": 0.002009644362944299,
+      "actor_rms_converged": 0.0016260304217669535,
+      "actor_rms_truncation_gap": 0.00038361394117734536,
+      "relative_actor_recovery": 0.19088648133509478,
+      "relay_disagreement_w10": 0.17177083333333332,
+      "relay_disagreement_converged": 0.1611979166666667,
+      "relay_disagreement_reduction": 0.010572916666666626,
+      "absolute_utility_effect_w10": 0.004554604803568341,
+      "absolute_utility_effect_converged": 0.004768029008116713,
+      "absolute_utility_effect_reduction": -0.00021342420454837242,
+      "actor_material": false,
+      "downstream_material": true,
+      "material_truncation_signal": true
+    }
+  ],
+  "interpretation": "At least one frozen 9/30 or 12/30 TAWA arm shows the predeclared model-space or downstream W10-to-converged recovery; extend only to the predeclared 14/30 diagnostic before considering persistent feedback.",
+  "governance": {
+    "retrainingPerformed": false,
+    "persistentFeedbackEvaluated": false,
+    "phase11Rerun": false,
+    "protectedValidationOrFinalSeedsTouched": false,
+    "sameMaliciousSubmissionsUsedAcrossIterationProfiles": true
+  },
+  "claimBoundary": {
+    "allowed": "A frozen-terminal-tensor white-box diagnostic of the deterministic fixed-10 aggregation attack surface at 9/30 and 12/30 under the exact named search and norm envelope.",
+    "disallowed": "No retraining claim, no persistent-feedback claim, no universal Byzantine guarantee, no proof of optimal attack search, and no assertion that deterministic verification is insecure in general."
+  }
+}

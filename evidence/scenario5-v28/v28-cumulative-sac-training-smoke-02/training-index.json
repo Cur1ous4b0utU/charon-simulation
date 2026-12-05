@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.8.0-cumulative-residual-sac-development",
+  "canonical": false,
+  "smoke": true,
+  "algorithmSeeds": [
+    141
+  ],
+  "episodes": 6,
+  "transactions": 400,
+  "completedModels": 1,
+  "actorHashes": [
+    {
+      "algorithmSeed": 141,
+      "sha256": "9caf44a3cbbe1234a0b261bc89ba0c786f67cf90be579371cdc34c4b5848959f"
+    }
+  ],
+  "daoRuntimeActions": false,
+  "mpcRuntimeActions": false,
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

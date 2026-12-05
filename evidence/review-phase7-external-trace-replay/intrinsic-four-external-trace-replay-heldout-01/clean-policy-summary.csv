@@ -1,0 +1,4 @@
+policy,actor_count,decisions,mean_realized_operational_utility,success_rate,availability_rate,provider_switch_count,provider_switch_rate,mean_oracle_regret
+strongest_static,1,42,0.8245808177438118,1,1,0,0,0
+charon,5,210,0.8130647008063872,1,1,0,0,0
+objective_matched_causal,1,42,0.857152199005056,1,1,0,0,0

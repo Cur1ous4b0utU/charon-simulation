@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-intrinsic-four-sac-pilot-v1",
+  "algorithmSeed": 1191,
+  "rounds": [
+    {
+      "round": 1,
+      "rolloutEpisodes": 6,
+      "actorVisitedTransitions": 18,
+      "accumulatedDemonstrations": 24,
+      "precloneActorTeacherMse": 0.3650770662574516,
+      "cloningSteps": 5,
+      "steps": 5,
+      "firstLoss": 0.35348719358444214,
+      "finalLoss": 0.3417975604534149,
+      "meanLoss": 0.38398112654685973
+    }
+  ]
+}

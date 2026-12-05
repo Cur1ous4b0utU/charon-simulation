@@ -1,0 +1,58 @@
+{
+  "measuredProofs": 3,
+  "allProofs": 3,
+  "generationMs": {
+    "count": 3,
+    "mean": 1452.9959666666666,
+    "median": 1000.4178,
+    "p95": 2228.4927299999995,
+    "sampleStandardDeviation": 789.7787667452976,
+    "min": 993.6246,
+    "max": 2364.9455
+  },
+  "offchainVerificationMs": {
+    "count": 3,
+    "mean": 261.79613333333333,
+    "median": 317.461,
+    "p95": 360.13954,
+    "sampleStandardDeviation": 139.5113958649018,
+    "min": 103.0458,
+    "max": 364.8816
+  },
+  "proofJsonBytes": {
+    "count": 3,
+    "mean": 1244,
+    "median": 1244,
+    "p95": 1244,
+    "sampleStandardDeviation": 0,
+    "min": 1244,
+    "max": 1244
+  },
+  "peakRssBytes": {
+    "count": 3,
+    "mean": 163644757.33333334,
+    "median": 184459264,
+    "p95": 185771622.4,
+    "sampleStandardDeviation": 37321722.666519955,
+    "min": 120557568,
+    "max": 185917440
+  },
+  "onchainEstimatedGas": {
+    "count": 3,
+    "mean": 191738,
+    "median": 191734,
+    "p95": 191744.8,
+    "sampleStandardDeviation": 6.928203230275509,
+    "min": 191734,
+    "max": 191746
+  },
+  "onchainGasUsed": {
+    "count": 3,
+    "mean": 189070,
+    "median": 189066,
+    "p95": 189076.8,
+    "sampleStandardDeviation": 6.928203230275509,
+    "min": 189066,
+    "max": 189078
+  }
+}

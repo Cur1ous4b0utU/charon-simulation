@@ -1,0 +1,11 @@
+resource,measured_or_exact_value,boundary
+Host/runtime,"Windows 10.0.26200; x64; Node 20.11.0; 16 logical CPUs; 16,870,006,784 B RAM","Capacity, not peak use"
+ML backend,TensorFlow.js pure JavaScript,No native tfjs-node/GPU telemetry
+Central training,"20 seeds; 60,000 learned transitions; 50,020 SAC batches",6.10 summed job-h; 3.06 wall-h
+CHARON federation,"20 x 30 workers x 20 rounds; 180,000 transitions; 142,200 SAC batches",11.93 summed job-h; 5.98 wall-h
+ByzPG-inspired training,"20 x 30 workers x 20 rounds; 180,000 transitions",6.96 summed job-h; 2.65 wall-h
+Final evaluation,"14,400 policy cells; 180,000 decision rows; 14,400 robustness rows",0.56 wall-h at parallelism 3
+End-to-end final campaign,Approximately 12.26 wall-h,Excludes smoke/debug runs
+MPC alignment audit,480 comparator cells,0.135 wall-h
+Local disk,"1,304.19 MiB for final campaign + MPC audit",Before immutable packaging
+Peak RAM / peak VRAM,NOT_CAPTURED,Must not be inferred from host capacity

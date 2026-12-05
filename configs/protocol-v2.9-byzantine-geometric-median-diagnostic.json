@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.9-byzantine-geometric-median-operator-diagnostic",
+  "status": "predeclared-after-passed-v2.8.9-development-gate-before-byzantine-audit",
+  "sourceBaseProtocol": "configs/protocol-v2.8.7-coverage-aware-federated-sac-development.json",
+  "sourcePassedDevelopmentGate": "evidence/scenario1-v289/v289-geometric-median-federated-sac-gate-canonical-01/gate.json",
+  "sourceCentralizedTrainingDir": "evidence/scenario5-v285/v285-dagger-conservative-sac-training-pilot-01",
+  "researchQuestion": "When identical real SAC worker tensors are corrupted, does the selected geometric-median server operator preserve the clean aggregate and its task utility below the 50-percent breakdown boundary?",
+  "seedGovernance": {
+    "initializationAlgorithmSeeds": [241,242,243,244,245,246,247,248,249,250],
+    "diagnosticSeeds": [341,342,343,344,345,346,347,348,349,350],
+    "pilotDiagnosticSeed": 341,
+    "consumedDevelopmentSeeds": [141,151,161,171,181,191,201,211,221,231,241,242,243,244,245,246,247,248,249,250,251,261,271,281,291,301,311,312,313,314,315,316,317,318,319,320,321,322,323,324,325,326,327,328,329,330],
+    "lockedValidationSeeds": [61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80],
+    "lockedFinalSeeds": [41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60]
+  },
+  "diagnostic": {
+    "workers": 30,
+    "rounds": 20,
+    "transactionsPerWorkerEpisode": 1600,
+    "evaluationRounds": [5,10,15,20],
+    "replicatesPerProfileScheduleCell": 5,
+    "aggregation": {"strategy":"geometric_median","iterations":10,"tolerance":0.000001},
+    "attacks": ["sign_flip","model_replacement","alie"],
+    "byzantineWorkerCounts": [1,5,9,15],
+    "requiredPassWorkerCounts": [1,5,9],
+    "boundaryCharacterizationWorkerCount": 15,
+    "attackParameters": {"signFlipScale":5,"replacementScale":10,"alieZ":1.5},
+    "commonLocalModelsAcrossConditions": true,
+    "nestedDeterministicAttackerSets": true,
+    "candidateBroadcastDisabled": true,
+    "attackFeedbackDisabled": true,
+    "roundAnchor": "exact paired V2.8.5 centralized actor plus common fresh critics",
+    "lowerConfidenceZ": 1.645,
+    "advanceCriteria": {
+      "minimumPairedLcbUtilityDeltaVersusClean": -0.003,
+      "minimumWorstCellMeanUtilityDeltaVersusClean": -0.005,
+      "maximumMeanParameterNrmseVersusClean": 0.5
+    }
+  },
+  "outputDefaults": {
+    "seedDomain": "V29-BYZANTINE",
+    "folder": "v29-byzantine-aggregation-audit",
+    "smokeRunId": "v29-byzantine-geometric-median-smoke-01",
+    "pilotRunId": "v29-byzantine-geometric-median-pilot-01",
+    "scenario": "v29_byzantine_geometric_median_operator_diagnostic"
+  },
+  "blockedUntilOperatorAuditPasses": {
+    "endToEndPoisonedFederation": true,
+    "validationSeeds": true,
+    "finalSeeds": true,
+    "cryptographicRebuild": true,
+    "fullSystem": true,
+    "publicationClaim": true
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-a2-intrinsic-four-equal-compute-v1",
+  "smoke": true,
+  "decision": "REVIEW_A2_SMOKE_PASS",
+  "protocol": {
+    "matchedAuthorityRate": 4,
+    "targetCount": 38,
+    "nonInferiorityMargin": -0.003,
+    "oldObjectiveEqualWallReused": false,
+    "wallClockPortabilityClaim": false
+  },
+  "timing": {
+    "charonMedianMs": 4.6422,
+    "charonP95Ms": 4.6422,
+    "charonP99Ms": 4.6422,
+    "fullMpcMedianMs": 34.9772,
+    "fullMpcP95Ms": 34.9772,
+    "fullMpcP99Ms": 34.9772,
+    "fullMpcMedianSlowdown": 7.53461720735858,
+    "samples": 1
+  },
+  "frontierSummary": [
+    {
+      "frontier_type": "candidate_count",
+      "budget_label": "4",
+      "cells": 1,
+      "mean_constrained_utility": 0.4755396524672625,
+      "median_decision_ms": 5.7027,
+      "p95_decision_ms": 5.7027,
+      "p99_decision_ms": 5.7027,
+      "mean_evaluations_per_decision": 4,
+      "maximum_budget_overrun_ms": 0
+    },
+    {
+      "frontier_type": "candidate_count",
+      "budget_label": "full",
+      "cells": 1,
+      "mean_constrained_utility": 0.5155482674147306,
+      "median_decision_ms": 33.6045,
+      "p95_decision_ms": 33.6045,
+      "p99_decision_ms": 33.6045,
+      "mean_evaluations_per_decision": 39,
+      "maximum_budget_overrun_ms": 0
+    },
+    {
+      "frontier_type": "wall_clock",
+      "budget_label": "1x",
+      "cells": 1,
+      "mean_constrained_utility": 0.4755396524672625,
+      "median_decision_ms": 4.1591,
+      "p95_decision_ms": 4.1591,
+      "p99_decision_ms": 4.1591,
+      "mean_evaluations_per_decision": 6,
+      "maximum_budget_overrun_ms": 0
+    }
+  ],
+  "contrasts": [
+    {
+      "frontier_type": "candidate_count",
+      "budget_label": "4",
+      "estimate": -0.005108128143830881,
+      "lower": -0.005108128143830881,
+      "upper": -0.005108128143830881,
+      "confidence": 0.95,
+      "replicates": 500,
+      "classification": "FAIL_INFERIOR"
+    },
+    {
+      "frontier_type": "candidate_count",
+      "budget_label": "full",
+      "estimate": -0.04511674309129898,
+      "lower": -0.04511674309129898,
+      "upper": -0.04511674309129898,
+      "confidence": 0.95,
+      "replicates": 500,
+      "classification": "FAIL_INFERIOR"
+    },
+    {
+      "frontier_type": "wall_clock",
+      "budget_label": "1x",
+      "estimate": -0.005108128143830881,
+      "lower": -0.005108128143830881,
+      "upper": -0.005108128143830881,
+      "confidence": 0.95,
+      "replicates": 500,
+      "classification": "FAIL_INFERIOR"
+    }
+  ],
+  "primaryEqualWallContrast": {
+    "frontier_type": "wall_clock",
+    "budget_label": "1x",
+    "estimate": -0.005108128143830881,
+    "lower": -0.005108128143830881,
+    "upper": -0.005108128143830881,
+    "confidence": 0.95,
+    "replicates": 500,
+    "classification": "FAIL_INFERIOR"
+  },
+  "scope": "post-review diagnostic on frozen Phase-11 actors/workloads; no retraining or retuning"
+}

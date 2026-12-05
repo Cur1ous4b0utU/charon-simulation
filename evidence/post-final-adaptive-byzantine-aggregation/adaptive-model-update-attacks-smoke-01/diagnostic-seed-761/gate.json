@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "charon-post-final-adaptive-model-update-attacks-v1",
+  "status": "single-seed-development-paired-operator-diagnostic",
+  "canonical": false,
+  "diagnosticSeeds": [
+    761
+  ],
+  "initializationAlgorithmSeed": 241,
+  "operatorIsolation": {
+    "commonLocalModelsAcrossConditions": true,
+    "nestedDeterministicAttackerSets": true,
+    "candidateBroadcastDisabled": true,
+    "attackFeedbackDisabled": true,
+    "privateReplayPreserved": true
+  },
+  "attacks": [
+    "min_max",
+    "min_sum"
+  ],
+  "requiredPassWorkerCounts": [
+    3,
+    6,
+    9
+  ],
+  "boundaryCharacterizationWorkerCount": 12,
+  "conditions": [
+    {
+      "candidate": "clean",
+      "attack": "clean",
+      "byzantine_workers": 0,
+      "byzantine_fraction": 0,
+      "required_for_gate": false,
+      "observations": 6,
+      "mean_constrained_utility": -1.8934288975826001,
+      "paired_mean_utility_delta_vs_clean": 0,
+      "paired_se_utility_delta_vs_clean": 0,
+      "paired_lcb95_utility_delta_vs_clean": 0,
+      "minimum_cell_mean_utility_delta_vs_clean": 0,
+      "mean_parameter_nrmse_vs_clean": 0,
+      "mean_parameter_rms_vs_clean": 0,
+      "passed_predeclared_gate": true
+    },
+    {
+      "candidate": "min_max_b1",
+      "attack": "min_max",
+      "byzantine_workers": 1,
+      "byzantine_fraction": 0.16666666666666666,
+      "required_for_gate": false,
+      "observations": 6,
+      "mean_constrained_utility": -1.8934288975826001,
+      "paired_mean_utility_delta_vs_clean": 0,
+      "paired_se_utility_delta_vs_clean": 0,
+      "paired_lcb95_utility_delta_vs_clean": 0,
+      "minimum_cell_mean_utility_delta_vs_clean": 0,
+      "mean_parameter_nrmse_vs_clean": 0,
+      "mean_parameter_rms_vs_clean": 0,
+      "passed_predeclared_gate": true
+    },
+    {
+      "candidate": "min_max_b2",
+      "attack": "min_max",
+      "byzantine_workers": 2,
+      "byzantine_fraction": 0.3333333333333333,
+      "required_for_gate": false,
+      "observations": 6,
+      "mean_constrained_utility": -1.8934288975826001,
+      "paired_mean_utility_delta_vs_clean": 0,
+      "paired_se_utility_delta_vs_clean": 0,
+      "paired_lcb95_utility_delta_vs_clean": 0,
+      "minimum_cell_mean_utility_delta_vs_clean": 0,
+      "mean_parameter_nrmse_vs_clean": 19565.88809420745,
+      "mean_parameter_rms_vs_clean": 1.956588809420745e-8,
+      "passed_predeclared_gate": true
+    },
+    {
+      "candidate": "min_max_b3",
+      "attack": "min_max",
+      "byzantine_workers": 3,
+      "byzantine_fraction": 0.5,
+      "required_for_gate": true,
+      "observations": 6,
+      "mean_constrained_utility": -1.8934288975826001,
+      "paired_mean_utility_delta_vs_clean": 0,
+      "paired_se_utility_delta_vs_clean": 0,
+      "paired_lcb95_utility_delta_vs_clean": 0,
+      "minimum_cell_mean_utility_delta_vs_clean": 0,
+      "mean_parameter_nrmse_vs_clean": 20045252.352539737,
+      "mean_parameter_rms_vs_clean": 0.000020045252352539735,
+      "passed_predeclared_gate": false
+    },
+    {
+      "candidate": "min_sum_b1",
+      "attack": "min_sum",
+      "byzantine_workers": 1,
+      "byzantine_fraction": 0.16666666666666666,
+      "required_for_gate": false,
+      "observations": 6,
+      "mean_constrained_utility": -1.8934288975826001,
+      "paired_mean_utility_delta_vs_clean": 0,
+      "paired_se_utility_delta_vs_clean": 0,
+      "paired_lcb95_utility_delta_vs_clean": 0,
+      "minimum_cell_mean_utility_delta_vs_clean": 0,
+      "mean_parameter_nrmse_vs_clean": 0,
+      "mean_parameter_rms_vs_clean": 0,
+      "passed_predeclared_gate": true
+    },
+    {
+      "candidate": "min_sum_b2",
+      "attack": "min_sum",
+      "byzantine_workers": 2,
+      "byzantine_fraction": 0.3333333333333333,
+      "required_for_gate": false,
+      "observations": 6,
+      "mean_constrained_utility": -1.8934288975826001,
+      "paired_mean_utility_delta_vs_clean": 0,
+      "paired_se_utility_delta_vs_clean": 0,
+      "paired_lcb95_utility_delta_vs_clean": 0,
+      "minimum_cell_mean_utility_delta_vs_clean": 0,
+      "mean_parameter_nrmse_vs_clean": 19565.88809420745,
+      "mean_parameter_rms_vs_clean": 1.956588809420745e-8,
+      "passed_predeclared_gate": true
+    },
+    {
+      "candidate": "min_sum_b3",
+      "attack": "min_sum",
+      "byzantine_workers": 3,
+      "byzantine_fraction": 0.5,
+      "required_for_gate": true,
+      "observations": 6,
+      "mean_constrained_utility": -1.8934288975826001,
+      "paired_mean_utility_delta_vs_clean": 0,
+      "paired_se_utility_delta_vs_clean": 0,
+      "paired_lcb95_utility_delta_vs_clean": 0,
+      "minimum_cell_mean_utility_delta_vs_clean": 0,
+      "mean_parameter_nrmse_vs_clean": 20045256.189580254,
+      "mean_parameter_rms_vs_clean": 0.000020045256189580254,
+      "passed_predeclared_gate": false
+    }
+  ],
+  "criteria": {
+    "minimumPairedLcbUtilityDeltaVersusClean": -0.003,
+    "minimumWorstCellMeanUtilityDeltaVersusClean": -0.005,
+    "maximumMeanParameterNrmseVersusClean": 0.5
+  },
+  "decision": "ADAPTIVE_MODEL_UPDATE_PILOT_FAIL_LIMIT_ROBUSTNESS_CLAIM",
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false,
+  "cryptographicRebuildTouched": false,
+  "interpretation": "At least one predeclared attack below 50% Byzantine workers failed the paired operator gate; no robustness claim is authorized."
+}

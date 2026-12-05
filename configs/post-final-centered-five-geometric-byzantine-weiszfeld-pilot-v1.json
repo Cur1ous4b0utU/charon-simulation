@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "extendsProtocolConfig": "configs/post-final-centered-five-geometric-median-federated-ensemble-v1.json",
+  "protocolVersion": "post-final-centered-five-geometric-byzantine-weiszfeld-pilot-v1",
+  "diagnosticMode": "byzantine_operator",
+  "status": "predeclared-development-only-pilot-after-centered-five-geometric-ensemble-and-fixed-ood-audits",
+  "sourceBaseProtocol": "configs/post-final-centered-five-geometric-median-federated-ensemble-v1.json",
+  "sourcePassedDevelopmentGate": "evidence/scenario1-centered-five-geometric/centered-five-geometric-median-gate-development-01/gate.json",
+  "requiredPredecessorDecision": "ADVANCE_TO_CENTERED_FIVE_GEOMETRIC_MEDIAN_ENSEMBLE_REVIEW",
+  "sourceActorTrainingDir": "evidence/scenario5-centered-five-geometric/centered-five-geometric-median-training-ensemble-01",
+  "sourceActorProtocolPrefix": "post-final-centered-five-geometric-median-federated-pilot-v1",
+  "researchQuestion": "For the frozen permutation-equivariant centered-five actors, how different is the deployed ten-step joint geometric median from a converged and module-wise Weiszfeld solution, and how does that operator respond to paired model-update attacks at 9/30 workers with 15/30 retained only as a breakdown-boundary diagnostic?",
+  "correction": {
+    "supersedesOldActionAssumption": "The source actor has a five-dimensional centered action head; no dependent-fifth or four-action actor is loaded.",
+    "runtimeOperator": "joint geometric median over actor plus twin online critics, ten Weiszfeld steps",
+    "diagnosticAlternatives": [
+      "joint geometric median iterated to convergence",
+      "module-wise actor/Q1/Q2 geometric median at ten steps",
+      "module-wise actor/Q1/Q2 geometric median iterated to convergence"
+    ],
+    "claimScope": "single-seed paired development diagnostic; no validation, final, proof, or broad Byzantine claim"
+  },
+  "seedGovernance": {
+    "initializationAlgorithmSeeds": [801,802,803,804,805,806,807,808,809,810],
+    "diagnosticSeeds": [841,842,843,844,845,846,847,848,849,850],
+    "pilotDiagnosticSeed": 841,
+    "allowCanonicalEnsemble": false,
+    "followupFeedbackSeeds": [851,852,853,854,855,856,857,858,859,860],
+    "consumedDevelopmentSeeds": [
+      641,642,643,644,645,661,662,663,664,665,666,667,668,669,670,671,
+      681,682,683,684,685,686,687,688,689,690,701,
+      721,722,723,724,725,726,727,728,729,730,731,732,733,734,735,736,737,738,739,740,
+      741,742,743,744,745,746,747,748,749,750,751,752,753,754,755,756,757,758,759,760,
+      761,762,771,772,781,782,801,802,803,804,805,806,807,808,809,810,
+      811,812,813,814,815,816,817,818,819,820,
+      821,822,823,824,825,826,827,828,829,830,831,832,833,834,835,836,837,838,839,840
+    ],
+    "retiredWithoutExecution": [],
+    "lockedValidationSeeds": [901,902,903,904,905,906,907,908,909,910,911,912,913,914,915,916,917,918,919,920],
+    "lockedFinalSeeds": [921,922,923,924,925,926,927,928,929,930,931,932,933,934,935,936,937,938,939,940]
+  },
+  "diagnostic": {
+    "workers": 30,
+    "rounds": 20,
+    "transactionsPerWorkerEpisode": 1600,
+    "evaluationRounds": [5,10,15,20],
+    "replicatesPerProfileScheduleCell": 3,
+    "aggregation": {"strategy":"geometric_median","iterations":10,"tolerance":0.000001},
+    "attacks": ["sign_flip","model_replacement","alie","normalized","low_norm_collusion","min_max","min_sum"],
+    "byzantineWorkerCounts": [9,15],
+    "requiredPassWorkerCounts": [9],
+    "boundaryCharacterizationWorkerCount": 15,
+    "attackParameters": {
+      "signFlipScale": 5,
+      "replacementScale": 10,
+      "alieZ": 1.5,
+      "normalizedScale": 1.0,
+      "lowNormScale": 0.40,
+      "adaptiveBoundaryFraction": 0.99
+    },
+    "commonLocalModelsAcrossConditions": true,
+    "nestedDeterministicAttackerSets": true,
+    "candidateBroadcastDisabled": true,
+    "attackFeedbackDisabled": true,
+    "roundAnchor": "exact paired frozen centered-five federated actor plus common fresh critics",
+    "lowerConfidenceZ": 1.645,
+    "advanceCriteria": {
+      "minimumPairedLcbUtilityDeltaVersusClean": -0.003,
+      "minimumWorstCellMeanUtilityDeltaVersusClean": -0.005,
+      "maximumMeanParameterNrmseVersusClean": 0.5
+    },
+    "weiszfeldDiagnostics": {
+      "enabled": true,
+      "fixedIterations": 10,
+      "maximumIterations": 100,
+      "tolerance": 0.000001,
+      "conditionIds": ["clean","normalized_b9","min_max_b9"],
+      "moduleWise": true,
+      "reportingOnly": true,
+      "manualReviewRequiredBeforeFeedbackCampaign": true
+    },
+    "passDecision": "CENTERED_FIVE_GEOMETRIC_BYZANTINE_WEISZFELD_PILOT_PASS_REVIEW_BEFORE_FEEDBACK",
+    "failDecision": "CENTERED_FIVE_GEOMETRIC_BYZANTINE_WEISZFELD_PILOT_FAIL_LIMIT_CLAIMS"
+  },
+  "outputDefaults": {
+    "seedDomain": "CENTERED5-GEOM-BYZ-WEISZFELD-V1",
+    "folder": "post-final-centered-five-geometric-byzantine-weiszfeld",
+    "smokeRunId": "centered-five-geometric-byzantine-weiszfeld-smoke-01",
+    "pilotRunId": "centered-five-geometric-byzantine-weiszfeld-pilot-01",
+    "scenario": "post_final_centered_five_geometric_byzantine_weiszfeld_pilot"
+  },
+  "blockedUntilPilotReview": {
+    "remainingDiagnosticSeeds842To850": true,
+    "feedbackAttackSeeds851To860": true,
+    "validationSeeds901To920": true,
+    "finalSeeds921To940": true,
+    "cryptographicRebuild": true,
+    "fullSystem": true,
+    "publicationClaim": true
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "runId": "intrinsic-four-persistent-frl-closure-evaluation-smoke-04",
+  "scenario": "persistent-intrinsic-four-frl-closure-evaluation",
+  "seed": "7291|7292",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-25T07:11:39.844Z",
+  "config": {
+    "configPath": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\configs\\review-frl-baseline-persistent-closure-v1.json",
+    "trainingRunId": "intrinsic-four-persistent-frl-closure-smoke-01",
+    "conditions": [
+      "fedavg__normalized_b9__persistent"
+    ]
+  },
+  "files": [
+    "paired-held-evaluation.csv",
+    "condition-summary.csv",
+    "gate.json",
+    "complete.json"
+  ],
+  "git": {
+    "commit": "bd7d5843e7b6c6b463d84f00cd7ede2d303f9f6e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "runId": "local-e2e-canonical-01",
+  "provenance": "CONTROLLED_LOCAL_HARDHAT_PIPELINE_WITH_REAL_GROTH16_PROOFS",
+  "warning": "This benchmark uses twelve local Hardhat processes and synthetic fixed relay metrics. It measures controlled local pipeline performance, not public-network or physical cross-chain latency.",
+  "startedAtUtc": "2026-07-19T22:49:48.627Z",
+  "finishedAtUtc": "2026-07-20T01:02:29.482Z",
+  "configuration": {
+    "run": true,
+    "transactions": 100,
+    "trials": 10,
+    "concurrency": 25,
+    "warmup": 10,
+    "timeoutSeconds": 7200,
+    "pollMs": 250
+  },
+  "requestedMeasurementTransactions": 1000,
+  "completedMeasurementTransactions": 990,
+  "successRate": 0.99,
+  "independentUnit": "trial; transaction rows sharing a destination batch are not independent",
+  "sourceChainId": 31337,
+  "destinationChainId": 31337,
+  "software": {
+    "node": "v20.11.0",
+    "platform": "win32",
+    "architecture": "x64"
+  },
+  "hardware": {
+    "cpuModel": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalMemoryBytes": 16870006784
+  },
+  "files": [
+    "local_e2e_transactions.json",
+    "local_e2e_transactions.csv",
+    "local_e2e_batches.csv",
+    "local_e2e_trials.csv",
+    "prover_sc2rc_stage_events.jsonl",
+    "prover_rc2dc_stage_events.jsonl"
+  ]
+}

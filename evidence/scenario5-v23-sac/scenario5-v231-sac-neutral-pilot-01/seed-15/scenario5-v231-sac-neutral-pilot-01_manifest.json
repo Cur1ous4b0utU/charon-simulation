@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "runId": "scenario5-v231-sac-neutral-pilot-01",
+  "scenario": "scenario5_v23_federated_sac_training",
+  "seed": "15",
+  "provenance": "SYNTHETIC_NON_IID_FEDERATED_SAC_TRAINING",
+  "createdAtUtc": "2026-07-28T14:02:32.409Z",
+  "config": {
+    "runId": "scenario5-v231-sac-neutral-pilot-01",
+    "protocolVersion": "2.3.1-sac-neutral-centred-development-candidate",
+    "steps": 2700,
+    "workers": 30,
+    "rounds": 20,
+    "provenance": "SYNTHETIC_NON_IID_FEDERATED_SAC_TRAINING",
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false,
+    "proofStackTouched": false
+  },
+  "files": [
+    "scenario5_sac_convergence_v23_seed15.csv",
+    "scenario5_sac_decision_trace_v23_seed15.csv",
+    "scenario5_sac_model_v23_seed15.json",
+    "scenario5_sac_summary_v23_seed15.json",
+    "scenario5_sac_worker_trace_v23_seed15.csv"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

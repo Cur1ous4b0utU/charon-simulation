@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.9.1-feedback-aware-byzantine-geometric-median-pilot",
+  "experimentStage": "2.9.4-locked-final-clean-and-byzantine-evaluation",
+  "status": "locked-one-time-final-evaluation",
+  "canonical": true,
+  "validation": false,
+  "final": true,
+  "oneTimeEvaluation": true,
+  "algorithmSeeds": [
+    351,
+    352,
+    353,
+    354,
+    355
+  ],
+  "environmentSeeds": [
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60
+  ],
+  "observations": 2400,
+  "workloadCells": 120,
+  "bootstraps": {
+    "clean_vs_retuned_static": {
+      "mean": 0.011571018215406521,
+      "low": 0.009550474584639193,
+      "high": 0.013666674874830488,
+      "models": 5,
+      "cells": 120
+    },
+    "clean_vs_causal_mpc": {
+      "mean": -0.00029010312638403713,
+      "low": -0.0018199899507659835,
+      "high": 0.0012120743931591136,
+      "models": 5,
+      "cells": 120
+    },
+    "clean_vs_periodic_dao": {
+      "mean": 0.015460666766072032,
+      "low": 0.012822837988876921,
+      "high": 0.01834727136468575,
+      "models": 5,
+      "cells": 120
+    },
+    "clean_vs_event_dao": {
+      "mean": 0.01528783237701991,
+      "low": 0.01259144455719538,
+      "high": 0.018290938835343943,
+      "models": 5,
+      "cells": 120
+    },
+    "attacks_vs_paired_clean": {
+      "sign_flip": {
+        "mean": -0.00004402041305253882,
+        "low": -0.0003527951296136329,
+        "high": 0.000278913778825431,
+        "models": 5,
+        "cells": 120
+      },
+      "model_replacement": {
+        "mean": -0.00009197395889792173,
+        "low": -0.00047901117580073427,
+        "high": 0.0002418905797239181,
+        "models": 5,
+        "cells": 120
+      },
+      "alie": {
+        "mean": -0.00005308368844074809,
+        "low": -0.00041007598726119747,
+        "high": 0.000330896959364569,
+        "models": 5,
+        "cells": 120
+      }
+    }
+  },
+  "profileScheduleSummary": [
+    {
+      "relay_profile": "trace_grounded",
+      "schedule_family": "persistent_blocks",
+      "clean_minus_retuned_static": 0.005376454907327233,
+      "clean_minus_causal_mpc": -0.0019620652409308294,
+      "clean_minus_periodic_dao": 0.00808856285426354,
+      "clean_minus_event_dao": 0.008502524157649126,
+      "sign_flip_minus_clean": 0.00031594820528999033,
+      "model_replacement_minus_clean": 0.0003406462690543771,
+      "alie_minus_clean": 0.0004895541958063992
+    },
+    {
+      "relay_profile": "trace_grounded",
+      "schedule_family": "alternating_blocks",
+      "clean_minus_retuned_static": 0.0060890014856638764,
+      "clean_minus_causal_mpc": -0.0012577742683351344,
+      "clean_minus_periodic_dao": 0.010959698386460026,
+      "clean_minus_event_dao": 0.011296633347149533,
+      "sign_flip_minus_clean": -0.00030575015174620634,
+      "model_replacement_minus_clean": -0.000315239431642807,
+      "alie_minus_clean": -0.00015680702144319714
+    },
+    {
+      "relay_profile": "trace_grounded",
+      "schedule_family": "random_persistent",
+      "clean_minus_retuned_static": 0.014065292798954654,
+      "clean_minus_causal_mpc": -0.00004906799430794806,
+      "clean_minus_periodic_dao": 0.023151965979679653,
+      "clean_minus_event_dao": 0.023151965979679653,
+      "sign_flip_minus_clean": -0.0001172414065728461,
+      "model_replacement_minus_clean": -0.00029427047931725403,
+      "alie_minus_clean": -0.0004237448478095723
+    },
+    {
+      "relay_profile": "pareto_stress",
+      "schedule_family": "persistent_blocks",
+      "clean_minus_retuned_static": 0.015233031993746255,
+      "clean_minus_causal_mpc": -0.00120360020314578,
+      "clean_minus_periodic_dao": 0.01896918000193039,
+      "clean_minus_event_dao": 0.017980550381692165,
+      "sign_flip_minus_clean": -0.00030082541787209316,
+      "model_replacement_minus_clean": -0.0003800918659152119,
+      "alie_minus_clean": -0.0002813216021729975
+    },
+    {
+      "relay_profile": "pareto_stress",
+      "schedule_family": "alternating_blocks",
+      "clean_minus_retuned_static": 0.013942562089323114,
+      "clean_minus_causal_mpc": 0.00007252927412309096,
+      "clean_minus_periodic_dao": 0.013429078762919447,
+      "clean_minus_event_dao": 0.012629805784769889,
+      "sign_flip_minus_clean": -0.000029956657412461006,
+      "model_replacement_minus_clean": -0.00006358692970399482,
+      "alie_minus_clean": -0.00010528529822808774
+    },
+    {
+      "relay_profile": "pareto_stress",
+      "schedule_family": "random_persistent",
+      "clean_minus_retuned_static": 0.014719766017424038,
+      "clean_minus_causal_mpc": 0.002659359674292378,
+      "clean_minus_periodic_dao": 0.01816551461117911,
+      "clean_minus_event_dao": 0.01816551461117911,
+      "sign_flip_minus_clean": 0.00017370294999838332,
+      "model_replacement_minus_clean": 0.00016069868413736031,
+      "alie_minus_clean": 0.00015910244320296697
+    }
+  ],
+  "attackDiagnostics": {
+    "sign_flip": {
+      "bootstrapLcbWithinMargin": true,
+      "worstProfileScheduleWithinMargin": true,
+      "safetyVetoIncreaseWithinLimit": true,
+      "meanDeltaVsClean": -0.00004402041305253882,
+      "worstProfileScheduleDeltaVsClean": -0.00030575015174620634,
+      "safetyVetoRateIncreaseVsClean": 0.0010000000000000009
+    },
+    "model_replacement": {
+      "bootstrapLcbWithinMargin": true,
+      "worstProfileScheduleWithinMargin": true,
+      "safetyVetoIncreaseWithinLimit": true,
+      "meanDeltaVsClean": -0.00009197395889792173,
+      "worstProfileScheduleDeltaVsClean": -0.0003800918659152119,
+      "safetyVetoRateIncreaseVsClean": 0.00011111111111110957
+    },
+    "alie": {
+      "bootstrapLcbWithinMargin": true,
+      "worstProfileScheduleWithinMargin": true,
+      "safetyVetoIncreaseWithinLimit": true,
+      "meanDeltaVsClean": -0.00005308368844074809,
+      "worstProfileScheduleDeltaVsClean": -0.0004237448478095723,
+      "safetyVetoRateIncreaseVsClean": 0.0017777777777777792
+    }
+  },
+  "thresholds": {
+    "enabled": true,
+    "evaluationSeeds": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60
+    ],
+    "oneTimeEvaluation": true,
+    "architectureAndThresholdsFrozen": true,
+    "comparators": [
+      "retuned_best_static",
+      "causal_mpc",
+      "periodic_dao_delay_5",
+      "event_dao_delay_5",
+      "paired_clean"
+    ],
+    "twoWayBootstrapReplicates": 10000,
+    "minimumCleanGainOverStaticBootstrapLcb95": 0,
+    "cleanNonInferiorityToCausalMpcMargin": 0.003,
+    "minimumCleanGainOverPeriodicDaoBootstrapLcb95": 0,
+    "minimumCleanGainOverEventDaoBootstrapLcb95": 0,
+    "minimumAttackDeltaVsCleanBootstrapLcb95": -0.003,
+    "minimumWorstProfileScheduleAttackDeltaVsClean": -0.005,
+    "maximumAttackSafetyVetoRateIncreaseVsClean": 0.03,
+    "maximumMeanProfileScheduleCleanLossVsStatic": 0,
+    "maximumMeanProfileScheduleCleanLossVsMpc": 0.005,
+    "maximumMeanProfileScheduleCleanLossVsDao": 0.005
+  },
+  "criteria": {
+    "cleanSuperiorToRetunedStatic": true,
+    "cleanNonInferiorToCausalMpc": true,
+    "noProfileScheduleCleanLossVsStatic": true,
+    "boundedProfileScheduleCleanLossVsMpc": true,
+    "cleanSuperiorToPeriodicDao": true,
+    "cleanSuperiorToEventDao": true,
+    "boundedProfileScheduleCleanLossVsPeriodicDao": true,
+    "boundedProfileScheduleCleanLossVsEventDao": true,
+    "attacks": {
+      "sign_flip": true,
+      "model_replacement": true,
+      "alie": true
+    },
+    "finiteEvaluation": true
+  },
+  "decision": "FINAL_EVIDENCE_SUPPORTS_PREDECLARED_CLAIMS",
+  "validationSeedsTouched": true,
+  "finalSeedsTouched": true,
+  "cryptographicRebuildTouched": false,
+  "interpretation": "The untouched final evaluation supports the predeclared aggregate clean-performance and 9/30 feedback-aware Byzantine-training robustness claims. These results are synthetic controlled-simulation evidence and do not establish blockchain-protocol lifecycle superiority."
+}

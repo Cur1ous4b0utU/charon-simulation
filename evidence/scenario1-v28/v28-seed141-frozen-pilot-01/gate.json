@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.8.0-cumulative-residual-sac-development",
+  "status": "frozen-development-gate-not-validation-or-final-evidence",
+  "canonical": false,
+  "smoke": true,
+  "runtimeArchitecture": {
+    "cumulativeFromCurrentAcceptedWeights": true,
+    "daoRuntimeActions": false,
+    "mpcRuntimeActions": false,
+    "rejectedUpdateHoldsCurrent": true
+  },
+  "seedGovernance": {
+    "algorithmAndTrainingSeeds": [
+      141
+    ],
+    "frozenEnvironmentSeeds": [
+      151
+    ],
+    "validationSeedsUntouched": true,
+    "finalSeedsUntouched": true
+  },
+  "primaryBootstrapSacMinusStatic": {
+    "mean": -0.0014271373450156083,
+    "low": -0.011945322995929597,
+    "high": 0.0112272287020478,
+    "algorithms": 1,
+    "cells": 4
+  },
+  "secondaryBootstrapSacMinusCausalMpc": {
+    "mean": -0.03027443033162963,
+    "low": -0.053843220938051495,
+    "high": -0.006705639725207768,
+    "algorithms": 1,
+    "cells": 4
+  },
+  "aggregate": [
+    {
+      "policy": "retuned_best_static",
+      "observations": 4,
+      "mean_constrained_utility": 0.4238985703408964
+    },
+    {
+      "policy": "causal_mpc",
+      "observations": 4,
+      "mean_constrained_utility": 0.45274586332751043
+    },
+    {
+      "policy": "expected_dynamic_witness",
+      "observations": 4,
+      "mean_constrained_utility": 0.43443156445265046
+    },
+    {
+      "policy": "cumulative_sac",
+      "observations": 4,
+      "mean_constrained_utility": 0.42247143299588075
+    }
+  ],
+  "headroomCaptured": {
+    "numerator": -0.00142713734501565,
+    "denominator": 0.010532994111754068,
+    "ratio": -0.135492086093836
+  },
+  "profileScheduleSummary": [
+    {
+      "relay_profile": "trace_grounded",
+      "schedule_family": "persistent_blocks",
+      "sac_minus_static": -0.00963737502719908,
+      "sac_minus_causal_mpc": -0.044206259885164134
+    },
+    {
+      "relay_profile": "trace_grounded",
+      "schedule_family": "alternating_blocks",
+      "sac_minus_static": -0.014253270964660114,
+      "sac_minus_causal_mpc": -0.018684212356660623
+    },
+    {
+      "relay_profile": "pareto_stress",
+      "schedule_family": "persistent_blocks",
+      "sac_minus_static": 0,
+      "sac_minus_causal_mpc": -0.06348018199093886
+    },
+    {
+      "relay_profile": "pareto_stress",
+      "schedule_family": "alternating_blocks",
+      "sac_minus_static": 0.01818209661179676,
+      "sac_minus_causal_mpc": 0.005272932906245087
+    }
+  ],
+  "behavior": {
+    "safetyVetoRate": 0.5,
+    "meanAcceptedDeltaL1": 4.894141510128973
+  },
+  "criteria": {
+    "sacSuperiorToStatic": false,
+    "sacNonInferiorToCausalMpc": false,
+    "capturesWitnessHeadroom": false,
+    "noProfileScheduleLossVsStatic": false,
+    "boundedProfileScheduleLossVsMpc": false,
+    "safetyVetoRateAcceptable": true,
+    "actorDoesNotCollapseToHold": true,
+    "finiteTrainingAndEvaluation": true
+  },
+  "decision": "CENTRALIZED_CUMULATIVE_SAC_INFERIOR_STOP",
+  "interpretation": "Autonomous cumulative SAC failed at least one predeclared criterion; federation, proofs, validation, final evaluation, and publication claims remain blocked."
+}

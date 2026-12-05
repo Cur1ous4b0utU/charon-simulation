@@ -1,0 +1,419 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-phase5-intrinsic-four-noniid-sensitivity-v1",
+  "runId": "review-b7-noniid-ci-definition-01",
+  "status": "paired-noniid-multiseed-sensitivity",
+  "predeclarationCommit": "43c22a9",
+  "diagnosticSeeds": [
+    1182,
+    1183,
+    1184,
+    1185
+  ],
+  "regimes": [
+    {
+      "id": "low",
+      "privateRounds": [
+        1,
+        7,
+        13,
+        19
+      ],
+      "sharedCoverageRounds": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        17,
+        18,
+        20
+      ],
+      "sharedCoverageCellIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        0,
+        1,
+        2,
+        3
+      ],
+      "privateRoundFraction": 0.2
+    },
+    {
+      "id": "current",
+      "privateRounds": [
+        1,
+        4,
+        7,
+        10,
+        13,
+        16,
+        19,
+        20
+      ],
+      "sharedCoverageRounds": [
+        2,
+        3,
+        5,
+        6,
+        8,
+        9,
+        11,
+        12,
+        14,
+        15,
+        17,
+        18
+      ],
+      "sharedCoverageCellIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "privateRoundFraction": 0.4,
+      "source": "completed held-seed confirmation; no rerun"
+    },
+    {
+      "id": "high",
+      "privateRounds": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        10,
+        11,
+        13,
+        14,
+        16,
+        17,
+        19,
+        20
+      ],
+      "sharedCoverageRounds": [
+        3,
+        6,
+        9,
+        12,
+        15,
+        18
+      ],
+      "sharedCoverageCellIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "privateRoundFraction": 0.7
+    }
+  ],
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false,
+  "analysis": {
+    "regimeOperatorRows": [
+      {
+        "regime": "low",
+        "operator": "fedavg",
+        "estimate": 0.03862268518518519,
+        "ci95Low": 0.028707935474537035,
+        "ci95High": 0.04711812789351851,
+        "replicates": 20000
+      },
+      {
+        "regime": "low",
+        "operator": "weiszfeld_10",
+        "estimate": 0.018566261574074074,
+        "ci95Low": 0.011296223958333332,
+        "ci95High": 0.026449725115740733,
+        "replicates": 20000
+      },
+      {
+        "regime": "low",
+        "operator": "multi_krum",
+        "estimate": 0.02473090277777778,
+        "ci95Low": 0.019583297164351855,
+        "ci95High": 0.030044921874999995,
+        "replicates": 20000
+      },
+      {
+        "regime": "current",
+        "operator": "fedavg",
+        "estimate": 0.04083333333333333,
+        "ci95Low": 0.03173177083333333,
+        "ci95High": 0.051062102141203686,
+        "replicates": 20000
+      },
+      {
+        "regime": "current",
+        "operator": "weiszfeld_10",
+        "estimate": 0.016668113425925928,
+        "ci95Low": 0.008997359664351853,
+        "ci95High": 0.026258897569444425,
+        "replicates": 20000
+      },
+      {
+        "regime": "current",
+        "operator": "multi_krum",
+        "estimate": 0.01726417824074074,
+        "ci95Low": 0.01235376880787037,
+        "ci95High": 0.022364076967592586,
+        "replicates": 20000
+      },
+      {
+        "regime": "high",
+        "operator": "fedavg",
+        "estimate": 0.036313657407407406,
+        "ci95Low": 0.030364547164351854,
+        "ci95High": 0.04160304542824074,
+        "replicates": 20000
+      },
+      {
+        "regime": "high",
+        "operator": "weiszfeld_10",
+        "estimate": 0.012016782407407407,
+        "ci95Low": 0.009004593460648148,
+        "ci95High": 0.015101490162037018,
+        "replicates": 20000
+      },
+      {
+        "regime": "high",
+        "operator": "multi_krum",
+        "estimate": 0.018719618055555557,
+        "ci95Low": 0.014315574363425928,
+        "ci95High": 0.02399457465277777,
+        "replicates": 20000
+      }
+    ],
+    "regimeContrasts": [
+      {
+        "operator": "fedavg",
+        "endpoint": "macro_relay_disagreement",
+        "contrast": "low_minus_current",
+        "lowerIsBetter": true,
+        "estimate": -0.0022106481481481486,
+        "ci95Low": -0.010182327835648148,
+        "ci95High": 0.006535047743055553,
+        "replicates": 20000
+      },
+      {
+        "operator": "fedavg",
+        "endpoint": "macro_relay_disagreement",
+        "contrast": "high_minus_current",
+        "lowerIsBetter": true,
+        "estimate": -0.004519675925925926,
+        "ci95Low": -0.011854853877314817,
+        "ci95High": 0.0011458695023148099,
+        "replicates": 20000
+      },
+      {
+        "operator": "weiszfeld_10",
+        "endpoint": "macro_relay_disagreement",
+        "contrast": "low_minus_current",
+        "lowerIsBetter": true,
+        "estimate": 0.0018981481481481486,
+        "ci95Low": -0.012168800636574075,
+        "ci95High": 0.012510235821759249,
+        "replicates": 20000
+      },
+      {
+        "operator": "weiszfeld_10",
+        "endpoint": "macro_relay_disagreement",
+        "contrast": "high_minus_current",
+        "lowerIsBetter": true,
+        "estimate": -0.004651331018518518,
+        "ci95Low": -0.012122468171296297,
+        "ci95High": 0.0007856264467592562,
+        "replicates": 20000
+      },
+      {
+        "operator": "multi_krum",
+        "endpoint": "macro_relay_disagreement",
+        "contrast": "low_minus_current",
+        "lowerIsBetter": true,
+        "estimate": 0.007466724537037037,
+        "ci95Low": 0.0022424768518518523,
+        "ci95High": 0.012121057581018509,
+        "replicates": 20000
+      },
+      {
+        "operator": "multi_krum",
+        "endpoint": "macro_relay_disagreement",
+        "contrast": "high_minus_current",
+        "lowerIsBetter": true,
+        "estimate": 0.0014554398148148141,
+        "ci95Low": -0.001928566261574074,
+        "ci95High": 0.004612377025462952,
+        "replicates": 20000
+      }
+    ],
+    "operatorContrasts": [
+      {
+        "regime": "low",
+        "endpoint": "macro_relay_disagreement",
+        "contrast": "weiszfeld_10_minus_fedavg",
+        "lowerIsBetter": true,
+        "estimate": -0.02005642361111111,
+        "ci95Low": -0.029013346354166667,
+        "ci95High": -0.010740668402777787,
+        "replicates": 20000,
+        "robustImprovement": true
+      },
+      {
+        "regime": "low",
+        "endpoint": "macro_relay_disagreement",
+        "contrast": "multi_krum_minus_fedavg",
+        "lowerIsBetter": true,
+        "estimate": -0.013891782407407408,
+        "ci95Low": -0.021415002893518522,
+        "ci95High": -0.0058203125,
+        "replicates": 20000,
+        "robustImprovement": true
+      },
+      {
+        "regime": "current",
+        "endpoint": "macro_relay_disagreement",
+        "contrast": "weiszfeld_10_minus_fedavg",
+        "lowerIsBetter": true,
+        "estimate": -0.024165219907407408,
+        "ci95Low": -0.028873010706018516,
+        "ci95High": -0.020018735532407413,
+        "replicates": 20000,
+        "robustImprovement": true
+      },
+      {
+        "regime": "current",
+        "endpoint": "macro_relay_disagreement",
+        "contrast": "multi_krum_minus_fedavg",
+        "lowerIsBetter": true,
+        "estimate": -0.023569155092592595,
+        "ci95Low": -0.03034584780092593,
+        "ci95High": -0.01736537905092593,
+        "replicates": 20000,
+        "robustImprovement": true
+      },
+      {
+        "regime": "high",
+        "endpoint": "macro_relay_disagreement",
+        "contrast": "weiszfeld_10_minus_fedavg",
+        "lowerIsBetter": true,
+        "estimate": -0.024296875,
+        "ci95Low": -0.028383969907407408,
+        "ci95High": -0.020122974537037038,
+        "replicates": 20000,
+        "robustImprovement": true
+      },
+      {
+        "regime": "high",
+        "endpoint": "macro_relay_disagreement",
+        "contrast": "multi_krum_minus_fedavg",
+        "lowerIsBetter": true,
+        "estimate": -0.017594039351851852,
+        "ci95Low": -0.02219487847222222,
+        "ci95High": -0.012905056423611116,
+        "replicates": 20000,
+        "robustImprovement": true
+      }
+    ],
+    "cleanRetention": [
+      {
+        "regime": "low",
+        "endpoint": "clean_constrained_utility",
+        "contrast": "weiszfeld_10_minus_fedavg",
+        "margin": -0.003,
+        "estimate": 0.00010364763584642944,
+        "ci95Low": -0.00003780549291926159,
+        "ci95High": 0.0003195411042627365,
+        "replicates": 20000,
+        "nonInferior": true
+      },
+      {
+        "regime": "low",
+        "endpoint": "clean_constrained_utility",
+        "contrast": "multi_krum_minus_fedavg",
+        "margin": -0.003,
+        "estimate": 0.00005092665301825033,
+        "ci95Low": -0.00015840903374160433,
+        "ci95High": 0.0002986257368241779,
+        "replicates": 20000,
+        "nonInferior": true
+      },
+      {
+        "regime": "current",
+        "endpoint": "clean_constrained_utility",
+        "contrast": "weiszfeld_10_minus_fedavg",
+        "margin": -0.003,
+        "estimate": 0.0001523404421259524,
+        "ci95Low": -0.00003808324833051256,
+        "ci95High": 0.0004647518283391708,
+        "replicates": 20000,
+        "nonInferior": true
+      },
+      {
+        "regime": "current",
+        "endpoint": "clean_constrained_utility",
+        "contrast": "multi_krum_minus_fedavg",
+        "margin": -0.003,
+        "estimate": -0.0001653520099340437,
+        "ci95Low": -0.0006067939300979287,
+        "ci95High": 0.00015815352102211948,
+        "replicates": 20000,
+        "nonInferior": true
+      },
+      {
+        "regime": "high",
+        "endpoint": "clean_constrained_utility",
+        "contrast": "weiszfeld_10_minus_fedavg",
+        "margin": -0.003,
+        "estimate": 0.0001020517247369753,
+        "ci95Low": -0.00006218809047477712,
+        "ci95High": 0.00043885714601778723,
+        "replicates": 20000,
+        "nonInferior": true
+      },
+      {
+        "regime": "high",
+        "endpoint": "clean_constrained_utility",
+        "contrast": "multi_krum_minus_fedavg",
+        "margin": -0.003,
+        "estimate": 0.00020089684024536653,
+        "ci95Low": -0.00016525673510705925,
+        "ci95High": 0.0006826679696599358,
+        "replicates": 20000,
+        "nonInferior": true
+      }
+    ],
+    "continuityConclusion": "WEISZFELD_ROBUSTNESS_PERSISTS_ACROSS_EVALUATED_NONIID_RANGE"
+  },
+  "decision": "PHASE5_NONIID_SENSITIVITY_COMPLETE_RESULTS_REPORTABLE",
+  "interpretation": "Non-IID sensitivity is descriptive over the predeclared low/current/high schedule. Weiszfeld remains canonical for proof continuity, not post-hoc operator superiority."
+}

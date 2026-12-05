@@ -1,0 +1,153 @@
+﻿{
+    "schemaVersion":  1,
+    "runId":  "local-e2e-canonical-02",
+    "stoppedAtUtc":  "2026-07-20T06:21:02.3779552Z",
+    "processes":  [
+                      {
+                          "name":  "relay_1",
+                          "pid":  12616,
+                          "childPids":  [
+                                            10176
+                                        ],
+                          "command":  "npx hardhat node --port 8545",
+                          "stdout":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\.run\\logs\\local-e2e-local-e2e-canonical-02-nodes\\relay_1.out.log",
+                          "stderr":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\.run\\logs\\local-e2e-local-e2e-canonical-02-nodes\\relay_1.err.log"
+                      },
+                      {
+                          "name":  "relay_2",
+                          "pid":  28000,
+                          "childPids":  [
+                                            10056
+                                        ],
+                          "command":  "npx hardhat node --port 8546",
+                          "stdout":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\.run\\logs\\local-e2e-local-e2e-canonical-02-nodes\\relay_2.out.log",
+                          "stderr":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\.run\\logs\\local-e2e-local-e2e-canonical-02-nodes\\relay_2.err.log"
+                      },
+                      {
+                          "name":  "relay_3",
+                          "pid":  18072,
+                          "childPids":  [
+                                            8984
+                                        ],
+                          "command":  "npx hardhat node --port 8547",
+                          "stdout":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\.run\\logs\\local-e2e-local-e2e-canonical-02-nodes\\relay_3.out.log",
+                          "stderr":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\.run\\logs\\local-e2e-local-e2e-canonical-02-nodes\\relay_3.err.log"
+                      },
+                      {
+                          "name":  "relay_4",
+                          "pid":  7240,
+                          "childPids":  [
+                                            11224,
+                                            12412
+                                        ],
+                          "command":  "npx hardhat node --port 8553",
+                          "stdout":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\.run\\logs\\local-e2e-local-e2e-canonical-02-nodes\\relay_4.out.log",
+                          "stderr":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\.run\\logs\\local-e2e-local-e2e-canonical-02-nodes\\relay_4.err.log"
+                      },
+                      {
+                          "name":  "relay_5",
+                          "pid":  476,
+                          "childPids":  [
+                                            11840
+                                        ],
+                          "command":  "npx hardhat node --port 8554",
+                          "stdout":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\.run\\logs\\local-e2e-local-e2e-canonical-02-nodes\\relay_5.out.log",
+                          "stderr":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\.run\\logs\\local-e2e-local-e2e-canonical-02-nodes\\relay_5.err.log"
+                      },
+                      {
+                          "name":  "relay_6",
+                          "pid":  7432,
+                          "childPids":  [
+                                            4320,
+                                            18080
+                                        ],
+                          "command":  "npx hardhat node --port 8566",
+                          "stdout":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\.run\\logs\\local-e2e-local-e2e-canonical-02-nodes\\relay_6.out.log",
+                          "stderr":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\.run\\logs\\local-e2e-local-e2e-canonical-02-nodes\\relay_6.err.log"
+                      },
+                      {
+                          "name":  "relay_7",
+                          "pid":  20624,
+                          "childPids":  [
+                                            3476,
+                                            29684
+                                        ],
+                          "command":  "npx hardhat node --port 8567",
+                          "stdout":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\.run\\logs\\local-e2e-local-e2e-canonical-02-nodes\\relay_7.out.log",
+                          "stderr":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\.run\\logs\\local-e2e-local-e2e-canonical-02-nodes\\relay_7.err.log"
+                      },
+                      {
+                          "name":  "relay_8",
+                          "pid":  16096,
+                          "childPids":  [
+                                            12848,
+                                            16432
+                                        ],
+                          "command":  "npx hardhat node --port 8568",
+                          "stdout":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\.run\\logs\\local-e2e-local-e2e-canonical-02-nodes\\relay_8.out.log",
+                          "stderr":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\.run\\logs\\local-e2e-local-e2e-canonical-02-nodes\\relay_8.err.log"
+                      },
+                      {
+                          "name":  "relay_9",
+                          "pid":  7236,
+                          "childPids":  [
+                                            3196,
+                                            16464
+                                        ],
+                          "command":  "npx hardhat node --port 8569",
+                          "stdout":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\.run\\logs\\local-e2e-local-e2e-canonical-02-nodes\\relay_9.out.log",
+                          "stderr":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\.run\\logs\\local-e2e-local-e2e-canonical-02-nodes\\relay_9.err.log"
+                      },
+                      {
+                          "name":  "relay_10",
+                          "pid":  28024,
+                          "childPids":  [
+                                            21568
+                                        ],
+                          "command":  "npx hardhat node --port 8570",
+                          "stdout":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\.run\\logs\\local-e2e-local-e2e-canonical-02-nodes\\relay_10.out.log",
+                          "stderr":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\.run\\logs\\local-e2e-local-e2e-canonical-02-nodes\\relay_10.err.log"
+                      },
+                      {
+                          "name":  "source_chain",
+                          "pid":  18532,
+                          "childPids":  [
+                                            13032,
+                                            22544
+                                        ],
+                          "command":  "npx hardhat node --port 8548",
+                          "stdout":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\.run\\logs\\local-e2e-local-e2e-canonical-02-nodes\\source_chain.out.log",
+                          "stderr":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\.run\\logs\\local-e2e-local-e2e-canonical-02-nodes\\source_chain.err.log"
+                      },
+                      {
+                          "name":  "destination_chain",
+                          "pid":  29232,
+                          "childPids":  [
+                                            3224
+                                        ],
+                          "command":  "npx hardhat node --port 8549",
+                          "stdout":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\.run\\logs\\local-e2e-local-e2e-canonical-02-nodes\\destination_chain.out.log",
+                          "stderr":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\.run\\logs\\local-e2e-local-e2e-canonical-02-nodes\\destination_chain.err.log"
+                      },
+                      {
+                          "name":  "prover_rc2dc",
+                          "pid":  6632,
+                          "childPids":  [
+                                            23448
+                                        ],
+                          "command":  "node script\\prover-rc2dc.js",
+                          "stdout":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\local-e2e\\local-e2e-canonical-02\\service-logs\\prover_rc2dc.out.log",
+                          "stderr":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\local-e2e\\local-e2e-canonical-02\\service-logs\\prover_rc2dc.err.log"
+                      },
+                      {
+                          "name":  "prover_sc2rc",
+                          "pid":  29704,
+                          "childPids":  [
+                                            19832
+                                        ],
+                          "command":  "node script\\prover-sc2rc.js --seed local-e2e-canonical-02",
+                          "stdout":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\local-e2e\\local-e2e-canonical-02\\service-logs\\prover_sc2rc.out.log",
+                          "stderr":  "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\local-e2e\\local-e2e-canonical-02\\service-logs\\prover_sc2rc.err.log"
+                      }
+                  ]
+}

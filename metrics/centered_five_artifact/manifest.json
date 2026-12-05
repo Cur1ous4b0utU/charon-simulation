@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "sources": {
+    "lockedFinalBaselines": "centered-five-independent-baseline-final-01",
+    "lockedFinalByzantine": "centered-five-geometric-feedback-final-v1",
+    "lockedFinalSafeGate": "centered-five-safe-gate-ood-final-01",
+    "scenario3Local": "post-final-centered-five-geometric-median-fixed-point-deployment-v1",
+    "scenario3Public": "scenario3-centered-five-geometric-median-testnet-canonical-01"
+  },
+  "claimBoundary": "Empirical systems evidence; no formal safe-RL, convergence, or public-reorg guarantee.",
+  "outputs": [
+    "centered_five_canonical_summary.csv",
+    "assets/centered_five_canonical_evidence.png",
+    "assets/centered_five_canonical_evidence.pdf"
+  ]
+}

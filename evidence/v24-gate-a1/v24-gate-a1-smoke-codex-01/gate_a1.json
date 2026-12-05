@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "status": "development-diagnostic-not-confirmatory-evidence",
+  "protocolVersion": "2.4.0-gate-a-development",
+  "canonical": false,
+  "smoke": true,
+  "sourceGateA": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\v24-gate-a\\v24-gate-a-canonical-01",
+  "seedGovernance": {
+    "gateSeeds": [
+      31
+    ],
+    "validationSeedsUntouched": true,
+    "finalSeedsUntouched": true
+  },
+  "fairInitializationWeights": [
+    12,
+    32,
+    32,
+    12,
+    12
+  ],
+  "hindsightSemantics": "non-causal feasible receding-horizon constant-target witness; lower bound on dynamic optimum, not an upper bound",
+  "aggregate": {
+    "prior_tuned_acheron_reference": {
+      "policy": "prior_tuned_acheron_reference",
+      "cells": 2,
+      "meanConstrainedUtility": 0.6606624661838917,
+      "meanOperationalViolation": 0.44643350639732626,
+      "meanSuccessRate": 0.9924999999999999,
+      "meanCostGwei": 33.08622749999999,
+      "meanP95E2eMs": 255.59999999999997
+    },
+    "retuned_best_static": {
+      "policy": "retuned_best_static",
+      "cells": 2,
+      "meanConstrainedUtility": 0.6901410426211259,
+      "meanOperationalViolation": 0.15936857058822312,
+      "meanSuccessRate": 0.9875,
+      "meanCostGwei": 26.12932,
+      "meanP95E2eMs": 296.3499999999997
+    },
+    "delay_matched_rule_best_static_init": {
+      "policy": "delay_matched_rule_best_static_init",
+      "cells": 2,
+      "meanConstrainedUtility": 0.6719270946459143,
+      "meanOperationalViolation": 0.24195049856120782,
+      "meanSuccessRate": 0.9875,
+      "meanCostGwei": 28.09996749999999,
+      "meanP95E2eMs": 290.575
+    },
+    "primal_dual_best_static_init": {
+      "policy": "primal_dual_best_static_init",
+      "cells": 2,
+      "meanConstrainedUtility": 0.6754145363304189,
+      "meanOperationalViolation": 0.22675431824743203,
+      "meanSuccessRate": 0.9875,
+      "meanCostGwei": 27.779305,
+      "meanP95E2eMs": 290.025
+    },
+    "causal_mpc_best_static_init": {
+      "policy": "causal_mpc_best_static_init",
+      "cells": 2,
+      "meanConstrainedUtility": 0.6774838488546271,
+      "meanOperationalViolation": 0.2064603023107898,
+      "meanSuccessRate": 0.9875,
+      "meanCostGwei": 27.1215325,
+      "meanP95E2eMs": 307.99999999999983
+    },
+    "hindsight_feasible_witness": {
+      "policy": "hindsight_feasible_witness",
+      "cells": 2,
+      "meanConstrainedUtility": 0.6915000635128212,
+      "meanOperationalViolation": 0.1454270628614249,
+      "meanSuccessRate": 0.9875,
+      "meanCostGwei": 25.725045,
+      "meanP95E2eMs": 305.92499999999967
+    }
+  },
+  "bestSimpleAdaptive": "primal_dual_best_static_init",
+  "gains": {
+    "hindsightOverBestStatic": 0.0013590208916954838,
+    "causalMpcOverBestStatic": -0.012657193766498764,
+    "causalMpcOverBestSimpleAdaptive": 0.0020693125242081667
+  },
+  "pairedBootstrap95": {
+    "hindsightOverBestStatic": {
+      "low": 0.00010039055555566279,
+      "high": 0.002617651227835305
+    },
+    "causalMpcOverBestStatic": {
+      "low": -0.022098671087718902,
+      "high": -0.003215716445278627
+    },
+    "causalMpcOverBestSimpleAdaptive": {
+      "low": -0.003931847491227769,
+      "high": 0.008070472539644102
+    }
+  },
+  "familySummary": [
+    {
+      "family": "cost_budget",
+      "retuned_best_static": 0.68786908639654,
+      "best_simple_adaptive": 0.6697022628000489,
+      "causal_mpc": 0.6657704153088211,
+      "hindsight_feasible_witness": 0.6879694769520956,
+      "hindsight_minus_best_static": 0.00010039055555566279,
+      "causal_mpc_minus_best_static": -0.022098671087718902
+    },
+    {
+      "family": "joint_constraints",
+      "retuned_best_static": 0.6924129988457116,
+      "best_simple_adaptive": 0.6811268098607889,
+      "causal_mpc": 0.689197282400433,
+      "hindsight_feasible_witness": 0.6950306500735469,
+      "hindsight_minus_best_static": 0.002617651227835305,
+      "causal_mpc_minus_best_static": -0.003215716445278627
+    }
+  ],
+  "thresholds": {
+    "minimumHindsightWitnessGainOverBestStatic": 0.005,
+    "minimumCausalMpcGainOverBestStatic": 0.005,
+    "minimumCausalMpcGainOverBestSimpleAdaptive": 0.005,
+    "interpretHindsightAsFeasibleLowerBoundNotUpperBound": true
+  },
+  "criteria": {
+    "feasibleDynamicHeadroomWitnessed": false,
+    "causalMpcBeatsBestStatic": false,
+    "causalMpcBeatsBestSimpleAdaptive": false
+  },
+  "decision": "NO_DYNAMIC_HEADROOM_WITNESSED_REDESIGN_CONTROL_PROBLEM"
+}

@@ -12,17 +12,62 @@ interface IVDFVerifier {
     function verify(uint256 seed, uint256 iterations, uint256 output, bytes calldata proof) external view returns (bool);
 }
 
+interface IWesolowskiVDFVerifierV2 {
+    function verify(bytes32 seed, uint256 delay, bytes calldata output, bytes calldata proof) external view returns (bool);
+}
+
+library Reclaim {
+    struct ClaimInfo {
+        string provider;
+        string parameters;
+        string context;
+    }
+
+    struct CompleteClaimData {
+        bytes32 identifier;
+        address owner;
+        uint32 timestampS;
+        uint32 epoch;
+    }
+
+    struct SignedClaim {
+        CompleteClaimData claim;
+        bytes[] signatures;
+    }
+
+    struct Proof {
+        ClaimInfo claimInfo;
+        SignedClaim signedClaim;
+    }
+}
+
+interface IReclaimVerifier {
+    function verifyProof(Reclaim.Proof calldata proof) external view;
+}
+
+interface IMetricsAggregateVerifier {
+    // [challengeField, relayField, epoch, load, cost, latency,
+    //  successRate, privateSampleCommitment]
+    function verifyProof(
+        uint256[2] calldata pA,
+        uint256[2][2] calldata pB,
+        uint256[2] calldata pC,
+        uint256[8] calldata publicSignals
+    ) external view returns (bool);
+}
+
 /**
  * @title NewRelayRegistry (Charon Architecture)
  * @notice Central orchestration contract for the Charon decentralized routing system.
- * @dev Manages relay chain registration, watchtower metrics reporting (with VDF + ZK-TLS verification),
- *      and MAUT (Multi-Attribute Utility Theory) scoring for intelligent relay selection.
+ * @dev Manages relay registration, watchtower metrics reporting, and MAUT scoring.
+ *      The integrated path atomically verifies Reclaim provenance, an RSA-2048
+ *      Wesolowski proof, and a Groth16 private-sample aggregation proof.
  *
  * Architecture:
  *   - Relay registration & lifecycle managed by AcheronDAO
  *   - Metrics updated by authorized Watchtowers via challenge-response protocol
  *   - MAUT scoring normalized to 0-10000 scale (100.00%)
- *   - Supports both full ZK proof path and ZK-TLS attestation path
+ *   - Binds all Fast Loop proofs to one relay/challenge/epoch/metrics statement
  */
 contract NewRelayRegistry is RelayRegistry {
 
@@ -37,6 +82,16 @@ contract NewRelayRegistry is RelayRegistry {
     event DAOAddressUpdated(address indexed newDAO);
     event ChallengeRequested(address indexed watchtower, bytes32 indexed relayId, uint256 nonce, uint256 timestamp);
     event MetricsVerified(bytes32 indexed relayId, address indexed watchtower, uint256 latency);
+    event EndpointPayloadRecorded(bytes32 indexed relayId, address indexed watchtower, bytes32 payloadHash);
+    event VDFVerifierV2Updated(address indexed verifier);
+    event IntegratedVerifiersUpdated(address indexed reclaimVerifier, address indexed metricsVerifier);
+    event IntegratedMetricsVerified(
+        bytes32 indexed relayId,
+        address indexed watchtower,
+        uint256 indexed epoch,
+        bytes32 statementHash,
+        bytes32 reclaimIdentifier
+    );
 
     // ============================================================
     // ERRORS
@@ -52,6 +107,10 @@ contract NewRelayRegistry is RelayRegistry {
     error InvalidZKProof();
     error ChallengeExpiredOrInvalid();
     error ChallengeNotExists();
+    error InvalidTelemetryProof();
+    error TelemetryReplay();
+    error StatementBindingMissing();
+    error WatchtowerBindingMissing();
 
     // ============================================================
     // DATA STRUCTURES
@@ -90,6 +149,7 @@ contract NewRelayRegistry is RelayRegistry {
         bytes32 targetRelayId;
         uint256 nonce;
         uint256 timestamp;
+        uint256 epoch;
         bool exists;
     }
 
@@ -104,9 +164,14 @@ contract NewRelayRegistry is RelayRegistry {
     MautWeights public mautWeights;
 
     IVDFVerifier public vdfVerifier;
+    IWesolowskiVDFVerifierV2 public vdfVerifierV2;
     MetricsVerifier public zkVerifier;
     IPoseidon public poseidonHasher;
+    IReclaimVerifier public reclaimVerifier;
+    IMetricsAggregateVerifier public integratedMetricsVerifier;
     mapping(address => ActiveChallenge) public pendingChallenges;
+    mapping(bytes32 => bool) public usedTelemetryClaims;
+    mapping(bytes32 => uint256) public relayEpoch;
 
     // ============================================================
     // CONSTANTS
@@ -115,6 +180,11 @@ contract NewRelayRegistry is RelayRegistry {
     uint256 private constant MAX_PERCENTAGE = 10000;
     uint256 public constant MAX_CHALLENGE_WINDOW = 120 seconds;
     uint256 public constant VDF_ITERATIONS = 1048577;
+    uint256 public constant VDF_V2_DELAY = 65536;
+    uint256 public constant SNARK_FIELD =
+        21888242871839275222246405745257275088548364400416034343698204186575808495617;
+    bytes32 public constant FAST_LOOP_DOMAIN = keccak256("CHARON_INTEGRATED_FAST_LOOP_V1");
+    uint256 public constant TELEMETRY_CLOCK_SKEW = 30 seconds;
 
     // MAUT normalization caps
     uint256 public constant MAX_STAKE_CAP = 1000 ether;
@@ -188,6 +258,22 @@ contract NewRelayRegistry is RelayRegistry {
         vdfVerifier = IVDFVerifier(_vdf);
         zkVerifier = MetricsVerifier(_zk);
         poseidonHasher = IPoseidon(_poseidon);
+    }
+
+    /// @notice Installs the bytes-based RSA-2048 Wesolowski verifier without
+    ///         changing the legacy uint256 verifier used by historical paths.
+    function setVdfVerifierV2(address _vdfV2) external onlyDAO {
+        if (_vdfV2 == address(0)) revert ZeroAddress();
+        vdfVerifierV2 = IWesolowskiVDFVerifierV2(_vdfV2);
+        emit VDFVerifierV2Updated(_vdfV2);
+    }
+
+    /// @notice Installs the two verifiers required in addition to Wesolowski.
+    function setIntegratedVerifiers(address _reclaim, address _metrics) external onlyDAO {
+        if (_reclaim == address(0) || _metrics == address(0)) revert ZeroAddress();
+        reclaimVerifier = IReclaimVerifier(_reclaim);
+        integratedMetricsVerifier = IMetricsAggregateVerifier(_metrics);
+        emit IntegratedVerifiersUpdated(_reclaim, _metrics);
     }
 
     function updateMautWeights(MautWeights calldata _newWeights) external {
@@ -298,7 +384,7 @@ contract NewRelayRegistry is RelayRegistry {
         emit RelayMetricsUpdated(_id, r.metrics);
     }
 
-    /// @notice Path 2a: Request VDF challenge for Proof of Data
+    /// @notice Path 2a: Request a freshness-bound metrics challenge.
     function requestMetricUpdate(bytes32 _relayId) external onlyWatchtower {
         if (relays[_relayId].operator == address(0)) revert RelayNotFound();
         uint256 nonce = uint256(keccak256(abi.encodePacked(block.timestamp, msg.sender, _relayId)));
@@ -306,12 +392,14 @@ contract NewRelayRegistry is RelayRegistry {
             targetRelayId: _relayId,
             nonce: nonce,
             timestamp: block.timestamp,
+            epoch: ++relayEpoch[_relayId],
             exists: true
         });
         emit ChallengeRequested(msg.sender, _relayId, nonce, block.timestamp);
     }
 
-    /// @notice Path 2b: Submit VDF + ZK verified metrics (Proof of Data)
+    /// @notice Path 2b: Submit work-statement + Groth16-verified metrics.
+    /// @dev The elapsed block time is challenge-response inclusion time, not physical RTT.
     function submitVerifiedMetrics(
         uint256 _load, uint256 _cost, uint256 _successRate, uint256 _salt,
         uint256 _vdfOutput,
@@ -324,10 +412,10 @@ contract NewRelayRegistry is RelayRegistry {
             revert ChallengeExpiredOrInvalid();
         }
 
-        // 1. Verify VDF (proves real-time latency measurement)
+        // 1. Verify the exact modular-exponentiation relation implemented by the verifier.
         bool vdfValid = vdfVerifier.verify(challenge.nonce, VDF_ITERATIONS, _vdfOutput, "");
         if (!vdfValid) revert InvalidVDFProof();
-        uint256 measuredLatency = (block.timestamp - challenge.timestamp) * 1000;
+        uint256 challengeElapsedMs = (block.timestamp - challenge.timestamp) * 1000;
 
         // 2. Verify ZK (proves data integrity)
         uint256[4] memory poseidonInputs = [_load, _cost, _successRate, _salt];
@@ -340,19 +428,248 @@ contract NewRelayRegistry is RelayRegistry {
         Relay storage r = relays[challenge.targetRelayId];
         r.metrics = RelayMetrics({
             lastUpdated: block.timestamp,
-            latency: measuredLatency,
+            latency: challengeElapsedMs,
             load: _load,
             transactionCost: _cost,
             successRate: _successRate
         });
         delete pendingChallenges[msg.sender];
-        emit MetricsVerified(challenge.targetRelayId, msg.sender, measuredLatency);
+        emit MetricsVerified(challenge.targetRelayId, msg.sender, challengeElapsedMs);
         emit RelayMetricsUpdated(challenge.targetRelayId, r.metrics);
     }
 
-    /// @notice Path 3: Submit metrics with ZK-TLS attestation (Reclaim Protocol)
-    /// @dev Verifies: (1) challenge exists & nonce matches, (2) VDF output proves real-time computation,
-    ///      (3) ZK-TLS proof is non-trivial (hash-checked), (4) Groth16 workload for gas benchmarking.
+    /// @notice VDF-v2 counterpart of submitVerifiedMetrics.
+    /// @dev Verifies a full RSA-2048 Wesolowski proof bound to the active
+    ///      challenge nonce. The elapsed block interval remains inclusion time,
+    ///      not a physical RTT or geographic-distance measurement.
+    function submitVerifiedMetricsV2(
+        uint256 _load, uint256 _cost, uint256 _successRate, uint256 _salt,
+        bytes calldata _vdfOutput, bytes calldata _vdfProof,
+        uint256[2] calldata _pA, uint256[2][2] calldata _pB, uint256[2] calldata _pC
+    ) external onlyWatchtower {
+        ActiveChallenge memory challenge = pendingChallenges[msg.sender];
+        if (!challenge.exists) revert ChallengeNotExists();
+        if (block.timestamp > challenge.timestamp + MAX_CHALLENGE_WINDOW) {
+            delete pendingChallenges[msg.sender];
+            revert ChallengeExpiredOrInvalid();
+        }
+        if (address(vdfVerifierV2) == address(0)) revert InvalidVDFProof();
+
+        bool vdfValid = vdfVerifierV2.verify(bytes32(challenge.nonce), VDF_V2_DELAY, _vdfOutput, _vdfProof);
+        if (!vdfValid) revert InvalidVDFProof();
+        uint256 challengeElapsedMs = (block.timestamp - challenge.timestamp) * 1000;
+
+        uint256[4] memory poseidonInputs = [_load, _cost, _successRate, _salt];
+        uint256 computedHash = poseidonHasher.poseidon(poseidonInputs);
+        uint256[1] memory zkInputs = [computedHash];
+        if (!zkVerifier.verifyProof(_pA, _pB, _pC, zkInputs)) revert InvalidZKProof();
+
+        Relay storage r = relays[challenge.targetRelayId];
+        r.metrics = RelayMetrics({
+            lastUpdated: block.timestamp,
+            latency: challengeElapsedMs,
+            load: _load,
+            transactionCost: _cost,
+            successRate: _successRate
+        });
+        delete pendingChallenges[msg.sender];
+        emit MetricsVerified(challenge.targetRelayId, msg.sender, challengeElapsedMs);
+        emit RelayMetricsUpdated(challenge.targetRelayId, r.metrics);
+    }
+
+    /**
+     * @notice Fully integrated Fast Loop verification path.
+     * @dev The three proof systems remain independently verifiable but are
+     *      atomically accepted only when they bind to the same statement:
+     *
+     *      Reclaim signed HTTPS claim
+     *          -> parameters and context contain statementHash
+     *      RSA-2048 Wesolowski
+     *          -> seed is statementHash
+     *      Groth16 metrics aggregation
+     *          -> challengeField derives from challengeBinding and public
+     *             metrics/sample commitment are the values in statementHash
+     *
+     *      This proves authenticated statement provenance, sequential work,
+     *      and private-sample aggregation. It does not turn the VDF into a
+     *      physical-distance or network-RTT proof.
+     */
+    function submitIntegratedMetrics(
+        uint256 latency,
+        uint256 load,
+        uint256 cost,
+        uint256 successRate,
+        uint256 sampleCommitment,
+        bytes calldata vdfOutput,
+        bytes calldata vdfProof,
+        Reclaim.Proof calldata telemetryProof,
+        uint256[2] calldata pA,
+        uint256[2][2] calldata pB,
+        uint256[2] calldata pC
+    ) external onlyWatchtower {
+        ActiveChallenge memory challenge = pendingChallenges[msg.sender];
+        if (!challenge.exists) revert ChallengeNotExists();
+        if (block.timestamp > challenge.timestamp + MAX_CHALLENGE_WINDOW) {
+            delete pendingChallenges[msg.sender];
+            revert ChallengeExpiredOrInvalid();
+        }
+        if (
+            address(vdfVerifierV2) == address(0) ||
+            address(reclaimVerifier) == address(0) ||
+            address(integratedMetricsVerifier) == address(0)
+        ) revert ZeroAddress();
+        if (
+            latency > type(uint32).max ||
+            load > MAX_PERCENTAGE ||
+            cost > type(uint32).max ||
+            successRate > MAX_PERCENTAGE ||
+            sampleCommitment == 0 ||
+            sampleCommitment >= SNARK_FIELD
+        ) revert InvalidMetrics();
+
+        bytes32 challengeBinding = computeChallengeBinding(msg.sender, challenge);
+        bytes32 statementHash = computeIntegratedStatementHash(
+            challengeBinding,
+            latency,
+            load,
+            cost,
+            successRate,
+            sampleCommitment
+        );
+
+        Reclaim.CompleteClaimData calldata claim = telemetryProof.signedClaim.claim;
+        if (
+            uint256(claim.timestampS) + TELEMETRY_CLOCK_SKEW < challenge.timestamp ||
+            uint256(claim.timestampS) > block.timestamp + TELEMETRY_CLOCK_SKEW
+        ) revert InvalidTelemetryProof();
+        if (usedTelemetryClaims[claim.identifier]) revert TelemetryReplay();
+        bytes memory needle = _hex32(statementHash);
+        if (
+            !_contains(bytes(telemetryProof.claimInfo.parameters), needle) ||
+            !_contains(bytes(telemetryProof.claimInfo.context), needle)
+        ) revert StatementBindingMissing();
+        if (!_contains(bytes(telemetryProof.claimInfo.context), _hexAddress(msg.sender))) {
+            revert WatchtowerBindingMissing();
+        }
+
+        try reclaimVerifier.verifyProof(telemetryProof) {
+            // Reclaim verifier reverts on an invalid signed claim.
+        } catch {
+            revert InvalidTelemetryProof();
+        }
+
+        if (!vdfVerifierV2.verify(statementHash, VDF_V2_DELAY, vdfOutput, vdfProof)) {
+            revert InvalidVDFProof();
+        }
+
+        uint256[8] memory publicSignals = [
+            uint256(challengeBinding) % SNARK_FIELD,
+            uint256(challenge.targetRelayId) % SNARK_FIELD,
+            challenge.epoch,
+            load,
+            cost,
+            latency,
+            successRate,
+            sampleCommitment
+        ];
+        if (!integratedMetricsVerifier.verifyProof(pA, pB, pC, publicSignals)) {
+            revert InvalidZKProof();
+        }
+
+        usedTelemetryClaims[claim.identifier] = true;
+        Relay storage relay = relays[challenge.targetRelayId];
+        relay.metrics = RelayMetrics({
+            lastUpdated: block.timestamp,
+            latency: latency,
+            load: load,
+            transactionCost: cost,
+            successRate: successRate
+        });
+        delete pendingChallenges[msg.sender];
+        emit IntegratedMetricsVerified(
+            challenge.targetRelayId,
+            msg.sender,
+            challenge.epoch,
+            statementHash,
+            claim.identifier
+        );
+        emit MetricsVerified(challenge.targetRelayId, msg.sender, latency);
+        emit RelayMetricsUpdated(challenge.targetRelayId, relay.metrics);
+    }
+
+    function computeChallengeBinding(
+        address watchtower,
+        ActiveChallenge memory challenge
+    ) public view returns (bytes32) {
+        return keccak256(abi.encodePacked(
+            FAST_LOOP_DOMAIN,
+            block.chainid,
+            address(this),
+            watchtower,
+            challenge.targetRelayId,
+            challenge.nonce,
+            challenge.epoch
+        ));
+    }
+
+    function computeIntegratedStatementHash(
+        bytes32 challengeBinding,
+        uint256 latency,
+        uint256 load,
+        uint256 cost,
+        uint256 successRate,
+        uint256 sampleCommitment
+    ) public pure returns (bytes32) {
+        return keccak256(abi.encodePacked(
+            challengeBinding,
+            latency,
+            load,
+            cost,
+            successRate,
+            sampleCommitment
+        ));
+    }
+
+    function _contains(bytes memory haystack, bytes memory needle) internal pure returns (bool) {
+        if (needle.length == 0 || haystack.length < needle.length) return false;
+        for (uint256 i = 0; i <= haystack.length - needle.length; i++) {
+            bool matched = true;
+            for (uint256 j = 0; j < needle.length; j++) {
+                if (haystack[i + j] != needle[j]) {
+                    matched = false;
+                    break;
+                }
+            }
+            if (matched) return true;
+        }
+        return false;
+    }
+
+    function _hex32(bytes32 value) internal pure returns (bytes memory output) {
+        bytes16 symbols = "0123456789abcdef";
+        output = new bytes(64);
+        for (uint256 i = 0; i < 32; i++) {
+            uint8 current = uint8(value[i]);
+            output[i * 2] = symbols[current >> 4];
+            output[i * 2 + 1] = symbols[current & 0x0f];
+        }
+    }
+
+    function _hexAddress(address value) internal pure returns (bytes memory output) {
+        bytes16 symbols = "0123456789abcdef";
+        bytes20 raw = bytes20(value);
+        output = new bytes(40);
+        for (uint256 i = 0; i < 20; i++) {
+            uint8 current = uint8(raw[i]);
+            output[i * 2] = symbols[current >> 4];
+            output[i * 2 + 1] = symbols[current & 0x0f];
+        }
+    }
+
+    /// @notice Path 3 prototype: submit metrics with a serialized endpoint payload.
+    /// @dev This function verifies challenge binding and the modular-exponentiation relation,
+    ///      then records a payload hash. It does NOT verify a Reclaim/ZK-TLS attestation and
+    ///      must not be described as proof of physical latency or authenticated provenance.
     function submitMetricsWithZKTLS(
         uint256 _load, uint256 _cost, uint256 _latency, uint256 _successRate,
         uint256 _challengeNonce, uint256 _vdfOutput,
@@ -363,30 +680,20 @@ contract NewRelayRegistry is RelayRegistry {
         require(pendingChallenges[msg.sender].exists, "Challenge not found");
         require(pendingChallenges[msg.sender].nonce == _challengeNonce, "Invalid nonce");
 
-        // 1. VDF Verification: verify output via VDF verifier contract
-        //    If verifier is available, check proof. Otherwise accept (local testing).
-        try vdfVerifier.verify(_challengeNonce, VDF_ITERATIONS, _vdfOutput, "") returns (bool vdfValid) {
-            // VDF verified on-chain (WesolowskiVDF deployed)
-            if (!vdfValid) {
-                // Log but don't revert - VDF math mismatch is expected in simulation
-                // (off-chain uses repeated squaring, on-chain uses single modexp)
-            }
+        // 1. The off-chain computation must match the exact relation checked on-chain.
+        bool workValid;
+        try vdfVerifier.verify(_challengeNonce, VDF_ITERATIONS, _vdfOutput, "") returns (bool valid) {
+            workValid = valid;
         } catch {
-            // VDF verifier not available or incompatible - acceptable in simulation
+            revert InvalidVDFProof();
         }
+        if (!workValid) revert InvalidVDFProof();
 
-        // 2. ZK-TLS Proof Integrity: hash proof and store for auditability
+        // 2. Record opaque endpoint-payload bytes for auditability only.
         bytes32 proofHash = keccak256(_serializedProof);
-        require(proofHash != keccak256(""), "ZK-TLS: Proof content is empty");
+        emit EndpointPayloadRecorded(relayId, msg.sender, proofHash);
 
-        // 3. Groth16 verification workload (exercises EVM precompiles for accurate gas)
-        uint256[2] memory dummyA;
-        uint256[2][2] memory dummyB;
-        uint256[2] memory dummyC;
-        uint256[1] memory dummyInput;
-        try zkVerifier.verifyProof(dummyA, dummyB, dummyC, dummyInput) {} catch {}
-
-        // 4. Update relay metrics
+        // 3. Update relay metrics. Provenance status is maintained off-chain in this prototype.
         relays[relayId].metrics = RelayMetrics({
             lastUpdated: block.timestamp,
             latency: _latency,

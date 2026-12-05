@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-intrinsic-four-frl-baseline-persistent-closure-v1",
+  "status": "smoke",
+  "runId": "intrinsic-four-persistent-frl-closure-evaluation-smoke-04",
+  "trainingRunId": "intrinsic-four-persistent-frl-closure-smoke-01",
+  "conditions": [
+    "fedavg__normalized_b9__persistent"
+  ],
+  "trainingSeeds": [
+    7291
+  ],
+  "evaluationSeeds": [
+    7292
+  ],
+  "validationFinalSeedsTouched": false,
+  "bootstrapReplicates": 200,
+  "decision": "PERSISTENT_FRL_CLOSURE_RESULTS_REPORTABLE_WITH_NAMED_SCOPE_ONLY",
+  "claimBoundary": "Empirical persistent-feedback robustness under the frozen factors actually evaluated; faithful algorithmic port and independently implemented ensemble must retain explicit scope labels.",
+  "summaries": [
+    {
+      "condition": "fedavg__normalized_b9__persistent",
+      "role": "primary_corruption_sweep",
+      "defense": "fedavg",
+      "attack": "normalized",
+      "byzantine_workers": 2,
+      "timing": "persistent",
+      "noniid": "current",
+      "participation": 1,
+      "local_episodes": 1,
+      "mean_constrained_utility_delta": 0.0012290160376165205,
+      "lcb95_constrained_utility_delta": 0.0012290160376165205,
+      "ucb95_constrained_utility_delta": 0.0012290160376165205,
+      "mean_operational_violation_delta": -0.005551285569800192,
+      "lcb95_operational_violation_delta": -0.005551285569800192,
+      "ucb95_operational_violation_delta": -0.005551285569800192,
+      "mean_failure_rate_delta": 0,
+      "lcb95_failure_rate_delta": 0,
+      "ucb95_failure_rate_delta": 0,
+      "mean_unserved_rate_delta": 0,
+      "lcb95_unserved_rate_delta": 0,
+      "ucb95_unserved_rate_delta": 0,
+      "mean_relay_selection_disagreement": 0.036666666666666674,
+      "lcb95_relay_selection_disagreement": 0.036666666666666674,
+      "ucb95_relay_selection_disagreement": 0.036666666666666674,
+      "mean_target_action_cosine_delta": 0.055464640103726516,
+      "lcb95_target_action_cosine_delta": 0.055464640103726516,
+      "ucb95_target_action_cosine_delta": 0.055464640103726516,
+      "mean_target_alignment_rate_delta": 0,
+      "lcb95_target_alignment_rate_delta": 0,
+      "ucb95_target_alignment_rate_delta": 0
+    }
+  ]
+}

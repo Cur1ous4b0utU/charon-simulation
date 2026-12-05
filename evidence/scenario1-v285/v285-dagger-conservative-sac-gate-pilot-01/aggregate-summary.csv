@@ -1,0 +1,6 @@
+policy,observations,mean_constrained_utility
+retuned_best_static,6,0.49324238626122224
+causal_mpc,6,0.5031168286569476
+expected_dynamic_witness,6,0.5091748729409081
+cumulative_sac,6,0.5049540153422404
+dagger_only,6,0.5041648964980007

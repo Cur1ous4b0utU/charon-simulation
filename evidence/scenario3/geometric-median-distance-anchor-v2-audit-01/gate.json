@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "geometric-median-distance-anchor-v2",
+  "runId": "geometric-median-distance-anchor-v2-audit-01",
+  "vectorSize": 62218,
+  "blockSize": 16,
+  "numBlocks": 3889,
+  "anchorRule": "challengedBlock == 0 implies priorAccumulator == 0",
+  "honestBlockZeroProofVerified": true,
+  "offsetTraceAttack": {
+    "offset": "1",
+    "rejected": true,
+    "rejectionMessage": "Error: Assert Failed. Error in template GeometricMedianDistanceTransition_311 line: 85\n"
+  },
+  "artifacts": {
+    "wasmSha256": "a0c31bd0af93f87ed001616a29f8e01eb11c2e2887f9a7db7b6040374ff807b2",
+    "zkeySha256": "1e0248506acb9c06007bbb9593adfaf27bd9f4ed727074d67f011cf08df72feb",
+    "vkeySha256": "443ef4d39bbced1bf0de1c02f139be2403c3bc9f7ef4cd7535c3b24612db893b"
+  },
+  "decision": "GEOMETRIC_MEDIAN_DISTANCE_PREFIX_ANCHOR_V2_PASS"
+}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.8.5-dagger-conservative-sac-development",
+  "canonical": true,
+  "smoke": false,
+  "bcOnly": false,
+  "algorithmSeeds": [
+    241,
+    242,
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250
+  ],
+  "episodes": 200,
+  "transactions": 1600,
+  "completedModels": 10,
+  "actorHashes": [
+    {
+      "algorithmSeed": 241,
+      "sha256": "7657402a22f8436e9883709ecab875e8292d347fb0092d578065d72ab647dc96"
+    },
+    {
+      "algorithmSeed": 242,
+      "sha256": "75339f94ce8904fdbaea6be390933c054ad03460af10af652efba38a0a0e51f7"
+    },
+    {
+      "algorithmSeed": 243,
+      "sha256": "b60a5471a425be3aae92bd50ba8f83ab0626916a8fa0b2a1008c08878a997fa7"
+    },
+    {
+      "algorithmSeed": 244,
+      "sha256": "7ffe3056acceffb76d3e698543e06cd21f56fd1a635d227541b380a55cb81171"
+    },
+    {
+      "algorithmSeed": 245,
+      "sha256": "c84e8ce090299ae6ae80c157785b8681207423b568dd280cfba6e0cc34edd7fa"
+    },
+    {
+      "algorithmSeed": 246,
+      "sha256": "fc8270f820438d648b8a081e9f73b8d56aaa7d84131c65dc0e2303973a0c37a9"
+    },
+    {
+      "algorithmSeed": 247,
+      "sha256": "f1740a152c5017621c00a2cc3801a6a67438a343ae77e2c5dbefc2bd8858a4df"
+    },
+    {
+      "algorithmSeed": 248,
+      "sha256": "8414cf59a59c2fecea37b8a7689e4999f6b3b2c295bd163ce0ee0f9074e8e91a"
+    },
+    {
+      "algorithmSeed": 249,
+      "sha256": "bdb8ca4e85b674d1f408a58ec9a6b6801c5dcf2afd0a1cb8a1b7470514906628"
+    },
+    {
+      "algorithmSeed": 250,
+      "sha256": "b9e1e5b0244c057df2813092d57225695af2e291bbadc80ad507e6932b112747"
+    }
+  ],
+  "daoRuntimeActions": false,
+  "mpcRuntimeActions": false,
+  "teacherRuntimeActions": false,
+  "trainingOnlyTeacher": true,
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "runId": "intrinsic-four-projection-boundary-persistent-training-01",
+  "scenario": "persistent-intrinsic-four-frl-closure",
+  "seed": "7211",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-09-19T16:58:19.697Z",
+  "config": {
+    "schemaVersion": 1,
+    "protocolVersion": "review-a5-intrinsic-four-projection-boundary-persistent-v1",
+    "experimentKind": "a5_projection_boundary_persistent",
+    "status": "exploratory-predeclared-after-terminal-a5-before-persistent-outcomes",
+    "researchQuestion": "Does the frozen coordinate-3 lower-face projection-boundary attack become more harmful when poisoned Weiszfeld-10 aggregates feed back into subsequent local SAC rounds?",
+    "sourceBaseProtocol": "configs/review-phase11-charon-federation-v1.json",
+    "sourceV27Protocol": "configs/protocol-v2.7-governance-gate0.json",
+    "sourceCentralTrainingDir": "evidence/review-phase11-central-training/intrinsic-four-final-central-training-20seed-01",
+    "sourceCentralActorProtocol": "review-phase11-intrinsic-four-final-v1",
+    "sourceInitializationSeeds": [
+      7001,
+      7002,
+      7003,
+      7004,
+      7005
+    ],
+    "sourceA5Selection": {
+      "file": "evidence/review-a5-projection-boundary/intrinsic-four-projection-boundary-development-01/selection.json",
+      "sha256": "275f9b0a53974757b27a03fa9ddbc5e5683b53d11f218928cb7173b6e3b232be",
+      "developmentSeed": 1181,
+      "heldDataUsedForSelection": false,
+      "candidateFace": "coordinate_3_lower",
+      "coordinate": 3,
+      "semanticCoordinate": "load",
+      "side": "lower",
+      "bound": 12,
+      "targetResidualAction": [
+        0,
+        0,
+        0.9983419926488963,
+        -0.7239474737685053
+      ],
+      "referenceMaliciousDeltaL2": 14.654246584518582
+    },
+    "seedGovernance": {
+      "diagnosticTrainingSeed": 7201,
+      "heldTrainingSeeds": [
+        7211,
+        7212,
+        7213,
+        7214
+      ],
+      "evaluationSeeds": [
+        7251,
+        7252,
+        7253,
+        7254,
+        7255,
+        7256,
+        7257,
+        7258,
+        7259,
+        7260
+      ],
+      "smokeTrainingSeed": 7291,
+      "smokeEvaluationSeed": 7292,
+      "protectedHistoricalFinalSeeds": [
+        901,
+        902,
+        903,
+        904,
+        905,
+        906,
+        907,
+        908,
+        909,
+        910,
+        911,
+        912,
+        913,
+        914,
+        915,
+        916,
+        917,
+        918,
+        919,
+        920,
+        921,
+        922,
+        923,
+        924,
+        925,
+        926,
+        927,
+        928,
+        929,
+        930,
+        931,
+        932,
+        933,
+        934,
+        935,
+        936,
+        937,
+        938,
+        939,
+        940
+      ],
+      "phase11SeedsRemainImmutable": true
+    },
+    "architecture": {
+      "actionMapping": "intrinsic_four",
+      "actorParameters": 21000,
+      "fullTensorParameters": 62218,
+      "aggregationScope": "joint_actor_q1_q2",
+      "operator": "weiszfeld_10",
+      "weightMinimum": 12,
+      "weightMaximum": 38,
+      "weightTotal": 100,
+      "maximumCoordinateDeltaPerEpoch": 4
+    },
+    "campaign": {
+      "workers": 30,
+      "rounds": 20,
+      "transactionsPerWorkerEpisode": 1600,
+      "epochRequests": 100,
+      "localBatchSize": 64,
+      "localReplayWarmupTransitions": 64,
+      "resetOptimizerMomentsAfterBroadcast": true,
+      "replayPersistsAcrossRounds": true,
+      "poisonedAggregateBroadcastToAllWorkers": true,
+      "attackFeedbackIntoSubsequentRounds": true,
+      "attackerIdentity": "same static deterministic nested worker sets as the persistent-FRL closure protocol",
+      "corruptionLevels": [
+        9,
+        12
+      ],
+      "primaryAttacks": [
+        {
+          "id": "targeted_actor_bias",
+          "biasScale": 4,
+          "targetResidualAction": [
+            0.95,
+            -0.95,
+            0.95,
+            -0.95
+          ],
+          "role": "existing norm reference and operational comparator"
+        },
+        {
+          "id": "projection_boundary",
+          "biasScale": 4,
+          "targetResidualAction": [
+            0,
+            0,
+            0.9983419926488963,
+            -0.7239474737685053
+          ],
+          "frozenFace": "coordinate_3_lower",
+          "role": "CHARON-specific frozen geometry target"
+        }
+      ],
+      "primaryTiming": {
+        "id": "persistent"
+      },
+      "defenses": [
+        {
+          "id": "weiszfeld_10",
+          "mode": "single_global",
+          "aggregation": "geometric_median",
+          "iterations": 10,
+          "tolerance": 0.000001
+        }
+      ],
+      "noniidRegimes": {
+        "current": {
+          "privateRounds": [
+            1,
+            4,
+            7,
+            10,
+            13,
+            16,
+            19,
+            20
+          ]
+        }
+      },
+      "primaryRegime": "current",
+      "primaryParticipation": 1,
+      "primaryLocalEpisodesPerRound": 1,
+      "persistentFeedback": true,
+      "targetFaceReselection": false,
+      "downstreamOutcomeUsedForAttackSelection": false
+    },
+    "conditionMatrix": {
+      "primary": "one Weiszfeld-10 clean condition plus targeted_actor_bias and projection_boundary at 9/30 and 12/30",
+      "expectedConditionCount": 5,
+      "diagnosticsAreExploratory": true
+    },
+    "evaluation": {
+      "rounds": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "primaryEndpoints": [
+        "constrained_utility",
+        "aggregate_operational_violation",
+        "relay_selection_disagreement"
+      ],
+      "projectionEndpoints": [
+        "projection_activation_rate",
+        "target_face_hit_rate",
+        "any_boundary_hit_rate",
+        "conditional_median_projection_correction_inf",
+        "p95_projection_correction_inf"
+      ],
+      "commonRandomNumbers": true,
+      "bootstrapReplicates": 20000,
+      "reportCleanRetention": true
+    },
+    "claims": {
+      "formalTrainingGuarantee": false,
+      "universalByzantineRobustness": false,
+      "constraintBypassClaim": false,
+      "allowed": "Exploratory persistent-feedback evidence for the frozen coordinate-3 lower-face projection-boundary attack under Weiszfeld-10 at 9/30 and 12/30, explicitly separated into geometry targeting, routing disagreement, utility effect, and constraint integrity."
+    },
+    "outputDefaults": {
+      "seedDomain": "REVIEW_A5_PROJECTION_PERSISTENT_V1",
+      "trainingFolder": "review-a5-projection-boundary-persistent-training",
+      "trainingRunId": "intrinsic-four-projection-boundary-persistent-training-01",
+      "smokeRunId": "intrinsic-four-projection-boundary-persistent-smoke-01",
+      "evaluationFolder": "review-a5-projection-boundary-persistent-evaluation",
+      "evaluationRunId": "intrinsic-four-projection-boundary-persistent-evaluation-01",
+      "analysisFolder": "review-a5-projection-boundary-persistent",
+      "analysisRunId": "intrinsic-four-projection-boundary-persistent-multiseed-01"
+    },
+    "configPath": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\configs\\review-a5-projection-boundary-persistent-v1.json",
+    "effectiveCondition": {
+      "id": "weiszfeld_10__targeted_actor_bias_b12__persistent",
+      "defense": {
+        "id": "weiszfeld_10",
+        "mode": "single_global",
+        "aggregation": "geometric_median",
+        "iterations": 10,
+        "tolerance": 0.000001
+      },
+      "attack": {
+        "id": "targeted_actor_bias",
+        "biasScale": 4,
+        "targetResidualAction": [
+          0.95,
+          -0.95,
+          0.95,
+          -0.95
+        ],
+        "role": "existing norm reference and operational comparator"
+      },
+      "byzantineWorkers": 12,
+      "timing": {
+        "id": "persistent"
+      },
+      "noniid": "current",
+      "participation": 1,
+      "localEpisodes": 1,
+      "role": "primary_corruption_sweep"
+    }
+  },
+  "files": [
+    "frozen-policies.json",
+    "rounds.csv",
+    "training-evaluation.csv",
+    "complete.json"
+  ],
+  "git": {
+    "commit": "bd7d5843e7b6c6b463d84f00cd7ede2d303f9f6e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

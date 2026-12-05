@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 3,
+  "asOfDate": "2026-07-23",
+  "status": "IMPLEMENTATION_VALIDATED_CANONICAL_RERUNS_PENDING",
+  "scope": "adaptive relay-selection prototype with commitment-bound robust aggregation and an atomic common-statement cryptographic Fast Loop",
+  "sourceState": {
+    "recordedBaseCommit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true,
+    "warning": "Create and cite a final immutable commit after canonical reruns. Never package .env."
+  },
+  "claimBoundary": {
+    "physicalLatency": "NOT_CLAIMED_VDF_PROVES_SEQUENTIAL_WORK",
+    "integratedFastLoop": "IMPLEMENTED_ATOMIC_COMMON_STATEMENT_COMPOSITION",
+    "combinedRecursiveSnark": "NOT_CLAIMED_SEPARATE_PROOF_SYSTEMS",
+    "fullDaKzg": "NOT_IMPLEMENTED_COMMITTED_DATA_AVAILABILITY_ASSUMED",
+    "layerzeroZkbridge": "SYNTHETIC_ROUTING_ABSTRACTIONS_NOT_PRODUCTION_MEASUREMENTS",
+    "publicRelayChain": "HYBRID_PILOT_ONLY",
+    "robustAggregationProof": "IMPLEMENTED_30_CLIENT_COMMITMENT_BOUND_COORDINATE_MEDIAN_OPTIMISTIC_FRAUD_PROOF"
+  },
+  "canonicalReruns": {
+    "scenario5": {
+      "status": "REQUIRED",
+      "seeds": 20,
+      "stepsPerClient": 2700,
+      "federationRounds": 200,
+      "requiredMautSemantics": "commitment_bound_quantized_coordinate_median_v1"
+    },
+    "scenario1FrozenFrl": {
+      "status": "REQUIRED_AFTER_SCENARIO5",
+      "trainingModels": 20,
+      "heldoutWorkloads": 20,
+      "transactionsPerCell": 1000,
+      "modelRunId": "scenario1-frl-frozen-ensemble-robust-v1",
+      "nominalRunId": "scenario1-frl-heldout-robust-v1",
+      "loadRunId": "scenario1-frl-load-sweep-robust-v1"
+    },
+    "scenario3RobustAggregation": {
+      "status": "COMPLETE_30_OF_30",
+      "runId": "scenario3-robust-aggregation-canonical-01",
+      "warmup": 3,
+      "measurements": 30,
+      "curve": "BN254/BN128",
+      "constraints": 477005,
+      "workers": 30,
+      "modelCoordinates": 4869,
+      "publicInputs": 10,
+      "privateInputs": 734,
+      "zkeySha256": "94d252bce8c56c0aa95cf29cc284c759544a3752c1e1fe75294cc48fb8109d6d",
+      "meanProvingMs": 16747.033363333336,
+      "provingBootstrap95MeanMs": [15996.546829250003, 17501.354096083338],
+      "meanOffchainVerificationMs": 19.2893,
+      "meanLocalEvmGas": 275938,
+      "negativeGlobalRootBindingTestPassed": true
+    },
+    "scenario3IntegratedFastLoop": {
+      "status": "BASE_SEPOLIA_PAID_RUN_REQUIRED",
+      "runId": "scenario3-integrated-fast-loop-canonical-01",
+      "plannedSubmissions": 3,
+      "composition": [
+        "official Reclaim signed HTTPS claim",
+        "RSA-2048 Wesolowski T=65536",
+        "metrics Groth16 over eight private samples"
+      ],
+      "metricsConstraints": 19058,
+      "metricsZkeySha256": "ab1b7249b09d8756389ae1f367f82d047da6cd378c61648603b315f269e495fe"
+    }
+  },
+  "engineeringValidation": {
+    "unitTests": {
+      "status": "PASS",
+      "passed": 47,
+      "failed": 0
+    },
+    "contractTests": {
+      "status": "PASS",
+      "passed": 11,
+      "failed": 0,
+      "includes": [
+        "real metrics Groth16 plus real Wesolowski atomic acceptance",
+        "invalid Reclaim rejection",
+        "invalid VDF rejection",
+        "invalid Groth16 rejection",
+        "statement-binding rejection",
+        "replay rejection",
+        "robust proposal/root/challenge binding"
+      ]
+    },
+    "robustAggregationSmoke": {
+      "status": "PASS_NOT_PUBLICATION_STATISTIC",
+      "runId": "robust-aggregation-smoke-01",
+      "proofsVerified": 1,
+      "tamperedRootRejected": true,
+      "provingTimeMs": 12584.9575,
+      "localReceiptGas": 275892,
+      "peakRssBytes": 3559432192
+    },
+    "integratedLocalCrypto": {
+      "status": "PASS_WITH_MOCK_RECLAIM_ONLY",
+      "realMetricsGroth16": true,
+      "realWesolowski": true,
+      "atomicReceiptGasLatestTest": 2834664
+    },
+    "integratedBaseSepoliaPreflight": {
+      "status": "PASS_NO_PAID_SUBMISSION",
+      "chainId": 84532,
+      "officialReclaimVerifier": "0xF90085f5Fd1a3bEb8678623409b3811eCeC5f6A5"
+    }
+  },
+  "retainedEvidence": {
+    "controlledLocalE2e": {
+      "runId": "local-e2e-canonical-02",
+      "status": "COMPLETE_1000_OF_1000",
+      "scope": "controlled-local pipeline latency and completed throughput"
+    },
+    "hybridRealE2e": {
+      "runId": "pilot-e2e-01",
+      "status": "COMPLETE_VALIDATED_3_OF_3",
+      "scope": "Base Sepolia -> local relay -> Ethereum Sepolia receipt linkage"
+    },
+    "wesolowski": {
+      "runId": "scenario3-vdfv2-optimized-canonical-01",
+      "status": "COMPLETE_30_OF_30",
+      "paperLabel": "RSA-2048 Wesolowski VDF",
+      "claim": "sequential work only"
+    },
+    "reclaimZktls": {
+      "runId": "reclaim-zktls-canonical-02",
+      "status": "COMPLETE_30_OF_30",
+      "scope": "standalone third-party Reclaim component benchmark"
+    },
+    "historicalFedavgGroth16": {
+      "runId": "scenario3-crypto-vdfv2-canonical-01",
+      "status": "HISTORICAL_COMPONENT_ONLY",
+      "constraints": 185023
+    }
+  },
+  "reviewPackaging": {
+    "map": "PACKAGE_MAP.md",
+    "generator": "script/package-review-artifacts.ps1",
+    "manifestPattern": "archive/review-artifacts-*.manifest.json",
+    "status": "BLOCKED_UNTIL_REVISED_CANONICAL_RERUNS_COMPLETE",
+    "warning": "Regenerate the inventory only after all required evidence roots exist and the final source/report edits are committed."
+  }
+}

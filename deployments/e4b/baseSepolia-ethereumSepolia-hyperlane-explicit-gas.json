@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "runId": "e4b-hyperlane-explicit-gas-deployment-01",
+  "createdAtUtc": "2026-08-08T09:11:11.916Z",
+  "profile": "hyperlane_bidirectional_ack_explicit_gas_v2",
+  "claimScope": "Operational CHARON route transported bidirectionally by Hyperlane Mailboxes with explicit 400,000-gas delivery metadata and a provider-authenticated return acknowledgement.",
+  "trustStatement": "Delivery uses the destination recipient's configured Hyperlane ISM and relayer path. This adapter does not reuse CHARON's fixed 2-of-3 reporter quorum. Provider configuration and default testnet ISM remain external trust assumptions.",
+  "deliveryGasLimits": {
+    "forward": 400000,
+    "acknowledgement": 400000
+  },
+  "config": {
+    "path": "configs/e4b-hyperlane-base-ethereum-sepolia-explicit-gas.json",
+    "sha256": "fcebb8a91d8385dde5d52718a10b71e547c4c805ae3fcaa6cf407f22e3eb156b"
+  },
+  "source": {
+    "network": "baseSepolia",
+    "chainId": 84532,
+    "domain": 84532,
+    "mailbox": "0x6966b0E55883d49BFB24539356a2f8A673E02039",
+    "mailboxCodeHash": "0x6b6980b13ac9d8e45b9de39f5b4f04c4dae2ceaa39a8438ca32ba2c811f8e155",
+    "signer": "0x55D6d835Ac23490885055eB872b6b524Df84A833",
+    "balanceBeforeWei": "42369733508087840",
+    "registry": "0x3a2c7984d7AB04DF2FF5BEFF32b5470ABD6FC830",
+    "router": "0x83019E3f42C8615dE57B4f9eD53be9A372Ed3da9",
+    "routerCodeHash": "0x711602a20be73d13280ac2ad5e07d5e89f9fbbf1e52ec5fde6f781374e814fea",
+    "sourceStack": {
+      "inferenceVerifier": "0x5C85d47082f32121439238930a841F6c1709E6A3",
+      "policyVerifier": "0x052AaAF1869E47d167a723fE937Be356B8d2b5b2",
+      "inferenceRegistry": "0x3a2c7984d7AB04DF2FF5BEFF32b5470ABD6FC830",
+      "router": "0x83019E3f42C8615dE57B4f9eD53be9A372Ed3da9",
+      "modelCommitment": "0x769cd8951ad92e0ded16be64f6ff21efee0a7643cecaf3b8281e08ee5dcc2ebb",
+      "modelNeuronRoot": "0x6e3980abb27c1466b145c4cc95ea06229aa0703da186e8633bde55da1815fd1a",
+      "challengeBlocks": 300,
+      "proposerBondWei": "10000000000000000",
+      "challengerBondWei": "1000000000000000"
+    },
+    "adapter": "0x4f680764f871Bc9cC7C2dFbAF8eD0Ba8eF984773",
+    "adapterId": "0x1dc89dc07f12031bdbedd64801f3e7193b429a82742927a024e6e12331606972",
+    "prefundingWei": "3000000000000000"
+  },
+  "destination": {
+    "network": "ethereumSepolia",
+    "chainId": 11155111,
+    "domain": 11155111,
+    "mailbox": "0xfFAEF09B3cd11D9b20d1a19bECca54EEC2884766",
+    "mailboxCodeHash": "0xcfec2ed2341d7cc2fbc252f81349da599a78d83020a17486d0e316939f09d695",
+    "receiver": "0xAed6148536e41f1f483c51A2C1e64cA6D5426DbF",
+    "prefundingWei": "3000000000000000"
+  },
+  "transactions": {
+    "destinationDeployment": {
+      "transactionHash": "0xee4035ac12bd9ad302658ed4becb224f378bdb72caf37012e3e82a6ba150dac9",
+      "status": 1,
+      "blockNumber": 11444291,
+      "blockHash": "0x16bca166fd9f1275139453a3c074b929a64a1c9c235de824a7f599b02b369dba",
+      "blockTimestampUtc": "2026-08-08T09:10:36.000Z",
+      "gasUsed": "621468",
+      "gasPriceWei": "1112887055",
+      "costWei": "691623692296740"
+    },
+    "adapterDeployment": {
+      "transactionHash": "0x2563139aee3d01fe72b7a9c769457dd404012e9bb5728dcd739b2bbfb098a94b",
+      "status": 1,
+      "blockNumber": 45205976,
+      "blockHash": "0xec8188d914e374dda1fa7044927f14b3ee7ebb6cdb2c121accf258d2c6a3b44e",
+      "blockTimestampUtc": "2026-08-08T09:10:40.000Z",
+      "gasUsed": "1083271",
+      "gasPriceWei": "6000000",
+      "costWei": "6499626000000"
+    },
+    "destinationBinding": {
+      "transactionHash": "0xe8e889fefd02ea4c6e138f83887e8f961e571ab43d9ee5ed434863b01d6fa41a",
+      "status": 1,
+      "blockNumber": 11444292,
+      "blockHash": "0x966eaed5d0ccc3a42969258b4f00c88018d682076e60d138e0f69106097911ea",
+      "blockTimestampUtc": "2026-08-08T09:10:48.000Z",
+      "gasUsed": "45187",
+      "gasPriceWei": "1068462714",
+      "costWei": "48280624657518"
+    },
+    "routerAuthorization": {
+      "transactionHash": "0x94e7d6e947307d87f631f8d853c717aad19bb1ad04ab2ff656fe1f018ee48b5d",
+      "status": 1,
+      "blockNumber": 45205983,
+      "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "blockTimestampUtc": "2026-08-08T09:10:54.000Z",
+      "gasUsed": "46373",
+      "gasPriceWei": "6000000",
+      "costWei": "278238000000"
+    },
+    "sourcePrefunding": {
+      "transactionHash": "0xf631cd608b46db7e666b0b48ac6889d86549fe0d6ca6e4fa292ade75b5851ab5",
+      "status": 1,
+      "blockNumber": 45205983,
+      "blockHash": "0x545e8324709741768907143ffc60304a097a2ced2e8fe18422637e99fee2c579",
+      "blockTimestampUtc": "2026-08-08T09:10:54.000Z",
+      "gasUsed": "22490",
+      "gasPriceWei": "6000000",
+      "costWei": "134940000000"
+    },
+    "destinationPrefunding": {
+      "transactionHash": "0xecda68e2ff51d3538216affed1dcaa93e9a6ea91f30cee9ca984c8a2537c0488",
+      "status": 1,
+      "blockNumber": 11444293,
+      "blockHash": "0xcd8289272e199c64070bec649f6935ce0c2b08c3486b5f628a4e53cbd3629aeb",
+      "blockTimestampUtc": "2026-08-08T09:11:12.000Z",
+      "gasUsed": "22487",
+      "gasPriceWei": "1034914612",
+      "costWei": "23272124880044"
+    }
+  },
+  "checks": {
+    "routerAdapterBinding": true,
+    "destinationSourceBinding": true,
+    "sourceMailboxDomain": 84532,
+    "destinationMailboxDomain": 11155111
+  },
+  "status": "DEPLOYED_FUNDED_AND_BOUND"
+}

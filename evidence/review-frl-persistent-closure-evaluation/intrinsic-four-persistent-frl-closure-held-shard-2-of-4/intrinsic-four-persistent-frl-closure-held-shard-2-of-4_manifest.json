@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "runId": "intrinsic-four-persistent-frl-closure-held-shard-2-of-4",
+  "scenario": "persistent-intrinsic-four-frl-closure-evaluation",
+  "seed": "7201-7211-7212-7213-7214|7251-7252-7253-7254-7255-7256-7257-7258-7259-7260",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-26T02:16:00.823Z",
+  "config": {
+    "configPath": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\configs\\review-frl-baseline-persistent-closure-v1.json",
+    "trainingRunId": "intrinsic-four-persistent-frl-closure-development-01",
+    "conditions": [
+      "weiszfeld_10__clean",
+      "fedavg__normalized_b9__persistent",
+      "fedavg__targeted_actor_bias_b9__persistent",
+      "weiszfeld_10__normalized_b9__persistent",
+      "weiszfeld_10__targeted_actor_bias_b9__persistent",
+      "published_ensemble__normalized_b9__persistent",
+      "published_ensemble__targeted_actor_bias_b9__persistent",
+      "weiszfeld_10__normalized_b9__late_onset",
+      "fedavg__normalized_b9__noniid_low",
+      "published_ensemble__normalized_b9__noniid_low",
+      "published_ensemble__normalized_b9__participation_70"
+    ]
+  },
+  "files": [
+    "paired-held-evaluation.csv",
+    "condition-summary.csv",
+    "gate.json",
+    "complete.json"
+  ],
+  "git": {
+    "commit": "bd7d5843e7b6c6b463d84f00cd7ede2d303f9f6e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

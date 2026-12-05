@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-phase11-intrinsic-four-byzpg-inspired-rfa-sac-v1",
+  "comparatorLabel": "ByzPG-inspired robust federated RL baseline",
+  "baselineId": "intrinsic_four_byzpg_inspired_rfa_sac",
+  "baselineMetadata": {
+    "baselineId": "intrinsic_four_byzpg_inspired_rfa_sac",
+    "trainingSemantics": "independent_robust_frl_no_charon_initialization",
+    "independentTraining": true,
+    "charonInitializationUsed": false,
+    "teacherUsedAtRuntime": false,
+    "runtimeActionSource": "frozen_actor_only",
+    "exactPublishedReproduction": false,
+    "authorValidated": false
+  },
+  "canonical": false,
+  "trainingSeeds": [
+    7193
+  ],
+  "actors": [
+    {
+      "trainingSeed": 7193,
+      "actorSha256": "cb3a8b26fb1e67117b15e90a3c4e11ad7e02d3749331e6b7b0f29e13b6f7c1ca",
+      "actorFileSha256": "24a694a53fd4a80ab0c2b1346c5ffc941ef6e068008d7520da3be72a0b1dd657",
+      "file": "evidence/review-phase11-learned-baseline-training/intrinsic-four-final-byzpg-inspired-training-smoke-01/algorithm-seed-7193/frozen-actor.json"
+    }
+  ],
+  "sourceRuntimeConfigSha256": "c08ba740ed2445a8fdf7a0a8b7260aa84ca8c581d533eba511814bbb2c5111c9",
+  "configSha256": "7f38533e7527acd42b9f4adba2498dc554c77d3b714f0c372a77d7c34e428293",
+  "scope": {
+    "comparatorLabel": "ByzPG-inspired robust federated RL baseline",
+    "exactByzPG": false,
+    "exactDecByzPG": false,
+    "authorValidated": false,
+    "implementationEquivalenceEstablished": false,
+    "claimBoundary": "Implementation inspired by the published method; not a claim of exact reproduction unless implementation equivalence is independently established."
+  }
+}

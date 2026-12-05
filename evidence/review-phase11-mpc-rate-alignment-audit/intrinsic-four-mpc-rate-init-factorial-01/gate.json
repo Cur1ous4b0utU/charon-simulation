@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-phase11a-finite-mpc-rate-init-factorial-v1",
+  "smoke": false,
+  "frozenSource": {
+    "phase11EvidencePreserved": true,
+    "actorsRerun": false,
+    "actorsRetrained": false,
+    "actorSeeds": [
+      7031,
+      7032,
+      7033,
+      7034,
+      7035,
+      7036,
+      7037,
+      7038,
+      7039,
+      7040,
+      7041,
+      7042,
+      7043,
+      7044,
+      7045,
+      7046,
+      7047,
+      7048,
+      7049,
+      7050
+    ],
+    "workloadSeeds": [
+      7091,
+      7092,
+      7093,
+      7094,
+      7095,
+      7096,
+      7097,
+      7098,
+      7099,
+      7100,
+      7101,
+      7102,
+      7103,
+      7104,
+      7105,
+      7106,
+      7107,
+      7108,
+      7109,
+      7110
+    ],
+    "schedules": [
+      "persistent_blocks",
+      "alternating_blocks",
+      "random_persistent"
+    ],
+    "profiles": [
+      "trace_grounded",
+      "pareto_stress"
+    ],
+    "candidateCount": 38
+  },
+  "reproduction": {
+    "cells": 120,
+    "meanMpcUtility": -0.059709881236839187,
+    "maximumAbsoluteCellUtilityError": 0,
+    "maximumAbsoluteAggregateViolationError": 0,
+    "maximumRelaySequenceDisagreement": 0,
+    "allAppliedWeightSequencesIdentical": true,
+    "charonMinusMpc": {
+      "estimate": -0.01146573460145436,
+      "lower": -0.012050681193482486,
+      "upper": -0.010900814850425062,
+      "confidence": 0.9833333333333333
+    }
+  },
+  "branchMeans": {
+    "A": -0.06816858288716116,
+    "B": -0.06963936804464131,
+    "C": -0.05896474097111962,
+    "D": -0.059709881236839187
+  },
+  "charonMeanUtility": -0.07117561583829356,
+  "charonMinusMpc": {
+    "charon_minus_A": {
+      "estimate": -0.0030070329511323714,
+      "lower": -0.003592928059146559,
+      "upper": -0.0024337199881316616,
+      "confidence": 0.9833333333333333
+    },
+    "charon_minus_B": {
+      "estimate": -0.0015362477936522335,
+      "lower": -0.002097720144748121,
+      "upper": -0.0009759904735995687,
+      "confidence": 0.9833333333333333
+    },
+    "charon_minus_C": {
+      "estimate": -0.012210874867173942,
+      "lower": -0.012751829350408467,
+      "upper": -0.0116728885413894,
+      "confidence": 0.9833333333333333
+    },
+    "charon_minus_D": {
+      "estimate": -0.01146573460145436,
+      "lower": -0.012050681193482486,
+      "upper": -0.010900814850425062,
+      "confidence": 0.9833333333333333
+    }
+  },
+  "decomposition": {
+    "D_minus_B": {
+      "estimate": 0.009929486807802151,
+      "lower": 0.009556548069490155,
+      "upper": 0.010301277639107551,
+      "confidence": 0.95,
+      "meaning": "rate_4_to_8_effect_at_refined_initialization"
+    },
+    "C_minus_A": {
+      "estimate": 0.009203841916041565,
+      "lower": 0.008846623684878503,
+      "upper": 0.009557270786509902,
+      "confidence": 0.95,
+      "meaning": "rate_4_to_8_effect_at_old_initialization"
+    },
+    "B_minus_A": {
+      "estimate": -0.0014707851574801381,
+      "lower": -0.0016862263855126902,
+      "upper": -0.0012547594422952768,
+      "confidence": 0.95,
+      "meaning": "refined_minus_old_initialization_effect_at_rate_4"
+    },
+    "D_minus_C": {
+      "estimate": -0.0007451402657195987,
+      "lower": -0.0008689816816270484,
+      "upper": -0.0006246447767821653,
+      "confidence": 0.95,
+      "meaning": "refined_minus_old_initialization_effect_at_rate_8"
+    }
+  },
+  "pointEffects": {
+    "D_minus_B": 0.009929486807802125,
+    "C_minus_A": 0.009203841916041539,
+    "B_minus_A": -0.0014707851574801561,
+    "D_minus_C": -0.0007451402657195696
+  },
+  "fairPrimaryBranch": "B",
+  "nonInferiorityMargin": -0.003,
+  "fairPrimaryClassification": "PASS_NON_INFERIOR",
+  "phase11BranchDInterpretation": "stronger_rate_8_sensitivity_not_rate_aligned_primary",
+  "decision": "PHASE11A_RATE_ALIGNED_MPC_NON_INFERIOR_PASS",
+  "noRetuning": true
+}

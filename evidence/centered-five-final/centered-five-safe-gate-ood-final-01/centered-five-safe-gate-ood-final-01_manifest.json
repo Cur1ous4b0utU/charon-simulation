@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "runId": "centered-five-safe-gate-ood-final-01",
+  "scenario": "post_final_safe_gate_ood",
+  "seed": "921-922-923-924-925-926-927-928-929-930-931-932-933-934-935-936-937-938-939-940",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-11T10:25:58.699Z",
+  "config": {
+    "runId": "centered-five-safe-gate-ood-final-01",
+    "smoke": false,
+    "configPath": "configs\\centered-five-safe-gate-ood-final-v1.json",
+    "actors": [
+      801,
+      802,
+      803,
+      804,
+      805,
+      806,
+      807,
+      808,
+      809,
+      810
+    ],
+    "seeds": [
+      921,
+      922,
+      923,
+      924,
+      925,
+      926,
+      927,
+      928,
+      929,
+      930,
+      931,
+      932,
+      933,
+      934,
+      935,
+      936,
+      937,
+      938,
+      939,
+      940
+    ],
+    "schedules": [
+      "persistent_blocks",
+      "alternating_blocks",
+      "random_persistent"
+    ],
+    "profiles": [
+      "trace_grounded",
+      "pareto_stress"
+    ],
+    "oodCells": [
+      "nominal",
+      "latency_shift",
+      "fee_shift",
+      "reduced_population",
+      "telemetry_dropout",
+      "high_load",
+      "unannounced_joint_shift"
+    ],
+    "noRetuning": true
+  },
+  "files": [
+    "decision-calibration.csv",
+    "episode-outcomes.csv",
+    "calibration-bins.csv",
+    "summary.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

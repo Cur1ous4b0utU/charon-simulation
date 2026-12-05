@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "runId": "v29-byzantine-geometric-median-pilot-01",
+  "scenario": "v29_byzantine_geometric_median_operator_diagnostic",
+  "seed": "341",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-01T11:33:42.596Z",
+  "config": {
+    "runId": "v29-byzantine-geometric-median-pilot-01",
+    "protocolVersion": "2.9-byzantine-geometric-median-operator-diagnostic",
+    "smoke": false,
+    "diagnosticSeeds": [
+      341
+    ],
+    "workers": 30,
+    "rounds": 20,
+    "transactions": 1600,
+    "candidates": [
+      "clean",
+      "sign_flip_b1",
+      "sign_flip_b5",
+      "sign_flip_b9",
+      "sign_flip_b15",
+      "model_replacement_b1",
+      "model_replacement_b5",
+      "model_replacement_b9",
+      "model_replacement_b15",
+      "alie_b1",
+      "alie_b5",
+      "alie_b9",
+      "alie_b15"
+    ],
+    "commonLocalModelsAcrossCandidates": false,
+    "commonLocalModelsAcrossConditions": true,
+    "candidateBroadcastDisabled": true,
+    "attackFeedbackDisabled": true,
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false,
+    "proofStackTouched": false
+  },
+  "files": [
+    "diagnostic-index.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

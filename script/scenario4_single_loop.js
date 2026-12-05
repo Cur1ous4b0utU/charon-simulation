@@ -10,15 +10,12 @@
  *   This (Single-Loop):  Route → Train → Wait for FedAvg → ONLY THEN route again
  *                         → Transactions queue up during FedAvg wait
  *
- * USAGE:
- *   1. Start 10 relay nodes (from start-all.bat steps 1-3)
- *   2. Start aggregator server: node script/aggregator_server.js
- *   3. Run this: node script/scenario4_single_loop.js
- *   4. Wait ~15 minutes, then Ctrl+C
+ * USAGE: No full stack is required. Use script/run-multiseed.ps1; the
+ * aggregation delay is an explicit synthetic sensitivity parameter.
  *
  * OUTPUT:
- *   metrics/scenario4_single_loop_routing.csv   — Latency + queue data
- *   metrics/scenario4_single_loop_weights.csv   — Weight evolution
+ *   metrics/scenario4_single_loop_routing_v2_seed<seed>.csv
+ *   metrics/scenario4_single_loop_weights_v2_seed<seed>.csv
  */
 const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, '../.env') });
@@ -29,33 +26,46 @@ const axios = require('axios');
 const fs = require("fs");
 const csv = require('csv-parser');
 const { DQNAgent } = require("./DQNAgent");
+const { argValue, numericArg, writeRunManifest } = require("./lib/experiment");
 
 // === PATHS ===
 const PROJECT_ROOT = path.join(__dirname, '..');
-const METRICS_DIR = path.join(PROJECT_ROOT, 'metrics');
+const METRICS_DIR = path.resolve(argValue("output-dir", path.join(PROJECT_ROOT, 'metrics')));
 if (!fs.existsSync(METRICS_DIR)) fs.mkdirSync(METRICS_DIR, { recursive: true });
 
 const seedVal = getSeed();
 const seedSuffix = seedVal ? `_seed${seedVal}` : "";
-const ROUTING_LOG = path.join(METRICS_DIR, `scenario4_single_loop_routing${seedSuffix}.csv`);
-const WEIGHTS_LOG = path.join(METRICS_DIR, `scenario4_single_loop_weights${seedSuffix}.csv`);
-const COMBINED_ROUTING_LOG = path.join(METRICS_DIR, "scenario4_single_loop_routing.csv");
-const COMBINED_WEIGHTS_LOG = path.join(METRICS_DIR, "scenario4_single_loop_weights.csv");
+const ROUTING_LOG = path.join(METRICS_DIR, `scenario4_single_loop_routing_v2${seedSuffix}.csv`);
+const WEIGHTS_LOG = path.join(METRICS_DIR, `scenario4_single_loop_weights_v2${seedSuffix}.csv`);
+const COMBINED_ROUTING_LOG = path.join(METRICS_DIR, "scenario4_single_loop_routing_v2.csv");
+const COMBINED_WEIGHTS_LOG = path.join(METRICS_DIR, "scenario4_single_loop_weights_v2.csv");
 
 // Init CSV headers
 const initLog = (file, header) => { if (!fs.existsSync(file)) fs.writeFileSync(file, header); };
-initLog(ROUTING_LOG, "timestamp,tx_id,selected_relay,e2e_latency_ms,queue_depth,fedavg_wait_ms,was_blocked\n");
-initLog(COMBINED_ROUTING_LOG, "timestamp,tx_id,selected_relay,e2e_latency_ms,queue_depth,fedavg_wait_ms,was_blocked\n");
-initLog(WEIGHTS_LOG, "timestamp,w_sec,w_lat,w_cost,w_load,w_rel,reward,epsilon,fedavg_wait_ms\n");
-initLog(COMBINED_WEIGHTS_LOG, "timestamp,w_sec,w_lat,w_cost,w_load,w_rel,reward,epsilon,fedavg_wait_ms\n");
+initLog(ROUTING_LOG, "timestamp,seed,provenance,tx_id,selected_relay,queue_wait_ms,synthetic_relay_ms,aggregation_wait_ms,e2e_latency_ms,queue_depth,was_blocked\n");
+initLog(COMBINED_ROUTING_LOG, "timestamp,seed,provenance,tx_id,selected_relay,queue_wait_ms,synthetic_relay_ms,aggregation_wait_ms,e2e_latency_ms,queue_depth,was_blocked\n");
+initLog(WEIGHTS_LOG, "timestamp,seed,provenance,w_sec,w_lat,w_cost,w_load,w_rel,reward,epsilon,fedavg_wait_ms\n");
+initLog(COMBINED_WEIGHTS_LOG, "timestamp,seed,provenance,w_sec,w_lat,w_cost,w_load,w_rel,reward,epsilon,fedavg_wait_ms\n");
 
 // === CONFIG ===
 const CFG = {
     WORKER_ID: "SingleLoop_Baseline",
     AGG_URL: "http://localhost:3000/submit_model",
-    CYCLE_INTERVAL: 8000,  // 8 seconds per cycle
-    FEDAVG_TIMEOUT: 60000, // Max wait for FedAvg response
+    AGGREGATION_MODE: argValue("aggregation-mode", "synthetic").toLowerCase(),
+    CYCLE_INTERVAL: numericArg("cycle-interval-ms", 8000),
+    FEDAVG_TIMEOUT: numericArg("fedavg-timeout-ms", 60000),
+    FEDAVG_DELAY_MIN: numericArg("delay-min-ms", 8000),
+    FEDAVG_DELAY_MAX: numericArg("delay-max-ms", 15000),
 };
+if (CFG.FEDAVG_DELAY_MAX < CFG.FEDAVG_DELAY_MIN) throw new Error("delay-max-ms must be >= delay-min-ms");
+if (!["synthetic", "live"].includes(CFG.AGGREGATION_MODE)) {
+    throw new Error("aggregation-mode must be either synthetic or live");
+}
+writeRunManifest({
+    projectRoot: PROJECT_ROOT, outputDir: METRICS_DIR, scenario: "scenario4_single_loop_v2", seed: seedVal,
+    config: { ...CFG, provenance: "SYNTHETIC", latencyNote: "queue wait plus parameterized synthetic relay delay" },
+    files: [path.basename(ROUTING_LOG), path.basename(WEIGHTS_LOG)]
+});
 
 // === RELAY SETUP ===
 const PORTS = [8545,8546,8547,8553,8554,8566,8567,8568,8569,8570];
@@ -233,7 +243,8 @@ async function singleLoopCycle() {
         const oldestTx = pendingQueue.shift();
         queueWaitTime = Date.now() - oldestTx.timestamp;
     }
-    const routeLatency = queueWaitTime + bestRelay.m.latency + Math.floor(Math.random() * 500);
+    const syntheticRelayMs = bestRelay.m.latency + Math.floor(Math.random() * 500);
+    const routeLatency = queueWaitTime + syntheticRelayMs;
     
     // Track which relay was chosen for reactive environment
     const chosenIdx = parseInt(bestRelay.relay.name.replace("RC","")) - 1;
@@ -274,36 +285,43 @@ async function singleLoopCycle() {
     }, 2000); // New tx arrives every 2 seconds but CAN'T be routed
 
     try {
-        // SIMULATE REALISTIC ZK-ML / FEDAVG CONSENSUS DELAY (8 to 15 seconds)
-        // In a single-loop architecture, the system is completely frozen during this time.
-        const simulatedDelay = 8000 + Math.random() * 7000;
+        // Explicit sensitivity delay. This is not measured ZK-ML/FedAvg latency.
+        // In a single-loop architecture, routing is blocked during this interval.
+        const simulatedDelay = CFG.FEDAVG_DELAY_MIN + Math.random() * (CFG.FEDAVG_DELAY_MAX - CFG.FEDAVG_DELAY_MIN);
         await new Promise(r => setTimeout(r, simulatedDelay));
 
-        const res = await axios.post(CFG.AGG_URL, {
-            workerId: CFG.WORKER_ID, weights: nw, neuralNetwork: agent.extractBrain()
-        }, { timeout: CFG.FEDAVG_TIMEOUT });
+        if (CFG.AGGREGATION_MODE === "live") {
+            const res = await axios.post(CFG.AGG_URL, {
+                workerId: CFG.WORKER_ID, weights: nw, neuralNetwork: agent.extractBrain()
+            }, { timeout: CFG.FEDAVG_TIMEOUT });
+            if (res.data?.globalWeights) agent.weights = res.data.globalWeights;
+            if (res.data?.globalNeuralNetwork) agent.restoreBrain(res.data.globalNeuralNetwork);
+        } else {
+            // A one-client FedAvg mean is the client update itself. Scenario 4
+            // measures the architectural effect of blocking, not a live service.
+            agent.weights = nw;
+        }
 
         fedWait = Date.now() - fedStart;
-        if (res.data?.globalWeights) agent.weights = res.data.globalWeights;
-        if (res.data?.globalNeuralNetwork) agent.restoreBrain(res.data.globalNeuralNetwork);
         wasBlocked = fedWait > 1000;
-        console.log(`  ✅ FedAvg response in ${fedWait}ms (queue depth: ${pendingQueue.length})`);
+        const source = CFG.AGGREGATION_MODE === "live" ? "Live FedAvg response" : "Synthetic aggregation completed";
+        console.log(`  ✅ ${source} in ${fedWait}ms (queue depth: ${pendingQueue.length})`);
     } catch (e) {
-        fedWait = Date.now() - fedStart;
-        wasBlocked = true;
-        console.log(`  ❌ FedAvg timeout after ${fedWait}ms (queue depth: ${pendingQueue.length})`);
+        const detail = e.code ? `${e.code}: ${e.message}` : e.message;
+        throw new Error(`Live aggregation failed at ${CFG.AGG_URL}: ${detail}`);
+    } finally {
+        clearInterval(queueInterval);
     }
-    clearInterval(queueInterval);
 
     // Log routing data
     const queueDepth = pendingQueue.length;
-    const routingLine = `${Date.now()},tx_${txCounter},${bestRelay.relay.name},${routeLatency},${queueDepth},${fedWait},${wasBlocked?1:0}\n`;
+    const routingLine = `${Date.now()},${seedVal},SYNTHETIC,tx_${txCounter},${bestRelay.relay.name},${queueWaitTime},${syntheticRelayMs},${fedWait},${routeLatency},${queueDepth},${wasBlocked?1:0}\n`;
     fs.appendFileSync(ROUTING_LOG, routingLine);
     if (ROUTING_LOG !== COMBINED_ROUTING_LOG) fs.appendFileSync(COMBINED_ROUTING_LOG, routingLine);
 
     // Log weights
     const [a,b,c,d,e] = agent.weights;
-    const weightsLine = `${Date.now()},${a},${b},${c},${d},${e},${reward.toFixed(4)},${agent.epsilon.toFixed(4)},${fedWait}\n`;
+    const weightsLine = `${Date.now()},${seedVal},SYNTHETIC,${a},${b},${c},${d},${e},${reward.toFixed(4)},${agent.epsilon.toFixed(4)},${fedWait}\n`;
     fs.appendFileSync(WEIGHTS_LOG, weightsLine);
     if (WEIGHTS_LOG !== COMBINED_WEIGHTS_LOG) fs.appendFileSync(COMBINED_WEIGHTS_LOG, weightsLine);
 
@@ -321,7 +339,7 @@ async function main() {
     console.log(`  Metrics: ${METRICS_DIR}`);
     console.log("  Press Ctrl+C to stop.\n");
 
-    // Parse CLI arguments for --cycles <N> (default: 20 cycles per seed when running real E2E multi-seed)
+    // Parse CLI arguments for --cycles <N> (default: 20 synthetic sensitivity cycles per seeded run)
     const cyclesArgIdx = process.argv.indexOf("--cycles");
     const maxCycles = cyclesArgIdx !== -1 ? parseInt(process.argv[cyclesArgIdx + 1]) : (getSeed() ? 20 : Infinity);
 
@@ -330,14 +348,17 @@ async function main() {
         while (step < maxCycles) {
             await singleLoopCycle();
             if (step >= maxCycles) {
-                console.log(`\n✅ Completed ${maxCycles} real E2E cycles for seed [${getSeed() || "default"}]. Auto-stopping cleanly...`);
+                console.log(`\n✅ Completed ${maxCycles} synthetic sensitivity cycles for seed [${getSeed() || "default"}]. Auto-stopping cleanly...`);
                 process.emit('SIGINT');
                 break;
             }
             await new Promise(r => setTimeout(r, CFG.CYCLE_INTERVAL));
         }
     };
-    run().catch(console.error);
+    run().catch(err => {
+        console.error(err);
+        process.exitCode = 1;
+    });
 }
 
 // Graceful shutdown

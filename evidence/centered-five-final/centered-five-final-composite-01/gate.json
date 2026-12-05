@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "centered-five-composite-final-v1",
+  "runId": "centered-five-final-composite-01",
+  "createdAtUtc": "2026-08-11T10:37:16.815Z",
+  "criteria": {
+    "independentBaselinesValid": true,
+    "independentBaselinesNonInferior": true,
+    "calibratedOodThresholdsMet": true,
+    "byzantineFeedbackFinalPassed": true,
+    "finalSeedsTouchedExactlyOnce": true
+  },
+  "sources": {
+    "baselines": {
+      "path": "evidence/centered-five-final/centered-five-independent-baseline-final-01/gate.json",
+      "sha256": "37030ab7dde19860a77e40efabb4a6c7adddd7062bc0f9c637b5df627919c35d"
+    },
+    "ood": {
+      "path": "evidence/centered-five-final/centered-five-safe-gate-ood-final-01/summary.json",
+      "sha256": "97524a9e6d8d0c4d8fb48ef89991c4e3188b86be3d5f7bf8fe9b0d7d989489d3"
+    },
+    "byzantine": {
+      "path": "evidence/centered-five-final/centered-five-geometric-feedback-final-01/gate.json",
+      "sha256": "253b6800220fead9c3b86ffe24c62b25a00070883cfc8e91d1882cf6d3d98ca2"
+    }
+  },
+  "decision": "CENTERED_FIVE_LOCKED_FINAL_SUPPORTS_PREDECLARED_CLAIMS",
+  "finalSeeds": [
+    921,
+    922,
+    923,
+    924,
+    925,
+    926,
+    927,
+    928,
+    929,
+    930,
+    931,
+    932,
+    933,
+    934,
+    935,
+    936,
+    937,
+    938,
+    939,
+    940
+  ],
+  "noRetuningOrRerun": true,
+  "claimBoundaries": [
+    "Formal safe-RL guarantees are not claimed.",
+    "ByzPG-inspired is not an exact ByzPG/DecByzPG reproduction.",
+    "OOD gate outcomes must report utility and violation trade-offs in addition to harmful acceptance.",
+    "Final evidence is immutable regardless of sign."
+  ]
+}

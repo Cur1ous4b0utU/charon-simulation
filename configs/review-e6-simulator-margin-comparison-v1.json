@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-e6-simulator-margin-comparison-v1",
+  "status": "frozen-before-cross-domain-margin-extraction",
+  "researchQuestion": "Is the frozen Phase-11 simulator substantially more competitive than the held-out measured provider trace under one common normalized MAUT top-1-minus-top-2 margin definition?",
+  "commonMargin": {
+    "definition": "normalized five-attribute MAUT(top-1) minus normalized five-attribute MAUT(top-2)",
+    "scale": "0_to_1",
+    "failureAndAvailabilityPenaltiesExcluded": true,
+    "reason": "The simulator state feature is derived from the relay-ranking MAUT score before endpoint penalties; removing Phase-7-only endpoint penalties gives both domains the same ranking-score semantics.",
+    "descriptiveThresholds": [0.01, 0.02, 0.05],
+    "primaryCompetitiveThreshold": 0.02,
+    "primaryReferencePolicy": "refined_static"
+  },
+  "measured": {
+    "sourceConfig": "configs/review-e6-measured-trace-competitiveness-v1.json",
+    "sourceResult": "evidence/review-e6-measured-trace-competitiveness/intrinsic-four-measured-trace-competitiveness-diagnostic-01/summary.json",
+    "sourceResultSha256": "cff41735148985ffd3e10382b896327ef48fb86aa08556ca48202cbeb15da514",
+    "policies": {
+      "strongest_static": "refined_static",
+      "charon": "charon",
+      "objective_matched_causal": "causal"
+    }
+  },
+  "simulator": {
+    "phase11Config": "configs/review-phase11-final-statistical-expansion-v1.json",
+    "phase11ConfigSha256": "9a2b72480185b400e61ab8000e05c78900e36efd331f23644c074b93a68501d6",
+    "runtimeConfig": "configs/review-phase11-charon-federation-v1.json",
+    "runtimeConfigSha256": "c08ba740ed2445a8fdf7a0a8b7260aa84ca8c581d533eba511814bbb2c5111c9",
+    "causalConfig": "configs/review-phase3-objective-matched-causal-v1.json",
+    "causalConfigSha256": "9bdaf0c58588df4ac8068e270b5190b663979ccf078de94039f5da7691bc1a15",
+    "sourceDirectory": "evidence/review-phase11-final-statistics/intrinsic-four-final-statistical-expansion-canonical-01",
+    "sourceFilesSha256": {
+      "policy-decisions.csv": "40dc248ceef303fc2a0e84f0e94db6b98f9ee7be08a302b84812b75c5b89273a",
+      "cell-checkpoint.jsonl": "8f7a1113dd42ab11a5c6cf857b42666139025c7aee614fb079ee76a6ffb73ee2",
+      "gate.json": "a8a218c3faa54093b67aee3d06fc0f8351d2718238e59396467541942af95d5e"
+    },
+    "policies": {
+      "continuous_refined_static": "refined_static",
+      "charon": "charon",
+      "objective_equal_transitions": "causal"
+    },
+    "stateSampling": "one controller decision state after each of epochs 0 through 14; the terminal post-epoch-15 state is excluded because no subsequent action is selected",
+    "candidateRequirement": "top-1/top-2 margins require at least two eligible relays; lower-cardinality states are retained as coverage counts and excluded from margin quantiles",
+    "normalizeRawMautBy": 100,
+    "routeReproduction": "reconstructed CHARON and objective-equal-transitions relay sequences must match every retained Phase-11 checkpoint"
+  },
+  "governance": {
+    "retrain": false,
+    "rerunFederation": false,
+    "changePhase11": false,
+    "changeCanonicalClaims": false,
+    "inferentialRole": "post-hoc descriptive external-validity comparison",
+    "notAConfirmatoryHypothesisTest": true,
+    "noDirectionRequired": true
+  },
+  "claimBoundary": {
+    "allowed": "Descriptive comparison of common-score top-two competitiveness between the frozen Phase-7 measured trace and frozen Phase-11 simulator decision states.",
+    "notAllowed": [
+      "distributional equivalence of the simulator and public networks",
+      "prospective production switching benefit",
+      "causal benefit of CHARON adaptation on the measured trace",
+      "universal provider or relay competitiveness",
+      "comparative security validation"
+    ]
+  },
+  "outputDefaults": {
+    "folder": "review-e6-simulator-margin-comparison",
+    "runId": "intrinsic-four-measured-vs-simulator-margin-diagnostic-01"
+  }
+}

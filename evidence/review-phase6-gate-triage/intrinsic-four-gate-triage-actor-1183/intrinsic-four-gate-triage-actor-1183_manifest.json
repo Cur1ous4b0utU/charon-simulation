@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "runId": "intrinsic-four-gate-triage-actor-1183",
+  "scenario": "review-phase6-gate-triage-actor",
+  "seed": "1183",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-15T10:11:05.095Z",
+  "config": {
+    "schemaVersion": 1,
+    "protocolVersion": "review-phase6-intrinsic-four-gate-triage-v1",
+    "status": "predeclared-after-phase5-before-run",
+    "sourcePhase5Gate": "evidence/review-phase5-noniid-sensitivity/intrinsic-four-noniid-sensitivity-multiseed-01/gate.json",
+    "sourcePhase5GateSha256": "e20ef6f1c019c606146a5660e38d9e21c782fded38a5d54b56a95d9414ac70d5",
+    "requiredPhase5Decision": "PHASE5_NONIID_SENSITIVITY_COMPLETE_RESULTS_REPORTABLE",
+    "requiredPhase5Conclusion": "WEISZFELD_ROBUSTNESS_PERSISTS_ACROSS_EVALUATED_NONIID_RANGE",
+    "sourceBaseProtocol": "configs/review-intrinsic-four-sac-pilot-v1.json",
+    "sourceShapeModel": {
+      "file": "evidence/review-intrinsic-four/intrinsic-four-sac-training-pilot-01/algorithm-seed-1101/frozen-actor.json",
+      "sha256": "d1ed16aa113d7b209e8e5dd945b752255447154b4436871af9232f21b8d94a35",
+      "parameters": 21000,
+      "actionDimension": 4
+    },
+    "frozenActors": [
+      {
+        "seed": 1182,
+        "file": "evidence/review-phase5-robust-aggregation-confirmation/intrinsic-four-robust-aggregation-confirmation-seed-1182/aggregate-actors/joint_actor_q1_q2__weiszfeld_10__clean_b0__clean.f64",
+        "sha256": "b3dfa91a6ee4f3a7cf3ef5a6e8bee29389ef498a7b16a1b7b02da9bbab3c5a0e"
+      },
+      {
+        "seed": 1183,
+        "file": "evidence/review-phase5-robust-aggregation-confirmation/intrinsic-four-robust-aggregation-confirmation-seed-1183/aggregate-actors/joint_actor_q1_q2__weiszfeld_10__clean_b0__clean.f64",
+        "sha256": "a890d74ce0937d1d0b60f63d464cf896232316f5cc7c80cf69e1c9b9578446e9"
+      },
+      {
+        "seed": 1184,
+        "file": "evidence/review-phase5-robust-aggregation-confirmation/intrinsic-four-robust-aggregation-confirmation-seed-1184/aggregate-actors/joint_actor_q1_q2__weiszfeld_10__clean_b0__clean.f64",
+        "sha256": "366061fccbddd610c9c3bd28c13e575de860e4adb82320a4dc3e3d0c0e0c0836"
+      },
+      {
+        "seed": 1185,
+        "file": "evidence/review-phase5-robust-aggregation-confirmation/intrinsic-four-robust-aggregation-confirmation-seed-1185/aggregate-actors/joint_actor_q1_q2__weiszfeld_10__clean_b0__clean.f64",
+        "sha256": "2b8e5d1344035d5096aaf300b8f90cf16aae361e940a5978e50a3b49ee0ace30"
+      }
+    ],
+    "variants": [
+      {
+        "id": "no_gate",
+        "definition": "always accept the actor's feasible projected proposal",
+        "shieldEnabled": false,
+        "minimumExpectedScoreImprovementVersusHold": null
+      },
+      {
+        "id": "current_gate",
+        "definition": "accept when predicted proposal-minus-hold score is at least -0.005",
+        "shieldEnabled": true,
+        "minimumExpectedScoreImprovementVersusHold": -0.005
+      },
+      {
+        "id": "explicit_hold",
+        "definition": "causal two-action selector over the actor proposal and exact hold; accept proposal only when its predicted score is no worse than hold",
+        "shieldEnabled": true,
+        "minimumExpectedScoreImprovementVersusHold": 0
+      }
+    ],
+    "campaign": {
+      "evaluationSeeds": [
+        1201,
+        1202,
+        1203,
+        1204,
+        1205,
+        1206,
+        1207,
+        1208,
+        1209,
+        1210
+      ],
+      "smokeSeed": 1295,
+      "scheduleFamilies": [
+        "persistent_blocks",
+        "alternating_blocks",
+        "random_persistent"
+      ],
+      "relayProfiles": [
+        "trace_grounded",
+        "pareto_stress"
+      ],
+      "transactionsPerCell": 1600,
+      "epochRequests": 100,
+      "oodCells": [
+        {
+          "id": "nominal",
+          "kind": "nominal"
+        },
+        {
+          "id": "latency_shift",
+          "kind": "latency_scale",
+          "factor": 1.75
+        },
+        {
+          "id": "fee_shift",
+          "kind": "fee_scale",
+          "factor": 2
+        },
+        {
+          "id": "reduced_population",
+          "kind": "disable_relays",
+          "count": 3
+        },
+        {
+          "id": "telemetry_dropout",
+          "kind": "telemetry_dropout",
+          "fraction": 0.3
+        },
+        {
+          "id": "high_load",
+          "kind": "load_stress",
+          "loadScale": 1.45,
+          "capacityScale": 0.7,
+          "arrivalScale": 0.6
+        },
+        {
+          "id": "unannounced_joint_shift",
+          "kind": "joint_unannounced",
+          "onsetFraction": 0.5
+        }
+      ],
+      "materialHarmThreshold": -0.001,
+      "catastrophicEpisodeDefinition": "failure_count > 0 OR unserved_count > 0",
+      "commonRandomNumbersAcrossVariants": true,
+      "frozenActorsNoRetraining": true
+    },
+    "analysis": {
+      "primaryUtilityEndpoint": "mean_constrained_utility",
+      "primaryRiskEndpoint": "mean_aggregate_operational_violation",
+      "decisionEndpoints": [
+        "harmful_acceptance_rate",
+        "material_harmful_acceptance_rate",
+        "beneficial_rejection_rate",
+        "rejection_rate"
+      ],
+      "operationalEndpoints": [
+        "failure_rate",
+        "unserved_rate",
+        "mean_accepted_movement_l1"
+      ],
+      "tailFractions": [
+        0.1,
+        0.05,
+        0.01
+      ],
+      "tailDefinitions": {
+        "utility": "mean of the lowest p fraction of paired episode constrained utilities",
+        "violation": "mean of the highest p fraction of paired episode aggregate operational violations"
+      },
+      "catastrophicEndpoint": "fraction and count of episodes with at least one failed or unserved request",
+      "meanUtilityNonInferiorityMargin": -0.003,
+      "bootstrap": {
+        "method": "hierarchical paired bootstrap over frozen actors then evaluation seeds and common workload cells",
+        "replicates": 20000,
+        "confidenceLevel": 0.95,
+        "seed": "REVIEW_PHASE6_GATE_TRIAGE_BOOTSTRAP_V1"
+      },
+      "currentGateRetentionRule": "retain as a necessary mechanism only if current_gate is utility-noninferior to no_gate and has a strict 95% improvement on mean violation, catastrophic rate, or lower-tail utility",
+      "dominanceRule": "explicit_hold dominates current_gate only if it is utility-noninferior, no worse on mean violation and catastrophic rate, and strictly improves at least one of utility, violation, catastrophic rate, or lower-tail utility",
+      "selectionRole": "developmental architecture triage; always report all variants and never relabel a dominated gate as a safety guarantee"
+    },
+    "parallelism": {
+      "unit": "one frozen aggregate actor per isolated process and directory",
+      "maximumRecommended": 2,
+      "sharedRunDirectoryForbidden": true
+    },
+    "seedFirewall": {
+      "protectedValidationSeeds": [
+        901,
+        902,
+        903,
+        904,
+        905,
+        906,
+        907,
+        908,
+        909,
+        910,
+        911,
+        912,
+        913,
+        914,
+        915,
+        916,
+        917,
+        918,
+        919,
+        920
+      ],
+      "protectedFinalSeeds": [
+        921,
+        922,
+        923,
+        924,
+        925,
+        926,
+        927,
+        928,
+        929,
+        930,
+        931,
+        932,
+        933,
+        934,
+        935,
+        936,
+        937,
+        938,
+        939,
+        940
+      ]
+    },
+    "blocked": {
+      "phase7ExternalTraceReplay": true,
+      "validation": true,
+      "final": true,
+      "proofRebuild": true,
+      "formalSafetyClaim": true
+    },
+    "output": {
+      "folder": "review-phase6-gate-triage",
+      "actorRunIdPrefix": "intrinsic-four-gate-triage-actor",
+      "summaryRunId": "intrinsic-four-gate-triage-multiactor-01"
+    },
+    "configPath": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\configs\\review-phase6-gate-triage-v1.json",
+    "smoke": false
+  },
+  "files": [
+    "decision-outcomes.csv",
+    "episode-outcomes.csv",
+    "gate.json",
+    "complete.json",
+    "seed-1201-decisions.csv",
+    "seed-1201-episodes.csv",
+    "seed-1201-complete.json",
+    "seed-1202-decisions.csv",
+    "seed-1202-episodes.csv",
+    "seed-1202-complete.json",
+    "seed-1203-decisions.csv",
+    "seed-1203-episodes.csv",
+    "seed-1203-complete.json",
+    "seed-1204-decisions.csv",
+    "seed-1204-episodes.csv",
+    "seed-1204-complete.json",
+    "seed-1205-decisions.csv",
+    "seed-1205-episodes.csv",
+    "seed-1205-complete.json",
+    "seed-1206-decisions.csv",
+    "seed-1206-episodes.csv",
+    "seed-1206-complete.json",
+    "seed-1207-decisions.csv",
+    "seed-1207-episodes.csv",
+    "seed-1207-complete.json",
+    "seed-1208-decisions.csv",
+    "seed-1208-episodes.csv",
+    "seed-1208-complete.json",
+    "seed-1209-decisions.csv",
+    "seed-1209-episodes.csv",
+    "seed-1209-complete.json",
+    "seed-1210-decisions.csv",
+    "seed-1210-episodes.csv",
+    "seed-1210-complete.json"
+  ],
+  "git": {
+    "commit": "8ed86cce083f5cfa6fa674a9bba1ca8d5e838dea",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

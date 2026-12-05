@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.9.1-feedback-aware-byzantine-geometric-median-pilot",
+  "status": "single-training-seed-feedback-aware-development-pilot",
+  "canonical": false,
+  "algorithmSeed": 351,
+  "environmentSeed": 361,
+  "conditions": [
+    {
+      "condition": "clean",
+      "observations": 30,
+      "mean_constrained_utility": 0.36755495271634203,
+      "paired_mean_utility_delta_vs_clean": 0,
+      "paired_se_utility_delta_vs_clean": 0,
+      "paired_lcb95_utility_delta_vs_clean": 0,
+      "minimum_cell_mean_utility_delta_vs_clean": 0,
+      "mean_safety_veto_rate_delta_vs_clean": 0,
+      "actor_rms_distance_vs_clean": 0,
+      "passed_predeclared_gate": true
+    },
+    {
+      "condition": "sign_flip",
+      "observations": 30,
+      "mean_constrained_utility": 0.3673523616169408,
+      "paired_mean_utility_delta_vs_clean": -0.00020259109940139463,
+      "paired_se_utility_delta_vs_clean": 0.00029371506039998086,
+      "paired_lcb95_utility_delta_vs_clean": -0.0006857523737593632,
+      "minimum_cell_mean_utility_delta_vs_clean": -0.0013188799131052642,
+      "mean_safety_veto_rate_delta_vs_clean": 0,
+      "actor_rms_distance_vs_clean": 0.000587979450710161,
+      "passed_predeclared_gate": true
+    },
+    {
+      "condition": "model_replacement",
+      "observations": 30,
+      "mean_constrained_utility": 0.36737545096622454,
+      "paired_mean_utility_delta_vs_clean": -0.00017950175011756663,
+      "paired_se_utility_delta_vs_clean": 0.0003720480389431473,
+      "paired_lcb95_utility_delta_vs_clean": -0.000791520774179044,
+      "minimum_cell_mean_utility_delta_vs_clean": -0.001016721908065088,
+      "mean_safety_veto_rate_delta_vs_clean": 0.0022222222222222222,
+      "actor_rms_distance_vs_clean": 0.000670807243020321,
+      "passed_predeclared_gate": true
+    },
+    {
+      "condition": "alie",
+      "observations": 30,
+      "mean_constrained_utility": 0.36778533194593843,
+      "paired_mean_utility_delta_vs_clean": 0.00023037922959632067,
+      "paired_se_utility_delta_vs_clean": 0.0003804898081259546,
+      "paired_lcb95_utility_delta_vs_clean": -0.0003955265047708746,
+      "minimum_cell_mean_utility_delta_vs_clean": -0.0005465533331689753,
+      "mean_safety_veto_rate_delta_vs_clean": 0.0022222222222222222,
+      "actor_rms_distance_vs_clean": 0.0011087468400786226,
+      "passed_predeclared_gate": true
+    }
+  ],
+  "poisoning": {
+    "conditions": [
+      "clean",
+      "sign_flip",
+      "model_replacement",
+      "alie"
+    ],
+    "byzantineWorkers": 9,
+    "byzantineFraction": 0.3,
+    "nestedDeterministicAttackerSet": true,
+    "sameWorkerAndWorkloadRandomStreamsAcrossConditions": true,
+    "broadcastPoisonedAggregate": true,
+    "feedbackIntoSubsequentRounds": true,
+    "fixedFinalRoundEvaluation": true,
+    "attackParameters": {
+      "signFlipScale": 5,
+      "replacementScale": 10,
+      "alieZ": 1.5
+    }
+  },
+  "criteria": {
+    "evaluationReplicatesPerProfileScheduleCell": 5,
+    "lowerConfidenceZ": 1.645,
+    "minimumPairedLcbUtilityDeltaVersusClean": -0.005,
+    "minimumWorstCellMeanUtilityDeltaVersusClean": -0.01,
+    "maximumSafetyVetoRateIncreaseVersusClean": 0.05
+  },
+  "decision": "ADVANCE_TO_V292_BYZANTINE_ROBUSTNESS_ENSEMBLE_REVIEW",
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false,
+  "cryptographicRebuildTouched": false,
+  "interpretation": "All 9/30 feedback-aware attack arms were non-inferior to the paired clean training arm; only a multi-seed robustness ensemble review is authorized."
+}

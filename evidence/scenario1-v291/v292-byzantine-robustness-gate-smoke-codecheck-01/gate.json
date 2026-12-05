@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.9.1-feedback-aware-byzantine-geometric-median-pilot",
+  "status": "multi-seed-feedback-aware-development-ensemble",
+  "canonical": false,
+  "algorithmSeeds": [
+    351,
+    352,
+    353,
+    354,
+    355
+  ],
+  "environmentSeeds": [
+    361,
+    362,
+    363,
+    364,
+    365
+  ],
+  "conditions": [
+    {
+      "condition": "clean",
+      "observations": 150,
+      "mean_constrained_utility": 0.16369381723054938,
+      "paired_mean_utility_delta_vs_clean": 0,
+      "paired_se_utility_delta_vs_clean": 0,
+      "paired_lcb95_utility_delta_vs_clean": 0,
+      "minimum_cell_mean_utility_delta_vs_clean": 0,
+      "mean_safety_veto_rate_delta_vs_clean": 0,
+      "actor_rms_distance_vs_clean": 0,
+      "passed_predeclared_gate": true
+    },
+    {
+      "condition": "sign_flip",
+      "observations": 150,
+      "mean_constrained_utility": 0.1635420700242603,
+      "paired_mean_utility_delta_vs_clean": -0.0001517472062890072,
+      "paired_se_utility_delta_vs_clean": 0.00020990578818971088,
+      "paired_lcb95_utility_delta_vs_clean": -0.0004970422278610816,
+      "minimum_cell_mean_utility_delta_vs_clean": -0.0008967663428743244,
+      "mean_safety_veto_rate_delta_vs_clean": -0.0013333333333333335,
+      "actor_rms_distance_vs_clean": 0.00003786368573112152,
+      "passed_predeclared_gate": true
+    },
+    {
+      "condition": "model_replacement",
+      "observations": 150,
+      "mean_constrained_utility": 0.1637891218450539,
+      "paired_mean_utility_delta_vs_clean": 0.00009530461450458587,
+      "paired_se_utility_delta_vs_clean": 0.00018323241237448674,
+      "paired_lcb95_utility_delta_vs_clean": -0.0002061127038514448,
+      "minimum_cell_mean_utility_delta_vs_clean": -0.00019393608208538858,
+      "mean_safety_veto_rate_delta_vs_clean": -0.0017777777777777776,
+      "actor_rms_distance_vs_clean": 0.000028153966549680668,
+      "passed_predeclared_gate": true
+    },
+    {
+      "condition": "alie",
+      "observations": 150,
+      "mean_constrained_utility": 0.16375512471062517,
+      "paired_mean_utility_delta_vs_clean": 0.00006130748007585026,
+      "paired_se_utility_delta_vs_clean": 0.000145875453001838,
+      "paired_lcb95_utility_delta_vs_clean": -0.00017865764011217326,
+      "minimum_cell_mean_utility_delta_vs_clean": -0.0004441224883068373,
+      "mean_safety_veto_rate_delta_vs_clean": -0.0017777777777777776,
+      "actor_rms_distance_vs_clean": 0.0000278971293225246,
+      "passed_predeclared_gate": true
+    }
+  ],
+  "poisoning": {
+    "conditions": [
+      "clean",
+      "sign_flip",
+      "model_replacement",
+      "alie"
+    ],
+    "byzantineWorkers": 9,
+    "byzantineFraction": 0.3,
+    "nestedDeterministicAttackerSet": true,
+    "sameWorkerAndWorkloadRandomStreamsAcrossConditions": true,
+    "broadcastPoisonedAggregate": true,
+    "feedbackIntoSubsequentRounds": true,
+    "fixedFinalRoundEvaluation": true,
+    "attackParameters": {
+      "signFlipScale": 5,
+      "replacementScale": 10,
+      "alieZ": 1.5
+    }
+  },
+  "criteria": {
+    "evaluationReplicatesPerProfileScheduleCell": 1,
+    "lowerConfidenceZ": 1.645,
+    "minimumPairedLcbUtilityDeltaVersusClean": -0.003,
+    "minimumWorstCellMeanUtilityDeltaVersusClean": -0.005,
+    "maximumSafetyVetoRateIncreaseVersusClean": 0.03
+  },
+  "decision": "ADVANCE_TO_BYZANTINE_ROBUSTNESS_VALIDATION_REVIEW",
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false,
+  "cryptographicRebuildTouched": false,
+  "interpretation": "The five-by-five feedback-aware development ensemble passed; only a separate validation-review decision is authorized, not validation execution or a publication claim."
+}

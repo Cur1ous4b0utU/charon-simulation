@@ -1,0 +1,9 @@
+branch,condition,cells,maximum_absolute_utility_delta,maximum_absolute_violation_delta,relay_disagreements
+feedback,clean,150,0,0,0
+feedback,sign_flip,150,0,0,0
+feedback,model_replacement,150,0,0,0
+feedback,alie,150,0,0,0
+feedback,normalized,150,0,0,0
+feedback,low_norm_collusion,150,0,0,0
+feedback,min_max,150,0,0,0
+feedback,min_sum,150,0,0,0

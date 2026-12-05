@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "profile": "intrinsic-four-local-latency-microbenchmark-v1",
+  "purpose": "Measure local control-epoch and request-path processing latency without conflating either with public-testnet lifecycle spans.",
+  "actor": {
+    "algorithmSeed": 7031,
+    "frozenActor": "evidence/review-phase11-charon-federated-training/intrinsic-four-final-charon-training-20seed-01/algorithm-seed-7031/frozen-actor.json",
+    "requiredActorSha256": "4959664dd3dbba3f4846c3172655f776121deb0183ebd97f28fb14031ee94b9e",
+    "parameterCount": 21000,
+    "architecture": [26, 128, 128, 8],
+    "actionCoordinates": 4
+  },
+  "benchmark": {
+    "candidateCounts": [3, 10, 30, 100],
+    "epochRequests": 100,
+    "warmupIterations": 2000,
+    "measuredIterations": 20000,
+    "timerIterations": 100000,
+    "coldSetupWarmupIterations": 3,
+    "coldSetupMeasuredIterations": 30,
+    "candidateMeasurementOrder": "interleaved_alternating_forward_reverse",
+    "staticWeights": [12, 31.6, 24.5, 12, 19.9],
+    "currentWeights": [20, 28, 28, 12, 12],
+    "maximumDegradationQ1e9Score": 5000000,
+    "routeEpoch": 10000,
+    "transportTelemetryReferenceMs": [95, 170, 430]
+  },
+  "reporting": {
+    "percentiles": [0.5, 0.95, 0.99],
+    "primaryLatency": "charon_amortized_latency_per_request",
+    "comparators": [
+      "static_maut_request_latency",
+      "charon_request_latency",
+      "incremental_request_overhead",
+      "control_epoch_update_latency",
+      "charon_amortized_latency_per_request",
+      "incremental_amortized_overhead_vs_static",
+      "cold_model_binding_setup"
+    ],
+    "noPassThreshold": true
+  },
+  "outputRoot": "evidence/intrinsic-four-local-latency-microbenchmark",
+  "governance": {
+    "noTraining": true,
+    "noTestnetTransactions": true,
+    "noRetuning": true,
+    "phase11EvidenceImmutable": true,
+    "publicLifecycleSpansAreNotTransportLatency": true,
+    "configuredTransportValuesAreReferencesNotMeasurements": true
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 2,
+  "profile": "hyperlane_bidirectional_ack_explicit_gas_v2",
+  "source": {
+    "network": "baseSepolia",
+    "chainId": 84532,
+    "domain": 84532,
+    "rpcEnv": "BASE_SEPOLIA_RPC_URL",
+    "mailbox": "0x6966b0E55883d49BFB24539356a2f8A673E02039",
+    "interchainGasPaymaster": "0x28B02B97a850872C4D33C3E024fab6499ad96564"
+  },
+  "destination": {
+    "network": "ethereumSepolia",
+    "chainId": 11155111,
+    "domain": 11155111,
+    "rpcEnv": "ETHEREUM_SEPOLIA_RPC_URL",
+    "mailbox": "0xfFAEF09B3cd11D9b20d1a19bECca54EEC2884766",
+    "interchainGasPaymaster": "0x6f2756380FD49228ae25Aa7F2817993cB74Ecc56"
+  },
+  "existingSourceDeployment": "deployments/e2c/baseSepolia-ethereumSepolia-attested.json",
+  "deploymentOutput": "deployments/e4b/baseSepolia-ethereumSepolia-hyperlane-explicit-gas.json",
+  "adapterIdLabel": "CHARON_E4B_HYPERLANE_BASESEP_TO_SEPOLIA_EXPLICIT_GAS_V2",
+  "forwardGasLimit": 400000,
+  "acknowledgementGasLimit": 400000,
+  "defaultSourceFundingEth": "0.003",
+  "defaultDestinationFundingEth": "0.003",
+  "forwardRecoveryGasAmount": 200000,
+  "acknowledgementRecoveryGasAmount": 300000,
+  "claimScope": "Operational CHARON route transported bidirectionally by Hyperlane Mailboxes with explicit 400,000-gas delivery metadata and a provider-authenticated return acknowledgement.",
+  "trustStatement": "Delivery uses the destination recipient's configured Hyperlane ISM and relayer path. This adapter does not reuse CHARON's fixed 2-of-3 reporter quorum. Provider configuration and default testnet ISM remain external trust assumptions."
+}

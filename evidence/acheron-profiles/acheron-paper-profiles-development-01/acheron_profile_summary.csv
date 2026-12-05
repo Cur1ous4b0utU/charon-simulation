@@ -1,0 +1,4 @@
+policy,label,runs,mean_reward,mean_failed_request_rate,mean_p95_e2e_ms,mean_cost_gwei
+acheron_paper_security_priority,ACHERON-MAUT (paper security-priority),140,0.7849487325061905,0.00666428571428572,388.19285714285735,23.25282902142856
+acheron_paper_cost_priority,ACHERON-MAUT (paper cost-priority),140,0.6499186777552373,0.00790714285714286,1832.7024999999983,16.30769784285715
+acheron_dev_tuned,ACHERON-MAUT (development-tuned),140,0.7961767268404762,0.006085714285714291,281.3678571428571,26.162126457142854

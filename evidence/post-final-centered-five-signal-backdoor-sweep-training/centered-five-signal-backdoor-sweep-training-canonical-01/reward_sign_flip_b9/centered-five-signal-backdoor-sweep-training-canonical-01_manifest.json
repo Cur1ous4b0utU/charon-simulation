@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "runId": "centered-five-signal-backdoor-sweep-training-canonical-01",
+  "scenario": "post_final_centered_five_signal_backdoor_sweep_training",
+  "seed": "1021-1022-1023",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-12T00:54:33.264Z",
+  "config": {
+    "runId": "centered-five-signal-backdoor-sweep-training-canonical-01",
+    "protocolVersion": "post-final-centered-five-signal-backdoor-sweep-v1",
+    "canonical": false,
+    "smoke": false,
+    "federationSeeds": [
+      1021,
+      1022,
+      1023
+    ],
+    "initializationAlgorithmSeeds": [
+      801,
+      802,
+      803
+    ],
+    "workers": 30,
+    "rounds": 20,
+    "transactions": 1600,
+    "aggregation": "geometric_median_actor_q1_q2_online_parameters",
+    "poisonCondition": "reward_sign_flip_b9",
+    "byzantineWorkers": 9,
+    "broadcastPoisonedAggregate": true,
+    "feedbackIntoSubsequentRounds": true,
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false,
+    "proofStackTouched": false
+  },
+  "files": [
+    "training-index.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

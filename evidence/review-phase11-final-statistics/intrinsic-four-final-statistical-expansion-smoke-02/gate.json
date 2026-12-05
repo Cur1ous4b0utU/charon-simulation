@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-phase11-intrinsic-four-final-statistical-expansion-v1",
+  "smoke": true,
+  "seeds": {
+    "actors": [
+      7192
+    ],
+    "learned": [
+      7193
+    ],
+    "workloads": [
+      7194
+    ],
+    "canonicalSeedsTouched": false
+  },
+  "causalComparator": {
+    "primary": "finite_causal_mpc",
+    "shortlistSize": 38,
+    "secondary": "objective_equal_transitions",
+    "secondaryControlsGoNoGo": false
+  },
+  "learnedComparator": {
+    "label": "ByzPG-inspired robust federated RL baseline",
+    "exactByzPG": false,
+    "exactDecByzPG": false,
+    "authorValidated": false,
+    "implementationEquivalenceEstablished": false
+  },
+  "contrasts": {
+    "charon_minus_continuous_refined_static": {
+      "estimate": -0.012987487612840576,
+      "lower": -0.012987487612840576,
+      "upper": -0.012987487612840576,
+      "confidence": 0.9833333333333333
+    },
+    "charon_minus_finite_causal_mpc": {
+      "estimate": -0.012843351576518336,
+      "lower": -0.012843351576518336,
+      "upper": -0.012843351576518336,
+      "confidence": 0.9833333333333333
+    },
+    "charon_minus_byzpg_inspired": {
+      "estimate": 0,
+      "lower": 0,
+      "upper": 0,
+      "confidence": 0.9833333333333333
+    },
+    "charon_minus_objective_equal_transitions": {
+      "estimate": -0.024137736762129103,
+      "lower": -0.024137736762129103,
+      "upper": -0.024137736762129103,
+      "confidence": 0.95
+    },
+    "current_gate_minus_no_gate_utility": {
+      "estimate": 0,
+      "lower": 0,
+      "upper": 0,
+      "confidence": 0.95
+    }
+  },
+  "gateRisk": {
+    "utility": {
+      "estimate": 0,
+      "lower": 0,
+      "upper": 0,
+      "confidence": 0.95
+    },
+    "aggregateOperationalViolation": {
+      "estimate": 0,
+      "lower": 0,
+      "upper": 0,
+      "confidence": 0.95
+    },
+    "unusedGeneric": {
+      "estimate": 0,
+      "lower": 0,
+      "upper": 0,
+      "confidence": 0.95
+    }
+  },
+  "terminalRoundRobustness": {
+    "fedavg": {
+      "meanRelayDisagreement": 0,
+      "meanUtilityDelta": 0
+    },
+    "weiszfeld_10": {
+      "meanRelayDisagreement": 0,
+      "meanUtilityDelta": 0
+    }
+  },
+  "primaryDecisionPass": false,
+  "empiricalGateDecisionPass": false,
+  "decision": "PHASE11_END_TO_END_SMOKE_PASS"
+}

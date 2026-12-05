@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "runId": "v295_component_ablation_a2_no_shared_coverage_351-352-353-354-355",
+  "scenario": "v295_component_ablation_a2_no_shared_coverage",
+  "seed": "351-352-353-354-355",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-02T22:42:32.845Z",
+  "config": {
+    "runId": "a2_no_shared_coverage",
+    "protocolVersion": "2.9.5-component-ablation-a2-no-shared-coverage",
+    "canonical": false,
+    "smoke": false,
+    "federationSeeds": [
+      351,
+      352,
+      353,
+      354,
+      355
+    ],
+    "initializationAlgorithmSeeds": [
+      241,
+      242,
+      243,
+      244,
+      245
+    ],
+    "workers": 30,
+    "rounds": 20,
+    "transactions": 1600,
+    "aggregation": "geometric_median_actor_q1_q2_online_parameters",
+    "poisonCondition": "model_replacement",
+    "byzantineWorkers": 9,
+    "broadcastPoisonedAggregate": true,
+    "feedbackIntoSubsequentRounds": true,
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false,
+    "proofStackTouched": false
+  },
+  "files": [
+    "training-index.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

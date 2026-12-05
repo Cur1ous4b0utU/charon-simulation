@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.9-byzantine-geometric-median-operator-diagnostic",
+  "canonical": false,
+  "smoke": false,
+  "diagnosticSeeds": [
+    341
+  ],
+  "completedDiagnostics": 1,
+  "decisions": [
+    {
+      "diagnosticSeed": 341,
+      "decision": "ADVANCE_TO_V291_END_TO_END_BYZANTINE_FEDERATION_PILOT"
+    }
+  ],
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

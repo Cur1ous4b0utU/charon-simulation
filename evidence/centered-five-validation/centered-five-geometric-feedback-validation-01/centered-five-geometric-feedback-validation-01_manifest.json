@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "runId": "centered-five-geometric-feedback-validation-01",
+  "scenario": "centered_five_locked_feedback_byzantine_validation",
+  "seed": "861-862-863-864-865_901-902-903-904-905-906-907-908-909-910-911-912-913-914-915-916-917-918-919-920",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-11T06:40:16.928Z",
+  "config": {
+    "runId": "centered-five-geometric-feedback-validation-01",
+    "protocolVersion": "centered-five-geometric-feedback-validation-v1",
+    "oneTimeValidation": true,
+    "oneTimeFinalEvaluation": false,
+    "architectureAndThresholdsFrozen": true,
+    "validationSeedsTouched": true,
+    "finalSeedsTouched": false,
+    "proofStackTouched": false
+  },
+  "files": [
+    "validation-seed-901.json",
+    "validation-seed-902.json",
+    "validation-seed-903.json",
+    "validation-seed-904.json",
+    "validation-seed-905.json",
+    "validation-seed-906.json",
+    "validation-seed-907.json",
+    "validation-seed-908.json",
+    "validation-seed-909.json",
+    "validation-seed-910.json",
+    "validation-seed-911.json",
+    "validation-seed-912.json",
+    "validation-seed-913.json",
+    "validation-seed-914.json",
+    "validation-seed-915.json",
+    "validation-seed-916.json",
+    "validation-seed-917.json",
+    "validation-seed-918.json",
+    "validation-seed-919.json",
+    "validation-seed-920.json",
+    "paired-cell-results.csv",
+    "comparator-cell-results.csv",
+    "profile-schedule-summary.csv",
+    "gate.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

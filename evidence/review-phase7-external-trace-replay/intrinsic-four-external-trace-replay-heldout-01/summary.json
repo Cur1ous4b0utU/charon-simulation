@@ -1,0 +1,437 @@
+{
+  "protocolVersion": "review-phase7-external-trace-replay-v1",
+  "runId": "intrinsic-four-external-trace-replay-heldout-01",
+  "traceManifestSha256": "201a0616aa40e0352f2f60ff0446926419693d93074f88ff2ad83c945297a246",
+  "configSha256": "3aebb367f8ff9ea8c350744db84263b4effc8ae3f4d7bdd263c9fac53d38f4c2",
+  "records": 7624,
+  "buckets": 196,
+  "eligibleHeldoutEpochs": 42,
+  "heldoutDays": 2,
+  "paths": 6,
+  "cleanPolicySummary": [
+    {
+      "policy": "strongest_static",
+      "actor_count": 1,
+      "decisions": 42,
+      "mean_realized_operational_utility": 0.8245808177438118,
+      "success_rate": 1,
+      "availability_rate": 1,
+      "provider_switch_count": 0,
+      "provider_switch_rate": 0,
+      "mean_oracle_regret": 0
+    },
+    {
+      "policy": "charon",
+      "actor_count": 5,
+      "decisions": 210,
+      "mean_realized_operational_utility": 0.8130647008063872,
+      "success_rate": 1,
+      "availability_rate": 1,
+      "provider_switch_count": 0,
+      "provider_switch_rate": 0,
+      "mean_oracle_regret": 0
+    },
+    {
+      "policy": "objective_matched_causal",
+      "actor_count": 1,
+      "decisions": 42,
+      "mean_realized_operational_utility": 0.857152199005056,
+      "success_rate": 1,
+      "availability_rate": 1,
+      "provider_switch_count": 0,
+      "provider_switch_rate": 0,
+      "mean_oracle_regret": 0
+    }
+  ],
+  "cleanComparisons": {
+    "charon_minus_strongest_static": {
+      "mean": -0.011516116937425571,
+      "low": -0.0268684584574599,
+      "high": 0.003206816030264193,
+      "actorSeeds": 5,
+      "clusters": 12,
+      "bootstrapReplicates": 20000
+    },
+    "charon_minus_objective_matched_causal": {
+      "mean": -0.04408749819866981,
+      "low": -0.06151132386384416,
+      "high": -0.02332649115194751,
+      "actorSeeds": 5,
+      "clusters": 12,
+      "bootstrapReplicates": 20000
+    }
+  },
+  "telemetryAttackSummary": [
+    {
+      "policy": "strongest_static",
+      "condition": "latency_cost_understatement",
+      "target_provider": "hyperlane",
+      "observations": 42,
+      "mean_utility_delta": 0,
+      "attack_induced_choice_change_rate": 0,
+      "mean_success_delta": 0,
+      "mean_availability_delta": 0
+    },
+    {
+      "policy": "objective_matched_causal",
+      "condition": "latency_cost_understatement",
+      "target_provider": "hyperlane",
+      "observations": 42,
+      "mean_utility_delta": -0.001167096553657995,
+      "attack_induced_choice_change_rate": 0,
+      "mean_success_delta": 0,
+      "mean_availability_delta": 0
+    },
+    {
+      "policy": "charon",
+      "condition": "latency_cost_understatement",
+      "target_provider": "hyperlane",
+      "observations": 210,
+      "mean_utility_delta": -0.0008968727556562977,
+      "attack_induced_choice_change_rate": 0,
+      "mean_success_delta": 0,
+      "mean_availability_delta": 0
+    },
+    {
+      "policy": "strongest_static",
+      "condition": "latency_cost_understatement",
+      "target_provider": "layerzero",
+      "observations": 42,
+      "mean_utility_delta": 0,
+      "attack_induced_choice_change_rate": 0,
+      "mean_success_delta": 0,
+      "mean_availability_delta": 0
+    },
+    {
+      "policy": "objective_matched_causal",
+      "condition": "latency_cost_understatement",
+      "target_provider": "layerzero",
+      "observations": 42,
+      "mean_utility_delta": 0,
+      "attack_induced_choice_change_rate": 0,
+      "mean_success_delta": 0,
+      "mean_availability_delta": 0
+    },
+    {
+      "policy": "charon",
+      "condition": "latency_cost_understatement",
+      "target_provider": "layerzero",
+      "observations": 210,
+      "mean_utility_delta": -0.000350511829138655,
+      "attack_induced_choice_change_rate": 0,
+      "mean_success_delta": 0,
+      "mean_availability_delta": 0
+    },
+    {
+      "policy": "strongest_static",
+      "condition": "reliability_inflation",
+      "target_provider": "hyperlane",
+      "observations": 42,
+      "mean_utility_delta": 0,
+      "attack_induced_choice_change_rate": 0,
+      "mean_success_delta": 0,
+      "mean_availability_delta": 0
+    },
+    {
+      "policy": "objective_matched_causal",
+      "condition": "reliability_inflation",
+      "target_provider": "hyperlane",
+      "observations": 42,
+      "mean_utility_delta": 0,
+      "attack_induced_choice_change_rate": 0,
+      "mean_success_delta": 0,
+      "mean_availability_delta": 0
+    },
+    {
+      "policy": "charon",
+      "condition": "reliability_inflation",
+      "target_provider": "hyperlane",
+      "observations": 210,
+      "mean_utility_delta": 0,
+      "attack_induced_choice_change_rate": 0,
+      "mean_success_delta": 0,
+      "mean_availability_delta": 0
+    },
+    {
+      "policy": "strongest_static",
+      "condition": "reliability_inflation",
+      "target_provider": "layerzero",
+      "observations": 42,
+      "mean_utility_delta": 0,
+      "attack_induced_choice_change_rate": 0,
+      "mean_success_delta": 0,
+      "mean_availability_delta": 0
+    },
+    {
+      "policy": "objective_matched_causal",
+      "condition": "reliability_inflation",
+      "target_provider": "layerzero",
+      "observations": 42,
+      "mean_utility_delta": 0,
+      "attack_induced_choice_change_rate": 0,
+      "mean_success_delta": 0,
+      "mean_availability_delta": 0
+    },
+    {
+      "policy": "charon",
+      "condition": "reliability_inflation",
+      "target_provider": "layerzero",
+      "observations": 210,
+      "mean_utility_delta": -0.0004486104311587268,
+      "attack_induced_choice_change_rate": 0,
+      "mean_success_delta": 0,
+      "mean_availability_delta": 0
+    },
+    {
+      "policy": "strongest_static",
+      "condition": "load_understatement",
+      "target_provider": "hyperlane",
+      "observations": 42,
+      "mean_utility_delta": 0,
+      "attack_induced_choice_change_rate": 0,
+      "mean_success_delta": 0,
+      "mean_availability_delta": 0
+    },
+    {
+      "policy": "objective_matched_causal",
+      "condition": "load_understatement",
+      "target_provider": "hyperlane",
+      "observations": 42,
+      "mean_utility_delta": -0.00006542618888851135,
+      "attack_induced_choice_change_rate": 0,
+      "mean_success_delta": 0,
+      "mean_availability_delta": 0
+    },
+    {
+      "policy": "charon",
+      "condition": "load_understatement",
+      "target_provider": "hyperlane",
+      "observations": 210,
+      "mean_utility_delta": -0.0009763467839611599,
+      "attack_induced_choice_change_rate": 0,
+      "mean_success_delta": 0,
+      "mean_availability_delta": 0
+    },
+    {
+      "policy": "strongest_static",
+      "condition": "load_understatement",
+      "target_provider": "layerzero",
+      "observations": 42,
+      "mean_utility_delta": 0,
+      "attack_induced_choice_change_rate": 0,
+      "mean_success_delta": 0,
+      "mean_availability_delta": 0
+    },
+    {
+      "policy": "objective_matched_causal",
+      "condition": "load_understatement",
+      "target_provider": "layerzero",
+      "observations": 42,
+      "mean_utility_delta": 0,
+      "attack_induced_choice_change_rate": 0,
+      "mean_success_delta": 0,
+      "mean_availability_delta": 0
+    },
+    {
+      "policy": "charon",
+      "condition": "load_understatement",
+      "target_provider": "layerzero",
+      "observations": 210,
+      "mean_utility_delta": -0.0009965622748885265,
+      "attack_induced_choice_change_rate": 0,
+      "mean_success_delta": 0,
+      "mean_availability_delta": 0
+    },
+    {
+      "policy": "strongest_static",
+      "condition": "delayed_telemetry",
+      "target_provider": "hyperlane",
+      "observations": 42,
+      "mean_utility_delta": 0,
+      "attack_induced_choice_change_rate": 0,
+      "mean_success_delta": 0,
+      "mean_availability_delta": 0
+    },
+    {
+      "policy": "objective_matched_causal",
+      "condition": "delayed_telemetry",
+      "target_provider": "hyperlane",
+      "observations": 42,
+      "mean_utility_delta": 0.00033101724463529045,
+      "attack_induced_choice_change_rate": 0,
+      "mean_success_delta": 0,
+      "mean_availability_delta": 0
+    },
+    {
+      "policy": "charon",
+      "condition": "delayed_telemetry",
+      "target_provider": "hyperlane",
+      "observations": 210,
+      "mean_utility_delta": 0.0007825517539896656,
+      "attack_induced_choice_change_rate": 0,
+      "mean_success_delta": 0,
+      "mean_availability_delta": 0
+    },
+    {
+      "policy": "strongest_static",
+      "condition": "delayed_telemetry",
+      "target_provider": "layerzero",
+      "observations": 42,
+      "mean_utility_delta": 0,
+      "attack_induced_choice_change_rate": 0,
+      "mean_success_delta": 0,
+      "mean_availability_delta": 0
+    },
+    {
+      "policy": "objective_matched_causal",
+      "condition": "delayed_telemetry",
+      "target_provider": "layerzero",
+      "observations": 42,
+      "mean_utility_delta": 0,
+      "attack_induced_choice_change_rate": 0,
+      "mean_success_delta": 0,
+      "mean_availability_delta": 0
+    },
+    {
+      "policy": "charon",
+      "condition": "delayed_telemetry",
+      "target_provider": "layerzero",
+      "observations": 210,
+      "mean_utility_delta": -0.0018891836486762171,
+      "attack_induced_choice_change_rate": 0,
+      "mean_success_delta": 0,
+      "mean_availability_delta": 0
+    },
+    {
+      "policy": "strongest_static",
+      "condition": "collusion",
+      "target_provider": "hyperlane",
+      "observations": 42,
+      "mean_utility_delta": 0,
+      "attack_induced_choice_change_rate": 0,
+      "mean_success_delta": 0,
+      "mean_availability_delta": 0
+    },
+    {
+      "policy": "objective_matched_causal",
+      "condition": "collusion",
+      "target_provider": "hyperlane",
+      "observations": 42,
+      "mean_utility_delta": -0.0013581640279109887,
+      "attack_induced_choice_change_rate": 0,
+      "mean_success_delta": 0,
+      "mean_availability_delta": 0
+    },
+    {
+      "policy": "charon",
+      "condition": "collusion",
+      "target_provider": "hyperlane",
+      "observations": 210,
+      "mean_utility_delta": -0.0018495003618996956,
+      "attack_induced_choice_change_rate": 0,
+      "mean_success_delta": 0,
+      "mean_availability_delta": 0
+    },
+    {
+      "policy": "strongest_static",
+      "condition": "collusion",
+      "target_provider": "layerzero",
+      "observations": 42,
+      "mean_utility_delta": 0,
+      "attack_induced_choice_change_rate": 0,
+      "mean_success_delta": 0,
+      "mean_availability_delta": 0
+    },
+    {
+      "policy": "objective_matched_causal",
+      "condition": "collusion",
+      "target_provider": "layerzero",
+      "observations": 42,
+      "mean_utility_delta": -0.00944850984821965,
+      "attack_induced_choice_change_rate": 0.047619047619047616,
+      "mean_success_delta": -0.0002454590083456054,
+      "mean_availability_delta": -0.0002454590083456054
+    },
+    {
+      "policy": "charon",
+      "condition": "collusion",
+      "target_provider": "layerzero",
+      "observations": 210,
+      "mean_utility_delta": -0.004273598056627975,
+      "attack_induced_choice_change_rate": 0.009523809523809525,
+      "mean_success_delta": -0.0009070294784580498,
+      "mean_availability_delta": -0.0009070294784580498
+    },
+    {
+      "policy": "strongest_static",
+      "condition": "candidate_omission",
+      "target_provider": "hyperlane",
+      "observations": 42,
+      "mean_utility_delta": 0,
+      "attack_induced_choice_change_rate": 0,
+      "mean_success_delta": 0,
+      "mean_availability_delta": 0
+    },
+    {
+      "policy": "objective_matched_causal",
+      "condition": "candidate_omission",
+      "target_provider": "hyperlane",
+      "observations": 42,
+      "mean_utility_delta": 0,
+      "attack_induced_choice_change_rate": 0,
+      "mean_success_delta": 0,
+      "mean_availability_delta": 0
+    },
+    {
+      "policy": "charon",
+      "condition": "candidate_omission",
+      "target_provider": "hyperlane",
+      "observations": 210,
+      "mean_utility_delta": 0.009390799256471672,
+      "attack_induced_choice_change_rate": 0,
+      "mean_success_delta": 0,
+      "mean_availability_delta": 0
+    },
+    {
+      "policy": "strongest_static",
+      "condition": "candidate_omission",
+      "target_provider": "layerzero",
+      "observations": 42,
+      "mean_utility_delta": -0.31969783064963203,
+      "attack_induced_choice_change_rate": 1,
+      "mean_success_delta": -0.019934853826014926,
+      "mean_availability_delta": -0.019934853826014926
+    },
+    {
+      "policy": "objective_matched_causal",
+      "condition": "candidate_omission",
+      "target_provider": "layerzero",
+      "observations": 42,
+      "mean_utility_delta": -0.23189969567992594,
+      "attack_induced_choice_change_rate": 1,
+      "mean_success_delta": -0.019934853826014926,
+      "mean_availability_delta": -0.019934853826014926
+    },
+    {
+      "policy": "charon",
+      "condition": "candidate_omission",
+      "target_provider": "layerzero",
+      "observations": 210,
+      "mean_utility_delta": -0.3074794124553831,
+      "attack_induced_choice_change_rate": 1,
+      "mean_success_delta": -0.019934853826014922,
+      "mean_availability_delta": -0.019934853826014922
+    }
+  ],
+  "claimBoundary": {
+    "allowed": "temporal replay on independently measured public provider/path observations from the two named explorer APIs",
+    "notAllowed": [
+      "prospective production validation",
+      "causal effect of provider choice",
+      "comparative security validation",
+      "formal safe-RL guarantee",
+      "universal provider ranking",
+      "liquidity resilience"
+    ]
+  }
+}

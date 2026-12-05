@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "post-final-centered-five-geometric-median-federated-pilot-v1",
+  "canonical": true,
+  "smoke": false,
+  "federationSeeds": [
+    801,
+    802,
+    803,
+    804,
+    805,
+    806,
+    807,
+    808,
+    809,
+    810
+  ],
+  "initializationAlgorithmSeeds": [
+    661,
+    662,
+    663,
+    664,
+    665,
+    666,
+    667,
+    668,
+    669,
+    670
+  ],
+  "workers": 30,
+  "rounds": 20,
+  "completedModels": 10,
+  "actorHashes": [
+    {
+      "algorithmSeed": 801,
+      "initializationAlgorithmSeed": 661,
+      "sha256": "e5da90b3dd7b441ad0fe034efb357a5445e0e6836f69fb3adab08e242771df01"
+    },
+    {
+      "algorithmSeed": 802,
+      "initializationAlgorithmSeed": 662,
+      "sha256": "2a4600c59911a300088c5639ed37ff671c085c45369c9c73331969a66ec2abe6"
+    },
+    {
+      "algorithmSeed": 803,
+      "initializationAlgorithmSeed": 663,
+      "sha256": "45bc7f0e3683875d1c639d86831c49e57c13caf84dd0e5f017375e67d3f8e9b1"
+    },
+    {
+      "algorithmSeed": 804,
+      "initializationAlgorithmSeed": 664,
+      "sha256": "0569ee6779beb1d4490e7bb9ff2f8c49bc80e3f9b4b1b826a2435667103da94e"
+    },
+    {
+      "algorithmSeed": 805,
+      "initializationAlgorithmSeed": 665,
+      "sha256": "4604cd2828edb02d3dfe003821a6ad3a1a7407b921271f2c68f5464b52fd2fe5"
+    },
+    {
+      "algorithmSeed": 806,
+      "initializationAlgorithmSeed": 666,
+      "sha256": "aead43d3115d40a688755fa4840ead2be5bc6b171d08928688c09de2e525b1f4"
+    },
+    {
+      "algorithmSeed": 807,
+      "initializationAlgorithmSeed": 667,
+      "sha256": "1f44894542bd2252a8dfb37f569e47f72b02ce124452c5f3adc75d81851272ef"
+    },
+    {
+      "algorithmSeed": 808,
+      "initializationAlgorithmSeed": 668,
+      "sha256": "59c343981d5104c7d0a0cbf50d3607db2917578569f37d2546cdf04d28b1800a"
+    },
+    {
+      "algorithmSeed": 809,
+      "initializationAlgorithmSeed": 669,
+      "sha256": "e05a5ed463f5ce1c48bd4552b0f74c09dbc4566145b4682ab5a1b5763afc1565"
+    },
+    {
+      "algorithmSeed": 810,
+      "initializationAlgorithmSeed": 670,
+      "sha256": "49e6a1956af2f6b5471f00234401dfeb39b0f9a79556c5688c83dfedac4652d2"
+    }
+  ],
+  "daoRuntimeActions": false,
+  "mpcRuntimeActions": false,
+  "teacherRuntimeActions": false,
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

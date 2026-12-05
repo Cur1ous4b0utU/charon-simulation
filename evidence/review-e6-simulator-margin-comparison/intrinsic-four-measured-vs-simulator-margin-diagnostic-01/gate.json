@@ -1,0 +1,8 @@
+{
+  "protocolVersion": "review-e6-simulator-margin-comparison-v1",
+  "complete": true,
+  "decision": "E6_MEASURED_VS_SIMULATOR_MARGIN_COMPARISON_COMPLETE_RESULTS_REPORTABLE",
+  "descriptiveOnly": true,
+  "routeLineageReproduced": true,
+  "measuredAndSimulatorUseCommonMautScale": true
+}

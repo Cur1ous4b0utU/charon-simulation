@@ -1,0 +1,13 @@
+{
+  "demonstrationEpisodes": 2,
+  "demonstrationTransitions": 6,
+  "gradientSteps": 5,
+  "batchSize": 8,
+  "steps": 5,
+  "firstLoss": 0.5190717577934265,
+  "finalLoss": 0.49205282330513,
+  "meanLoss": 0.5020190477371216,
+  "teacherAvailableAtRuntime": false,
+  "teacherUsesFutureTelemetry": false,
+  "teacherUsesFutureOutcomes": false
+}

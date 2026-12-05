@@ -12,8 +12,12 @@ const snarkjs = require("snarkjs");
 const { default: PQueue } = require('p-queue');
 const { buildPoseidon } = require("circomlibjs");
 const { logCost } = require("./cost-logger");
+const { createStageLogger, messageCorrelationKey } = require("./lib/pipeline-stage-log");
 
-const BATCH_SIZE = 10, BATCH_TIMEOUT = 5000, POLL_INTERVAL = 5000, MAX_RANGE = 5;
+const BATCH_SIZE = 10;
+const BATCH_TIMEOUT = Number(process.env.SC2RC_BATCH_TIMEOUT_MS || 5000);
+const POLL_INTERVAL = Number(process.env.SC2RC_POLL_INTERVAL_MS || 5000);
+const MAX_RANGE = Number(process.env.SC2RC_MAX_BLOCK_RANGE || 5);
 const wasmPath = path.join(__dirname, "../build/zkp/proof_js/proof.wasm");
 const zkeyPath = path.join(__dirname, "../build/zkp/proof_final.zkey");
 
@@ -22,18 +26,24 @@ const RelayABI = require("../artifacts/contracts/RelayRegistry.sol/RelayRegistry
 const NewRegABI = require("../artifacts/contracts/NewRelayRegistry.sol/NewRelayRegistry.json").abi;
 
 // === LOGGING (absolute paths) ===
-const METRICS_DIR = path.join(__dirname, '../metrics');
-const PIPE_LOG = path.join(METRICS_DIR, "pipeline_log.csv");
-const SC1_LOG = path.join(METRICS_DIR, "scenario1_charon_routing.csv");
+// Real E2E runs isolate operational logs from canonical synthetic metrics.
+const METRICS_DIR = process.env.EXPERIMENT_OUTPUT_DIR
+    ? path.resolve(process.env.EXPERIMENT_OUTPUT_DIR)
+    : path.join(__dirname, '../metrics');
+const ACTIVE_SEED = getSeed().replace(/[^a-zA-Z0-9_-]/g, "_");
+const STAGE_LOGGER = createStageLogger("prover_sc2rc", METRICS_DIR, process.env.EXPERIMENT_RUN_ID || ACTIVE_SEED);
+const PIPE_LOG = path.join(METRICS_DIR, `pipeline_log_seed${ACTIVE_SEED}.csv`);
+const SC1_LOG = path.join(METRICS_DIR, `scenario1_charon_routing_seed${ACTIVE_SEED}.csv`);
 if (!fs.existsSync(METRICS_DIR)) fs.mkdirSync(METRICS_DIR, { recursive: true });
 function logPipeline(e) {
-    const line = [e.txId,e.source,e.relay,e.T1,e.T2,e.T4,((e.T2-e.T1)/1000).toFixed(3),((e.T4-e.T2)/1000).toFixed(3),((e.T4-e.T1)/1000).toFixed(3),e.gasPrice,e.gasUsed,e.totalCost].join(",")+"\n";
-    if(!fs.existsSync(PIPE_LOG))fs.writeFileSync(PIPE_LOG,"tx_id,source,relay,T1,T2,T4,proof_latency,relay_latency,total,gas_price_wei,gas_used,total_cost_wei\n");
+    const line = [ACTIVE_SEED,"EMULATED_LOCAL",e.txId,e.source,e.relay,e.T1,e.T2,e.T4,((e.T2-e.T1)/1000).toFixed(3),((e.T4-e.T2)/1000).toFixed(3),((e.T4-e.T1)/1000).toFixed(3),e.gasPrice,e.gasUsed,e.totalCost].join(",")+"\n";
+    if(!fs.existsSync(PIPE_LOG))fs.writeFileSync(PIPE_LOG,"seed,provenance,tx_id,source,relay,T1,T2,T4,proof_latency,relay_latency,total,gas_price_wei,gas_used,total_cost_wei\n");
     fs.appendFileSync(PIPE_LOG,line);
 }
 function logSc1(e) {
-    if(!fs.existsSync(SC1_LOG))fs.writeFileSync(SC1_LOG,"timestamp,tx_id,selected_relay,e2e_latency_ms\n");
-    fs.appendFileSync(SC1_LOG,`${Date.now()},${e.txId},${e.relay},${e.e2e_ms}\n`);
+    const qDepth = (sendQueues[e.relay] && typeof sendQueues[e.relay].size === 'number') ? sendQueues[e.relay].size : 0;
+    if(!fs.existsSync(SC1_LOG))fs.writeFileSync(SC1_LOG,"timestamp,seed,provenance,tx_id,selected_relay,e2e_latency_ms,queue_depth\n");
+    fs.appendFileSync(SC1_LOG,`${Date.now()},${ACTIVE_SEED},EMULATED_LOCAL,${e.txId},${e.relay},${e.e2e_ms},${qDepth}\n`);
 }
 
 // === RELAY SETUP ===
@@ -63,7 +73,7 @@ function getTargetAddr(name) {
     } catch { return null; }
 }
 
-let txBuffer = [], poseidon = null;
+let txBuffer = [], poseidon = null, batchSequence = 0;
 
 // === ZKP ===
 async function genBatchProof(batch) {
@@ -139,26 +149,46 @@ async function getBestRelay(localProvider) {
     } catch(e){console.error("   ❌ Relay selection:",e.message);return null;}
 }
 
+// === PAD BATCH TO FIXED CIRCUIT SIZE ===
+function padBatch(rawBatch, targetAddr) {
+    const padded = [...rawBatch];
+    while (padded.length < BATCH_SIZE) {
+        padded.push({
+            source: ethers.ZeroAddress,
+            to: targetAddr || ethers.ZeroAddress,
+            data: "0x",
+            nonce: 0,
+            T1_Start: Date.now()
+        });
+    }
+    return padded;
+}
+
 // === PROCESS BATCH ===
 async function processBatch() {
     if(!txBuffer.length)return;
-    const batch = txBuffer.splice(0, BATCH_SIZE);
-    console.log(`\n📦 Batch ${batch.length} txs`);
+    const rawBatch = txBuffer.splice(0, BATCH_SIZE);
     try {
         const hub = new ethers.JsonRpcProvider(LOCAL_RPC);
         const relay = await getBestRelay(hub);
         if(!relay) throw new Error("No relay selected");
         const target = getTargetAddr(relay.name);
         if(!target) throw new Error(`No TargetApp for ${relay.name}`);
-        batch.forEach(tx=>{tx.to=target;});
+        rawBatch.forEach(tx=>{tx.to=target;});
+        const batch = padBatch(rawBatch, target);
+        const batchId = `sc2rc_${ACTIVE_SEED}_${++batchSequence}`;
+        const correlationKeys = rawBatch.map(tx => messageCorrelationKey(tx.data, tx.nonce));
+        console.log(`\n📦 Batch ${rawBatch.length} txs (padded to ${batch.length}) → ${relay.name}`);
         const memBefore = process.memoryUsage();
         const tProofStart = Date.now();
+        STAGE_LOGGER.write("proof_started", { batchId, relay: relay.name, messageCount: rawBatch.length, correlationKeys });
         const zk = await genBatchProof(batch);
         const tProof = Date.now();
         const memAfter = process.memoryUsage();
         const proofTimeMs = tProof - tProofStart;
         const ramDeltaMB = ((memAfter.heapUsed - memBefore.heapUsed) / 1024 / 1024).toFixed(2);
         const peakRSSMB = (memAfter.rss / 1024 / 1024).toFixed(2);
+        STAGE_LOGGER.write("proof_completed", { batchId, relay: relay.name, messageCount: rawBatch.length, correlationKeys, durationMs: proofTimeMs, ramDeltaMB, peakRSSMB });
         console.log(`   🧠 ZKP: ${proofTimeMs}ms | RAM Δ${ramDeltaMB}MB | Peak RSS: ${peakRSSMB}MB`);
         const regAddr = getRegAddr(relay.name);
         const reg = new ethers.Contract(regAddr, RelayABI, relay.signer);
@@ -167,16 +197,18 @@ async function processBatch() {
             try {
                 const n = await relay.signer.getNonce("pending");
                 const sources=batch.map(t=>t.source),datas=batch.map(t=>t.data),nonces=batch.map(t=>t.nonce);
+                STAGE_LOGGER.write("relay_submission_started", { batchId, relay: relay.name, messageCount: rawBatch.length, correlationKeys });
                 const tx = await reg.relayBatchFromSourceWithZKP(zk.pA,zk.pB,zk.pC,zk.publicSignals,sources,target,datas,nonces,{nonce:n,gasLimit:10000000});
                 const rc = await tx.wait(); const tConf=Date.now();
+                STAGE_LOGGER.write("relay_confirmed", { batchId, relay: relay.name, messageCount: rawBatch.length, correlationKeys, transactionHash: tx.hash, blockNumber: rc.blockNumber, gasUsed: rc.gasUsed.toString() });
                 console.log(`   ✅ ${relay.name} Hash:${tx.hash}`);
-                batch.forEach(ti=>{
+                rawBatch.forEach(ti=>{
                     logSc1({txId:`ctx_${ti.nonce}`,relay:relay.name,e2e_ms:tConf-ti.T1_Start});
-                    logPipeline({txId:`ctx_${ti.nonce}`,source:"baseSepolia",relay:relay.name,T1:ti.T1_Start,T2:tProof,T4:tConf,gasPrice:0,gasUsed:Number(rc.gasUsed)/batch.length,totalCost:"0"});
+                    logPipeline({txId:`ctx_${ti.nonce}`,source:"baseSepolia",relay:relay.name,T1:ti.T1_Start,T2:tProof,T4:tConf,gasPrice:0,gasUsed:Number(rc.gasUsed)/rawBatch.length,totalCost:"0"});
                 });
             } catch(e){console.error(`   ❌ Send to ${relay.name}:`,e.shortMessage||e.message);}
         });
-    } catch(e){console.error("❌ Batch error:",e.message);txBuffer.unshift(...batch);}
+    } catch(e){console.error("❌ Batch error:",e.message);txBuffer.unshift(...rawBatch);}
 }
 
 let isProcessing = false;
@@ -194,7 +226,13 @@ async function drainBuffer(forceAll = false) {
 
 // === MAIN ===
 async function main() {
-    const rpc = process.env.BASE_SEPOLIA_RPC_URL;
+    const rpc = process.env.CHARON_SOURCE_RPC_URL || process.env.BASE_SEPOLIA_RPC_URL;
+    if (!rpc) throw new Error("Missing source RPC URL");
+    if (process.env.LOCAL_E2E_MODE === "1") {
+        for (const relay of RELAY_SIGNERS) {
+            if (!relay.signer) relay.signer = await relay.provider.getSigner(0);
+        }
+    }
     const srcProv = new ethers.JsonRpcProvider(rpc);
     const SRC_ADDR = process.env.SOURCE_APP_ADDRESS;
     if(!SRC_ADDR) throw new Error("Missing SOURCE_APP_ADDRESS");
@@ -217,7 +255,10 @@ async function main() {
                 console.log(`\n🔔 ${events.length} events (${lastBlock+1}→${to})`);
                 for(const ev of events){
                     const{to,data,nonce}=ev.args;
-                    txBuffer.push({source:SRC_ADDR,to,data,nonce:Number(nonce),T1_Start:Date.now()});
+                    const observedAt = Date.now();
+                    const key = messageCorrelationKey(data, nonce);
+                    STAGE_LOGGER.write("source_event_observed", { correlationKey: key, sourceNonce: nonce.toString(), sourceTransactionHash: ev.transactionHash, sourceBlockNumber: ev.blockNumber });
+                    txBuffer.push({source:SRC_ADDR,to,data,nonce:Number(nonce),T1_Start:observedAt});
                 }
                 drainBuffer(false);
             }

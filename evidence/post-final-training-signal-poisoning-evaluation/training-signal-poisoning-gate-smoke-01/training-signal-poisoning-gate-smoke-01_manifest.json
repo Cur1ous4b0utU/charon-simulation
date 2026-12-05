@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "runId": "training-signal-poisoning-gate-smoke-01",
+  "scenario": "post_final_training_signal_poisoning_gate",
+  "seed": "781_782",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-10T02:18:50.089Z",
+  "config": {
+    "runId": "training-signal-poisoning-gate-smoke-01",
+    "protocolVersion": "charon-post-final-training-signal-poisoning-pilot-v1",
+    "conditions": [
+      "clean",
+      "telemetry_inversion",
+      "reward_sign_flip"
+    ],
+    "byzantineWorkers": 9,
+    "feedbackIntoSubsequentRounds": true,
+    "fixedFinalRoundEvaluation": true,
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false,
+    "proofStackTouched": false
+  },
+  "files": [
+    "paired-cell-results.csv",
+    "condition-summary.csv",
+    "gate.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

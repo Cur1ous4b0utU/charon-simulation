@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-phase11a-finite-mpc-rate-init-factorial-v1",
+  "status": "corrective-comparator-lineage-audit-no-retuning",
+  "scope": "replay only the finite MPC comparator on the frozen Phase-11 final domain; do not retrain or rerun CHARON",
+  "sourceBindings": {
+    "phase11Config": {
+      "file": "configs/review-phase11-final-statistical-expansion-v1.json",
+      "sha256": "9a2b72480185b400e61ab8000e05c78900e36efd331f23644c074b93a68501d6"
+    },
+    "phase3Config": {
+      "file": "configs/review-phase3-objective-matched-causal-v1.json",
+      "sha256": "9bdaf0c58588df4ac8068e270b5190b663979ccf078de94039f5da7691bc1a15"
+    },
+    "v27Protocol": {
+      "file": "configs/protocol-v2.7-governance-gate0.json",
+      "sha256": "d98620aff65310bbeca8387587386656d82f4a5082a83f08f781567337991f7d"
+    },
+    "causalImplementation": {
+      "file": "script/lib/review-phase3-causal.js",
+      "sha256": "1c0752171663d31ff0494db3bab70ba9a246009bc977dd86467c637d77b0ea4a"
+    },
+    "phase11Gate": {
+      "file": "evidence/review-phase11-final-statistics/intrinsic-four-final-statistical-expansion-canonical-01/gate.json",
+      "sha256": "a8a218c3faa54093b67aee3d06fc0f8351d2718238e59396467541942af95d5e"
+    },
+    "phase11Checkpoint": {
+      "file": "evidence/review-phase11-final-statistics/intrinsic-four-final-statistical-expansion-canonical-01/cell-checkpoint.jsonl",
+      "sha256": "8f7a1113dd42ab11a5c6cf857b42666139025c7aee614fb079ee76a6ffb73ee2"
+    }
+  },
+  "frozenDomain": {
+    "actorSeeds": [7031,7032,7033,7034,7035,7036,7037,7038,7039,7040,7041,7042,7043,7044,7045,7046,7047,7048,7049,7050],
+    "workloadSeeds": [7091,7092,7093,7094,7095,7096,7097,7098,7099,7100,7101,7102,7103,7104,7105,7106,7107,7108,7109,7110],
+    "scheduleFamilies": ["persistent_blocks", "alternating_blocks", "random_persistent"],
+    "relayProfiles": ["trace_grounded", "pareto_stress"],
+    "transactionsPerCell": 1600,
+    "epochRequests": 100,
+    "candidateSet": "same_ordered_38_target_phase11_shortlist",
+    "scoring": "unchanged_phase11_finite_provenance_score",
+    "horizon": "one_announced_next_epoch_from_causal_history",
+    "futureTelemetryOrOutcomes": false
+  },
+  "branches": {
+    "A": {
+      "rate": 4,
+      "initialWeights": [12,36,24,12,16],
+      "role": "old_init_aligned_rate"
+    },
+    "B": {
+      "rate": 4,
+      "initialWeights": [12,31.6,24.5,12,19.9],
+      "role": "fair_primary_rate_aligned_refined_init"
+    },
+    "C": {
+      "rate": 8,
+      "initialWeights": [12,36,24,12,16],
+      "role": "old_init_stronger_rate"
+    },
+    "D": {
+      "rate": 8,
+      "initialWeights": [12,31.6,24.5,12,19.9],
+      "role": "exact_phase11_reproduction_control"
+    }
+  },
+  "reproductionGate": {
+    "runBranchFirst": "D",
+    "expectedMeanMpcUtility": -0.059709881236839235,
+    "expectedCharonMinusMpc": -0.01146573460145436,
+    "expectedAdjustedLower": -0.012050681193482486,
+    "expectedAdjustedUpper": -0.010900814850425062,
+    "maximumAbsoluteCellUtilityError": 1e-12,
+    "maximumAbsoluteAggregateViolationError": 1e-12,
+    "maximumRelaySequenceDisagreement": 0,
+    "maximumContrastError": 1e-12,
+    "failurePolicy": "stop_before_branches_A_B_C_and_preserve_diagnostics"
+  },
+  "statistics": {
+    "bootstrap": "same_two_way_actor_and_workload_seed_bootstrap_as_phase11",
+    "replicates": 20000,
+    "primaryConfidenceLevel": 0.9833333333333333,
+    "diagnosticConfidenceLevel": 0.95,
+    "nonInferiorityMargin": -0.003,
+    "classification": {
+      "pass": "adjusted_lower_at_or_above_margin",
+      "fail": "adjusted_upper_below_margin",
+      "borderline": "adjusted_interval_straddles_margin"
+    }
+  },
+  "decomposition": {
+    "D_minus_B": "rate_4_to_8_effect_at_refined_initialization",
+    "C_minus_A": "rate_4_to_8_effect_at_old_initialization",
+    "B_minus_A": "refined_minus_old_initialization_effect_at_rate_4",
+    "D_minus_C": "refined_minus_old_initialization_effect_at_rate_8"
+  },
+  "governance": {
+    "overwritePhase11Evidence": false,
+    "retrainCharon": false,
+    "changeCandidateSet": false,
+    "changeScoringOrHorizon": false,
+    "retuneAfterOutcomes": false,
+    "interpretation": "corrective lineage audit; retain D as stronger-rate sensitivity and use B as the rate-aligned comparison"
+  },
+  "output": {
+    "folder": "review-phase11-mpc-rate-alignment-audit",
+    "runId": "intrinsic-four-mpc-rate-init-factorial-01",
+    "smokeRunId": "intrinsic-four-mpc-rate-init-factorial-smoke-01"
+  }
+}

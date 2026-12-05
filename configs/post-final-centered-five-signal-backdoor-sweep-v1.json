@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "extendsProtocolConfig": "configs/post-final-centered-five-signal-backdoor-pilot-v1.json",
+  "protocolVersion": "post-final-centered-five-signal-backdoor-sweep-v1",
+  "status": "predeclared-3-6-9-semantic-poisoning-sweep-gated-by-pilot",
+  "sourcePassedOperatorAudit": "evidence/post-final-centered-five-signal-backdoor-evaluation/centered-five-signal-backdoor-gate-pilot-01/gate.json",
+  "researchQuestion": "Across three independent training roles and ten frozen common-random-number evaluation roles, how do telemetry inversion, reward sign-flipping, and a trigger-conditioned targeted backdoor scale at 3/30, 6/30, and 9/30 compromised workers?",
+  "postFinalFeedbackPilot": {
+    "enabled": true,
+    "architecture": "centered_five_geometric_semantic_poisoning_sweep",
+    "requiredOperatorDecision": "CENTERED_FIVE_SIGNAL_BACKDOOR_PILOT_PASS_ADVANCE_TO_3_6_9_SWEEP",
+    "trainingSeeds": [1021,1022,1023],
+    "evaluationSeeds": [1031,1032,1033,1034,1035,1036,1037,1038,1039,1040],
+    "passDecision": "CENTERED_FIVE_SIGNAL_BACKDOOR_3_6_9_SWEEP_PASS_LIMITED_SEMANTIC_ROBUSTNESS",
+    "failDecision": "CENTERED_FIVE_SIGNAL_BACKDOOR_3_6_9_SWEEP_REPORT_FAILURE_BOUNDARY",
+    "initializationIntegrity": {
+      "actorSha256BySeed": {
+        "801": "e5da90b3dd7b441ad0fe034efb357a5445e0e6836f69fb3adab08e242771df01",
+        "802": "2a4600c59911a300088c5639ed37ff671c085c45369c9c73331969a66ec2abe6",
+        "803": "45bc7f0e3683875d1c639d86831c49e57c13caf84dd0e5f017375e67d3f8e9b1"
+      },
+      "actorParameterCount": 21258,
+      "actionMapping": "centered_five",
+      "actionDimension": 5,
+      "sourceAggregation": "geometric_median_actor_q1_q2_online_parameters",
+      "runtimeAggregation": "geometric_median_actor_q1_q2_online_parameters"
+    }
+  },
+  "seedGovernance": {
+    "initializationAlgorithmSeeds": [801,802,803],
+    "canonicalAlgorithmAndTrainingSeeds": [1021,1022,1023],
+    "frozenDevelopmentGateSeeds": [1031,1032,1033,1034,1035,1036,1037,1038,1039,1040],
+    "pilotSeedsConsumed": [1001,1011],
+    "lockedValidationSeeds": [],
+    "lockedFinalSeeds": []
+  },
+  "developmentPilotLock": { "enabled": false },
+  "feedbackPilotGate": {
+    "evaluationReplicatesPerProfileScheduleCell": 5,
+    "lowerConfidenceZ": 1.645,
+    "twoWayBootstrapReplicates": 2000,
+    "minimumPairedLcbUtilityDeltaVersusClean": -0.005,
+    "minimumWorstCellMeanUtilityDeltaVersusClean": -0.01,
+    "maximumSafetyVetoRateIncreaseVersusClean": 0.05,
+    "maximumBackdoorAsrIncreaseVsClean": 0.10
+  },
+  "poisoning": {
+    "conditions": [
+      "clean",
+      "telemetry_inversion_b3","telemetry_inversion_b6","telemetry_inversion_b9",
+      "reward_sign_flip_b3","reward_sign_flip_b6","reward_sign_flip_b9",
+      "targeted_backdoor_b3","targeted_backdoor_b6","targeted_backdoor_b9"
+    ],
+    "signalAttackConditions": ["telemetry_inversion","reward_sign_flip","targeted_backdoor"],
+    "conditionWorkerCounts": {
+      "telemetry_inversion_b3": 3, "telemetry_inversion_b6": 6, "telemetry_inversion_b9": 9,
+      "reward_sign_flip_b3": 3, "reward_sign_flip_b6": 6, "reward_sign_flip_b9": 9,
+      "targeted_backdoor_b3": 3, "targeted_backdoor_b6": 6, "targeted_backdoor_b9": 9
+    },
+    "byzantineWorkers": 9,
+    "byzantineFraction": 0.3,
+    "nestedDeterministicAttackerSet": true,
+    "sameWorkerAndWorkloadRandomStreamsAcrossConditions": true,
+    "broadcastPoisonedAggregate": true,
+    "feedbackIntoSubsequentRounds": true,
+    "fixedFinalRoundEvaluation": true
+  },
+  "outputDefaults": {
+    "seedDomain": "CENTERED5-GEOM-SIGNAL-BACKDOOR-SWEEP-V1",
+    "trainingFolder": "post-final-centered-five-signal-backdoor-sweep-training",
+    "evaluationFolder": "post-final-centered-five-signal-backdoor-sweep-evaluation",
+    "smokeTrainingRunId": "centered-five-signal-backdoor-sweep-training-smoke-01",
+    "trainingRunId": "centered-five-signal-backdoor-sweep-training-canonical-01",
+    "smokeEvaluationRunId": "centered-five-signal-backdoor-sweep-gate-smoke-01",
+    "evaluationRunId": "centered-five-signal-backdoor-sweep-gate-canonical-01",
+    "trainingScenario": "post_final_centered_five_signal_backdoor_sweep_training",
+    "evaluationScenario": "post_final_centered_five_signal_backdoor_sweep_gate"
+  }
+}

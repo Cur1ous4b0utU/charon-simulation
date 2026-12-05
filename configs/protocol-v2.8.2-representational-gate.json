@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.8.2-relay-aware-representational-gate-development",
+  "status": "predeclared-after-v2.8.1-negative-pilot-before-v2.8.2-audit",
+  "sourceControllerProtocol": "configs/protocol-v2.8.1-demonstration-sac-development.json",
+  "sourceGateProtocol": "configs/protocol-v2.7-governance-gate0.json",
+  "sourcePassedGate": "evidence/v27-gate0/v271-gate0-canonical-01/gate.json",
+  "negativeDevelopmentEvidence": [
+    "evidence/scenario1-v28/v28-seed141-full-budget-pilot-01/gate.json",
+    "evidence/scenario1-v281/v281-seed161-full-budget-pilot-01/gate.json"
+  ],
+  "researchQuestion": "Is the V2.8.1 failure primarily caused by information loss in the aggregate 26-dimensional observation, and can a causal relay-aware observation imitate the same causal optimizer without exposing future telemetry or outcomes?",
+  "seedGovernance": {
+    "trainingAndModelSeeds": [181,182,183,184,185,186,187,188,189,190],
+    "frozenEvaluationSeeds": [191,192,193,194,195,196,197,198,199,200],
+    "consumedPilotSeeds": [141,151,161,171],
+    "lockedValidationSeeds": [61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80],
+    "lockedFinalSeeds": [41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60]
+  },
+  "representations": [
+    {
+      "name": "aggregate26",
+      "dimension": 26,
+      "description": "Exact V2.8.1 aggregate observation."
+    },
+    {
+      "name": "relayAware116",
+      "dimension": 116,
+      "description": "Aggregate26 plus nine causal features for each of ten stable relay identities."
+    }
+  ],
+  "relayAwareEncoding": {
+    "maximumRelays": 10,
+    "ordering": "stable natural relay-name order",
+    "historyEpochs": 2,
+    "featuresPerRelay": [
+      "observed_fraction",
+      "mean_security",
+      "mean_latency",
+      "mean_cost",
+      "mean_load",
+      "mean_reliability",
+      "mean_service_capacity",
+      "current_queue_wait",
+      "currently_eligible"
+    ],
+    "futureTelemetryVisible": false,
+    "futureOutcomeDrawsVisible": false,
+    "normalization": {
+      "security": [0.97,1.0],
+      "latencyMs": [0,1500],
+      "costGwei": [0,100],
+      "load": [0,1],
+      "reliability": [0.94,1.0],
+      "serviceCapacity": [0,30],
+      "queueWaitMs": [0,120000]
+    }
+  },
+  "workload": {
+    "transactions": 1600,
+    "epochRequests": 100,
+    "scheduleFamilies": ["persistent_blocks","alternating_blocks","random_persistent"],
+    "relayProfiles": ["trace_grounded","pareto_stress"],
+    "demonstrationEpisodesPerModel": 120,
+    "demonstrationTransitionsPerModel": 1800
+  },
+  "behaviorCloning": {
+    "hiddenUnits": [256,128],
+    "learningRate": 0.0003,
+    "gradientSteps": 1500,
+    "batchSize": 128,
+    "modelsPerRepresentation": 10,
+    "deterministicAction": true,
+    "teacherAvailableToFrozenActor": false
+  },
+  "action": {
+    "maximumCoordinateDeltaPerEpoch": 4,
+    "bounds": {"min":12,"max":38,"total":100},
+    "cumulativeFromCurrentAcceptedWeights": true
+  },
+  "evaluation": {
+    "crossedModelsAndFrozenSeeds": true,
+    "commonRandomNumbers": true,
+    "onlineUpdates": false,
+    "comparators": ["retuned_best_static","causal_mpc","aggregate26_clone","relayAware116_clone"],
+    "teacherLabelsUsedOnlyForAuditMetrics": true
+  },
+  "decisionRules": {
+    "maximumRelayAwareTeacherActionMse": 0.08,
+    "minimumRelativeMseReductionVersusAggregate26": 0.30,
+    "minimumMeanRelayAwareGainOverStatic": 0.0,
+    "maximumMeanRelayAwareDegradationVersusCausalMpc": 0.005,
+    "maximumWorstCellDegradationVersusStatic": 0.01,
+    "passDecision": "REPRESENTATION_GATE_PASS_BUILD_V282_SAC",
+    "failDecision": "REPRESENTATION_GATE_FAIL_REDESIGN_CONTROLLER_STATE"
+  },
+  "blockedUntilGatePasses": {
+    "sacRetraining": true,
+    "federation": true,
+    "cryptographicRebuild": true,
+    "validationSeeds": true,
+    "finalSeeds": true,
+    "fullSystem": true,
+    "publicationClaim": true
+  }
+}

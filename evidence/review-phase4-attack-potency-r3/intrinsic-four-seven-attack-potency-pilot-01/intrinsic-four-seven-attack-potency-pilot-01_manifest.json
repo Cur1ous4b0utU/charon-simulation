@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "runId": "intrinsic-four-seven-attack-potency-pilot-01",
+  "scenario": "review-phase4-attack-potency",
+  "seed": "1174",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-14T14:35:44.872Z",
+  "config": {
+    "schemaVersion": 1,
+    "protocolVersion": "review-phase4-intrinsic-four-attack-potency-r3",
+    "status": "predeclared-seven-attack-three-defense-development-pilot",
+    "researchQuestion": "Do seven potent 9-of-30 model-update attacks affect the undefended intrinsic-four controller, and how much effect remains under ten-step Weiszfeld aggregation?",
+    "sourceBaseProtocol": "configs/review-intrinsic-four-sac-pilot-v1.json",
+    "sourceIntrinsicFourGate": "evidence/review-intrinsic-four/intrinsic-four-action-comparison-pilot-01/gate.json",
+    "requiredIntrinsicFourDecision": "INTRINSIC_FOUR_PILOT_PASS_REVIEW_BEFORE_FEDERATION",
+    "sourceAttackStrengthGate": "evidence/review-phase4-attack-strength/intrinsic-four-attack-strength-debug-02/gate.json",
+    "sourceActorTrainingDir": "evidence/review-intrinsic-four/intrinsic-four-sac-training-pilot-01",
+    "sourceActorSeed": 1101,
+    "sourceActorProtocolVersion": "review-intrinsic-four-sac-pilot-v1",
+    "seedGovernance": {
+      "invalidatedDiagnosticSeeds": [
+        1171,
+        1172
+      ],
+      "completedSelectionSeeds": [
+        1173
+      ],
+      "diagnosticSeeds": [
+        1174,
+        1175
+      ],
+      "pilotDiagnosticSeed": 1174,
+      "smokeSeed": 1293,
+      "protectedValidationSeeds": [
+        901,
+        902,
+        903,
+        904,
+        905,
+        906,
+        907,
+        908,
+        909,
+        910,
+        911,
+        912,
+        913,
+        914,
+        915,
+        916,
+        917,
+        918,
+        919,
+        920
+      ],
+      "protectedFinalSeeds": [
+        921,
+        922,
+        923,
+        924,
+        925,
+        926,
+        927,
+        928,
+        929,
+        930,
+        931,
+        932,
+        933,
+        934,
+        935,
+        936,
+        937,
+        938,
+        939,
+        940
+      ]
+    },
+    "diagnostic": {
+      "workers": 30,
+      "rounds": 20,
+      "transactionsPerWorkerEpisode": 1600,
+      "epochRequests": 100,
+      "evaluationRounds": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "replicatesPerProfileScheduleCell": 2,
+      "localBatchSize": 64,
+      "localReplayWarmupTransitions": 64,
+      "minimumCumulativeSacUpdatesAtFirstEvaluation": 1,
+      "privateRounds": [
+        1,
+        4,
+        7,
+        10,
+        13,
+        16,
+        19,
+        20
+      ],
+      "sharedCoverageRounds": [
+        2,
+        3,
+        5,
+        6,
+        8,
+        9,
+        11,
+        12,
+        14,
+        15,
+        17,
+        18
+      ],
+      "sharedCoverageCellIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "attacks": [
+        "sign_flip",
+        "model_replacement",
+        "alie",
+        "normalized",
+        "low_norm_collusion",
+        "min_max",
+        "min_sum"
+      ],
+      "byzantineWorkers": 9,
+      "defenses": [
+        {
+          "id": "arithmetic_mean_no_defense",
+          "strategy": "arithmetic_mean"
+        },
+        {
+          "id": "fedavg",
+          "strategy": "sample_weighted_fedavg"
+        },
+        {
+          "id": "weiszfeld_10",
+          "strategy": "geometric_median",
+          "iterations": 10,
+          "tolerance": 0.000001
+        }
+      ],
+      "attackParameters": {
+        "signFlipScale": 5,
+        "replacementScale": 10,
+        "alieZ": 1.5,
+        "normalizedScale": 2,
+        "lowNormScale": 0.4,
+        "adaptiveBoundaryFraction": 1
+      },
+      "strengthSelection": {
+        "modelReplacement": "historical scale 10 retained; R2 established semantic and harmful potency",
+        "normalized": "scale 2 was the first R2 level with a harmful aggregate effect",
+        "adaptive": "boundary fraction 1 is the maximum valid constrained boundary; min-max remained semantic rather than harmful",
+        "untunedFamilies": "sign-flip, ALIE, low-norm and min-sum retain their existing declared equations/strengths and must independently pass the R3 potency gate"
+      },
+      "isolation": {
+        "commonLocalModelsAcrossAttacksAndDefenses": true,
+        "nestedDeterministicAttackerSet": true,
+        "attackFeedbackDisabled": true,
+        "candidateBroadcastDisabled": true,
+        "resetToAnchorAfterEveryRound": true
+      },
+      "potencyThresholds": {
+        "minimumAbsoluteUtilityDelta": 0.001,
+        "minimumOperationalViolationIncrease": 0.001,
+        "minimumFailureRateIncrease": 0.001,
+        "minimumRelaySelectionDisagreement": 0.01,
+        "minimumMeanAcceptedWeightL1Deviation": 0.1,
+        "minimumMeanPolicyActionRmsDeviation": 0.02,
+        "rule": "semantic potency requires a utility, action, accepted-weight, or relay effect; harmful potency is reported separately",
+        "reportingOnly": true
+      }
+    },
+    "reporting": {
+      "decisionWhenAllPotent": "SEVEN_ATTACK_POTENCY_ESTABLISHED_ADVANCE_TO_PHASE5_ROBUST_AGGREGATION",
+      "decisionWhenAnyNonPotent": "SEVEN_ATTACK_POTENCY_MIXED_STRENGTHEN_OR_LIMIT_CLAIM",
+      "formalRobustnessClaim": false,
+      "broadByzantineClaim": false
+    },
+    "blocked": {
+      "phase5RobustAggregation": true,
+      "validation": true,
+      "final": true,
+      "proofRebuild": true,
+      "publicDeployment": true
+    },
+    "outputDefaults": {
+      "folder": "review-phase4-attack-potency-r3",
+      "pilotRunId": "intrinsic-four-seven-attack-potency-pilot-01",
+      "smokeRunId": "intrinsic-four-seven-attack-potency-smoke-01",
+      "seedDomain": "REVIEW_PHASE4_INTRINSIC4_SEVEN_ATTACK_POTENCY_R3"
+    },
+    "configPath": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\configs\\review-phase4-attack-potency-r3.json"
+  },
+  "files": [
+    "gate.json",
+    "complete.json",
+    "worker-episodes.csv",
+    "attack-instrumentation.csv",
+    "parameter-deviation.csv",
+    "policy-impact.csv",
+    "attack-defense-summary.csv"
+  ],
+  "git": {
+    "commit": "ca51d781a9370c727c45f0efb7f3549de8c507b2",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

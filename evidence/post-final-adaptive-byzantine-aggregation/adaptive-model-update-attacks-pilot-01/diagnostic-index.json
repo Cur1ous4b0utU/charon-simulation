@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "charon-post-final-adaptive-model-update-attacks-v1",
+  "canonical": true,
+  "smoke": false,
+  "diagnosticSeeds": [
+    761
+  ],
+  "completedDiagnostics": 1,
+  "decisions": [
+    {
+      "diagnosticSeed": 761,
+      "decision": "ADAPTIVE_MODEL_UPDATE_PILOT_FAIL_LIMIT_ROBUSTNESS_CLAIM"
+    }
+  ],
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

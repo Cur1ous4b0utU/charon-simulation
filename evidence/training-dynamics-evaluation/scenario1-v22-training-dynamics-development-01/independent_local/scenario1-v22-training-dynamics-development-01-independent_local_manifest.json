@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "runId": "scenario1-v22-training-dynamics-development-01-independent_local",
+  "scenario": "scenario1_v22_crossed_evaluation",
+  "seed": "21-22-23-24-25-26-27-28-29-30-31-32-33-34-35-36-37-38-39-40",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-07-28T09:03:40.907Z",
+  "config": {
+    "runId": "scenario1-v22-training-dynamics-development-01-independent_local",
+    "role": "development",
+    "protocolVersion": "2.2.0-pre-final-lock",
+    "modelBundle": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\training-dynamics-bundles\\scenario5-v22-training-dynamics-ablation-01\\independent_local\\frozen-frl-models.json",
+    "bundleSha256": "0a43850d6d9968229e41732cf9a9093036caaef7d61851413f9c303c234a2d81",
+    "evaluationSeeds": [
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "37",
+      "38",
+      "39",
+      "40"
+    ],
+    "transactions": 1000,
+    "offeredLoads": [
+      null
+    ],
+    "cells": [
+      "nominal",
+      "latency",
+      "capacity",
+      "reliability",
+      "cost",
+      "eligibility",
+      "security"
+    ],
+    "requestedPolicies": [
+      "charon",
+      "constrained_oracle",
+      "acheron"
+    ],
+    "telemetryLagSteps": 0,
+    "controller": {
+      "updateCadenceRequests": 10,
+      "activationDelayRequests": 1,
+      "decisionRewardAggregation": "mean_after_activation",
+      "actionSpace": "signed-five-plus-hold",
+      "actionDelta": 2,
+      "maskInfeasibleActions": true
+    },
+    "queueEvolution": "independent_per_policy",
+    "commonRandomness": "per_request_per_relay",
+    "summaryOnly": true,
+    "finalTestLocked": false
+  },
+  "files": [
+    "scenario1_v22_eval_seed21.complete.json",
+    "scenario1_v22_eval_seed22.complete.json",
+    "scenario1_v22_eval_seed23.complete.json",
+    "scenario1_v22_eval_seed24.complete.json",
+    "scenario1_v22_eval_seed25.complete.json",
+    "scenario1_v22_eval_seed26.complete.json",
+    "scenario1_v22_eval_seed27.complete.json",
+    "scenario1_v22_eval_seed28.complete.json",
+    "scenario1_v22_eval_seed29.complete.json",
+    "scenario1_v22_eval_seed30.complete.json",
+    "scenario1_v22_eval_seed31.complete.json",
+    "scenario1_v22_eval_seed32.complete.json",
+    "scenario1_v22_eval_seed33.complete.json",
+    "scenario1_v22_eval_seed34.complete.json",
+    "scenario1_v22_eval_seed35.complete.json",
+    "scenario1_v22_eval_seed36.complete.json",
+    "scenario1_v22_eval_seed37.complete.json",
+    "scenario1_v22_eval_seed38.complete.json",
+    "scenario1_v22_eval_seed39.complete.json",
+    "scenario1_v22_eval_seed40.complete.json",
+    "scenario1_v22_cell_summary.partial.json",
+    "scenario1_v22_cell_summary.csv",
+    "scenario1_v22_cell_summary.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

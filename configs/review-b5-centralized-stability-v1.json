@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-b5-centralized-training-stability-v1",
+  "status": "post-review-descriptive-audit-frozen-before-stability-summary",
+  "researchQuestion": "Do the retained 20 centralized intrinsic-four SAC training traces show numerical divergence, unbounded critic-error dynamics, entropy-temperature boundary saturation, or actor collapse under gamma=1 and the episode-level terminal correction?",
+  "source": {
+    "config": "configs/review-phase11-central-training-v1.json",
+    "configSha256": "58a4a5154d28ce0716e938ba4d349a4ad3487e402a10a63e483e973c6235f88a",
+    "evidence": "evidence/review-phase11-central-training/intrinsic-four-final-central-training-20seed-01",
+    "trainingIndex": "evidence/review-phase11-central-training/intrinsic-four-final-central-training-20seed-01/training-index.json",
+    "trainingIndexSha256": "4150c9c6c4a6fd5820d0fa663a600005cb64bf3d1ed8877320203c1038a1eeb3"
+  },
+  "runs": {
+    "seeds": [7001,7002,7003,7004,7005,7006,7007,7008,7009,7010,7011,7012,7013,7014,7015,7016,7017,7018,7019,7020],
+    "episodesPerSeed": 200,
+    "expectedLearningRows": 50020,
+    "expectedEpisodeRows": 4000,
+    "retrain": false
+  },
+  "trainingSemantics": {
+    "discountFactorGamma": 1.0,
+    "rewardScale": 10,
+    "automaticEntropyTuning": true,
+    "initialAlpha": 0.1,
+    "minimumAlpha": 0.0001,
+    "maximumAlpha": 10,
+    "targetEntropy": -4,
+    "replayWarmupTransitions": 500,
+    "updateToDataRatio": 1
+  },
+  "analysis": {
+    "episodeUtilityDisplay": "per-seed trailing 10-episode mean, then median and cross-seed 2.5/97.5 percentiles",
+    "criticDisplay": "mean absolute twin-critic TD error per episode, then median and cross-seed 2.5/97.5 percentiles",
+    "temperatureDisplay": "episode-end alpha, then median and cross-seed 2.5/97.5 percentiles",
+    "lateWindowEpisodes": [151,200],
+    "earlyTrainedWindowEpisodes": [35,84],
+    "alphaBoundaryTolerance": 1e-12,
+    "actorCollapseChecks": ["unique selected actor SHA-256 hashes", "intrinsic action covariance minimum eigenvalue", "sampled action entropy"],
+    "intervalRole": "descriptive cross-seed envelope; not a confidence interval for population convergence"
+  },
+  "claimBoundary": {
+    "allowed": "Numerical stability characterization of the retained 20 centralized runs, including observed finite metrics, bounded critic/TD-error traces, alpha dynamics, and retained actor diversity.",
+    "disallowed": "No theoretical SAC convergence claim, no guarantee outside these seeds/workloads/hyperparameters, and no causal attribution that gamma=1 is uniquely optimal."
+  },
+  "outputDefaults": {
+    "folder": "review-b5-centralized-stability",
+    "runId": "intrinsic-four-centralized-training-stability-01"
+  }
+}

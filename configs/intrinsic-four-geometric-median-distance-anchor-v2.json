@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "profileId": "intrinsic-four-geometric-median-distance-anchor-v2",
+  "protocolVersion": "intrinsic-four-fixed-point-geometric-median-anchor-v2",
+  "status": "local-artifacts-built-public-deployment-pending",
+  "runtimeAggregation": "ten-step geometric median over the exact Phase-11 terminal actor+Q1+Q2 worker tensors",
+  "proofAggregation": "deterministic Q1e9 offset-uint32 optimistic geometric-median trace with an anchored zero prefix",
+  "numWorkers": 30,
+  "iterations": 10,
+  "blockSize": 16,
+  "modelTreeDepth": 16,
+  "workerRootTreeDepth": 5,
+  "traceTreeDepth": 12,
+  "jointVector": {
+    "ordering": ["actor", "q1Online", "q2Online"],
+    "actorParameters": 21000,
+    "q1OnlineParameters": 20609,
+    "q2OnlineParameters": 20609,
+    "modelSize": 62218
+  },
+  "numBlocks": 3889,
+  "circuitSourceDirectory": "circuits",
+  "registryContract": "GeometricMedianFraudProofRegistry",
+  "circuits": {
+    "initial": { "circuit": "geometric_median_initial", "contract": "GeometricMedianInitialVerifier" },
+    "distance": { "circuit": "geometric_median_distance", "contract": "GeometricMedianDistanceVerifier" },
+    "inverse": { "circuit": "geometric_median_inverse", "contract": "GeometricMedianInverseVerifier" },
+    "coordinate": { "circuit": "geometric_median_coordinate", "contract": "GeometricMedianCoordinateVerifier" }
+  },
+  "sourceEvidence": {
+    "kind": "phase11_terminal_local_tensors_q1e9",
+    "algorithmSeed": 7031,
+    "selectedRound": 20,
+    "metadata": "evidence/review-phase11-charon-federated-training/intrinsic-four-final-charon-training-20seed-01/algorithm-seed-7031/terminal-local-tensors.json",
+    "tensor": "evidence/review-phase11-charon-federated-training/intrinsic-four-final-charon-training-20seed-01/algorithm-seed-7031/terminal-local-tensors.f64",
+    "tensorSha256": "d333b5c6f9fca6b5ccf3c39edefec8c5c879d10832f670c06aa143f8fb175acb",
+    "fixedPointScale": 1000000000
+  },
+  "artifactIsolation": {
+    "provingArtifactDirectory": "build/zkp/geometric_median_distance_anchor_v2",
+    "contractArtifactDirectory": "build/zkp/geometric_median_distance_anchor_v2/contract-artifacts",
+    "deploymentNamespace": "intrinsic-four-geometric-median-distance-anchor-v2",
+    "allowPreAnchorArtifacts": false,
+    "note": "All four proving artifacts were rebuilt into this versioned directory after adding the distance-prefix anchor; no pre-anchor zkey or verifier is reusable."
+  },
+  "claimScope": "Challengeable fixed-point trace sourced from the exact frozen Phase-11 terminal worker tensors; quantization is a deployment profile and is not bit-identical float64 aggregation."
+}

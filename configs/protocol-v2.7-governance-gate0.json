@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.7.1-governance-gate0-hold-enabled-development",
+  "status": "predeclared-corrected-gate0-with-explicit-hold-before-frozen-evaluation-no-sac",
+  "researchQuestion": "Does automated causal MAUT-weight adaptation have representational, governance-delay, and causal learnability headroom before training residual SAC?",
+  "seedGovernance": {
+    "profileAndGate0DevelopmentSeeds": [121,122,123,124,125,126,127,128,129,130],
+    "frozenGate0Seeds": [131,132,133,134,135,136,137,138,139,140],
+    "futureSacTrainingSeeds": [141,142,143,144,145,146,147,148,149,150],
+    "futureFrozenResidualSacGateSeeds": [151,152,153,154,155,156,157,158,159,160],
+    "lockedValidationSeeds": [61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80],
+    "lockedFinalSeeds": [41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60]
+  },
+  "workload": {
+    "transactions": 1600,
+    "regimeOptimizationTransactions": 800,
+    "epochRequests": 100,
+    "scheduleFamilies": ["persistent_blocks", "alternating_blocks", "random_persistent"],
+    "relayProfileFamilies": ["trace_grounded", "pareto_stress"],
+    "regimes": ["latency_critical", "cost_critical", "trust_critical", "capacity_critical"],
+    "persistenceEpochs": {
+      "persistent_blocks": [4,4],
+      "alternating_blocks": [2,2],
+      "random_persistent": [2,5]
+    },
+    "contextRanges": {
+      "latency_critical": {
+        "deadlineMs": [150,230], "maxCostGwei": [48,65], "requiredReliability": [0.985,0.992],
+        "requiredSecurity": [0.985,0.992], "maxLoad": [0.72,0.88], "highValueFraction": [0.05,0.25],
+        "payloadMultiplier": [0.75,1.05], "arrivalSpacingMultiplier": [0.75,1.05]
+      },
+      "cost_critical": {
+        "deadlineMs": [480,760], "maxCostGwei": [8,17], "requiredReliability": [0.985,0.993],
+        "requiredSecurity": [0.985,0.993], "maxLoad": [0.72,0.90], "highValueFraction": [0.05,0.30],
+        "payloadMultiplier": [1.15,1.65], "arrivalSpacingMultiplier": [0.90,1.20]
+      },
+      "trust_critical": {
+        "deadlineMs": [380,650], "maxCostGwei": [35,60], "requiredReliability": [0.996,0.9992],
+        "requiredSecurity": [0.996,0.9992], "maxLoad": [0.65,0.82], "highValueFraction": [0.70,0.95],
+        "payloadMultiplier": [0.90,1.30], "arrivalSpacingMultiplier": [0.85,1.15]
+      },
+      "capacity_critical": {
+        "deadlineMs": [260,430], "maxCostGwei": [24,45], "requiredReliability": [0.990,0.996],
+        "requiredSecurity": [0.990,0.996], "maxLoad": [0.42,0.60], "highValueFraction": [0.25,0.60],
+        "payloadMultiplier": [1.10,1.55], "arrivalSpacingMultiplier": [0.30,0.52]
+      }
+    }
+  },
+  "profiles": {
+    "trace_grounded": {"description": "Unmodified Scenario 1 relay traces and common outcome draws."},
+    "pareto_stress": {
+      "description": "Controlled synthetic stress profile with explicit latency/cost/trust/capacity trade-offs; never presented as measured deployment data.",
+      "groups": {
+        "RC1": {"latency":0.72,"cost":1.45,"load":1.10,"reliability":-0.001,"security":0.000,"capacity":1.05},
+        "RC2": {"latency":0.78,"cost":1.35,"load":1.08,"reliability":-0.001,"security":0.000,"capacity":1.05},
+        "RC3": {"latency":1.18,"cost":0.58,"load":0.92,"reliability":-0.003,"security":-0.003,"capacity":0.78},
+        "RC4": {"latency":1.25,"cost":0.52,"load":0.88,"reliability":-0.004,"security":-0.004,"capacity":0.72},
+        "RC5": {"latency":1.08,"cost":1.05,"load":1.05,"reliability":0.002,"security":0.002,"capacity":0.90},
+        "RC6": {"latency":1.12,"cost":0.98,"load":1.08,"reliability":0.002,"security":0.002,"capacity":0.88},
+        "RC7": {"latency":0.94,"cost":1.00,"load":0.68,"reliability":-0.002,"security":-0.002,"capacity":1.48},
+        "RC8": {"latency":0.98,"cost":0.95,"load":0.64,"reliability":-0.003,"security":-0.003,"capacity":1.42},
+        "RC9": {"latency":1.28,"cost":0.50,"load":0.90,"reliability":-0.003,"security":-0.003,"capacity":0.72},
+        "RC10":{"latency":1.35,"cost":0.46,"load":0.88,"reliability":-0.004,"security":-0.004,"capacity":0.68}
+      }
+    }
+  },
+  "weightSpace": {"min":12,"max":38,"total":100,"gridStep":4,"maxCoordinateDeltaPerEpoch":8},
+  "routing": {"latencyScaleMs":1000,"costScaleGwei":75},
+  "evaluation": {
+    "componentWeights": {"security":0.2,"latency":0.2,"cost":0.2,"load":0.2,"reliability":0.2},
+    "failurePenaltyBase":1.0,"failurePenaltyRiskMultiplier":2.0,"unservedPenalty":2.0,
+    "terminalPenalties": {"costBudgetOvershoot":0.25,"riskBudgetExcess":3.0,"latencyViolationArea":0.35,
+      "costViolationArea":0.35,"loadViolationArea":0.35,"reliabilityShortfallArea":2.0,"securityShortfallArea":2.0}
+  },
+  "governance": {
+    "causalHistoryEpochs":1,
+    "candidateShortlist":32,
+    "periodicProposalIntervalEpochs":2,
+    "eventTriggerNormalizedContextDistance":0.18,
+    "zeroDelayUsesSameEventTrigger":true,
+    "additionalGovernanceDelayEpochs":[1,3,5,10],
+    "zeroDelayActivatesNextEpoch":true,
+    "pendingProposalPolicy":"one_pending_no_replacement",
+    "sameCausalOptimizerForAllGovernanceBaselines":true,
+    "exactCurrentWeightsIncludedAsHoldCandidate":true
+  },
+  "gate0": {
+    "minimumWitnessGainOverStatic":0.005,
+    "requirePositivePairedBootstrapLowerBound":true,
+    "minimumMeanRelaySelectionDisagreement":0.15,
+    "minimumMedianRegimeOptimalWeightL1Distance":16,
+    "minimumProfileSpecificWitnessGain":0.002,
+    "governanceReferenceDelayEpochs":5,
+    "minimumCausalMpcGainOverPeriodicDao":0.002,
+    "minimumCausalMpcGainOverEventDao":0.001,
+    "minimumCausalMpcGainOverStatic":0.002,
+    "causalMpcNonInferiorityToZeroDelayMargin":0.002,
+    "minimumCausalActionChangeRate":0.10,
+    "bootstrapReplicates":10000,
+    "witnessMinusCausalMpcIsDiagnosticOnly":true,
+    "advanceOnlyIfAllCriteriaPass":true,
+    "passDecision":"ADVANCE_TO_RESIDUAL_SAC_DEVELOPMENT",
+    "failDecisions":["STOP_NO_REPRESENTATIONAL_HEADROOM","STOP_NO_GOVERNANCE_GAP","STOP_NO_CAUSAL_LEARNABILITY"]
+  },
+  "blockedUntilGatePasses": {
+    "residualSacTraining":true,"federation":true,"scenarioReruns":true,"cryptographicRebuild":true,
+    "validationSeeds":true,"finalSeeds":true,"fullSystem":true
+  }
+}

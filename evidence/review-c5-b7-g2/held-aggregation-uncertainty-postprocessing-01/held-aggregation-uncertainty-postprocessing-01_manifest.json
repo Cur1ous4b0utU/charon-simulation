@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "runId": "held-aggregation-uncertainty-postprocessing-01",
+  "scenario": "review-c5-g2-operator-matrix",
+  "seed": "REVIEW_C5_G2_ATTACK_OPERATOR_MATRIX_V1",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-09-14T15:05:38.646Z",
+  "config": {
+    "schemaVersion": 1,
+    "protocolVersion": "review-c5-b7-g2-held-evidence-v1",
+    "status": "post-review-postprocessing-only",
+    "confirmationConfig": "configs/review-phase5-robust-aggregation-confirmation-v1.json",
+    "confirmationConfigSha256": "317169edf2f17c63d2bd9611bb9e626a3e45248252efd2fcb3d39ed217c9282f",
+    "c5": {
+      "summaryRun": "evidence/review-phase5-robust-aggregation-confirmation/review-c5-seven-operator-ci-01",
+      "operatorCiSha256": "b9f63c5977bcf8505e236dde777e97f9e853e6a7f747d4e226dfc41b17aab02d",
+      "gateSha256": "61658ba13ba38021650c355890e4e41f4d86537cd0fa6805aee7de2c2c740d11",
+      "matrixCorruptionLevel": 9,
+      "attacks": [
+        "model_replacement",
+        "normalized",
+        "min_max"
+      ],
+      "operators": [
+        "fedavg",
+        "weiszfeld_10",
+        "coordinate_median",
+        "trimmed_mean_20",
+        "krum",
+        "multi_krum",
+        "median_l2_clipped_fedavg"
+      ]
+    },
+    "b7": {
+      "summaryRun": "evidence/review-phase5-noniid-sensitivity/review-b7-noniid-ci-definition-01",
+      "regimeCiSha256": "4304c0924735cb33de0bef778c801fd1d91af4b02ca2c0548feb83697218ccca",
+      "gateSha256": "93aa97a547a28a8e62e4c97f76f2f60c2bd4f77778463bbbaf2e3d80b129656b",
+      "privateRoundCounts": [
+        4,
+        8,
+        14
+      ],
+      "operators": [
+        "fedavg",
+        "weiszfeld_10",
+        "multi_krum"
+      ]
+    },
+    "analysis": {
+      "endpoint": "relay_selection_disagreement",
+      "bootstrapReplicates": 20000,
+      "confidenceLevel": 0.95,
+      "seed": "REVIEW_C5_G2_ATTACK_OPERATOR_MATRIX_V1",
+      "lowerIsBetter": true,
+      "significanceReference": "paired_fedavg_within_attack_at_b9"
+    },
+    "output": {
+      "folder": "review-c5-b7-g2",
+      "runId": "held-aggregation-uncertainty-postprocessing-01",
+      "assetStem": "q1_aggregation_noniid_uncertainty"
+    }
+  },
+  "files": [
+    "attack-operator-b9.csv",
+    "gate.json",
+    "complete.json"
+  ],
+  "git": {
+    "commit": "bd7d5843e7b6c6b463d84f00cd7ede2d303f9f6e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

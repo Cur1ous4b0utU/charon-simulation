@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "charon-e2e-e0-v1",
+  "runId": "e0-fixed-actor-canonical-01",
+  "createdAtUtc": "2026-08-04T08:18:59.201Z",
+  "config": "configs\\e2e-canonical-runtime-v1.json",
+  "configSha256": "61515cfdf702f8677001b2f8ddbc31b72be7fd1a1855e63d4d24bf92f9950291",
+  "governance": {
+    "lockedFinalSeedsMayBeReused": false,
+    "existingEvidenceMayBeOverwritten": false,
+    "passingE0DoesNotAuthorizeE1TrustClosureClaims": true,
+    "trainingMayRemainFloat64": true,
+    "deploymentAndPrimaryEvaluationMustConsumeCanonicalFixedPointArtifacts": true
+  },
+  "source": {
+    "evaluationConfig": "configs/protocol-v2.9.4-locked-final-evaluation.json",
+    "trainingDirectory": "evidence/scenario5-v291/v292-byzantine-robustness-training-development-01",
+    "condition": "clean",
+    "algorithmSeeds": [
+      351,
+      352,
+      353,
+      354,
+      355
+    ],
+    "diagnosticSeeds": [
+      401,
+      402
+    ]
+  },
+  "models": [
+    {
+      "algorithm_seed": 351,
+      "source_file": "evidence\\scenario5-v291\\v292-byzantine-robustness-training-development-01\\clean\\algorithm-seed-351\\frozen-actor.json",
+      "source_artifact_sha256": "a4bd3a459eb22246b9e4a56d037ae6c5c3f5092c5bd8cc7b7525c27d02727ac1",
+      "source_actor_sha256": "042908718a00b28f1f79b71c62098807be83e75bf63c11635409d958684f9f41",
+      "canonical_file": "evidence\\e2e-e0\\e0-fixed-actor-canonical-01\\models\\algorithm-seed-351.fixed.json",
+      "canonical_artifact_sha256": "8c6263db2ceb287998825eaf41ceea350fa20d989d5fd08cab2f07fdd2781a85",
+      "model_commitment_sha256": "769cd8951ad92e0ded16be64f6ff21efee0a7643cecaf3b8281e08ee5dcc2ebb"
+    },
+    {
+      "algorithm_seed": 352,
+      "source_file": "evidence\\scenario5-v291\\v292-byzantine-robustness-training-development-01\\clean\\algorithm-seed-352\\frozen-actor.json",
+      "source_artifact_sha256": "667de46d6c92f4ef8fc5086918616acab1497ce26d2dd09b81709cd57dad40e4",
+      "source_actor_sha256": "6ca75c6124cc3e601fb0635b051a65b7a742941c4383bb57dbc7bc8e1536f3d6",
+      "canonical_file": "evidence\\e2e-e0\\e0-fixed-actor-canonical-01\\models\\algorithm-seed-352.fixed.json",
+      "canonical_artifact_sha256": "93b4b7b896d9d340dbb5e59c8d3b9492d33a6cac76c235992e2e94e07f94ccd5",
+      "model_commitment_sha256": "f5e882e1b3e6dfe4735a76be6395b2a347af0e7a81502bbb98b56618b921ed12"
+    },
+    {
+      "algorithm_seed": 353,
+      "source_file": "evidence\\scenario5-v291\\v292-byzantine-robustness-training-development-01\\clean\\algorithm-seed-353\\frozen-actor.json",
+      "source_artifact_sha256": "75cc97e0d1617996d7d650fa2602eca9beb184bc6058e1bbda4ca53f87203248",
+      "source_actor_sha256": "a0e36286ded41b5f2a8deaed7cd8c6db8e858ca66af2d79baa30039333449919",
+      "canonical_file": "evidence\\e2e-e0\\e0-fixed-actor-canonical-01\\models\\algorithm-seed-353.fixed.json",
+      "canonical_artifact_sha256": "0a7e1f3dadf0c77ffdf4853b9b9327c154d58d7a24aba256e622d4e06ff6d98f",
+      "model_commitment_sha256": "379972228e3d718cdc82babd7b640f2118fc2040611eb2e800582f3d71dd04c0"
+    },
+    {
+      "algorithm_seed": 354,
+      "source_file": "evidence\\scenario5-v291\\v292-byzantine-robustness-training-development-01\\clean\\algorithm-seed-354\\frozen-actor.json",
+      "source_artifact_sha256": "543f1202f2fa357f37b3b3e2fb027adbdd437d02286653c0abdf7edb2704a2cc",
+      "source_actor_sha256": "ec2c8a28670ef8e4d83ecd108e5851998de819c6476722048901cfc914ab1af4",
+      "canonical_file": "evidence\\e2e-e0\\e0-fixed-actor-canonical-01\\models\\algorithm-seed-354.fixed.json",
+      "canonical_artifact_sha256": "fa555becc3353f05475b775d9216b0a59a3cfa1b46d0595e9b841e1ea541fb26",
+      "model_commitment_sha256": "4ad46b878507b4780c5532065aefe654b45d373feefdc8aa55687407694e5643"
+    },
+    {
+      "algorithm_seed": 355,
+      "source_file": "evidence\\scenario5-v291\\v292-byzantine-robustness-training-development-01\\clean\\algorithm-seed-355\\frozen-actor.json",
+      "source_artifact_sha256": "4a6c6aa179e332629cbd91b7d63a54e7701de7395c0d5dba1c38ddda2d432b2b",
+      "source_actor_sha256": "509cec886ed51f869b0d5ab2b2b74adad5494e497f1c50375531e745e28b8de8",
+      "canonical_file": "evidence\\e2e-e0\\e0-fixed-actor-canonical-01\\models\\algorithm-seed-355.fixed.json",
+      "canonical_artifact_sha256": "c575c768554b4a2e8bf4a0122fd9d63245004a559c4b71ca97e41b6d15708161",
+      "model_commitment_sha256": "d7f49a82e09c7fafd7029f2c9f4790b8d4d60962cd60148d66945c486e277393"
+    }
+  ],
+  "thresholds": {
+    "maximumMeanAbsoluteActionError": 0.00002,
+    "maximumAbsoluteActionError": 0.0002,
+    "maximumMeanProjectedWeightL1": 0.002,
+    "maximumProjectedWeightL1": 0.02,
+    "maximumNonDeterministicStatements": 0
+  },
+  "summary": {
+    "observations": 900,
+    "actors": 5,
+    "diagnosticSeeds": 2,
+    "meanAbsoluteActionError": 2.5090875174927057e-8,
+    "maximumAbsoluteActionError": 1.9582221985614545e-7,
+    "meanProjectedWeightL1": 4.717407796326098e-7,
+    "maximumProjectedWeightL1": 0.000001566577767064814,
+    "nonDeterministicStatements": 0
+  },
+  "checks": {
+    "meanAbsoluteActionError": true,
+    "maximumAbsoluteActionError": true,
+    "meanProjectedWeightL1": true,
+    "maximumProjectedWeightL1": true,
+    "deterministicStatements": true
+  },
+  "decision": "E0_CANONICAL_FIXED_POINT_EQUIVALENCE_PASS",
+  "claimBoundary": "E0 establishes deterministic deployment arithmetic only; it is not a proof of inference or E2E trust closure."
+}

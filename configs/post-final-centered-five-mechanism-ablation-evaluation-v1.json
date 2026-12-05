@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "post-final-centered-five-mechanism-ablation-evaluation-v1",
+  "status": "predeclared-development-only-mechanism-analysis",
+  "sourceRuntimeConfig": "configs/post-final-centered-five-dagger-sac-ensemble-v1.json",
+  "sourceRuntimeConfigSha256": "4699a7ae7e510bc6a4cc2b52c90815374742e6895f53940488cf60114e0d6a7d",
+  "noDaggerTrainingConfig": "configs/post-final-centered-five-mechanism-ablation-no-dagger-v1.json",
+  "noDaggerTrainingConfigSha256": "f62655ccf666e0f6fc15c301dce77da18e3b6ece440951a19c03ea77907a9e99",
+  "centralTrainingDirectory": "evidence/scenario5-centered-five/centered-five-dagger-sac-training-ensemble-01",
+  "noDaggerTrainingDirectory": "evidence/centered-five-mechanism-ablation-training/centered-five-no-dagger-training-canonical-01",
+  "centralAlgorithmSeeds": [661, 662, 663, 664, 665],
+  "noDaggerAlgorithmSeeds": [1051, 1052, 1053, 1054, 1055],
+  "environmentSeeds": [1061, 1062, 1063, 1064, 1065, 1066, 1067, 1068, 1069, 1070],
+  "transactions": 1600,
+  "epochRequests": 100,
+  "bootstrapReplicates": 10000,
+  "variants": [
+    {
+      "id": "central_bc_dagger_sac",
+      "label": "BC + DAgger + SAC",
+      "source": "central",
+      "file": "frozen-actor.json"
+    },
+    {
+      "id": "central_bc_sac_no_dagger",
+      "label": "BC + SAC (no DAgger)",
+      "source": "no_dagger",
+      "file": "frozen-actor.json"
+    },
+    {
+      "id": "central_bc_dagger_only",
+      "label": "BC + DAgger only (no SAC)",
+      "source": "central",
+      "file": "checkpoint-dagger-actor.json"
+    }
+  ],
+  "referenceVariant": "central_bc_dagger_sac",
+  "reusedEvidence": {
+    "centralDaggerGate": {
+      "file": "evidence/scenario1-centered-five/centered-five-dagger-sac-gate-development-01/gate.json",
+      "sha256": "1bddff766636fe574a9912b5d327eb500692243df693b59f81cee30475c8d84b",
+      "role": "historical cross-check only; fresh ablation workloads are evaluated below"
+    },
+    "federation": {
+      "file": "evidence/centered-five-baseline-sensitivity/centered-five-baseline-sensitivity-canonical-01/report.json",
+      "sha256": "904718649b2956cefbcf3a7cfdcfbfd46b0fedef3a750dd5f612804d39eb129b",
+      "role": "paired current centered-five geometric federation versus centralized initialization"
+    },
+    "empiricalSafetyGate": {
+      "file": "evidence/centered-five-final/centered-five-safe-gate-ood-final-01/summary.json",
+      "sha256": "97524a9e6d8d0c4d8fb48ef89991c4e3188b86be3d5f7bf8fe9b0d7d989489d3",
+      "role": "same-actor gate versus no-gate counterfactual; do not rerun locked final seeds"
+    },
+    "aggregationOperator": {
+      "file": "evidence/post-final-centered-five-aggregation/centered-five-aggregation-operator-pilot-01/diagnostic-seed-701/gate.json",
+      "sha256": "3db6c220ca684f070c7e39c5b81c1613a95ba147a861fb4cfd6c4e46ba96d878",
+      "role": "single-seed operator diagnostic; clipped FedAvg is not labeled as a full-pipeline ablation"
+    }
+  },
+  "governance": {
+    "developmentOnly": true,
+    "singleFactorNoDagger": true,
+    "commonRandomNumbers": true,
+    "postFinalNoRetuning": true,
+    "lockedValidationSeeds": [901, 902, 903, 904, 905, 906, 907, 908, 909, 910, 911, 912, 913, 914, 915, 916, 917, 918, 919, 920],
+    "lockedFinalSeeds": [921, 922, 923, 924, 925, 926, 927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 940],
+    "oldEvidenceModified": false
+  },
+  "outputDefaults": {
+    "folder": "centered-five-mechanism-ablation",
+    "runId": "centered-five-central-learning-ablation-canonical-01",
+    "smokeRunId": "centered-five-central-learning-ablation-smoke-01"
+  }
+}

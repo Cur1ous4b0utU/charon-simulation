@@ -1,0 +1,16 @@
+component,metric,scope,runId,n,mean,median,sampleStandardDeviation,min,max,unit,inference
+Robust median Groth16,proving_time,controlled local,scenario3-robust-aggregation-canonical-01,30,16747.033363333336,16675.5089,2138.218108355473,12953.7398,20218.1481,ms,distribution_summary
+Robust median Groth16,verification_gas,controlled local EVM,scenario3-robust-aggregation-canonical-01,30,275938.0,275940.0,10.954451150103322,275916.0,275952.0,gas,distribution_summary
+Reclaim zkTLS,proof_generation_time,public HTTPS endpoint,reclaim-zktls-canonical-02,30,877.6231866666666,873.21435,53.10218654061524,745.3953,1008.8006,ms,distribution_summary
+Reclaim zkTLS,verification_gas,Base Sepolia,reclaim-zktls-testnet-01,3,189070.0,189066.0,6.928203230275509,189066.0,189078.0,gas,descriptive_feasibility
+Wesolowski VDF,evaluation_time,controlled local,scenario3-vdfv2-optimized-canonical-01,30,952.6416633333332,939.4934000000001,41.7585103699047,910.4148,1069.3178,ms,distribution_summary
+Wesolowski VDF,proof_generation_time,controlled local,scenario3-vdfv2-optimized-canonical-01,30,1477.6313066666667,1464.21105,84.21329285097099,1390.6364,1808.4401,ms,distribution_summary
+Wesolowski VDF,verification_gas,controlled local EVM,scenario3-vdfv2-optimized-canonical-01,30,2652259.933333333,2539753.5,412779.0417338966,2281205.0,4266396.0,gas,distribution_summary
+Metrics Groth16,verification_gas,Base Sepolia,scenario3-testnet-vdfv2-gas-01,3,214068.0,214068.0,0.0,214068.0,214068.0,gas,descriptive_feasibility
+Wesolowski VDF,verification_gas,Base Sepolia,scenario3-testnet-vdfv2-gas-01,3,2700254.0,2700254.0,0.0,2700254.0,2700254.0,gas,descriptive_feasibility
+Integrated Fast Loop,reclaim_generation_time,Base Sepolia client,scenario3-integrated-fast-loop-canonical-01,3,1920.0426666666665,2056.8662,570.6879081042135,1293.3799,2409.8819,ms,descriptive_feasibility
+Integrated Fast Loop,metrics_groth16_proving_time,Base Sepolia client,scenario3-integrated-fast-loop-canonical-01,3,906.8338666666667,811.4188,309.7025190574067,656.0659,1253.0169,ms,descriptive_feasibility
+Integrated Fast Loop,vdf_evaluation_time,Base Sepolia client,scenario3-integrated-fast-loop-canonical-01,3,193.82433333333333,192.6709,7.397106039751858,187.0717,201.7304,ms,descriptive_feasibility
+Integrated Fast Loop,vdf_proof_generation_time,Base Sepolia client,scenario3-integrated-fast-loop-canonical-01,3,337.88893333333334,338.0419,4.949922981555704,332.8643,342.7606,ms,descriptive_feasibility
+Integrated Fast Loop,atomic_submission_gas,Base Sepolia,scenario3-integrated-fast-loop-canonical-01,3,3570333.0,3385492.0,470423.8634582646,3220403.0,4105104.0,gas,descriptive_feasibility
+Integrated Fast Loop,total_epoch_gas,Base Sepolia,scenario3-integrated-fast-loop-canonical-01,3,3684415.3333333335,3529941.0,418745.001814151,3364852.0,4158453.0,gas,descriptive_feasibility

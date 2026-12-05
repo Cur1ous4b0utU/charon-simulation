@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "extendsProtocolConfig": "configs/protocol-v2.8.5-dagger-conservative-sac-development.json",
+  "protocolVersion": "post-final-centered-five-dagger-sac-development-v1",
+  "status": "predeclared-post-final-centered-five-development-pilot",
+  "sourceActionSymmetryGate": "evidence/post-final-action-symmetry/action-coordinate-symmetry-centered-five-canonical-01/summary.json",
+  "researchQuestion": "Does a directly permutation-equivariant centered-five SAC action mapping retain the autonomous utility gain of CHARON without assigning the zero-sum residual to a privileged fifth MAUT objective?",
+  "seedGovernance": {
+    "canonicalAlgorithmAndTrainingSeeds": [661],
+    "frozenDevelopmentGateSeeds": [671],
+    "consumedDiagnosticSeeds": [641,642,643,644,645],
+    "lockedValidationSeeds": [61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80],
+    "lockedFinalSeeds": [41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60]
+  },
+  "action": {
+    "stochasticDimension": 5,
+    "deltaWeightDimension": 5,
+    "bounds": {"min":12,"max":38,"total":100},
+    "maximumCoordinateDeltaPerEpoch": 4,
+    "teacherMaximumCoordinateDeltaPerEpoch": 4,
+    "causalMpcMaximumCoordinateDeltaPerEpoch": 4,
+    "expectedWitnessMaximumCoordinateDeltaPerEpoch": 4,
+    "zeroActionMeansHold": true,
+    "deltaAlwaysSumsToZero": true,
+    "mappingId": "centered_five",
+    "mapping": "five tanh residuals minus their arithmetic mean, followed by normalization and Euclidean projection onto the bounded simplex intersected with the current per-epoch rate box",
+    "permutationEquivariant": true,
+    "effectiveActionDimension": 4,
+    "constantActionNullDirection": true,
+    "criticAndReplayAction": "five_dimensional_pre_centering_residual_action",
+    "evaluationUsesDeterministicMean": true
+  },
+  "training": {
+    "targetEntropy": -4,
+    "maximumHyperparameterConfigurations": 1
+  },
+  "developmentPilotLock": {
+    "enabled": true,
+    "trainingSeed": 661,
+    "evaluationSeed": 671,
+    "noEnsembleBeforePilotReview": true
+  },
+  "outputDefaults": {
+    "seedDomain": "CENTERED5_V1",
+    "trainingFolder": "scenario5-centered-five",
+    "evaluationFolder": "scenario1-centered-five",
+    "smokeTrainingRunId": "centered-five-dagger-sac-training-smoke-01",
+    "trainingRunId": "centered-five-dagger-sac-training-pilot-01",
+    "smokeEvaluationRunId": "centered-five-dagger-sac-gate-smoke-01",
+    "evaluationRunId": "centered-five-dagger-sac-gate-pilot-01",
+    "trainingScenario": "post_final_centered_five_dagger_sac_training",
+    "evaluationScenario": "post_final_centered_five_dagger_sac_frozen_gate"
+  },
+  "blockedUntilCentralizedGatePasses": {
+    "federation": true,
+    "cryptographicRebuild": true,
+    "validationSeeds": true,
+    "finalSeeds": true,
+    "fullSystem": true,
+    "publicationClaim": true
+  }
+}

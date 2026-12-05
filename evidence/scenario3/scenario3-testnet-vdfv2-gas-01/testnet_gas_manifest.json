@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "runId": "scenario3-testnet-vdfv2-gas-01",
+  "status": "COMPLETE",
+  "provenance": "OBSERVED_PUBLIC_TESTNET_RECEIPT_GAS_VALID_INPUTS",
+  "startedAtUtc": "2026-07-22T05:06:06.862Z",
+  "finishedAtUtc": "2026-07-22T05:06:53.042Z",
+  "preflight": {
+    "capturedAtUtc": "2026-07-22T05:06:06.800Z",
+    "network": "baseSepolia",
+    "chainId": 84532,
+    "rpcProvider": "https://base-sepolia.g.alchemy.com/<redacted>",
+    "signer": "0x55D6d835Ac23490885055eB872b6b524Df84A833",
+    "signerBalanceWei": "3990473051919521",
+    "countPerComponent": 3,
+    "deployCurrentArtifacts": true,
+    "contracts": {
+      "batchGroth16Verifier": {
+        "address": "0x3b27c01ab20d185Cd35a1303f3E72d85033AcDcd",
+        "runtimeBytecodeHash": "0xf4708d467a0d4fe40f214f905cdb4a3e9bd5b2754a8aeabc528fed4e8d58ff58",
+        "expectedRuntimeBytecodeHash": "0xf4708d467a0d4fe40f214f905cdb4a3e9bd5b2754a8aeabc528fed4e8d58ff58",
+        "artifactMatchesDeployment": true
+      },
+      "wesolowskiVdfVerifierV2": {
+        "address": null,
+        "runtimeBytecodeHash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+        "expectedRuntimeBytecodeHash": "0x7776c526962347598b07a1b43cebdf5670814523eaee3353a52dde4f8c6b5c78",
+        "artifactMatchesDeployment": false
+      }
+    },
+    "limitations": [
+      "This collector measures public-testnet transaction receipt gas only; it does not measure throughput or physical latency.",
+      "WesolowskiVDFV2 verifies an RSA-2048 sequential-work proof; transaction confirmation time is not physical or network latency.",
+      "The 255-bit challenge uses a 16-base strong probable-prime test and the implementation is not independently audited.",
+      "No MetricsVerifier/ZK-TLS result is included because no matching circuit/proving-key provenance is present.",
+      "The batch Groth16 proof and ZKML FedAvg proof are separate circuits; this run does not benchmark a combined SNARK."
+    ]
+  },
+  "signer": "0x55D6d835Ac23490885055eB872b6b524Df84A833",
+  "signerBalanceBeforeWei": "3990473051919521",
+  "signerBalanceAfterWei": "3929727646895975",
+  "proofGenerationTimeMs": 4542.4644,
+  "vdf": {
+    "construction": "WESOLOWSKI_RSA2048_V2",
+    "delay": 65536,
+    "evaluationTimeMs": 1800.0354,
+    "proofGenerationTimeMs": 2521.3443,
+    "hashToPrimeAttempts": 104,
+    "outputBytes": 256,
+    "proofBytes": 256
+  },
+  "completedTransactions": 6,
+  "expectedTransactions": 6,
+  "deploymentTransactions": 1,
+  "deployments": [
+    {
+      "component": "wesolowski_vdf_v2_verifier_deployment",
+      "contractAddress": "0xE756bd88eC4BB656e8Efc1A2B29699597cfcFeb8",
+      "transactionHash": "0xb7e9fa6b9d4b002d07b7547224eaa7c5186be089c472cd63bbb8deeb8bfbe710",
+      "blockNumber": 44464240,
+      "blockHash": "0x7fc457c62c171b6d4281413777d500f2e72251a7b1684c83288adaf1378210a4",
+      "blockTimestampUtc": "2026-07-22T05:06:08.000Z",
+      "status": 1,
+      "gasUsed": 1319620,
+      "effectiveGasPriceWei": "6000000",
+      "executionFeeWei": "7917720000000",
+      "l1FeeWei": "214957156550",
+      "totalFeeWei": "8132677156550",
+      "runtimeBytecodeHash": "0x7776c526962347598b07a1b43cebdf5670814523eaee3353a52dde4f8c6b5c78"
+    }
+  ],
+  "gasSummary": {
+    "batch_groth16_valid_proof": {
+      "count": 3,
+      "mean": 214068,
+      "median": 214068,
+      "sampleStandardDeviation": 0,
+      "min": 214068,
+      "max": 214068
+    },
+    "wesolowski_vdf_v2_valid_proof": {
+      "count": 3,
+      "mean": 2700254,
+      "median": 2700254,
+      "sampleStandardDeviation": 0,
+      "min": 2700254,
+      "max": 2700254
+    }
+  },
+  "limitations": [
+    "This collector measures public-testnet transaction receipt gas only; it does not measure throughput or physical latency.",
+    "WesolowskiVDFV2 verifies an RSA-2048 sequential-work proof; transaction confirmation time is not physical or network latency.",
+    "The 255-bit challenge uses a 16-base strong probable-prime test and the implementation is not independently audited.",
+    "No MetricsVerifier/ZK-TLS result is included because no matching circuit/proving-key provenance is present.",
+    "The batch Groth16 proof and ZKML FedAvg proof are separate circuits; this run does not benchmark a combined SNARK."
+  ]
+}

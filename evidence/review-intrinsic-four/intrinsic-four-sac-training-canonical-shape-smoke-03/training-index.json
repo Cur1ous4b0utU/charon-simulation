@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-intrinsic-four-sac-pilot-v1",
+  "canonical": false,
+  "smoke": true,
+  "bcOnly": false,
+  "algorithmSeeds": [
+    1191
+  ],
+  "episodes": 6,
+  "transactions": 400,
+  "completedModels": 1,
+  "actorHashes": [
+    {
+      "algorithmSeed": 1191,
+      "sha256": "7097f7b38ebf66dd81a2b96e11bfee4db82d222835349e1b2af82dcda154394f"
+    }
+  ],
+  "daoRuntimeActions": false,
+  "mpcRuntimeActions": false,
+  "teacherRuntimeActions": false,
+  "trainingOnlyTeacher": true,
+  "empiricalSafeRlComparator": false,
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

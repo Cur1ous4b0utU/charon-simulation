@@ -23,7 +23,7 @@ async function main() {
     const verifier = await Verifier.deploy();
     await verifier.waitForDeployment();
     console.log(`     ✅ Verifier: ${verifier.target}`);
-    save(networkName, "Groth16Verifier", verifier.target);
+    await save(networkName, "Groth16Verifier", verifier);
 
     // 2. Deploy RelayRegistry (all nodes - for batch ZKP relay)
     console.log("  2. Deploying RelayRegistry...");
@@ -31,7 +31,7 @@ async function main() {
     const registry = await Registry.deploy(verifier.target);
     await registry.waitForDeployment();
     console.log(`     ✅ RelayRegistry: ${registry.target}`);
-    save(networkName, "RelayRegistry", registry.target);
+    await save(networkName, "RelayRegistry", registry);
 
     // 3. Deploy TargetReceiver (all nodes - for Prover SC→RC targeting)
     console.log("  3. Deploying TargetReceiver...");
@@ -39,7 +39,7 @@ async function main() {
     const target = await Target.deploy(verifier.target);
     await target.waitForDeployment();
     console.log(`     ✅ TargetApp: ${target.target}`);
-    save(networkName, "TargetApp", target.target);
+    await save(networkName, "TargetApp", target);
 
     // === PRIMARY HUB ONLY (relayChain1) ===
     if (isPrimary) {
@@ -49,7 +49,16 @@ async function main() {
         const vdfContract = await VDF.deploy();
         await vdfContract.waitForDeployment();
         console.log(`     ✅ WesolowskiVDF: ${vdfContract.target}`);
-        save(networkName, "WesolowskiVDF", vdfContract.target);
+        await save(networkName, "WesolowskiVDF", vdfContract);
+
+        // 4a-v2. Deploy the full RSA-2048 Wesolowski verifier alongside the
+        // legacy uint256 verifier so old experiment ABIs remain reproducible.
+        console.log("  4a-v2. Deploying WesolowskiVDFV2...");
+        const VDFV2 = await hre.ethers.getContractFactory("WesolowskiVDFV2");
+        const vdfV2Contract = await VDFV2.deploy();
+        await vdfV2Contract.waitForDeployment();
+        console.log(`     âœ… WesolowskiVDFV2: ${vdfV2Contract.target}`);
+        await save(networkName, "WesolowskiVDFV2", vdfV2Contract);
 
         // 4b. Deploy MetricsVerifier (ZK proof verifier for metrics)
         console.log("  4b. Deploying MetricsVerifier...");
@@ -57,7 +66,7 @@ async function main() {
         const mvContract = await MV.deploy();
         await mvContract.waitForDeployment();
         console.log(`     ✅ MetricsVerifier: ${mvContract.target}`);
-        save(networkName, "MetricsVerifier", mvContract.target);
+        await save(networkName, "MetricsVerifier", mvContract);
 
         // 4c. Deploy NewRelayRegistry (MAUT + VDF + ZK-TLS)
         console.log("  4c. Deploying NewRelayRegistry (MAUT engine)...");
@@ -65,29 +74,50 @@ async function main() {
         const newReg = await NewReg.deploy(
             verifier.target,       // _verifierAddress (Groth16 batch verifier)
             deployer.address,      // _initialDAOAddress (deployer = governor)
-            vdfContract.target,    // _vdfVerifier (REAL WesolowskiVDF)
+            vdfContract.target,    // _vdfVerifier (legacy uint256 compatibility path)
             mvContract.target,     // _zkVerifier (REAL MetricsVerifier)
             verifier.target        // _poseidonHasher (placeholder - Poseidon not deployed on-chain)
         );
         await newReg.waitForDeployment();
+        await (await newReg.setVdfVerifierV2(vdfV2Contract.target)).wait();
         console.log(`     ✅ NewRelayRegistry: ${newReg.target}`);
-        save(networkName, "NewRelayRegistry", newReg.target);
+        await save(networkName, "NewRelayRegistry", newReg);
 
-        // 4d. Deploy ZKMLVerifier (Proof of Training)
-        console.log("  4d. Deploying ZKMLVerifier...");
-        const ZKML = await hre.ethers.getContractFactory("ZKMLVerifier");
-        const zkmlContract = await ZKML.deploy();
-        await zkmlContract.waitForDeployment();
-        console.log(`     ✅ ZKMLVerifier: ${zkmlContract.target}`);
-        save(networkName, "ZKMLVerifier", zkmlContract.target);
+        // 4d. Deploy commitment-bound robust aggregation verifier.
+        console.log("  4d. Deploying RobustAggregationVerifier...");
+        const Robust = await hre.ethers.getContractFactory("RobustAggregationVerifier");
+        const robustContract = await Robust.deploy();
+        await robustContract.waitForDeployment();
+        console.log(`     RobustAggregationVerifier: ${robustContract.target}`);
+        await save(networkName, "RobustAggregationVerifier", robustContract);
+
+        // 4e. Deploy private-sample metrics aggregation verifier.
+        console.log("  4e. Deploying MetricsAggregateVerifier...");
+        const MetricsAggregate = await hre.ethers.getContractFactory("MetricsAggregateVerifier");
+        const metricsAggregateContract = await MetricsAggregate.deploy();
+        await metricsAggregateContract.waitForDeployment();
+        console.log(`     MetricsAggregateVerifier: ${metricsAggregateContract.target}`);
+        await save(networkName, "MetricsAggregateVerifier", metricsAggregateContract);
+
+        const localReclaimVerifier = process.env.LOCAL_RECLAIM_VERIFIER_ADDRESS;
+        if (localReclaimVerifier) {
+            await (await newReg.setIntegratedVerifiers(
+                localReclaimVerifier,
+                metricsAggregateContract.target
+            )).wait();
+            console.log(`     Integrated Reclaim verifier: ${localReclaimVerifier}`);
+        } else {
+            console.log("     Integrated path not enabled locally: set LOCAL_RECLAIM_VERIFIER_ADDRESS.");
+        }
 
         // 5. Deploy OptimisticModelRegistry (Proof of Training)
         console.log("  5. Deploying OptimisticModelRegistry...");
         const OMR = await hre.ethers.getContractFactory("OptimisticModelRegistry");
-        const omr = await OMR.deploy(newReg.target, zkmlContract.target);
+        const omr = await OMR.deploy(newReg.target, robustContract.target);
         await omr.waitForDeployment();
+        await (await newReg.setOptimisticRegistry(omr.target)).wait();
         console.log(`     ✅ OptimisticModelRegistry: ${omr.target}`);
-        save(networkName, "OptimisticModelRegistry", omr.target);
+        await save(networkName, "OptimisticModelRegistry", omr);
 
         // Print .env values
         console.log("\n  ============================================");
@@ -100,10 +130,28 @@ async function main() {
     console.log(`\n🎉 Deploy complete for ${networkName}!\n`);
 }
 
-function save(network, name, address) {
+async function save(network, name, contract) {
     const dir = `./deployments/${network}`;
     if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(`${dir}/${name}.json`, JSON.stringify({ address }, null, 2));
+    const deploymentTx = contract.deploymentTransaction();
+    const receipt = await deploymentTx.wait();
+    const chain = await hre.ethers.provider.getNetwork();
+    const block = await hre.ethers.provider.getBlock(receipt.blockNumber);
+    const gasPrice = receipt.gasPrice || 0n;
+    fs.writeFileSync(`${dir}/${name}.json`, JSON.stringify({
+        schemaVersion: 2,
+        address: await contract.getAddress(),
+        network,
+        chainId: Number(chain.chainId),
+        deploymentTransactionHash: receipt.hash,
+        deployer: receipt.from,
+        blockNumber: receipt.blockNumber,
+        blockHash: receipt.blockHash,
+        blockTimestampUtc: block ? new Date(Number(block.timestamp) * 1000).toISOString() : null,
+        gasUsed: receipt.gasUsed.toString(),
+        effectiveGasPriceWei: gasPrice.toString(),
+        transactionCostWei: (receipt.gasUsed * gasPrice).toString()
+    }, null, 2));
 }
 
 main().catch(e => { console.error(e); process.exitCode = 1; });

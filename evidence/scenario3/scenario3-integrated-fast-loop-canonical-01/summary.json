@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "completedMeasured": 3,
+  "reclaimGenerationMs": {
+    "count": 3,
+    "mean": 1920.0426666666665,
+    "median": 2056.8662,
+    "p95": 2374.58033,
+    "min": 1293.3799,
+    "max": 2409.8819
+  },
+  "metricsProvingMs": {
+    "count": 3,
+    "mean": 906.8338666666667,
+    "median": 811.4188,
+    "p95": 1208.85709,
+    "min": 656.0659,
+    "max": 1253.0169
+  },
+  "vdfEvaluationMs": {
+    "count": 3,
+    "mean": 193.82433333333333,
+    "median": 192.6709,
+    "p95": 200.82445,
+    "min": 187.0717,
+    "max": 201.7304
+  },
+  "vdfProofGenerationMs": {
+    "count": 3,
+    "mean": 337.88893333333334,
+    "median": 338.0419,
+    "p95": 342.28873,
+    "min": 332.8643,
+    "max": 342.7606
+  },
+  "requestGasUsed": {
+    "count": 3,
+    "mean": 114082.33333333333,
+    "median": 144449,
+    "p95": 144449,
+    "min": 53349,
+    "max": 144449
+  },
+  "integratedGasUsed": {
+    "count": 3,
+    "mean": 3570333,
+    "median": 3385492,
+    "p95": 4033142.8,
+    "min": 3220403,
+    "max": 4105104
+  },
+  "totalOnchainGasUsed": {
+    "count": 3,
+    "mean": 3684415.3333333335,
+    "median": 3529941,
+    "p95": 4095601.8,
+    "min": 3364852,
+    "max": 4158453
+  },
+  "statementBindingValidated": true
+}

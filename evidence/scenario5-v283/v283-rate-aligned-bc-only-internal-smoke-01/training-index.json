@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.8.3-rate-aligned-continuous-residual-sac-development",
+  "canonical": false,
+  "smoke": true,
+  "bcOnly": true,
+  "algorithmSeeds": [
+    201
+  ],
+  "episodes": 0,
+  "transactions": 400,
+  "completedModels": 1,
+  "actorHashes": [
+    {
+      "algorithmSeed": 201,
+      "sha256": "dbe62462b7625267ab65c7ee601ffd536cfc45cb7c1b76fb324bce54e499f8d7"
+    }
+  ],
+  "daoRuntimeActions": false,
+  "mpcRuntimeActions": false,
+  "teacherRuntimeActions": false,
+  "trainingOnlyTeacher": true,
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

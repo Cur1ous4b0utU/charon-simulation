@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "runId": "review_phase11_intrinsic_four_final_central_training_7191",
+  "scenario": "review_phase11_intrinsic_four_final_central_training",
+  "seed": "7191",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-20T03:44:48.328Z",
+  "config": {
+    "runId": "intrinsic-four-final-central-training-smoke-01",
+    "protocolVersion": "review-phase11-intrinsic-four-final-v1",
+    "canonical": false,
+    "smoke": true,
+    "bcOnly": false,
+    "algorithmSeeds": [
+      7191
+    ],
+    "episodes": 6,
+    "transactions": 400,
+    "daoRuntimeActions": false,
+    "mpcRuntimeActions": false,
+    "teacherRuntimeActions": false,
+    "trainingOnlyTeacher": true,
+    "empiricalSafeRlComparator": false,
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false,
+    "proofStackTouched": false
+  },
+  "files": [
+    "training-index.json"
+  ],
+  "git": {
+    "commit": "a397db6230745d8e82e920820b935ed96fe30df1",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

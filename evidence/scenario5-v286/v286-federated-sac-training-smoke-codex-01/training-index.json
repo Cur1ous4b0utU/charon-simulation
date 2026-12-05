@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.8.6-federated-dagger-conservative-sac-development",
+  "canonical": false,
+  "smoke": true,
+  "federationSeeds": [
+    261
+  ],
+  "initializationAlgorithmSeeds": [
+    241
+  ],
+  "workers": 6,
+  "rounds": 2,
+  "completedModels": 1,
+  "actorHashes": [
+    {
+      "algorithmSeed": 261,
+      "initializationAlgorithmSeed": 241,
+      "sha256": "7657402a22f8436e9883709ecab875e8292d347fb0092d578065d72ab647dc96"
+    }
+  ],
+  "daoRuntimeActions": false,
+  "mpcRuntimeActions": false,
+  "teacherRuntimeActions": false,
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

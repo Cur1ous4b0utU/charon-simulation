@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.8.3-rate-aligned-continuous-residual-sac-development",
+  "status": "predeclared-after-v2.8.2.1-action-mode-diagnostic-before-v2.8.3-training",
+  "sourceGateProtocol": "configs/protocol-v2.7-governance-gate0.json",
+  "sourcePassedGate": "evidence/v27-gate0/v271-gate0-canonical-01/gate.json",
+  "sourceDiagnosticProtocol": "configs/protocol-v2.8.2.1-action-mode-diagnostic.json",
+  "sourceDiagnosticEvidence": "evidence/v282-action-mode-audit/v282-action-mode-diagnostic-01/audit.json",
+  "retainedDevelopmentEvidence": [
+    "evidence/scenario5-v28/v28-cumulative-sac-training-canonical-01",
+    "evidence/scenario5-v281/v281-demonstration-sac-training-canonical-01",
+    "evidence/v282-representational-gate/v282-representational-gate-canonical-01",
+    "evidence/v282-action-mode-audit/v282-action-mode-diagnostic-01"
+  ],
+  "researchQuestion": "Can a 26D autonomous cumulative continuous residual SAC controller, trained and evaluated with the same plus/minus-four action envelope, capture the causal dynamic headroom over a tuned static ACHERON policy?",
+  "designRationale": {
+    "continuousRatherThanClassification": "The rate-aligned action-mode audit found many exact or near ties; continuous 26D cloning captured more usable headroom than hard or soft classification.",
+    "aggregate26RatherThanRelayAware116": "On consumed diagnostic seeds, aggregate26 captured 81.35 percent of rate-aligned MPC headroom and outperformed relayAware116.",
+    "actionRateCorrection": "Teacher, actor, safety evaluation, expected witness, and causal MPC all use the same maximum coordinate change of four per epoch.",
+    "oldEvidenceIsNotOverwritten": true
+  },
+  "seedGovernance": {
+    "canonicalAlgorithmAndTrainingSeeds": [201,202,203,204,205,206,207,208,209,210],
+    "frozenDevelopmentGateSeeds": [211,212,213,214,215,216,217,218,219,220],
+    "consumedDiagnosticSeeds": [141,151,161,171,181,191],
+    "lockedValidationSeeds": [61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80],
+    "lockedFinalSeeds": [41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60]
+  },
+  "runtimeArchitecture": {
+    "daoSetsWeightsEveryEpoch": false,
+    "mpcProvidesRuntimeActions": false,
+    "teacherProvidesRuntimeActions": false,
+    "initializationOnly": "V2.7.1 development-tuned best-static vector",
+    "updateEquation": "accepted_w[k+1] = feasible(w[k] + delta_w[k]); rejected_w[k+1] = w[k]",
+    "atomicSwapAfterVerification": true,
+    "rejectedUpdateFallsBackTo": "current_accepted_weights",
+    "emergencyBootstrapFallbackIsNotRoutineControl": true
+  },
+  "environment": {
+    "transactions": 1600,
+    "epochRequests": 100,
+    "stateDimension": 26,
+    "stateLayout": [
+      "mean_security","mean_latency","latency_dispersion","mean_load","overloaded_ratio",
+      "mean_cost","mean_reliability","service_capacity","eligible_ratio","utility_gap",
+      "next_deadline","next_max_cost","next_required_reliability","next_required_security",
+      "next_max_load","next_high_value_fraction","next_payload_multiplier","next_arrival_spacing",
+      "cost_budget_remaining","risk_budget_remaining","episode_progress",
+      "current_security_weight","current_latency_weight","current_cost_weight","current_load_weight","current_reliability_weight"
+    ],
+    "relayProfiles": ["trace_grounded","pareto_stress"],
+    "scheduleFamilies": ["persistent_blocks","alternating_blocks","random_persistent"],
+    "initialWeightsFromPassedGate": true,
+    "controllerSeesRegimeLabel": false,
+    "nextApplicationContractAnnounced": true,
+    "futureTelemetryVisible": false,
+    "futureOutcomeDrawsVisible": false,
+    "fixedNormalization": {
+      "security": [0.97,1.0],
+      "latencyMs": [0,1500],
+      "latencyDispersionMs": [0,750],
+      "load": [0,1],
+      "costGwei": [0,100],
+      "reliability": [0.94,1.0],
+      "serviceCapacity": [0,120],
+      "utilityGap": [0,100]
+    }
+  },
+  "action": {
+    "stochasticDimension": 4,
+    "deltaWeightDimension": 5,
+    "bounds": {"min":12,"max":38,"total":100},
+    "maximumCoordinateDeltaPerEpoch": 4,
+    "teacherMaximumCoordinateDeltaPerEpoch": 4,
+    "causalMpcMaximumCoordinateDeltaPerEpoch": 4,
+    "expectedWitnessMaximumCoordinateDeltaPerEpoch": 4,
+    "zeroActionMeansHold": true,
+    "deltaAlwaysSumsToZero": true,
+    "mapping": "four tanh coordinates plus negative sum, then Euclidean projection onto the bounded simplex intersected with the current per-epoch rate box",
+    "criticAndReplayAction": "proposed_normalized_residual_action",
+    "evaluationUsesDeterministicMean": true
+  },
+  "safetyShield": {
+    "allowedOutcomes": ["accept_proposed_update","hold_current_weights"],
+    "mayReplaceActionWithMpc": false,
+    "mayReplaceActionWithDao": false,
+    "mayReplaceActionWithTeacher": false,
+    "maximumExpectedScoreDegradationVersusHold": 0.005,
+    "usesOnlyObservedHistoryAndAnnouncedNextContext": true,
+    "vetoedActionTransitionRemainsInReplay": true
+  },
+  "trainingAssistance": {
+    "causalOptimizerDemonstrations": true,
+    "teacherActionEnvelopeMatchesActor": true,
+    "teacherAvailableAtRuntime": false,
+    "teacherUsesFutureTelemetry": false,
+    "teacherUsesFutureOutcomeDraws": false,
+    "demonstrationEpisodesPerAlgorithmSeed": 120,
+    "demonstrationTransitionsPerAlgorithmSeed": 1800,
+    "behaviorCloningPretrainGradientSteps": 1000,
+    "behaviorCloningBatchSize": 128,
+    "behaviorCloningCoefficientAtSacStart": 1.0,
+    "behaviorCloningCoefficientAtSacEnd": 0.05,
+    "teacherActionStoredOnlyInTrainingReplay": true
+  },
+  "training": {
+    "episodesPerAlgorithmSeed": 600,
+    "epochTransitionsPerEpisode": 15,
+    "expectedTransitionsPerAlgorithmSeed": 9000,
+    "fixedBudgetNoEarlyStopping": true,
+    "balancedProfileScheduleCurriculum": true,
+    "actorHiddenUnits": [128,128],
+    "criticHiddenUnits": [128,128],
+    "actorLearningRate": 0.0003,
+    "criticLearningRate": 0.0003,
+    "discountFactorPerEpoch": 1.0,
+    "batchSize": 128,
+    "replayCapacity": 75000,
+    "replayWarmupTransitions": 500,
+    "updateToDataRatio": 1,
+    "targetPolyakTau": 0.005,
+    "automaticEntropyTuning": true,
+    "initialTemperatureAlpha": 0.10,
+    "targetEntropy": -4,
+    "alphaLearningRate": 0.0003,
+    "logStdBounds": [-5,1],
+    "rewardScale": 10,
+    "movementPenaltyPerAcceptedL1": 0.00025,
+    "evaluationCadenceEpisodes": 50,
+    "maximumHyperparameterConfigurations": 1
+  },
+  "evaluation": {
+    "commonRandomNumbers": true,
+    "onlineGradientUpdates": false,
+    "teacherAvailable": false,
+    "comparators": ["retuned_best_static","rate_aligned_causal_mpc","cumulative_sac","rate_aligned_expected_dynamic_witness"],
+    "mpcIsComparatorOnly": true,
+    "witnessIsNonDeployableCeiling": true,
+    "allDynamicPoliciesUseSameActionEnvelope": true
+  },
+  "decisionRules": {
+    "pilotMinimumMeanGainOverStatic": 0.0,
+    "pilotMaximumMeanDegradationVersusCausalMpc": 0.003,
+    "minimumSacGainOverStaticLcb95": 0.002,
+    "sacNonInferiorityToCausalMpcMargin": 0.003,
+    "minimumMeanWitnessHeadroomCaptured": 0.60,
+    "maximumMeanProfileScheduleDegradationVsStatic": 0.002,
+    "maximumMeanProfileScheduleDegradationVsMpc": 0.005,
+    "maximumSafetyVetoRate": 0.50,
+    "minimumMeanAcceptedDeltaL1": 0.05,
+    "bootstrapReplicates": 10000,
+    "passDecision": "ADVANCE_TO_FEDERATED_RATE_ALIGNED_SAC_REVIEW",
+    "failDecisions": [
+      "CENTRALIZED_RATE_ALIGNED_SAC_INFERIOR_STOP",
+      "CENTRALIZED_RATE_ALIGNED_SAC_UNSTABLE_STOP"
+    ]
+  },
+  "outputDefaults": {
+    "seedDomain": "V283",
+    "trainingFolder": "scenario5-v283",
+    "evaluationFolder": "scenario1-v283",
+    "smokeTrainingRunId": "v283-rate-aligned-sac-training-smoke-01",
+    "trainingRunId": "v283-rate-aligned-sac-training-canonical-01",
+    "smokeEvaluationRunId": "v283-rate-aligned-sac-gate-smoke-01",
+    "evaluationRunId": "v283-rate-aligned-sac-gate-canonical-01",
+    "trainingScenario": "v283_rate_aligned_continuous_residual_sac_training",
+    "evaluationScenario": "v283_rate_aligned_continuous_residual_sac_frozen_gate"
+  },
+  "blockedUntilCentralizedGatePasses": {
+    "federation": true,
+    "cryptographicRebuild": true,
+    "validationSeeds": true,
+    "finalSeeds": true,
+    "fullSystem": true,
+    "publicationClaim": true
+  }
+}

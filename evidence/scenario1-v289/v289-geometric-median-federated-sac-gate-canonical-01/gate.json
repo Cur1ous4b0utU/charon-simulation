@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.8.9-geometric-median-coverage-federated-dagger-sac-development",
+  "status": "frozen-development-gate-not-validation-or-final-evidence",
+  "canonical": true,
+  "smoke": false,
+  "pilot": false,
+  "runtimeArchitecture": {
+    "cumulativeFromCurrentAcceptedWeights": true,
+    "daoRuntimeActions": false,
+    "mpcRuntimeActions": false,
+    "teacherRuntimeActions": false,
+    "rejectedUpdateHoldsCurrent": true,
+    "federatedGlobalActor": true,
+    "federationWorkers": 30,
+    "aggregation": "geometric_median_actor_q1_q2_online_parameters"
+  },
+  "seedGovernance": {
+    "algorithmAndTrainingSeeds": [
+      311,
+      312,
+      313,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319,
+      320
+    ],
+    "frozenEnvironmentSeeds": [
+      321,
+      322,
+      323,
+      324,
+      325,
+      326,
+      327,
+      328,
+      329,
+      330
+    ],
+    "validationSeedsUntouched": true,
+    "finalSeedsUntouched": true
+  },
+  "primaryBootstrapSacMinusStatic": {
+    "mean": 0.012418902272441624,
+    "low": 0.010002941068702852,
+    "high": 0.014859494277449708,
+    "algorithms": 10,
+    "cells": 60
+  },
+  "secondaryBootstrapSacMinusCausalMpc": {
+    "mean": 0.0010196892388863261,
+    "low": -0.0010691456452357115,
+    "high": 0.0031029721668983743,
+    "algorithms": 10,
+    "cells": 60
+  },
+  "pairedBootstrapSacMinusCentralizedInitialization": {
+    "mean": -0.00003014112408517076,
+    "low": -0.0006246218755691352,
+    "high": 0.000566815526917671,
+    "algorithms": 10,
+    "cells": 60
+  },
+  "aggregate": [
+    {
+      "policy": "retuned_best_static",
+      "observations": 60,
+      "mean_constrained_utility": 0.008185282810959416
+    },
+    {
+      "policy": "causal_mpc",
+      "observations": 60,
+      "mean_constrained_utility": 0.01958449584451475
+    },
+    {
+      "policy": "expected_dynamic_witness",
+      "observations": 60,
+      "mean_constrained_utility": 0.02655913845014053
+    },
+    {
+      "policy": "cumulative_sac",
+      "observations": 600,
+      "mean_constrained_utility": 0.020604185083400995
+    },
+    {
+      "policy": "centralized_initialization",
+      "observations": 600,
+      "mean_constrained_utility": 0.020634326207486165
+    }
+  ],
+  "headroomCaptured": {
+    "numerator": 0.012418902272441579,
+    "denominator": 0.018373855639181112,
+    "ratio": 0.6759007209112406
+  },
+  "profileScheduleSummary": [
+    {
+      "relay_profile": "trace_grounded",
+      "schedule_family": "persistent_blocks",
+      "sac_minus_static": 0.005915942248317145,
+      "sac_minus_causal_mpc": -0.001013616642821358,
+      "sac_minus_centralized_initialization": 0.00006125007243601821
+    },
+    {
+      "relay_profile": "trace_grounded",
+      "schedule_family": "alternating_blocks",
+      "sac_minus_static": 0.013597720130124624,
+      "sac_minus_causal_mpc": 0.003309312539129294,
+      "sac_minus_centralized_initialization": 0.00009307608045499626
+    },
+    {
+      "relay_profile": "trace_grounded",
+      "schedule_family": "random_persistent",
+      "sac_minus_static": 0.013324206931145775,
+      "sac_minus_causal_mpc": 0.004325309668825188,
+      "sac_minus_centralized_initialization": -0.00003246589032508462
+    },
+    {
+      "relay_profile": "pareto_stress",
+      "schedule_family": "persistent_blocks",
+      "sac_minus_static": 0.01806127160264382,
+      "sac_minus_causal_mpc": 0.000018660472858307297,
+      "sac_minus_centralized_initialization": 0.0002476451349458164
+    },
+    {
+      "relay_profile": "pareto_stress",
+      "schedule_family": "alternating_blocks",
+      "sac_minus_static": 0.013983267481069022,
+      "sac_minus_causal_mpc": -0.0034885033724394634,
+      "sac_minus_centralized_initialization": -0.0003516315476206339
+    },
+    {
+      "relay_profile": "pareto_stress",
+      "schedule_family": "random_persistent",
+      "sac_minus_static": 0.009631005241349388,
+      "sac_minus_causal_mpc": 0.0029669727677659858,
+      "sac_minus_centralized_initialization": -0.00019872059440213696
+    }
+  ],
+  "behavior": {
+    "safetyVetoRate": 0.005,
+    "meanAcceptedDeltaL1": 4.862975433197332
+  },
+  "criteria": {
+    "sacSuperiorToStatic": true,
+    "sacNonInferiorToCausalMpc": true,
+    "sacNonInferiorToCentralizedInitialization": true,
+    "capturesWitnessHeadroom": true,
+    "noProfileScheduleLossVsStatic": true,
+    "boundedProfileScheduleLossVsMpc": true,
+    "boundedProfileScheduleLossVsCentralized": true,
+    "safetyVetoRateAcceptable": true,
+    "actorDoesNotCollapseToHold": true,
+    "finiteTrainingAndEvaluation": true
+  },
+  "decision": "ADVANCE_TO_GEOMETRIC_MEDIAN_FEDERATED_ROBUSTNESS_AND_VALIDATION_REVIEW",
+  "pilotCriteria": null,
+  "pilotDecision": null,
+  "interpretation": "The frozen federated global SAC actor preserved the autonomous gain and passed the predeclared federation gate."
+}

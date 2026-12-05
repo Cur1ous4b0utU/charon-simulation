@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "2.8.8-federated-aggregation-operator-diagnostic",
+  "canonical": false,
+  "smoke": false,
+  "diagnosticSeeds": [
+    301
+  ],
+  "completedDiagnostics": 1,
+  "decisions": [
+    {
+      "diagnosticSeed": 301,
+      "decision": "ADVANCE_TO_V289_GEOMETRIC_MEDIAN_FEDERATED_PILOT",
+      "selectedCandidate": "geometric_median"
+    }
+  ],
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false
+}

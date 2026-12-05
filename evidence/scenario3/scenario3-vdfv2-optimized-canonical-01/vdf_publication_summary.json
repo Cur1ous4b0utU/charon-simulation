@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "runId": "scenario3-vdfv2-optimized-canonical-01",
+  "provenance": "CONTROLLED_LOCAL_WESOLOWSKI_VDF_AND_EVM_BENCHMARK",
+  "independentUnit": "sequential measured VDF repetition",
+  "bootstrap": {
+    "samples": 10000,
+    "seed": "20260722-vdf"
+  },
+  "measurements": 30,
+  "allProofsVerified": true,
+  "evaluationTimeMs": {
+    "count": 30,
+    "mean": 952.6416633333332,
+    "median": 939.4934000000001,
+    "sampleStandardDeviation": 41.758510369904705,
+    "min": 910.4148,
+    "max": 1069.3178,
+    "bootstrap95CiMean": [
+      938.8531737499999,
+      968.0525219166666
+    ]
+  },
+  "proofGenerationTimeMs": {
+    "count": 30,
+    "mean": 1477.6313066666664,
+    "median": 1464.21105,
+    "sampleStandardDeviation": 84.213292850971,
+    "min": 1390.6364,
+    "max": 1808.4401,
+    "bootstrap95CiMean": [
+      1451.2188074999997,
+      1510.6521503333329
+    ]
+  },
+  "offchainVerificationTimeMs": {
+    "count": 30,
+    "mean": 20.615346666666664,
+    "median": 19.2875,
+    "sampleStandardDeviation": 6.5694317827938224,
+    "min": 14.1428,
+    "max": 42.2286,
+    "bootstrap95CiMean": [
+      18.48885716666667,
+      23.122217499999998
+    ]
+  },
+  "hashToPrimeAttempts": {
+    "count": 30,
+    "mean": 85.16666666666667,
+    "median": 56.5,
+    "sampleStandardDeviation": 99.73865274092444,
+    "min": 1,
+    "max": 470,
+    "bootstrap95CiMean": [
+      54,
+      124.3358333333333
+    ]
+  },
+  "localReceiptGas": {
+    "count": 30,
+    "mean": 2652259.933333333,
+    "median": 2539753.5,
+    "sampleStandardDeviation": 412779.0417338966,
+    "min": 2281205,
+    "max": 4266396,
+    "bootstrap95CiMean": [
+      2523638.0566666666,
+      2814188.960833333
+    ]
+  },
+  "warning": "Controlled local RSA-2048 Wesolowski benchmark. It supports sequential-work and amortized epoch/batch verification claims, not physical latency, per-message affordability, or public-testnet gas."
+}

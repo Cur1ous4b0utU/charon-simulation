@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "runId": "review-a5-projection-boundary-persistent-analysis_7201-7211-7212-7213-7214",
+  "scenario": "review-a5-projection-boundary-persistent-analysis",
+  "seed": "7201-7211-7212-7213-7214",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-09-19T23:49:11.859Z",
+  "config": {
+    "configPath": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\configs\\review-a5-projection-boundary-persistent-v1.json",
+    "trainingRunId": "intrinsic-four-projection-boundary-persistent-training-01",
+    "evaluationRunId": "intrinsic-four-projection-boundary-persistent-evaluation-01"
+  },
+  "files": [
+    "metric-summary.csv",
+    "paired-contrasts.csv",
+    "attack-strength-verification.csv",
+    "analysis.json",
+    "REVIEW_A5_PROJECTION_BOUNDARY_PERSISTENT_RESULTS.md",
+    "complete.json"
+  ],
+  "git": {
+    "commit": "bd7d5843e7b6c6b463d84f00cd7ede2d303f9f6e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

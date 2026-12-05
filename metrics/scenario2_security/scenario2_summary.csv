@@ -1,0 +1,2 @@
+run_id,total,passed,fuzz_cases,bound,not_bound
+scenario2-negative-canonical-01,114,114,100,HTTPS URL; method; response predicate; context address; context message; packaged witness signature; freshness window; replay identifier,block hash; chain reorg policy; provider quorum; common-mode provider failure

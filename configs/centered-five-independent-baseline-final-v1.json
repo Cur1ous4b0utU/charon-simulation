@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "extendsProtocolConfig": "configs/centered-five-independent-baseline-validation-v1.json",
+  "protocolVersion": "centered-five-independent-baseline-final-v1",
+  "status": "validation-frozen-one-time-final",
+  "evaluationPhase": "locked_final",
+  "finalFreeze": {
+    "path": "evidence/centered-five-final-freeze/centered-five-final-freeze-03/freeze.json",
+    "sha256": "ec06ad39842882bf71ea24089a4b01d1dbe0234749e2bd25eb22660042efa12f",
+    "requiredDecision": "CENTERED_FIVE_FINAL_FREEZE_AUTHORIZE_ONE_TIME_FINAL_EVALUATION"
+  },
+  "evaluation": {
+    "sharedEnvironmentSeeds": [921,922,923,924,925,926,927,928,929,930,931,932,933,934,935,936,937,938,939,940]
+  },
+  "decisionRules": {
+    "passDecision": "CENTERED_FIVE_FINAL_BASELINES_VALID_RESULTS_REPORTABLE",
+    "failDecision": "CENTERED_FIVE_FINAL_BASELINE_EVALUATION_INVALID_FREEZE_RESULT"
+  },
+  "governance": {
+    "sharedEvaluationSeeds": [921,922,923,924,925,926,927,928,929,930,931,932,933,934,935,936,937,938,939,940],
+    "forbiddenSeeds": [],
+    "oneTimeEvaluation": true,
+    "noRetuningAfterValidation": true,
+    "noRetuningAfterFinal": true,
+    "negativeOrInconclusiveResultsMustBeRetained": true
+  },
+  "output": {
+    "folder": "centered-five-final",
+    "canonicalRunId": "centered-five-independent-baseline-final-01",
+    "smokeRunId": "disabled-for-locked-final"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "runId": "normalized-low-norm-weiszfeld-smoke-20260808",
+  "scenario": "post_final_normalized_low_norm_weiszfeld",
+  "seed": "641",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-08T15:47:52.418Z",
+  "config": {
+    "runId": "normalized-low-norm-weiszfeld-smoke-20260808",
+    "protocolVersion": "charon-post-final-normalized-low-norm-aggregation-v1",
+    "smoke": true,
+    "diagnosticSeeds": [
+      641
+    ],
+    "workers": 6,
+    "rounds": 5,
+    "transactions": 400,
+    "candidates": [
+      "clean",
+      "normalized_b1",
+      "normalized_b2",
+      "normalized_b3",
+      "low_norm_collusion_b1",
+      "low_norm_collusion_b2",
+      "low_norm_collusion_b3"
+    ],
+    "commonLocalModelsAcrossCandidates": false,
+    "commonLocalModelsAcrossConditions": true,
+    "candidateBroadcastDisabled": true,
+    "attackFeedbackDisabled": true,
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false,
+    "proofStackTouched": false
+  },
+  "files": [
+    "diagnostic-index.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

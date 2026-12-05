@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "provenance": "EMPIRICAL_COMPONENT_RESAMPLING_OVER_SYNTHETIC_HELDOUT_ROUTES",
+  "createdAtUtc": "2026-07-22T08:02:41.969Z",
+  "seed": "Charon2026-lifecycle-sensitivity-v1",
+  "batchSize": 100,
+  "inputs": {
+    "heldoutDirectory": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\scenario1-heldout\\scenario1-frl-heldout-canonical-01",
+    "zktls": {
+      "file": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\zktls\\reclaim-zktls-canonical-02\\trials.json",
+      "sha256": "3399f0e95dda028e59ea3466160640aa41d3d55cb27583df50ab01905ba9829b",
+      "measuredTrials": 30
+    },
+    "groth16": {
+      "file": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\scenario3\\scenario3-crypto-vdfv2-canonical-01\\scenario3_trials.json",
+      "sha256": "137cbcaaa97f3256143590e98c3457a059740f15d51ce1844c20c15ee7d51c9b",
+      "measuredTrials": 30
+    },
+    "vdf": {
+      "file": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\scenario3\\scenario3-vdfv2-optimized-canonical-01\\vdf_trials.json",
+      "sha256": "1bf9b33ced9dc6f9e516b1c80dad1942c873bb890b038959609e2903f8fbd6cf",
+      "measuredTrials": 30
+    }
+  },
+  "interpretations": {
+    "routeOnly": "Neural policy frozen; no proof lifecycle added to the routing critical path.",
+    "async": "Route uses the latest verified epoch. Component pipeline determines evidence freshness, not per-message route latency.",
+    "synchronousBatch": "Counterfactual transaction waits for its batch to close and for separate component pipelines; serial and ideal-parallel bounds are both reported.",
+    "perMessage": "Stress-test counterfactual that reruns every component per message; not the proposed deployment model."
+  },
+  "limitations": [
+    "This is a sensitivity analysis, not a measured integrated Charon fast loop.",
+    "Groth16, Wesolowski VDF and Reclaim zkFetch remain separate proofs and are not one combined SNARK.",
+    "No LayerZero or zkBridge lifecycle number is invented; their rows remain routing abstractions unless separately measured under matched confirmation assumptions.",
+    "The VDF establishes sequential work, not physical network latency or geographic distance."
+  ]
+}

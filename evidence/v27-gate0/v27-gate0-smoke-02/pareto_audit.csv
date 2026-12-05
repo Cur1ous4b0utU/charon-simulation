@@ -1,0 +1,5 @@
+seed,schedule,profile,meanFrontierRelays,meanDominatedRelays,minimumFrontierRelays,maximumFrontierRelays
+131,persistent_blocks,trace_grounded,8.2775,1.7225,7,9
+131,persistent_blocks,pareto_stress,8.22,1.78,7,9
+131,alternating_blocks,trace_grounded,7.8925,2.1075,7,10
+131,alternating_blocks,pareto_stress,8.2275,1.7725,7,10

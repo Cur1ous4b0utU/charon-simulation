@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "charon-e2e-e1b-optimistic-inference-v1",
+  "runId": "e1b-optimistic-inference-local-02",
+  "createdAtUtc": "2026-08-04T08:50:04.965Z",
+  "execution": {
+    "network": "hardhat",
+    "chainId": 31337,
+    "diagnosticSeed": 403,
+    "scheduleFamily": "persistent_blocks",
+    "relayProfile": "trace_grounded"
+  },
+  "source": {
+    "actorSeed": 351,
+    "actorFile": "evidence\\e2e-e0\\e0-fixed-actor-canonical-01\\models\\algorithm-seed-351.fixed.json",
+    "actorFileSha256": "8c6263db2ceb287998825eaf41ceea350fa20d989d5fd08cab2f07fdd2781a85",
+    "modelCommitmentSha256": "769cd8951ad92e0ded16be64f6ff21efee0a7643cecaf3b8281e08ee5dcc2ebb",
+    "e0Config": "configs\\e2e-canonical-runtime-v1.json",
+    "e0ConfigSha256": "61515cfdf702f8677001b2f8ddbc31b72be7fd1a1855e63d4d24bf92f9950291"
+  },
+  "commitment": {
+    "parameterCount": 21000,
+    "neuronBlocks": 264,
+    "merkleDepth": 9,
+    "modelNeuronRoot": "0x6e3980abb27c1466b145c4cc95ea06229aa0703da186e8633bde55da1815fd1a",
+    "modelBindingHash": "0xa0a538ad729032219a00a55f35eb4e68b8e2e9d29a275afd7fdcb2a18bbe9177",
+    "observationVectorHash": "0x94731d175f5702ef72ac7d05a10fc1de84122677a32f7d25d4f11faa12ecab0e",
+    "layerOutputHashes": [
+      "0x6c84de825f64c724c12452ac315669322d18d453ab7a290579b9f919fc8239d5",
+      "0xcd25fd445a66bdaee05a80386926efe888e7fd098196a9072ccdb93cd75b27bb",
+      "0x80de2865ca15fb204c1c4e4a6495a34b4338038af25b3551bc38845189e3499d"
+    ],
+    "actionVectorHash": "0xca2ccab2208f1e092f086cc8aea9823c240a508bedc9f379910ebf6fb507ad76",
+    "dataAvailabilityArtifactHash": "0xd14fd9551e9534b438ca9aec61c38e3a1d7a524c28405d39ffa27536473362f2"
+  },
+  "contracts": {
+    "verifier": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "registry": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+    "proposer": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "challenger": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+    "proposerBondWei": "10000000000000000",
+    "challengerBondWei": "1000000000000000",
+    "challengeWindowBlocks": 1000
+  },
+  "adjudication": {
+    "validNeuronChallenges": 3,
+    "validActionChallenges": 1,
+    "fraudulentNeuronDetected": true,
+    "fraudulentActionDetected": true
+  },
+  "receipts": [
+    {
+      "operation": "deploy_verifier",
+      "gasUsed": "956102",
+      "transactionHash": "0x654e1d9569bd7d72b5ff0f37d52f384d106a912e47c916ed414a36571b14e719"
+    },
+    {
+      "operation": "deploy_registry",
+      "gasUsed": "1020133",
+      "transactionHash": "0xe21be4dba5d5c0f5f8c0cff79383e4fb7a9d865fdac47be0486f820d78474691"
+    },
+    {
+      "operation": "authorize_model",
+      "gasUsed": "46013",
+      "transactionHash": "0x5287e1ee09d644c33913b0ba73fc54c266e655652a662de515887c8d53df67b2"
+    },
+    {
+      "operation": "propose_valid",
+      "proposalId": "0xe7f711cff6f60e2611957b6d8b4c938da45bada5dc25a743bf1a0747ba97ad30",
+      "gasUsed": "363585",
+      "transactionHash": "0x20c255e50d7d72dc6b73d8561966e58e0cc7c30d8e01c02d9b1d864fab93d1a1"
+    },
+    {
+      "operation": "challenge_valid_neuron_layer_0",
+      "gasUsed": "174428",
+      "transactionHash": "0x6b2bcc9e9d32c9befcc8dcaf5c0facb6ab41b3207fa3b483a581b2559c876375",
+      "fraudulent": false
+    },
+    {
+      "operation": "challenge_valid_neuron_layer_1",
+      "gasUsed": "302712",
+      "transactionHash": "0xee84238d2b9c9546fd5dfe7254547dc73f3e73eb6e084aab1835cdd082ca08ed",
+      "fraudulent": false
+    },
+    {
+      "operation": "challenge_valid_neuron_layer_2",
+      "gasUsed": "257766",
+      "transactionHash": "0xa191caafc03825b7c9be57b0f13a4ed909380595e5f6c5a7d64e4736d91d1cce",
+      "fraudulent": false
+    },
+    {
+      "operation": "challenge_valid_action",
+      "gasUsed": "116196",
+      "transactionHash": "0x91f6bc224462a831c7e94fde6f69bd7ebcba56eba30a9df678df9a74ab1757ca",
+      "fraudulent": false
+    },
+    {
+      "operation": "propose_fraud_neuron",
+      "proposalId": "0x6ac96416820c36ad983b04e949401544f88f294786129fa431c32b5fb7862a53",
+      "gasUsed": "346473",
+      "transactionHash": "0x4505aefd5d8cc22b60d35794d5d868a1887fc189fb2ddd4cc551970bfa99d53f"
+    },
+    {
+      "operation": "challenge_fraud_neuron",
+      "gasUsed": "324810",
+      "transactionHash": "0x8bbefc3785dc11629ff17bcec67ccf97ae882e55a593095a815d7c7ee60d081f",
+      "fraudulent": true
+    },
+    {
+      "operation": "propose_fraud_action",
+      "proposalId": "0xf451f95317d9e1d98cca2587929b10aee4940d16cfc869f377c08c3929f6da69",
+      "gasUsed": "346461",
+      "transactionHash": "0x8c7dcced6654aa19e47f2158f939398eae1cf32e8dc271b576a5f29b4e90a173"
+    },
+    {
+      "operation": "challenge_fraud_action",
+      "gasUsed": "103797",
+      "transactionHash": "0x9aa63190215cdb1097e92cd813bbd6844f2f3afcf5f2b6ceeba2e9f3e37b3172",
+      "fraudulent": true
+    },
+    {
+      "operation": "finalize_valid",
+      "gasUsed": "38307",
+      "transactionHash": "0x4ef605d0f4420bd777f6735c0ca42ccc45467391f32d74b68876cc234a6120d2"
+    }
+  ],
+  "decision": "E1B_OPTIMISTIC_FIXED_INFERENCE_ARITHMETIC_PASS",
+  "claimBoundary": {
+    "proves": "Bonded, model-root-bound challengeability of fixed dense/ReLU neurons and canonical tanh action arithmetic.",
+    "doesNotYetProve": [
+      "On-chain availability of all model and trace preimages during the challenge window.",
+      "Correct residual-to-MAUT projection, bounds, rate limit, or runtime safety-gate decision.",
+      "A complete source-to-destination end-to-end transaction trust chain."
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "address": "0xAA8D74b80cBF8241509f982e2a3971D25F670154",
+  "deploymentTransactionHash": "0x59269874dc022beb205231227934af3d6751a66bc3be60472a935d9f11db07b6",
+  "blockNumber": 45343816,
+  "runtimeBytecodeHash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+  "verifierAddresses": [
+    "0x48275C05d93436a188A2bd03db47212C1a24e9dc",
+    "0x203F4eD26d547285CCD9856acc8B7E6332d43B0C",
+    "0xeA3B36d603F4c77311AB9C28B0F044DD7EC17947",
+    "0x5752C4056cd19ec12c86BEb582a7938EDEC16Ba1"
+  ],
+  "sourceRunId": "scenario3-centered-five-geometric-median-testnet-canonical-01",
+  "updatedAtUtc": "2026-08-11T13:45:16.459Z"
+}

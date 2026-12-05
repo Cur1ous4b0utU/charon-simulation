@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "runId": "v292-byzantine-robustness-gate-smoke-codecheck-01",
+  "scenario": "v292_feedback_aware_byzantine_robustness_crossed_gate",
+  "seed": "351-352-353-354-355_361-362-363-364-365",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-01T14:36:10.608Z",
+  "config": {
+    "runId": "v292-byzantine-robustness-gate-smoke-codecheck-01",
+    "protocolVersion": "2.9.1-feedback-aware-byzantine-geometric-median-pilot",
+    "conditions": [
+      "clean",
+      "sign_flip",
+      "model_replacement",
+      "alie"
+    ],
+    "byzantineWorkers": 9,
+    "feedbackIntoSubsequentRounds": true,
+    "fixedFinalRoundEvaluation": true,
+    "validationSeedsTouched": false,
+    "finalSeedsTouched": false,
+    "proofStackTouched": false
+  },
+  "files": [
+    "paired-cell-results.csv",
+    "condition-summary.csv",
+    "gate.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

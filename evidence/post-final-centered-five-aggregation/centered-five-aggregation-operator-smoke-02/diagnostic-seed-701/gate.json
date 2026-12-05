@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "post-final-centered-five-aggregation-operator-diagnostic-v1",
+  "status": "single-seed-development-operator-diagnostic",
+  "canonical": false,
+  "diagnosticSeeds": [
+    701
+  ],
+  "initializationAlgorithmSeed": 661,
+  "operatorIsolation": {
+    "commonLocalModelsAcrossCandidates": true,
+    "candidateBroadcastDisabled": true,
+    "roundAnchor": "exact paired centered-five centralized actor plus common fresh critics",
+    "privateReplayPreserved": true
+  },
+  "candidates": [
+    {
+      "candidate": "coordinate_median",
+      "strategy": "median",
+      "observations": 6,
+      "mean_constrained_utility": 0.5051716046680307,
+      "paired_mean_vs_centralized": -0.000001812863240691076,
+      "paired_se_vs_centralized": 0.00021953883722643415,
+      "paired_lcb95_vs_centralized": -0.0003629542504781753,
+      "minimum_cell_mean_delta_vs_centralized": -0.0008321737023505582,
+      "paired_mean_vs_coordinate_median": 0,
+      "paired_se_vs_coordinate_median": 0,
+      "paired_lcb95_vs_coordinate_median": 0,
+      "selection_score": 0,
+      "eligible_to_advance": false
+    },
+    {
+      "candidate": "clipped_fedavg",
+      "strategy": "clipped_fedavg",
+      "observations": 6,
+      "mean_constrained_utility": 0.5051732920801872,
+      "paired_mean_vs_centralized": -1.2545108411347408e-7,
+      "paired_se_vs_centralized": 0.00021953254511808117,
+      "paired_lcb95_vs_centralized": -0.000361256487803357,
+      "minimum_cell_mean_delta_vs_centralized": -0.0008321737023505582,
+      "paired_mean_vs_coordinate_median": 0.000001687412156577602,
+      "paired_se_vs_coordinate_median": 0.000001687412156577602,
+      "paired_lcb95_vs_coordinate_median": -0.0000010883808409925534,
+      "selection_score": -0.0000010883808409925534,
+      "eligible_to_advance": false
+    },
+    {
+      "candidate": "trimmed_mean_20",
+      "strategy": "trimmed_mean",
+      "observations": 6,
+      "mean_constrained_utility": 0.5051716046680307,
+      "paired_mean_vs_centralized": -0.000001812863240691076,
+      "paired_se_vs_centralized": 0.00021953883722643415,
+      "paired_lcb95_vs_centralized": -0.0003629542504781753,
+      "minimum_cell_mean_delta_vs_centralized": -0.0008321737023505582,
+      "paired_mean_vs_coordinate_median": 0,
+      "paired_se_vs_coordinate_median": 0,
+      "paired_lcb95_vs_coordinate_median": 0,
+      "selection_score": 0,
+      "eligible_to_advance": true
+    },
+    {
+      "candidate": "geometric_median",
+      "strategy": "geometric_median",
+      "observations": 6,
+      "mean_constrained_utility": 0.5051632593353178,
+      "paired_mean_vs_centralized": -0.000010158195953550534,
+      "paired_se_vs_centralized": 0.00022591768549288802,
+      "paired_lcb95_vs_centralized": -0.00038179278858935136,
+      "minimum_cell_mean_delta_vs_centralized": -0.000882245698627715,
+      "paired_mean_vs_coordinate_median": -0.000008345332712859458,
+      "paired_se_vs_coordinate_median": 0.000008345332712859458,
+      "paired_lcb95_vs_coordinate_median": -0.000022073405025513267,
+      "selection_score": -0.000022073405025513267,
+      "eligible_to_advance": false
+    }
+  ],
+  "selectedCandidate": "trimmed_mean_20",
+  "criteria": {
+    "minimumPairedLcbVersusCoordinateMedian": 0,
+    "centralizedNonInferiorityMargin": 0.003,
+    "maximumWorstCellMeanDegradationVersusCentralized": 0.005
+  },
+  "decision": "ADVANCE_TO_V289_TRIMMED_MEAN_20_FEDERATED_PILOT",
+  "validationSeedsTouched": false,
+  "finalSeedsTouched": false,
+  "interpretation": "trimmed_mean_20 passed the predeclared operator diagnostic and may advance only to a fresh federated pilot."
+}

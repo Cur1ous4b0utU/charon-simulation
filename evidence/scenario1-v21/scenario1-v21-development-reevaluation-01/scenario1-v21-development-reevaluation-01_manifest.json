@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "runId": "scenario1-v21-development-reevaluation-01",
+  "scenario": "scenario1_v2_crossed_evaluation",
+  "seed": "21-22-23-24-25-26-27-28-29-30-31-32-33-34-35-36-37-38-39-40",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-07-27T14:07:21.315Z",
+  "config": {
+    "runId": "scenario1-v21-development-reevaluation-01",
+    "role": "development",
+    "protocolVersion": "2.1.0-pre-final-lock",
+    "modelBundle": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\evidence\\scenario1-training\\scenario1-frl-frozen-ensemble-v21-01\\frozen-frl-models.json",
+    "bundleSha256": "808a21c8d4d10b7f4955cae9fdf1e98e9b99dd0eabdd69d8bd75d36fb1a6592c",
+    "evaluationSeeds": [
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "37",
+      "38",
+      "39",
+      "40"
+    ],
+    "transactions": 1000,
+    "offeredLoads": [
+      null
+    ],
+    "cells": [
+      "nominal",
+      "latency",
+      "capacity",
+      "reliability",
+      "cost",
+      "eligibility",
+      "security"
+    ],
+    "requestedPolicies": [
+      "charon",
+      "constrained_oracle",
+      "acheron",
+      "layerzero_inspired",
+      "zkbridge_inspired",
+      "direct_oracle"
+    ],
+    "telemetryLagSteps": 0,
+    "controller": {
+      "updateCadenceRequests": 10,
+      "activationDelayRequests": 1,
+      "decisionRewardAggregation": "mean_over_cadence"
+    },
+    "queueEvolution": "independent_per_policy",
+    "commonRandomness": "per_request_per_relay",
+    "finalTestLocked": false
+  },
+  "files": [
+    "scenario1_v2_eval_seed21.csv",
+    "scenario1_v2_eval_seed22.csv",
+    "scenario1_v2_eval_seed23.csv",
+    "scenario1_v2_eval_seed24.csv",
+    "scenario1_v2_eval_seed25.csv",
+    "scenario1_v2_eval_seed26.csv",
+    "scenario1_v2_eval_seed27.csv",
+    "scenario1_v2_eval_seed28.csv",
+    "scenario1_v2_eval_seed29.csv",
+    "scenario1_v2_eval_seed30.csv",
+    "scenario1_v2_eval_seed31.csv",
+    "scenario1_v2_eval_seed32.csv",
+    "scenario1_v2_eval_seed33.csv",
+    "scenario1_v2_eval_seed34.csv",
+    "scenario1_v2_eval_seed35.csv",
+    "scenario1_v2_eval_seed36.csv",
+    "scenario1_v2_eval_seed37.csv",
+    "scenario1_v2_eval_seed38.csv",
+    "scenario1_v2_eval_seed39.csv",
+    "scenario1_v2_eval_seed40.csv",
+    "scenario1_v2_cell_summary.partial.json",
+    "scenario1_v2_cell_summary.csv",
+    "scenario1_v2_cell_summary.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

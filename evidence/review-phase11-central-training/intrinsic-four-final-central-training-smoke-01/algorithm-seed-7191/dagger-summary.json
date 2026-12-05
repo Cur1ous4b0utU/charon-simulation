@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-phase11-intrinsic-four-final-v1",
+  "algorithmSeed": 7191,
+  "rounds": [
+    {
+      "round": 1,
+      "rolloutEpisodes": 6,
+      "actorVisitedTransitions": 18,
+      "accumulatedDemonstrations": 24,
+      "precloneActorTeacherMse": 0.34082395480036803,
+      "cloningSteps": 5,
+      "steps": 5,
+      "firstLoss": 0.37831664085388184,
+      "finalLoss": 0.3138920068740845,
+      "meanLoss": 0.33885458111763
+    }
+  ]
+}

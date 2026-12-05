@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "extendsProtocolConfig": "configs/protocol-v2.8.7-coverage-aware-federated-sac-development.json",
+  "protocolVersion": "post-final-centered-five-federated-base-v1",
+  "status": "predeclared-centered-five-federated-base-with-operator-unselected",
+  "sourceCentralizedProtocol": "configs/post-final-centered-five-dagger-sac-ensemble-v1.json",
+  "sourceCentralizedGate": "evidence/scenario1-centered-five/centered-five-dagger-sac-gate-development-01/gate.json",
+  "sourceCentralizedTrainingDir": "evidence/scenario5-centered-five/centered-five-dagger-sac-training-ensemble-01",
+  "sourceCentralizedActorProtocolPrefix": "post-final-centered-five-dagger-sac-development-v1",
+  "seedGovernance": {
+    "initializationAlgorithmSeeds": [661,662,663,664,665,666,667,668,669,670],
+    "canonicalAlgorithmAndTrainingSeeds": [721,722,723,724,725,726,727,728,729,730],
+    "frozenDevelopmentGateSeeds": [731,732,733,734,735,736,737,738,739,740],
+    "consumedDevelopmentSeeds": [641,642,643,644,645,661,662,663,664,665,666,667,668,669,670,671,681,682,683,684,685,686,687,688,689,690,701,702,703,704,705,706,707,708,709,710],
+    "lockedValidationSeeds": [61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80],
+    "lockedFinalSeeds": [41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60]
+  },
+  "action": {
+    "stochasticDimension": 5,
+    "deltaWeightDimension": 5,
+    "bounds": {"min":12,"max":38,"total":100},
+    "maximumCoordinateDeltaPerEpoch": 4,
+    "teacherMaximumCoordinateDeltaPerEpoch": 4,
+    "causalMpcMaximumCoordinateDeltaPerEpoch": 4,
+    "expectedWitnessMaximumCoordinateDeltaPerEpoch": 4,
+    "zeroActionMeansHold": true,
+    "deltaAlwaysSumsToZero": true,
+    "mappingId": "centered_five",
+    "mapping": "five tanh residuals minus their arithmetic mean, followed by normalization and bounded-simplex rate-box projection",
+    "permutationEquivariant": true,
+    "effectiveActionDimension": 4,
+    "constantActionNullDirection": true,
+    "criticAndReplayAction": "five_dimensional_pre_centering_residual_action",
+    "evaluationUsesDeterministicMean": true
+  },
+  "training": {
+    "targetEntropy": -4
+  },
+  "federation": {
+    "aggregation": "operator_unselected_pending_centered_five_diagnostic",
+    "aggregationStrategy": "unselected"
+  }
+}

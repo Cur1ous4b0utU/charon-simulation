@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "runId": "attribute-sensitivity-adaptive-baselines-canonical-01",
+  "scenario": "post_final_review_closure",
+  "seed": "741-742-743-744-745-746-747-748-749-750-751-752-753-754-755-756-757-758-759-760",
+  "provenance": "SYNTHETIC",
+  "createdAtUtc": "2026-08-09T17:31:12.884Z",
+  "config": {
+    "runId": "attribute-sensitivity-adaptive-baselines-canonical-01",
+    "closurePath": "E:\\Dai Hoc\\NCKH\\Charon\\charon-simulation\\configs\\post-final-review-closure-v1.json",
+    "algorithmSeeds": [
+      351,
+      352,
+      353,
+      354,
+      355
+    ],
+    "environmentSeeds": [
+      741,
+      742,
+      743,
+      744,
+      745,
+      746,
+      747,
+      748,
+      749,
+      750,
+      751,
+      752,
+      753,
+      754,
+      755,
+      756,
+      757,
+      758,
+      759,
+      760
+    ],
+    "commonRandomNumbers": true,
+    "lockedFinalEvidenceModified": false
+  },
+  "files": [
+    "cell-results.csv",
+    "policy-objective-summary.csv",
+    "report.json"
+  ],
+  "git": {
+    "commit": "af94962f509f1d808a4ed2019a15569c2eca2d8e",
+    "dirty": true
+  },
+  "environment": {
+    "hostname": "DESKTOP-IE8O7N4",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalRamBytes": 16870006784,
+    "node": "v20.11.0"
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-phase11-intrinsic-four-byzpg-inspired-rfa-sac-v1",
+  "comparatorLabel": "ByzPG-inspired robust federated RL baseline",
+  "baselineId": "intrinsic_four_byzpg_inspired_rfa_sac",
+  "baselineMetadata": {
+    "baselineId": "intrinsic_four_byzpg_inspired_rfa_sac",
+    "trainingSemantics": "independent_robust_frl_no_charon_initialization",
+    "independentTraining": true,
+    "charonInitializationUsed": false,
+    "teacherUsedAtRuntime": false,
+    "runtimeActionSource": "frozen_actor_only",
+    "exactPublishedReproduction": false,
+    "authorValidated": false
+  },
+  "canonical": true,
+  "trainingSeeds": [
+    7061,
+    7062,
+    7063,
+    7064,
+    7065,
+    7066,
+    7067,
+    7068,
+    7069,
+    7070,
+    7071,
+    7072,
+    7073,
+    7074,
+    7075,
+    7076,
+    7077,
+    7078,
+    7079,
+    7080
+  ],
+  "actors": [
+    {
+      "trainingSeed": 7061,
+      "actorSha256": "38c3d5f0b07c0152e5c7dceb0d73aef059eecd07f67aba58871ce7c2cb3de8d2",
+      "actorFileSha256": "4bdf73281b14064d4bab5533398cd65350909e681fa49eb037a8c319d79b1b93",
+      "file": "evidence/review-phase11-learned-baseline-training/intrinsic-four-final-byzpg-inspired-training-20seed-01/algorithm-seed-7061/frozen-actor.json"
+    },
+    {
+      "trainingSeed": 7062,
+      "actorSha256": "d0026cd57d2dc3c1b52a48d121fa57bda81597ea8ea5d877dc7f4680bc4dfac4",
+      "actorFileSha256": "cc56d1c542367538d89e6dcd7f836bb9905d07ca9feea9174a0ee0f0881e92ce",
+      "file": "evidence/review-phase11-learned-baseline-training/intrinsic-four-final-byzpg-inspired-training-20seed-01/algorithm-seed-7062/frozen-actor.json"
+    },
+    {
+      "trainingSeed": 7063,
+      "actorSha256": "753ce5d1bd4aeb1bfdfbc2f5aadd59fac4dd145f6165fa03c66815480bb69d57",
+      "actorFileSha256": "4992a9f15fe57f469d969665658704f50a6e18daac7e518c38f03589160bcc44",
+      "file": "evidence/review-phase11-learned-baseline-training/intrinsic-four-final-byzpg-inspired-training-20seed-01/algorithm-seed-7063/frozen-actor.json"
+    },
+    {
+      "trainingSeed": 7064,
+      "actorSha256": "818d48ce23349e1a2c0212710ab02212a7c7e9e128d30ebc063f34818ff06958",
+      "actorFileSha256": "5fc1dc10415caa0dc26d1bc8f256339f3815939fb32c0a34fef5ee84fec00372",
+      "file": "evidence/review-phase11-learned-baseline-training/intrinsic-four-final-byzpg-inspired-training-20seed-01/algorithm-seed-7064/frozen-actor.json"
+    },
+    {
+      "trainingSeed": 7065,
+      "actorSha256": "9cf0db189dfbc5619f60604770d43be6db4475213163f6ea0fdee9a4216c92a3",
+      "actorFileSha256": "cf697bfc3f1f463b17f0cb1588b613192d6567ccc8d8ab48650dad61edbf7cd4",
+      "file": "evidence/review-phase11-learned-baseline-training/intrinsic-four-final-byzpg-inspired-training-20seed-01/algorithm-seed-7065/frozen-actor.json"
+    },
+    {
+      "trainingSeed": 7066,
+      "actorSha256": "bc3ba22f3f3a5e3cc0f3a171f12db54b248130f0ed08d6b4421386e316187f34",
+      "actorFileSha256": "98b6b6945ec447fadfc7457a58d28863914b3d562b4853f50902e8103bf62cc9",
+      "file": "evidence/review-phase11-learned-baseline-training/intrinsic-four-final-byzpg-inspired-training-20seed-01/algorithm-seed-7066/frozen-actor.json"
+    },
+    {
+      "trainingSeed": 7067,
+      "actorSha256": "421bea60dd8c736f6455aca0455fef1846409e3e2a7fc7337b0d39ea2b957310",
+      "actorFileSha256": "575acba7bdbc798ea618f2212b52f8b8379aa5c54040fc9fc4abccc785de2cd0",
+      "file": "evidence/review-phase11-learned-baseline-training/intrinsic-four-final-byzpg-inspired-training-20seed-01/algorithm-seed-7067/frozen-actor.json"
+    },
+    {
+      "trainingSeed": 7068,
+      "actorSha256": "7c7a8a002a107a10bd2de7dada046ec5b195e464d0f8fa32a8c776c93aa4b452",
+      "actorFileSha256": "fbb918bb3b75b3d5a46eb70e7829cd499be1975398a62f686b374ae04a0b8340",
+      "file": "evidence/review-phase11-learned-baseline-training/intrinsic-four-final-byzpg-inspired-training-20seed-01/algorithm-seed-7068/frozen-actor.json"
+    },
+    {
+      "trainingSeed": 7069,
+      "actorSha256": "9ade219905dd6df0b8a02921fa9f8428805694074d60182dec36e8fbac0d51ad",
+      "actorFileSha256": "cd12b0425ae5f2ae6f9b9d0cfab04627bfcc4a51a62bb00eca70eb6b7c112c54",
+      "file": "evidence/review-phase11-learned-baseline-training/intrinsic-four-final-byzpg-inspired-training-20seed-01/algorithm-seed-7069/frozen-actor.json"
+    },
+    {
+      "trainingSeed": 7070,
+      "actorSha256": "3a4ba70c1126b5fa0dbae6e99f411daa9403373b7f0338f0db375804a5c5151e",
+      "actorFileSha256": "5d2b9b2d3f28de4c20e777956a1fd0e44c0d7287d7592b05f8631185a279ca7b",
+      "file": "evidence/review-phase11-learned-baseline-training/intrinsic-four-final-byzpg-inspired-training-20seed-01/algorithm-seed-7070/frozen-actor.json"
+    },
+    {
+      "trainingSeed": 7071,
+      "actorSha256": "c40ac32e4a3ab487f8d69ed449f73af3aecfac98efb60a8fd8643c7c22990fb7",
+      "actorFileSha256": "c7f5a52acf2305ad07ebafd246ec4973eb69418d3ac744122214237b8d90401d",
+      "file": "evidence/review-phase11-learned-baseline-training/intrinsic-four-final-byzpg-inspired-training-20seed-01/algorithm-seed-7071/frozen-actor.json"
+    },
+    {
+      "trainingSeed": 7072,
+      "actorSha256": "514e53095f501517f9330c8261337d74a9c9c9252d3a8b21f51d970989952bb5",
+      "actorFileSha256": "669d4eb11000f338b6b87e0400e0218c098a0e7ddbe734dfe84bc54ab7379384",
+      "file": "evidence/review-phase11-learned-baseline-training/intrinsic-four-final-byzpg-inspired-training-20seed-01/algorithm-seed-7072/frozen-actor.json"
+    },
+    {
+      "trainingSeed": 7073,
+      "actorSha256": "80a42c7ef7bad6ef75f94d8dfb385d7c3f56178efce18329a1f4b9e8e7f04bc3",
+      "actorFileSha256": "d4e4cdb32f5ea5e5c6d688485ea3251745af7f10f7f2e958ca653fdfeef290a6",
+      "file": "evidence/review-phase11-learned-baseline-training/intrinsic-four-final-byzpg-inspired-training-20seed-01/algorithm-seed-7073/frozen-actor.json"
+    },
+    {
+      "trainingSeed": 7074,
+      "actorSha256": "ebb34f6a2fff70c250f724da794acee7031ffa746edfdd37337dbc17cf6c53cf",
+      "actorFileSha256": "b609bb4a4c54c65d6c819490310713e615c4ecd860a8ee9fe6da8ce7ccf369fa",
+      "file": "evidence/review-phase11-learned-baseline-training/intrinsic-four-final-byzpg-inspired-training-20seed-01/algorithm-seed-7074/frozen-actor.json"
+    },
+    {
+      "trainingSeed": 7075,
+      "actorSha256": "6f3f96abeb34a30f7e6d79e4bba39de2956f45272e5f982df7715de1c1b09fe9",
+      "actorFileSha256": "95fd06dde331f94c9fdd19ab7b54d9990a586a551dcee905909dea4a4a12d047",
+      "file": "evidence/review-phase11-learned-baseline-training/intrinsic-four-final-byzpg-inspired-training-20seed-01/algorithm-seed-7075/frozen-actor.json"
+    },
+    {
+      "trainingSeed": 7076,
+      "actorSha256": "c514491e750c077856d93f5f4a515eee57853c16f2d746637a7d006dfbd672cc",
+      "actorFileSha256": "d34e72b76ad74dffb6c0dfa1a7c99c3999ee7fb829a6d7133b007206ece1a53b",
+      "file": "evidence/review-phase11-learned-baseline-training/intrinsic-four-final-byzpg-inspired-training-20seed-01/algorithm-seed-7076/frozen-actor.json"
+    },
+    {
+      "trainingSeed": 7077,
+      "actorSha256": "74d471ef88c3f9db07d9e9ab5179c1e48b8ecb21982d83d63641148eab0aec16",
+      "actorFileSha256": "7a82ca76371542abdd820b1bdc2acb76ec0eab4d12c907b404d4b01756616f97",
+      "file": "evidence/review-phase11-learned-baseline-training/intrinsic-four-final-byzpg-inspired-training-20seed-01/algorithm-seed-7077/frozen-actor.json"
+    },
+    {
+      "trainingSeed": 7078,
+      "actorSha256": "0d8c92354ef7140b9672e3bb2d1f099c0e7a1b940cb0deae3e7d9b317fd2126b",
+      "actorFileSha256": "ede4af2125fa90a048e1363655ac4f06ecbc0d3d1a9086160ce860621cb1518c",
+      "file": "evidence/review-phase11-learned-baseline-training/intrinsic-four-final-byzpg-inspired-training-20seed-01/algorithm-seed-7078/frozen-actor.json"
+    },
+    {
+      "trainingSeed": 7079,
+      "actorSha256": "b494e50598db59968d53913404d3ec632018fe765d1ebb7796622949f6db28e8",
+      "actorFileSha256": "dc85b71497e139cd100e124127148331b999ef5e639ed508118d3d498177c633",
+      "file": "evidence/review-phase11-learned-baseline-training/intrinsic-four-final-byzpg-inspired-training-20seed-01/algorithm-seed-7079/frozen-actor.json"
+    },
+    {
+      "trainingSeed": 7080,
+      "actorSha256": "0ab351da73b84a05bacde34182e5818fab23948ef799ce76eee0fd4249b55230",
+      "actorFileSha256": "3b1f4f393c13483de6dfec216825d8d6b97665a74df77f961b5ccf389c5c2f4e",
+      "file": "evidence/review-phase11-learned-baseline-training/intrinsic-four-final-byzpg-inspired-training-20seed-01/algorithm-seed-7080/frozen-actor.json"
+    }
+  ],
+  "sourceRuntimeConfigSha256": "c08ba740ed2445a8fdf7a0a8b7260aa84ca8c581d533eba511814bbb2c5111c9",
+  "configSha256": "7f38533e7527acd42b9f4adba2498dc554c77d3b714f0c372a77d7c34e428293",
+  "scope": {
+    "comparatorLabel": "ByzPG-inspired robust federated RL baseline",
+    "exactByzPG": false,
+    "exactDecByzPG": false,
+    "authorValidated": false,
+    "implementationEquivalenceEstablished": false,
+    "claimBoundary": "Implementation inspired by the published method; not a claim of exact reproduction unless implementation equivalence is independently established."
+  }
+}

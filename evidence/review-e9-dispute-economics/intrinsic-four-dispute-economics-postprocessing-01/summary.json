@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-e9-intrinsic-four-dispute-economics-v1",
+  "runId": "intrinsic-four-dispute-economics-postprocessing-01",
+  "sourceRunId": "intrinsic-four-geometric-median-anchor-v2-testnet-canonical-01",
+  "network": "baseSepolia",
+  "chainId": 84532,
+  "noNewTransactions": true,
+  "normalPath": {
+    "proposalGas": 849306,
+    "finalizationGas": 37136,
+    "gas": 886442,
+    "recordedFeeWei": "5382416854876",
+    "proposalBondWei": "10000000000000000",
+    "proposalBondState": "RETURNED_FINALIZED"
+  },
+  "validChallengeTypes": [
+    {
+      "challenge_type": "initial",
+      "samples": 3,
+      "proving_time_mean_s": 10.588733633333336,
+      "challenge_gas_mean": 75977,
+      "resolution_gas_mean": 258501,
+      "marginal_challenge_gas": 334478,
+      "challenged_lifecycle_gas": 1220920,
+      "challenged_vs_normal_ratio": 1.3773264353448957,
+      "marginal_overhead_fraction": 0.3773264353448957,
+      "marginal_recorded_fee_wei": 2136618746217,
+      "challenged_lifecycle_recorded_fee_wei": 7519035601093
+    },
+    {
+      "challenge_type": "distance",
+      "samples": 3,
+      "proving_time_mean_s": 9.6843231,
+      "challenge_gas_mean": 76064,
+      "resolution_gas_mean": 280866,
+      "marginal_challenge_gas": 356930,
+      "challenged_lifecycle_gas": 1243372,
+      "challenged_vs_normal_ratio": 1.4026546576087324,
+      "marginal_overhead_fraction": 0.4026546576087324,
+      "marginal_recorded_fee_wei": 2221836231646.333,
+      "challenged_lifecycle_recorded_fee_wei": 7604253086522.333
+    },
+    {
+      "challenge_type": "inverse",
+      "samples": 3,
+      "proving_time_mean_s": 0.8708085333333332,
+      "challenge_gas_mean": 56141,
+      "resolution_gas_mean": 267295,
+      "marginal_challenge_gas": 323436,
+      "challenged_lifecycle_gas": 1209878,
+      "challenged_vs_normal_ratio": 1.364869895605127,
+      "marginal_overhead_fraction": 0.364869895605127,
+      "marginal_recorded_fee_wei": 1993610340473,
+      "challenged_lifecycle_recorded_fee_wei": 7376027195349
+    },
+    {
+      "challenge_type": "coordinate",
+      "samples": 3,
+      "proving_time_mean_s": 14.430372066666669,
+      "challenge_gas_mean": 76027,
+      "resolution_gas_mean": 283077,
+      "marginal_challenge_gas": 359104,
+      "challenged_lifecycle_gas": 1245546,
+      "challenged_vs_normal_ratio": 1.4051071587311974,
+      "marginal_overhead_fraction": 0.4051071587311973,
+      "marginal_recorded_fee_wei": 2255874359775.6665,
+      "challenged_lifecycle_recorded_fee_wei": 7638291214651.666
+    }
+  ],
+  "averageMarginalValidChallengeGas": 343487,
+  "averageValidChallengeLifecycleGas": 1229929,
+  "oneOfEachMarginalGas": 1373948,
+  "oneOfEachLifecycleGas": 2260390,
+  "actualMeasuredCampaign": {
+    "challenges": 12,
+    "gas": 5008286,
+    "recordedFeeWei": "31206235889212"
+  },
+  "formulas": {
+    "expectedGas": "E[G] = G_normal + p * sum_t(q_t * DeltaG_t)",
+    "equalMixExpectedGas": "E[G] = 886442 + p * 343487",
+    "maximumDisputeFrequencyForGasBudget": "p_max = min(1, (G_budget - G_normal) / average_DeltaG)",
+    "maximumDisputeFrequencyForOverheadFraction": "p_max = min(1, overhead_fraction * G_normal / average_DeltaG)",
+    "challengerBreakEven": "q_invalid >= (1 + C_challenge/BOND) / 2 under the stated binary-payoff assumptions"
+  },
+  "claimBoundary": {
+    "allowed": "Post-processing of observed Base Sepolia proposal, challenge, valid-resolution, and finalization gas plus measured proving times; algebraic gas-price and dispute-frequency sensitivity.",
+    "disallowed": "No calibrated token economics, permissionless challenger equilibrium, invalid-proof detection probability, response-timeout gas, adversarial censorship, mainnet fee forecast, or deployment gas claim."
+  },
+  "decision": "E9_DISPUTE_ECONOMICS_POSTPROCESSING_COMPLETE"
+}
