@@ -13,11 +13,18 @@ raw-evidence Release described in the main README.
 | `attack_cells.jsonl`, `attack_summary.json`, `attack_intervals.json`, `floor_check.json` | Poisoning attacks against six aggregation rules, and the effect of the distance floor on stored aggregates | `node script/revision/attacks.js --evidence <evidence>`, then `python script/revision/attack_tables.py` |
 | `collusion.json` | Reach of colluding workers before and after the distance floor | `node script/revision/collusion.js` |
 | `aggregation_cost.json` | Aggregation time against workers and parameters | `node script/revision/aggregation_cost.js` |
+| `persistent_floor.json` | Persistent poisoning after retraining Weiszfeld-10 with the distance floor (Figure 10, white-box table) | Train with `--run-id floor`, evaluate each condition of the main configuration with `--training-run-id floor --run-id floor-<condition>` and the projection-boundary configuration with `--run-id floor`, then `python script/revision/persistent_floor.py <evidence>` |
 | `trace_sensitivity.json` | Effect of the neutral values used for missing trace attributes | `node script/revision/trace_sensitivity.js` |
 | `stats.json` | Variation across seeds and operational endpoints | `node script/revision/stats.js <evidence>` |
 | `binding_faults.json` | Route-binding fault classes | `node script/revision/binding_test.js` |
 | `registry_gas.json` | Gas of concurrent disputes | `node script/revision/registry_test.js` |
 | `circuit.json` | Cost of the inverse-weight circuit | `node script/revision/circuit.js` |
+
+The retraining for `persistent_floor.json` ran on an Apple M1 with Node.js 26, while
+the other campaigns ran on x64 with Node.js 20. Floating-point differences between
+hosts change trained actors, so compare each condition only with the clean run of
+the same host. Clean FedAvg gives -0.0097 on the former and -0.0089 on the latter.
+The `distances` block summarizes worker distances logged during that retraining.
 
 Confidence intervals reported in the paper use a crossed bootstrap: each
 replicate draws one set of actors and one set of workloads, and applies the
