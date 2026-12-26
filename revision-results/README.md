@@ -13,6 +13,7 @@ raw-evidence Release described in the main README.
 | `attack_cells.jsonl`, `attack_summary.json`, `attack_intervals.json`, `floor_check.json` | Poisoning attacks against six aggregation rules, and the effect of the distance floor on stored aggregates | `node script/revision/attacks.js --evidence <evidence>`, then `python script/revision/attack_tables.py` |
 | `collusion.json` | Reach of colluding workers before and after the distance floor | `node script/revision/collusion.js` |
 | `aggregation_cost.json` | Aggregation time against workers and parameters | `node script/revision/aggregation_cost.js` |
+| `trace_sensitivity.json` | Effect of the neutral values used for missing trace attributes | `node script/revision/trace_sensitivity.js` |
 | `stats.json` | Variation across seeds and operational endpoints | `node script/revision/stats.js <evidence>` |
 | `binding_faults.json` | Route-binding fault classes | `node script/revision/binding_test.js` |
 | `registry_gas.json` | Gas of concurrent disputes | `node script/revision/registry_test.js` |
