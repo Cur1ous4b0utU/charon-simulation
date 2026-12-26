@@ -1,8 +1,3 @@
-"""Fail-closed publication plot entry point.
-
-This script never creates synthetic replacement data. It validates canonical inputs,
-sets CHARON_PUBLICATION_MODE, then invokes the scenario plotters.
-"""
 from pathlib import Path
 import os
 import subprocess
@@ -103,7 +98,6 @@ def main():
         "scenario5_convergence/gen.py",
         "scenario6_weight_recovery/gen.py",
     ]
-    # Legacy LayerZero/zkBridge and legacy Scenario 2/5 inputs are intentionally not accepted.
     for rel in plotters:
         subprocess.run([sys.executable, str(METRICS / rel)], check=True, cwd=ROOT, env=env)
 

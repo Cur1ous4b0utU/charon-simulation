@@ -46,11 +46,11 @@ Three precise conclusions follow:
 2. MPC rate 4 retains a higher point utility than CHARON in every setting. There is no CHARON/MPC rank reversal.
 3. The previously frozen non-inferiority conclusion is sensitive specifically to doubling `lambda_soft`: eight settings pass the `-0.003` margin, while `2 x lambda_soft` is borderline because its adjusted interval `[-0.005008,-0.002892]` straddles the margin. Its point estimate, `-0.003930`, is below the margin.
 
-Across the optional six-policy set, the complete ordering changes only at `2 x lambda_soft`, where refined static narrowly moves above the ByzPG-inspired baseline (`-0.249485` versus `-0.249687`). That secondary swap must not be described as a reversal among CHARON, MPC, and static.
+Across the optional six-policy set, the complete ordering changes only at `2 x lambda_soft`, where refined static narrowly moves above the ByzPG-inspired baseline (`-0.249485` versus `-0.249687`). That secondary swap is not a reversal among CHARON, MPC, and static.
 
-## Allowed manuscript claim
+## Conclusion
 
-> In a frozen-trajectory one-at-a-time sensitivity audit, halving or doubling each of the four evaluation-objective penalties preserved the point-estimate ordering of the matched-authority finite MPC, CHARON, and refined static routing. CHARON remained above static in all settings, whereas MPC retained a modest utility advantage. The `-0.003` non-inferiority classification passed in eight of nine settings and became borderline when the shared soft-violation coefficient was doubled.
+In a frozen-trajectory one-at-a-time sensitivity audit, halving or doubling each of the four evaluation-objective penalties preserved the point-estimate ordering of the matched-authority finite MPC, CHARON, and refined static routing. CHARON remained above static in all settings, whereas MPC retained a modest utility advantage. The `-0.003` non-inferiority classification passed in eight of nine settings and became borderline when the shared soft-violation coefficient was doubled.
 
 ## Claim boundary
 

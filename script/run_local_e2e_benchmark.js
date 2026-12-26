@@ -1,11 +1,3 @@
-/**
- * Controlled local SourceApp -> 10-relay pool -> TargetReceiver benchmark.
- *
- * The launcher uses separate local Hardhat processes for source, relay and
- * destination chains. Both relay hops generate and verify the repository's
- * Groth16 batch proof. This measures a controlled local pipeline; it is not a
- * public-network or physical-latency benchmark.
- */
 const fs = require("fs");
 const os = require("os");
 const path = require("path");

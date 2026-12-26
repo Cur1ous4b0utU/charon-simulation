@@ -76,7 +76,6 @@ describe("Integrated cryptographically verified Fast Loop", function () {
             signedClaim: {
                 claim: {
                     identifier,
-                    // Reclaim claim owner is not the Charon contextAddress.
                     owner: operator.address,
                     timestampS: block.timestamp,
                     epoch: 1,

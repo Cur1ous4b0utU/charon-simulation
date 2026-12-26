@@ -2,8 +2,7 @@
 
 This branch contains the current simulator, controller and contract code, tests,
 demo, experiment configurations, reproduction instructions, paper figures, and
-selected experimental records. Start with [REPRODUCE.md](REPRODUCE.md), the
-[canonical experimental ledger](CANONICAL_EXPERIMENTAL_LEDGER.md), and
+selected experimental records. Start with [REPRODUCE.md](REPRODUCE.md) and
 [the current reporting assets](assets/current/).
 
 The evidence in Git includes summary tables, paired contrasts, eligible

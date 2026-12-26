@@ -4,8 +4,6 @@ pragma solidity ^0.8.24;
 import "./FixedPointInferenceVerifier.sol";
 import "./FixedPointPolicyVerifier.sol";
 
-/// @title OptimisticInferenceRegistryV2
-/// @notice Optimistic fixed inference with canonical policy transition and reveal-or-slash DA.
 contract OptimisticInferenceRegistryV2 {
     enum Status { None, Pending, Rejected, Finalized }
     enum AvailabilityStatus { None, Pending, Responded, Expired }

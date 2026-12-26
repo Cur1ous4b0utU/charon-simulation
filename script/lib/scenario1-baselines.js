@@ -137,8 +137,6 @@ function createContextualBandit(alpha = 0.8) {
 }
 
 function protocolOverheadMs(policy) {
-    // Shared-workload Scenario 1 compares route/path selection only. Substrate
-    // proof, confirmation and finality delays are excluded for every policy.
     return 0;
 }
 

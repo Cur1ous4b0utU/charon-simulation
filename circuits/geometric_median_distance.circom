@@ -2,15 +2,6 @@ pragma circom 2.0.0;
 
 include "geometric_median_common.circom";
 
-/*
- * Optimistic geometric-median distance-trace transition.
- *
- * The deployment representation quantizes every signed SAC parameter to a
- * uint32 by adding 2^31. Distances are unaffected by that common offset.
- * A challenge opens one 16-coordinate block and proves the exact transition
- * of the squared-distance prefix accumulator for one worker and one of the
- * ten fixed Weiszfeld iterations.
- */
 template GeometricMedianDistanceTransition() {
     var MODEL_SIZE = 62218;
     var MODEL_TREE_DEPTH = 16;
@@ -74,12 +65,6 @@ template GeometricMedianDistanceTransition() {
     signal contribution[BLOCK_SIZE];
     signal accumulator[BLOCK_SIZE + 1];
 
-    // This is the anchor of the prefix-reduction trace.  Without it a
-    // proposer could add the same non-zero offset to every committed prefix
-    // state: every local block transition would still verify but the terminal
-    // value used by the inverse-weight circuit would not be the L2 sum.
-    // For all non-zero blocks this product is vacuous; for block zero it
-    // forces S[i,0] = 0.
     component firstBlock = IsZero();
     firstBlock.in <== challengedBlock;
     priorAccumulator * firstBlock.out === 0;

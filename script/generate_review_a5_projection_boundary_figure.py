@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-"""Generate the reviewer-driven A5 projection-boundary diagnostic figure."""
-
 from __future__ import annotations
 
 from pathlib import Path

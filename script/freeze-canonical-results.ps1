@@ -73,7 +73,6 @@ foreach ($relativePath in @(
     "script\rng.js",
     "script\lib\maut.js",
     "REPRODUCE.md",
-    "IMPLEMENTATION_REVISION_REPORT.md",
     "package.json",
     "package-lock.json",
     "requirements.txt"

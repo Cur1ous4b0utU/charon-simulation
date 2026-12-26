@@ -19,11 +19,6 @@ interface ICanonicalHyperlaneMailbox {
         bytes calldata defaultHookMetadata) external view returns (uint256 fee);
 }
 
-/// @title CanonicalHyperlaneAdapter
-/// @notice Canonical CHARON router adapter backed by a public Hyperlane Mailbox.
-/// @dev A forward Hyperlane message carries the route binding to the destination.
-///      An authenticated return message advances destination execution and finality
-///      on the source router without relying on CHARON's reporter quorum.
 contract CanonicalHyperlaneAdapter {
     enum MessageStatus { None, Dispatched, SourceConfirmed, DestinationFinalized }
 
@@ -118,15 +113,12 @@ contract CanonicalHyperlaneAdapter {
         emit HyperlaneMessageDispatched(routeDecisionHash, messageId, providerMessageId, fee);
     }
 
-    /// @notice Permissionless post-dispatch synchronization after the router has
-    ///         stored the message ID returned by this adapter.
     function confirmProviderDispatch(bytes32 messageId) external {
         Message storage message = _message(messageId);
         if (message.status != MessageStatus.Dispatched) revert InvalidStatus();
         _confirmSource(messageId, message);
     }
 
-    /// @notice Hyperlane recipient entry point for destination acknowledgements.
     function handle(uint32 origin, bytes32 sender, bytes calldata body) external {
         if (msg.sender != address(mailbox)) revert OnlyMailbox();
         if (origin != destinationDomain || sender != destinationReceiver) revert InvalidRemote();
@@ -134,10 +126,6 @@ contract CanonicalHyperlaneAdapter {
             bytes32 destinationReceiptHash) = abi.decode(body,
                 (bytes32, bytes32, bytes32, bytes32));
         Message storage message = _message(messageId);
-        // A public relayer can return the authenticated acknowledgement before
-        // an off-chain collector calls confirmProviderDispatch. Because only the
-        // configured Mailbox/remote receiver can reach this point, advance the
-        // source receipt atomically instead of rejecting a valid fast delivery.
         if (message.status == MessageStatus.Dispatched) {
             _confirmSource(messageId, message);
         } else if (message.status != MessageStatus.SourceConfirmed) {
@@ -184,8 +172,6 @@ contract CanonicalHyperlaneAdapter {
         emit HyperlaneSourceConfirmed(messageId, receiptHash);
     }
 
-    /// @dev Hyperlane StandardHookMetadata packed layout:
-    ///      uint16 variant, uint256 msgValue, uint256 gasLimit, address refund.
     function _hookMetadata(uint256 gasLimit) private view returns (bytes memory) {
         return abi.encodePacked(uint16(1), uint256(0), gasLimit, address(this));
     }

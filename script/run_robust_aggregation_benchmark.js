@@ -226,7 +226,6 @@ async function main() {
         }
     }
 
-    // A proof must not verify against a different committed global root.
     const measured = trials.filter((trial) => trial.phase === "measured");
     const negativeSource = measured[0];
     const negativeSignals = [...negativeSource.publicSignals];

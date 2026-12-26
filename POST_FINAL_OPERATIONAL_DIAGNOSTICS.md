@@ -1,6 +1,6 @@
 # CHARON post-final operational diagnostics
 
-This note records the reviewer-targeted B/C diagnostics without changing the locked centered-five validation or final evaluations.
+This note records the B/C diagnostics without changing the locked centered-five validation or final evaluations.
 
 ## B. Trace, data availability, and challenger operations
 

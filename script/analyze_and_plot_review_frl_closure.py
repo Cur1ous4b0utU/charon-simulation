@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Audit and render the frozen persistent-feedback / robust-FRL closure evidence."""
 from __future__ import annotations
 
 import json

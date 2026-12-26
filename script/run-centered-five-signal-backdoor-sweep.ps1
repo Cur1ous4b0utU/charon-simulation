@@ -84,9 +84,6 @@ try {
                 if (-not $job.Process.HasExited) { $remaining += $job; continue }
                 $job.Process.WaitForExit(); $job.Process.Refresh()
                 $exitCode = $job.Process.ExitCode
-                # Windows PowerShell can occasionally expose a null ExitCode for a
-                # redirected child even after HasExited. A complete, indexed
-                # condition is the authoritative success marker in that case.
                 if ($null -eq $exitCode -and (Test-ConditionComplete $job.Condition)) {
                     $exitCode = 0
                 }

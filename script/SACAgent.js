@@ -101,8 +101,6 @@ class SACAgent {
             const lower = tf.maximum(0, remaining.sub(residualCap * remainingDimensions));
             const upper = tf.minimum(residualCap, remaining);
             const width = upper.sub(lower);
-            // Conditional centring makes the zero latent action neutral while
-            // retaining a triangular, exactly scored change of variables.
             const equalShare = remaining.div(remainingDimensions + 1);
             const centreUnit = equalShare.sub(lower).div(width).clipByValue(1e-7, 1 - 1e-7);
             const centreLogit = tf.log(centreUnit.div(tf.scalar(1).sub(centreUnit)));

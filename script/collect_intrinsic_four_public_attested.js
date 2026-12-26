@@ -1,8 +1,5 @@
 "use strict";
 
-// Public lifecycle evidence for the fixed 2-of-3 attested transport profile.
-// This collector deliberately consumes the already-deployed intrinsic-four V1
-// source stack; it never trains or changes the frozen Phase-11 controller.
 const fs = require("fs");
 const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, "../.env"), quiet: true });

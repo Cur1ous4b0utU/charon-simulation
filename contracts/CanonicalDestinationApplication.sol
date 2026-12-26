@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-/// @title CanonicalDestinationApplication
-/// @notice Minimal state-changing application used by the canonical E2C profile.
 contract CanonicalDestinationApplication {
     error OnlyReceiver();
     error AlreadyApplied();

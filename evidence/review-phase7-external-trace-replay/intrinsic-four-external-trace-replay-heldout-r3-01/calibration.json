@@ -1,0 +1,127 @@
+{
+  "fitInterval": [
+    "2026-08-01T00:00:00.000Z",
+    "2026-08-03T00:00:00.000Z"
+  ],
+  "fits": {
+    "ethereum_to_base": {
+      "latency_seconds": {
+        "low": 192,
+        "high": 203.25,
+        "n": 16
+      },
+      "fee_native": {
+        "low": 0.000028652802804916,
+        "high": 0.000028652802804916,
+        "n": 8
+      },
+      "load_proxy": {
+        "low": 13,
+        "high": 62.25,
+        "n": 16
+      }
+    },
+    "base_to_ethereum": {
+      "latency_seconds": {
+        "low": 30,
+        "high": 86,
+        "n": 16
+      },
+      "fee_native": {
+        "low": 0.000068766726304237,
+        "high": 0.00007247635711548699,
+        "n": 8
+      },
+      "load_proxy": {
+        "low": 6.5,
+        "high": 77.25,
+        "n": 16
+      }
+    },
+    "ethereum_to_arbitrum": {
+      "latency_seconds": {
+        "low": 191,
+        "high": 434.5,
+        "n": 16
+      },
+      "fee_native": {
+        "low": 0.000051575044905397,
+        "high": 0.000051575044905397,
+        "n": 8
+      },
+      "load_proxy": {
+        "low": 11,
+        "high": 32.25,
+        "n": 16
+      }
+    },
+    "arbitrum_to_ethereum": {
+      "latency_seconds": {
+        "low": 9.375,
+        "high": 289.75,
+        "n": 16
+      },
+      "fee_native": {
+        "low": 0.000068766726304237,
+        "high": 0.000068766726304237,
+        "n": 8
+      },
+      "load_proxy": {
+        "low": 5,
+        "high": 67,
+        "n": 16
+      }
+    },
+    "base_to_arbitrum": {
+      "latency_seconds": {
+        "low": 26,
+        "high": 60.875,
+        "n": 16
+      },
+      "fee_native": {
+        "low": 0.000051575044646845,
+        "high": 0.000051575044646845,
+        "n": 8
+      },
+      "load_proxy": {
+        "low": 14.25,
+        "high": 93.5,
+        "n": 16
+      }
+    },
+    "arbitrum_to_base": {
+      "latency_seconds": {
+        "low": 9,
+        "high": 25.125,
+        "n": 16
+      },
+      "fee_native": {
+        "low": 0.000028652802545433,
+        "high": 0.000028652802545433,
+        "n": 8
+      },
+      "load_proxy": {
+        "low": 13.25,
+        "high": 97,
+        "n": 16
+      }
+    },
+    "__global": {
+      "latency_seconds": {
+        "low": 9.875,
+        "high": 202.25,
+        "n": 96
+      },
+      "fee_native": {
+        "low": 0.000028652802545433,
+        "high": 0.000068766726304237,
+        "n": 48
+      },
+      "load_proxy": {
+        "low": 7.75,
+        "high": 89.25,
+        "n": 96
+      }
+    }
+  }
+}

@@ -1,5 +1,3 @@
-"""Publication figures for the canonical Scenario 6 causal ablation."""
-
 from pathlib import Path
 import argparse
 import numpy as np
@@ -61,7 +59,6 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     aggregate = pd.read_csv(aggregate_file)
 
-    # Figure 1: the clean 2x2 causal ablation at one faulty client.
     traces = []
     for file in source.rglob("*_steps.csv"):
         frame = pd.read_csv(file)
@@ -75,7 +72,7 @@ def main():
         raise SystemExit(f"Required four-arm traces are missing: {set(ARMS) - set(traces.arm.unique())}")
 
     fig, ax = plt.subplots(figsize=(10.2, 5.7))
-    t_critical = 2.093  # 95% two-sided t interval, df=19.
+    t_critical = 2.093
     for arm in ARMS:
         rows = traces[traces.arm == arm]
         grouped = rows.groupby("step").faulty_mean_consensus_gap.agg(["mean", "std", "count"]).reset_index()
@@ -99,7 +96,6 @@ def main():
     fig.tight_layout(rect=(0, 0.035, 1, 1))
     save(fig, output, "scenario6_causal_ablation")
 
-    # Figure 2: fault-scale stability for the controller-free federated arm.
     fault_counts = [1, 5, 9, 15]
     final_gap = metric_rows(aggregate, "swarm-no-controller", fault_counts,
                             "final_faulty_mean_consensus_gap")

@@ -54,6 +54,14 @@ function roundDivTiesAway(dividend, divisor, options = {}) {
     return { quotient, remainder, rounded };
 }
 
+function roundDivHalfUp(dividend, divisor) {
+    const denominator = 2n * BigInt(divisor);
+    if (denominator <= 0n) throw new RangeError("Rounding divisor must be positive");
+    const numerator = 2n * BigInt(dividend) + BigInt(divisor);
+    const quotient = numerator / denominator;
+    return numerator < 0n && quotient * denominator !== numerator ? quotient - 1n : quotient;
+}
+
 function quantizeQ1e9(value, scale = 1_000_000_000) {
     if (!Number.isFinite(value)) throw new TypeError("Cannot quantize a non-finite value");
     const magnitude = Math.abs(value) * scale;
@@ -91,8 +99,6 @@ function circuitSemanticsVector(dividend, divisor) {
 }
 
 function solidityInt256Semantics(dividend, divisor) {
-    // BigInt division and remainder have Solidity int256's truncation-toward-zero
-    // and dividend-sign remainder semantics for values in this audit's range.
     const result = roundDivTiesAway(dividend, divisor, { signedInt64: true });
     return { ...result, roundedField: encodeSignedInt64(result.rounded) };
 }
@@ -115,6 +121,7 @@ module.exports = {
     decodeSignedInt64,
     encodeSignedInt64,
     quantizeQ1e9,
+    roundDivHalfUp,
     roundDivTiesAway,
     solidityInt256Semantics,
     truncDivRem,

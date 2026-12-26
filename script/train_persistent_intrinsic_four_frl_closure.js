@@ -72,7 +72,7 @@ function releaseJobClaim(claim) {
     try {
         const owner = readJson(claim.claimPath);
         if (Number(owner.pid) === process.pid) fs.unlinkSync(claim.claimPath);
-    } catch (_) { /* Preserve a malformed claim for manual inspection. */ }
+    } catch (_) { }
 }
 
 function buildConditions(config) {
@@ -199,9 +199,6 @@ function attackModels(condition, models, anchor, cleanAggregate, localAttackerIn
     if (["targeted_actor_bias", "projection_boundary"].includes(condition.attack.id)) return targetedActorBiasAttack(models, actorShapes,
         localAttackerIndices, condition.attack.targetResidualAction, condition.attack.biasScale);
     if (localAttackerIndices.length === models.length) {
-        // A fully malicious ensemble group is allowed to emit an arbitrary policy. The Normalized
-        // construction needs an honest reference direction, so this group uses an explicit
-        // arbitrary replacement and is marked as a corrupted ensemble member at analysis time.
         return applyByzantineAttack({ name: "model_replacement", models, anchor, cleanAggregate,
             attackerIndices: localAttackerIndices, replacementScale: condition.attack.normalizedScale });
     }

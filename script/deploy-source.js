@@ -1,4 +1,3 @@
-/** Deploy only SourceApp to the selected network. */
 const hre = require("hardhat");
 const fs = require("fs");
 const path = require("path");

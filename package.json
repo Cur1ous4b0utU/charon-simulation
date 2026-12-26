@@ -52,7 +52,6 @@
     "experiment:scenario1-sac-v23": "node script/evaluate_scenario1_sac_v23.js",
     "stats:scenario1-sac-v23": "node script/analyze_scenario1_sac_v23.js",
     "audit:acheron-profiles": "node script/evaluate_acheron_paper_profiles.js",
-    "package:charon-sac-review": "powershell -ExecutionPolicy Bypass -File script/package-charon-sac-ai-review.ps1",
     "audit:sac-v231-hold-init": "node script/audit_sac_v231_hold_initialization.js",
     "audit:v24-gate-a": "node script/audit_v24_constrained_headroom.js",
     "audit:v24-gate-a1": "node script/audit_v24_hindsight_headroom.js",

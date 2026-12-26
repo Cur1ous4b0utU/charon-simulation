@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-"""Regenerate a compact table/figure package from frozen centered-five evidence only."""
-
 from __future__ import annotations
 
 import csv

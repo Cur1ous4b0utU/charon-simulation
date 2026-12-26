@@ -13,9 +13,6 @@ interface ICanonicalDestinationHyperlaneMailbox {
         bytes calldata defaultHookMetadata) external view returns (uint256 fee);
 }
 
-/// @title CanonicalHyperlaneDestination
-/// @notice Destination-side state and acknowledgement endpoint for CHARON's
-///         Hyperlane-backed provider adapter.
 contract CanonicalHyperlaneDestination {
     bytes32 public constant DESTINATION_RECEIPT_DOMAIN =
         keccak256("CHARON_HYPERLANE_DESTINATION_RECEIPT_V1");
@@ -105,8 +102,6 @@ contract CanonicalHyperlaneDestination {
             destinationReceiptHash, providerMessageId, fee);
     }
 
-    /// @dev Hyperlane StandardHookMetadata packed layout:
-    ///      uint16 variant, uint256 msgValue, uint256 gasLimit, address refund.
     function _hookMetadata(uint256 gasLimit) private view returns (bytes memory) {
         return abi.encodePacked(uint16(1), uint256(0), gasLimit, address(this));
     }

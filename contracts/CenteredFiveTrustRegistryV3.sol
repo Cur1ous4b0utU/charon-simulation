@@ -3,8 +3,6 @@ pragma solidity ^0.8.24;
 
 import "./CenteredFiveTrustVerifierV3.sol";
 
-/// @title CenteredFiveTrustRegistryV3
-/// @notice Optimistic V3 statement registry with replay protection and reveal-or-slash DA.
 contract CenteredFiveTrustRegistryV3 {
     enum Status { None, Pending, Rejected, Finalized }
     enum AvailabilityStatus { None, Pending, Responded, Expired }

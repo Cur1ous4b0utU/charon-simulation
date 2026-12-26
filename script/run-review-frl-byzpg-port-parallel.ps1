@@ -27,8 +27,6 @@ foreach ($variant in $config.byzpgPort.variants) {
             }
             if (Test-Path -LiteralPath $directory) {
                 if ($Resume) {
-                    # Optimizer/trajectory state is intentionally not serialized. Preserve the
-                    # interrupted directory for diagnosis, then restart only this exact job.
                     if (-not $Run) {
                         Write-Host "Incomplete ByzPG job would be archived and restarted with -Run: $directory"
                     } else {

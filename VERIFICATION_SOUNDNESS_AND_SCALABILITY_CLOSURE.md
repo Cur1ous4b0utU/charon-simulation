@@ -2,7 +2,7 @@
 
 ## Executive status
 
-| Reviewer concern | Current status | Remaining boundary |
+| Question | Current status | Remaining boundary |
 |---|---|---|
 | L2-distance soundness link | **Closed for the anchor-v2 circuit and its stated optimistic assumptions** | This remains an optimistic fraud-proof protocol: soundness assumes data availability and at least one honest challenger during the challenge window. |
 | Verification scalability | **Substantially closed with canonical intrinsic-four measurements** | Peak proving RAM is now measured locally. The public proposal/finalization receipt is still pending finalization after the 24-hour challenge window. The reported worst-case figure is the largest observed single valid-response dispute, not exhaustive challenge of all 1,851,398 transitions. |
@@ -168,8 +168,7 @@ Base Sepolia receipt and includes registry bookkeeping plus the verifier call.
 - Merkle-opening on-chain calldata: **0 bytes**. Merkle paths are private
   Groth16 witness inputs rather than public transaction calldata.
 
-The last point must be stated explicitly in the manuscript; otherwise readers
-may incorrectly expect every Merkle sibling to appear in the transaction.
+Merkle siblings therefore do not appear in the transaction.
 
 ### 2.3 Trace and commitment overhead
 
@@ -259,9 +258,9 @@ Do not substitute resolution gas for finalization gas.
 - Local memory profiler:
   `script/profile_geometric_median_anchor_v2_memory.js`
 
-## 3. Final manuscript guidance
+## 3. Scope of the results
 
-The manuscript may now state that:
+The measurements show that:
 
 1. the terminal worker distance is cryptographically linked to the anchored
    full-vector prefix reduction, floor square root, fixed epsilon clamp, and
@@ -271,7 +270,7 @@ The manuscript may now state that:
 3. the public routing lifecycle gas figures are separate from fraud-proof
    verifier measurements.
 
-It must not state that:
+They do not show that:
 
 1. every one of the 1,851,398 transitions is always proven on chain;
 2. the four-class bundle is exhaustive worst-case transcript verification;

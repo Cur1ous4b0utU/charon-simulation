@@ -14,16 +14,15 @@ async function main() {
 
     const [aggregator, fisherman, deployer] = await hre.ethers.getSigners();
 
-    // 2. Prepare Mock Data
     const NUM_WORKERS = 10;
-    const VECTOR_SIZE = 4869; // Or 5
+    const VECTOR_SIZE = 4869;
     const workerWeights = [];
     const globalWeights = new Array(VECTOR_SIZE).fill(0);
 
     for (let i = 0; i < NUM_WORKERS; i++) {
         const w = [];
         for (let v = 0; v < VECTOR_SIZE; v++) {
-            w.push(Math.floor(Math.random() * 100)); // random integer weight
+            w.push(Math.floor(Math.random() * 100));
             globalWeights[v] += w[v];
         }
         workerWeights.push(w);
@@ -66,7 +65,6 @@ async function main() {
     }
 
     if (deploymentSuccess) {
-        // 3. Propose Model
         console.log("\n1️⃣  Aggregator proposes model (staking 0.1 ETH)...");
         const root = hre.ethers.id("mock_root");
         await omr.connect(aggregator).proposeModel(
@@ -75,18 +73,15 @@ async function main() {
         );
         console.log("   ✅ Model proposed! Status: PENDING");
 
-        // 4. Fisherman Challenges
         console.log("\n2️⃣  Fisherman challenges proposal #0 (staking 0.1 ETH)...");
         await omr.connect(fisherman).challengeModel(0, { value: hre.ethers.parseEther("0.1") });
         console.log("   ✅ Model challenged! Status: CHALLENGED");
     }
 
-    // 5. Generate ZK-ML Proof (simulating Aggregator response)
     console.log(`\n3️⃣  Aggregator generates ZK-ML Proof for ${VECTOR_SIZE} parameters...`);
     const startTime = Date.now();
     const startMem = process.memoryUsage().rss;
     
-    // We pass modelId as the ONLY public input. The 4869 weights are now private to bypass EIP-170 limitations!
     const input = { workerWeights, globalWeights, modelId: 0 };
     const wasmPath = path.join(__dirname, "../build/zkp/zkml_fedavg_js/zkml_fedavg.wasm");
     const zkeyPath = path.join(__dirname, "../build/zkp/zkml_fedavg_final.zkey");
@@ -110,7 +105,7 @@ async function main() {
     const genTime = Date.now() - startTime;
     const endMem = process.memoryUsage().rss;
     const memUsedMB = (endMem / 1024 / 1024).toFixed(2);
-    const proofSizeBytes = 256; // Groth16 proofs are constant size
+    const proofSizeBytes = 256;
     
     console.log(`   ✅ Proof generated in ${genTime}ms`);
     console.log(`   📉 Peak RAM footprint: ~${memUsedMB} MB`);
@@ -138,7 +133,6 @@ async function main() {
         console.log("\n🎉 ZK-ML Benchmark completed successfully! (On-chain simulation skipped)");
     }
 
-    // Log to benchmark
     const benchPath = path.join(__dirname, "../metrics/zkml_benchmark.csv");
     if (!fs.existsSync(benchPath)) fs.writeFileSync(benchPath, "timestamp,mode,vector_size,num_workers,gen_time_ms,proof_size_bytes,ram_mb,gas_used\n");
     fs.appendFileSync(benchPath, `${Date.now()},real,${VECTOR_SIZE},${NUM_WORKERS},${genTime},${proofSizeBytes},${memUsedMB},${gasUsed}\n`);

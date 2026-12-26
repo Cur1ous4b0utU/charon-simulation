@@ -60,7 +60,6 @@ const CIRCUIT_SPECS = {
         contractName: "CenteredFiveGeometricMedianCoordinateVerifier",
         profile: "centered-five",
     },
-    // Historical component circuit; not part of the canonical redesign.
     zkml_fedavg: { verifierFile: "ZKMLVerifier.sol", contractName: "ZKMLVerifier" },
 };
 
@@ -183,7 +182,6 @@ async function main() {
         ]);
         run("snarkjs", ["groth16", "setup", r1cs, POT_FILE, initialZkey]);
 
-        // Secret phase-2 entropy is intentionally not persisted.
         const entropy = crypto.randomBytes(32).toString("hex");
         run("snarkjs", [
             "zkey", "contribute", initialZkey, finalZkey,

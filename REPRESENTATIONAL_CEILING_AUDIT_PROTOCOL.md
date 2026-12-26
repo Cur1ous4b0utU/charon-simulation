@@ -46,6 +46,6 @@ vectors; it is a diagnostic decomposition of the coarse audit.
 Do not train V2.3 unless the two audits show a reproducible, state-dependent
 weight/action advantage. If weight-space and action headroom are negligible,
 the adaptive action layer must change (for example, direct relay selection or
-per-relay residuals) or the paper claim must be repositioned. If headroom is
+per-relay residuals). If headroom is
 material, run a common-RNG centralized/local/FedAvg/median training-dynamics
 ablation before selecting another federated controller.

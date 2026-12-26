@@ -1,15 +1,4 @@
 #!/bin/bash
-# ============================================================
-# Charon ZKP Circuit Compilation Script
-# ============================================================
-# Prerequisites:
-#   - circom CLI: npm install -g circom
-#   - snarkjs:    npm install -g snarkjs
-#   - Node.js >= 16
-#
-# This script compiles the Poseidon Merkle Tree circuit and
-# generates all artifacts needed for proof generation and verification.
-# ============================================================
 
 set -e
 
@@ -21,11 +10,9 @@ echo "=========================================="
 echo "  CHARON ZKP CIRCUIT COMPILATION"
 echo "=========================================="
 
-# 1. Create build directory
 mkdir -p "$BUILD_DIR"
 echo "📁 Build directory: $BUILD_DIR"
 
-# Download Powers of Tau once
 POT_FILE="$BUILD_DIR/pot_final.ptau"
 if [ ! -f "$POT_FILE" ]; then
     echo ""
@@ -59,10 +46,7 @@ compile_circuit() {
     fi
     snarkjs zkey export solidityverifier "$BUILD_DIR/${cname}_final.zkey" "$CIRCUIT_DIR/../contracts/$verifier_name.sol"
     
-    # Optional: for ZKMLVerifier, we need to rename the contract name from Groth16Verifier to ZKMLVerifier inside the file
     if [ "$cname" == "zkml_fedavg" ]; then
-        # Replace contract name
-        # We use node to safely replace the text without sed
         node -e "const fs=require('fs'); const file='$CIRCUIT_DIR/../contracts/$verifier_name.sol'; let c=fs.readFileSync(file, 'utf8'); c=c.replace(/contract Groth16Verifier/g, 'contract ZKMLVerifier'); fs.writeFileSync(file, c);"
     fi
 

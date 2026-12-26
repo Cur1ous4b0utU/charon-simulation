@@ -60,7 +60,7 @@ All seven files listed by the canonical evidence manifest reproduce their record
 
 Verification checks pass: seven Node unit tests cover the intrinsic lift/projection/gate split and deterministic candidate profiles, and two Hardhat tests pass, including direct agreement between local fixed-point ranking and the Solidity router's `bestScore()` output.
 
-The earlier `intrinsic-four-local-latency-canonical-01` run is retained as a diagnostic rather than used in the manuscript. Its candidate sizes were measured sequentially, exposing a JIT/load order artifact in the first size. The canonical `-02` run corrects this methodology by warming every size before measurement and interleaving sizes in alternating forward/reverse order. No endpoint, frozen model, candidate set, or sample count was changed.
+The earlier `intrinsic-four-local-latency-canonical-01` run is retained as a diagnostic only. Its candidate sizes were measured sequentially, exposing a JIT/load order artifact in the first size. The canonical `-02` run corrects this methodology by warming every size before measurement and interleaving sizes in alternating forward/reverse order. No endpoint, frozen model, candidate set, or sample count was changed.
 
 ## Claim boundary
 
@@ -68,8 +68,4 @@ The earlier `intrinsic-four-local-latency-canonical-01` run is retained as a dia
 
 **Not supported:** universal zero overhead, measured cross-chain message latency, production SLA, public-network latency attribution, or performance on unmeasured hardware/runtime combinations.
 
-The public-testnet values 2.27, 8.33, and 4.03 minutes remain complete recorded transaction-set lifecycle spans. They must not be relabeled as transport latency.
-
-Suggested manuscript wording:
-
-> On the evaluated Intel Core i5-12500H host, the exact three-candidate public profile required 0.967 ms median request-path processing (P95 1.850 ms; P99 2.257 ms). The control-epoch update required 9.028 ms median and, amortized over the frozen 100-request epoch, yielded 1.062 ms median total local processing per request (P95 1.985 ms; P99 2.406 ms). Relative to an otherwise identical static-MAUT request path, the paired median incremental amortized overhead was 0.073 ms. These local measurements do not estimate cross-chain transport latency.
+The public-testnet values 2.27, 8.33, and 4.03 minutes remain complete recorded transaction-set lifecycle spans. They are not transport latency.

@@ -1,0 +1,8 @@
+{
+  "protocolVersion": "review-phase7-external-trace-replay-v1",
+  "runId": "public-provider-traces-20260801-20260805-v1",
+  "configSha256": "3aebb367f8ff9ea8c350744db84263b4effc8ae3f4d7bdd263c9fac53d38f4c2",
+  "windowStartUtc": "2026-08-01T00:00:00.000Z",
+  "windowEndUtc": "2026-08-05T00:00:00.000Z",
+  "createdAtUtc": "2026-12-26T16:29:42.160Z"
+}

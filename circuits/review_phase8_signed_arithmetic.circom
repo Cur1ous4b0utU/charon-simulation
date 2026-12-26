@@ -3,11 +3,6 @@ pragma circom 2.0.0;
 include "circomlib/circuits/bitify.circom";
 include "circomlib/circuits/comparators.circom";
 
-/*
- * Audit circuit for the signed-int64 arithmetic used by the intrinsic-four
- * deployment profile. The numerator is supplied as sign+magnitude because a
- * negative integer is otherwise only a field residue inside Circom.
- */
 template ReviewPhase8SignedArithmetic() {
     var FIELD = 21888242871839275222246405745257275088548364400416034343698204186575808495617;
 
@@ -46,8 +41,6 @@ template ReviewPhase8SignedArithmetic() {
     roundIncrement === 1 - halfComparison.out;
     roundedMagnitude === quotientMagnitude + roundIncrement;
 
-    // Positive signed-int64 values may not set bit 63. Negative values may
-    // have magnitude 2^63, but no larger value fits signed int64.
     quotientBits.out[63] * (1 - numeratorSign) === 0;
     roundedBits.out[63] * (1 - numeratorSign) === 0;
     signal negativeHighBit;

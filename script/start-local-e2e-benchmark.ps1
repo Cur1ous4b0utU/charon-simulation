@@ -35,8 +35,6 @@ foreach ($port in $managedPorts) {
 }
 
 New-Item -ItemType Directory -Force -Path $runRoot, $logDir, $runtimeNodeLogDir, $hardhatAppData, $hardhatLocalAppData | Out-Null
-# Hardhat's Windows global-directory initialization is not concurrency-safe.
-# Pre-create it once in a run-scoped location before spawning twelve nodes.
 New-Item -ItemType Directory -Force -Path (Join-Path $hardhatAppData "hardhat-nodejs\Config") | Out-Null
 $startedAtUtc = (Get-Date).ToUniversalTime().ToString("o")
 $baselineNodePids = @(Get-Process node -ErrorAction SilentlyContinue | ForEach-Object Id)

@@ -1,6 +1,6 @@
 # E6 measured-trace competitiveness results
 
-> This file records the measured-only component of E6. The reviewer-requested
+> This file records the measured-only component of E6. The
 > measured-versus-simulator comparison is completed in
 > `REVIEW_E6_MEASURED_VS_SIMULATOR_RESULTS.md`.
 
@@ -74,6 +74,6 @@ The completed evidence directory is immutable by default. A new extraction requi
 npm run audit:review-e6 -- --run --run-id <fresh-run-id>
 ```
 
-## Safe manuscript claim
+## Conclusion
 
-> On the two-day held-out measured replay, the top-two provider score margin was typically large (median 0.302 for CHARON), and only 3 of 48 epochs met the pre-specified descriptive competitive-window threshold under the frozen refined-static reference. All evaluated policies still selected the same provider in those windows. Thus, the replay characterizes limited measured competitiveness but does not demonstrate natural adaptive switching or its causal benefit.
+On the two-day held-out measured replay, the top-two provider score margin was typically large (median 0.302 for CHARON), and only 3 of 48 epochs met the pre-specified descriptive competitive-window threshold under the frozen refined-static reference. All evaluated policies still selected the same provider in those windows. Thus, the replay characterizes limited measured competitiveness but does not demonstrate natural adaptive switching or its causal benefit.

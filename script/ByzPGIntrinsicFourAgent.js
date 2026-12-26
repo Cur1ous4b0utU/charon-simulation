@@ -37,8 +37,6 @@ class ByzPGIntrinsicFourAgent {
             inputShape:index===0?[this.stateSize]:undefined, units, activation:"tanh",
             kernelInitializer:tf.initializers.glorotUniform({seed:numericSeed(`${this.seed}:H${index}`)}),
             biasInitializer:"zeros" })));
-        // The public ByzPG code is discrete-action.  The domain adapter uses the standard
-        // continuous Gaussian mean followed by one tanh squash; there is no second mean squash.
         model.add(tf.layers.dense({units:this.actionDimension,activation:"linear",
             kernelInitializer:tf.initializers.glorotUniform({seed:numericSeed(`${this.seed}:OUT`)}),biasInitializer:"zeros"}));
         this.policy = model; this.optimizer = tf.train.adam(this.learningRate);

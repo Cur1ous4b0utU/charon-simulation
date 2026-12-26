@@ -28,7 +28,6 @@ function Test-Node22([string]$Candidate) {
 $candidates = @()
 if ($NodePath) { $candidates += $NodePath }
 if ($env:CHARON_ZKTLS_NODE) { $candidates += $env:CHARON_ZKTLS_NODE }
-$candidates += (Join-Path $env:USERPROFILE ".cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe")
 $nodeCommand = Get-Command node -ErrorAction SilentlyContinue
 if ($nodeCommand) { $candidates += $nodeCommand.Source }
 $selectedNode = $candidates | Where-Object { Test-Node22 $_ } | Select-Object -First 1

@@ -134,7 +134,7 @@ function validate() {
 async function main() {
     const started = process.hrtime.bigint();
     validate(); const actors = loadActors(); const candidates = comparatorCandidates();
-    console.log("CHARON post-final reviewer-concern closure preflight");
+    console.log("CHARON post-final closure preflight");
     console.log(`  Frozen actors: ${algorithmSeeds.join(",")} (checksum verified)`);
     console.log(`  Fresh seeds:   ${environmentSeeds.join(",")}`);
     console.log(`  Profiles:      ${closure.objectiveProfiles.map(item => item.id).join(", ")}`);

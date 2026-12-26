@@ -2,7 +2,7 @@
 
 const crypto = require("crypto");
 const {
-    assertSignedInt64, encodeSignedInt64, quantizeQ1e9, roundDivTiesAway, validatePadding,
+    assertSignedInt64, encodeSignedInt64, quantizeQ1e9, roundDivHalfUp, validatePadding,
 } = require("./review-phase8-signed-arithmetic");
 
 const WEIGHT_SCALE = 1n << 64n;
@@ -90,6 +90,8 @@ function traceRoot(states, domain) {
     return merkleRoot(leaves, target, `${domain}:trace`);
 }
 
+const DISTANCE_FLOOR = 100_000_000n;
+
 function fixedPointGeometricMedianSigned(workerModels, options = {}) {
     const iterations = options.iterations ?? 10;
     const blockSize = options.blockSize ?? 16;
@@ -97,10 +99,11 @@ function fixedPointGeometricMedianSigned(workerModels, options = {}) {
     const length = workerModels[0].length;
     if (workerModels.some(vector => vector.length !== length)) throw new TypeError("Worker tensor length mismatch");
     const workers = workerModels.length;
+    const workerLeaves = Math.max(32, 2 ** Math.ceil(Math.log2(workers)));
     const current = new BigInt64Array(length);
     for (let coordinate = 0; coordinate < length; coordinate += 1) {
         let sum = 0n; for (let worker = 0; worker < workers; worker += 1) sum += workerModels[worker][coordinate];
-        current[coordinate] = assertSignedInt64(roundDivTiesAway(sum, BigInt(workers)).rounded, "initial coordinate");
+        current[coordinate] = assertSignedInt64(roundDivHalfUp(sum, workers), "initial coordinate");
     }
     const iterates = [current]; const iterationDiagnostics = [];
     for (let iteration = 0; iteration < iterations; iteration += 1) {
@@ -112,7 +115,7 @@ function fixedPointGeometricMedianSigned(workerModels, options = {}) {
                 const delta = workerModels[worker][coordinate] - previous[coordinate]; accumulator += delta * delta;
                 if ((coordinate + 1) % blockSize === 0 || coordinate + 1 === length) states.push(accumulator);
             }
-            const distance = integerSqrt(accumulator); const denominator = distance === 0n ? 1n : distance;
+            const distance = integerSqrt(accumulator); const denominator = distance < DISTANCE_FLOOR ? DISTANCE_FLOOR : distance;
             distancesSquared.push(accumulator); inverseWeights.push(WEIGHT_SCALE / denominator);
             distanceTraceRoots.push(traceRoot(states, `distance:${iteration}:${worker}`));
         }
@@ -121,11 +124,11 @@ function fixedPointGeometricMedianSigned(workerModels, options = {}) {
         for (let coordinate = 0; coordinate < length; coordinate += 1) {
             let numerator = 0n;
             for (let worker = 0; worker < workers; worker += 1) numerator += workerModels[worker][coordinate] * inverseWeights[worker];
-            next[coordinate] = assertSignedInt64(roundDivTiesAway(numerator, denominator).rounded, "Weiszfeld coordinate");
+            next[coordinate] = assertSignedInt64(roundDivHalfUp(numerator, denominator), "Weiszfeld coordinate");
         }
-        const distanceRoot = merkleRoot(distanceTraceRoots, 32, `distance-roots:${iteration}`);
+        const distanceRoot = merkleRoot(distanceTraceRoots, workerLeaves, `distance-roots:${iteration}`);
         const inverseLeaves = inverseWeights.map((weight, worker) => hashParts("inverse-weight", BigInt(iteration), BigInt(worker), weight));
-        const inverseRoot = merkleRoot(inverseLeaves, 32, `inverse-root:${iteration}`);
+        const inverseRoot = merkleRoot(inverseLeaves, workerLeaves, `inverse-root:${iteration}`);
         iterationDiagnostics.push({ iteration, distancesSquared, inverseWeights, distanceRoot, inverseRoot });
         iterates.push(next);
         if (options.onIteration) options.onIteration(iteration + 1, iterations);

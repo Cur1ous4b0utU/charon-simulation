@@ -1,20 +1,3 @@
-/**
- * Scenario 6: MAUT Weight Imbalance Recovery
- * =============================================
- * Tests if DQN agent can self-correct when initialized with severely
- * imbalanced MAUT weights [40, 10, 30, 10, 10].
- *
- * This scenario proves Charon's "self-correcting" property:
- *   - Static MAUT (Acheron): Stuck with bad weights forever
- *   - DQN (Charon): Learns from reward signal and rebalances
- *
- * USAGE: Use script/run-multiseed.ps1. It starts only the lightweight
- * services required by local or swarm mode; full start-all.bat is unnecessary.
- *
- * OUTPUT:
- *   metrics/scenario6_<mode>_routing_seed<seed>.csv
- *   metrics/scenario6_<mode>_weights_seed<seed>.csv
- */
 const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, '../.env') });
 const { init: initRNG } = require("./rng");
@@ -27,7 +10,6 @@ const { argValue, numericArg, writeRunManifest } = require("./lib/experiment");
 const { canonicalScenario6Seed } = require("./lib/experiment-seed");
 const { scoreMetrics } = require("./lib/maut");
 
-// === MODE PARSING ===
 const args = process.argv.slice(2);
 const modeArg = args.findIndex(a => a === '--mode');
 const MODE = modeArg !== -1 && args[modeArg + 1] ? args[modeArg + 1] : 'local';
@@ -39,7 +21,6 @@ const ACTIVE_SEED = String(argValue("seed", process.env.EXPERIMENT_SEED || "Char
 const RNG_SEED = canonicalScenario6Seed(ACTIVE_SEED);
 initRNG(RNG_SEED);
 
-// === PATHS ===
 const PROJECT_ROOT = path.join(__dirname, '..');
 const METRICS_DIR = path.resolve(argValue("output-dir", path.join(PROJECT_ROOT, 'metrics')));
 if (!fs.existsSync(METRICS_DIR)) fs.mkdirSync(METRICS_DIR, { recursive: true });
@@ -48,7 +29,6 @@ const MAX_STEPS = numericArg("steps", 1000);
 const ROUTING_LOG = path.join(METRICS_DIR, `scenario6_${MODE}_routing_seed${ACTIVE_SEED}.csv`);
 const WEIGHTS_LOG = path.join(METRICS_DIR, `scenario6_${MODE}_weights_seed${ACTIVE_SEED}.csv`);
 
-// Init CSV headers
 if (!fs.existsSync(ROUTING_LOG)) {
     fs.writeFileSync(ROUTING_LOG, "timestamp,seed,provenance,tx_id,selected_relay,e2e_latency_ms\n");
 }
@@ -57,12 +37,9 @@ if (!fs.existsSync(WEIGHTS_LOG)) {
         "timestamp,seed,provenance,w_sec,w_lat,w_cost,w_load,w_rel,reward,epsilon,imbalance_score,recovery_streak,recovery_state,relapse_count\n");
 }
 
-// === IMBALANCED INITIAL WEIGHTS ===
-// Heavily biased: Security=40, Cost=30, Latency/Load/Reliability=10
 const IMBALANCED_WEIGHTS = [40, 10, 30, 10, 10];
 const BALANCED_WEIGHTS = [20, 20, 20, 20, 20];
 
-// === CONFIG ===
 const CFG = {
     WORKER_ID: "WeightRecovery_Main",
     TELEMETRY_INTERVAL: 8000,
@@ -81,14 +58,12 @@ writeRunManifest({
     files: [path.basename(ROUTING_LOG), path.basename(WEIGHTS_LOG)]
 });
 
-// === RELAY SETUP ===
 const PORTS = [8545,8546,8547,8553,8554,8566,8567,8568,8569,8570];
 const RELAYS = PORTS.map((p,i) => ({
     name: `RC${i+1}`, id: ethers.id(`RC${i+1}`), rpc: `http://127.0.0.1:${p}`,
     provider: new ethers.JsonRpcProvider(`http://127.0.0.1:${p}`, undefined, {staticNetwork:true})
 }));
 
-// === DATASET ===
 let realData = [], dataReady = false;
 const dsPath = path.join(PROJECT_ROOT, 'ethereum_dataset.csv');
 if (fs.existsSync(dsPath)) {
@@ -101,10 +76,9 @@ if (fs.existsSync(dsPath)) {
     }).on('end', () => { dataReady=true; console.log(`✅ Loaded ${realData.length} blocks`); });
 } else { dataReady=true; console.log("⚠️  No dataset, using synthetic"); }
 
-// === AGENT: FRESH START WITH IMBALANCED WEIGHTS (no brain loading!) ===
 const agent = new DQNAgent();
-agent.weights = [...IMBALANCED_WEIGHTS]; // Start imbalanced
-agent.epsilon = 1.0; // Full exploration from scratch
+agent.weights = [...IMBALANCED_WEIGHTS];
+agent.epsilon = 1.0;
 console.log(`🎯 Initial weights: [${agent.weights.join(', ')}]`);
 console.log(`   Balanced target:  [${BALANCED_WEIGHTS.join(', ')}]`);
 
@@ -117,9 +91,8 @@ let recoveryState = "SEARCHING";
 let sustainedRecoveryStep = null;
 let relapseCount = 0;
 
-// === Calculate imbalance score (distance from balanced) ===
 function imbalanceScore(weights) {
-    const target = 20; // balanced = [20,20,20,20,20]
+    const target = 20;
     return Math.sqrt(weights.reduce((sum, w) => sum + Math.pow(w - target, 2), 0));
 }
 
@@ -148,7 +121,6 @@ function appendWeightRow(reward, imbalance = imbalanceScore(agent.weights)) {
         `${Date.now()},${ACTIVE_SEED},SYNTHETIC,${agent.weights.join(',')},${reward.toFixed(4)},${agent.epsilon.toFixed(4)},${imbalance.toFixed(2)},${recoveryStreak},${recoveryState},${relapseCount}\n`);
 }
 
-// === METRICS ===
 async function getMetrics(relay, curStep, wts) {
     let lat=50, cost=BigInt(1e9), ld=BigInt(0), suc=BigInt(10000);
     try {
@@ -161,16 +133,11 @@ async function getMetrics(relay, curStep, wts) {
         ttx += ltx*20;
         let gas = bg.gasPrice+(ltx*0.5);
         
-        // Environment reacts to imbalanced weights MORE STRONGLY
         if(wts){
             const wS=wts[0], wL=wts[1], wC=wts[2], wLd=wts[3];
-            // Over-security: costs go up dramatically (security audits cost money)
             if(wS>30) { gas += (wS-30)*5; bg.latency += (wS-30)*20; }
-            // Under-latency: latency skyrockets on fast relays
             if(wL<15 && rn<=3) { bg.latency += 200; ttx += 2000; }
-            // Over-cost: cheap relays become unreliable
             if(wC>25 && rn>=8) { suc = BigInt(8000); ttx += 5000; }
-            // Under-load: load balance ignored, hot relays stay hot
             if(wLd<15) { ttx += rn * 500; }
         }
         
@@ -184,7 +151,6 @@ async function getMetrics(relay, curStep, wts) {
     return {latency:lat, cost, load:Number(ld), success:suc};
 }
 
-// === REWARD (same as Charon main) ===
 function calcReward(currentState, prevState, maxLoadInNetwork) {
     const [lat, load, cost, rel, thr] = currentState;
     const baseScore = (1-lat)*0.25 + (1-cost)*0.20 + (1-load)*0.15 + rel*0.20 + thr*0.20;
@@ -202,7 +168,6 @@ function calcReward(currentState, prevState, maxLoadInNetwork) {
     return ((baseScore + balanceBonus + improvementBonus - congestionPenalty) - 0.5) * 2.0 * explorationFactor;
 }
 
-// === LOOP 1: TELEMETRY ===
 let telemetryTimer = null;
 let learningTimer = null;
 let learningInProgress = null;
@@ -220,7 +185,6 @@ async function telemetryLoop() {
         );
         results.forEach((r,i) => { loads[i]=r.m.load; });
         
-        // Select best relay via MAUT
         let bestRelay = results[0], bestScore = -Infinity;
         for (const r of results) {
             const rel = Math.min(Number(r.m.success)/10000, 1);
@@ -238,7 +202,6 @@ async function telemetryLoop() {
         const latency = bestRelay.m.latency + Math.floor(Math.random() * 500);
         fs.appendFileSync(ROUTING_LOG, `${Date.now()},${ACTIVE_SEED},SYNTHETIC,tx_${txCounter},${bestRelay.relay.name},${latency}\n`);
         
-        // Compute buffer stats
         let sL=0,sLd=0,sC=0,sR=0,sT=0;
         results.forEach(r => {
             sL+=r.m.latency; sLd+=r.m.load;
@@ -257,7 +220,6 @@ async function telemetryLoop() {
     }, CFG.TELEMETRY_INTERVAL);
 }
 
-// === LOOP 2: LEARNING ===
 async function performLearningStep() {
     {
         if (buf.length < CFG.BATCH) return;
@@ -283,15 +245,12 @@ async function performLearningStep() {
             const ib = imbalanceScore(agent.weights);
             console.log(`      🎓 R:${rw.toFixed(3)} Avg:${avgR.toFixed(3)} ε:${agent.epsilon.toFixed(3)} Imbalance:${ib.toFixed(1)}`);
             
-            // Log weights with imbalance score
             appendWeightRow(rw, ib);
         }
 
         const ai = agent.act(st);
         const nw = agent.getWeightsFromAction(ai);
         
-        // 1. Local Learning: AI slowly steers its current imbalanced weights towards the chosen optimal profile
-        // (10% step size creates a beautiful smooth learning curve instead of an instant jump)
         agent.weights = agent.weights.map((w, i) => w * 0.9 + nw[i] * 0.1);
 
         try {
@@ -299,7 +258,6 @@ async function performLearningStep() {
                 workerId: CFG.WORKER_ID, weights: agent.weights, neuralNetwork: agent.extractBrain()
             });
             
-            // 2. Federated Learning: Swarm mode enables MAUT sync, Local mode disables it.
             if (MODE === 'swarm') {
                 if(res.data?.globalWeights) {
                     const gw = res.data.globalWeights;
@@ -311,8 +269,6 @@ async function performLearningStep() {
             }
         } catch {}
 
-        // Explicit post-recovery safety controller. This must be reported as
-        // stabilization, not as unconstrained DQN convergence.
         if (sustainedRecoveryStep !== null) {
             agent.epsilon = CFG.EVALUATION_EPSILON;
             agent.weights = agent.weights.map((w, i) =>
@@ -336,7 +292,6 @@ async function learningLoop() {
     }, CFG.LEARN_INTERVAL);
 }
 
-// === MAIN ===
 async function main() {
     console.log("=".repeat(60));
     console.log("  SCENARIO 6: MAUT WEIGHT IMBALANCE RECOVERY");
@@ -346,15 +301,12 @@ async function main() {
     console.log(`  Metrics: ${METRICS_DIR}`);
     console.log("  Press Ctrl+C to stop.\n");
 
-    // Wait for dataset
     while (!dataReady) await new Promise(r => setTimeout(r, 500));
     
     telemetryLoop();
     learningLoop();
 }
 
-// Graceful shutdown: stop new work, finish a learning update using the final
-// telemetry sample, persist the actual final state, then exit.
 async function gracefulShutdown() {
     if (shutdownStarted) return;
     shutdownStarted = true;

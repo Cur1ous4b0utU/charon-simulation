@@ -34,7 +34,6 @@ foreach ($port in @($state.managedPorts)) {
     }
 }
 
-# Restore the deployment folders that existed before the temporary local run.
 $deploymentRoot = [IO.Path]::GetFullPath((Join-Path $projectRoot "deployments"))
 $allDeploymentNames = @("sourceChain", "destinationChain") + (1..10 | ForEach-Object { "relayChain$_" })
 $preexistingNames = @($state.preexistingDeploymentNames)

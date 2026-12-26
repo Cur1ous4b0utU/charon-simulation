@@ -1,11 +1,6 @@
-/**
- * @module wlc
- * @description Weighted Least Connections relay selection (baseline algorithm).
- */
-
 const { computeWeight } = require('./adaptiveProperties');
 
-const BETA = 0.01; // Latency influence factor
+const BETA = 0.01;
 
 function selectRelay_WLC(relays) {
     const healthy = relays.filter(r => r.healthy);

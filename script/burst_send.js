@@ -1,6 +1,3 @@
-/**
- * Burst Sender - Stress test: sends 1000 transactions to SourceApp on Base Sepolia.
- */
 const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, '../.env') });
 const { ethers } = require("ethers");

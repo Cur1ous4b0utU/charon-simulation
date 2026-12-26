@@ -106,17 +106,12 @@ function customErrorName(contract, error) {
         error?.info?.error?.data?.data, error?.revert?.data];
     for (const candidate of candidates) {
         if (typeof candidate !== "string" || !candidate.startsWith("0x")) continue;
-        try { return contract.interface.parseError(candidate)?.name || null; } catch { /* continue */ }
+        try { return contract.interface.parseError(candidate)?.name || null; } catch { }
     }
     const message = String(error?.shortMessage || error?.message || "");
     const match = message.match(/execution reverted(?::\s*)?([A-Za-z0-9_]+)?\(?/i);
     return match?.[1] || null;
 }
-// `eth_blockNumber` is not portable as the clock for Solidity `block.number`.
-// In particular, Arbitrum's JSON-RPC block number is the L2 block while the
-// EVM opcode exposed to this registry follows Arbitrum's L1 block semantics.
-// Probe the exact finalization transition instead of guessing from a receipt's
-// RPC block number. This also works on L1 and OP-style chains.
 async function waitForInferenceFinalizable(registry, proposalId, deadline, pollMs) {
     let lastLog = 0;
     while (Date.now() < deadline) {
@@ -147,9 +142,6 @@ async function waitFor(label, probe, deadline, pollMs) {
     throw new Error(`${label} timeout`);
 }
 
-// Some public RPC plans cap eth_getLogs at ten blocks. Search backwards so a
-// resumed run can recover the delivery receipt without issuing an oversized
-// query or scanning the entire deployment history before checking recent data.
 async function findLatestEvent(contract, filter, earliestBlock, provider,
     maximumLookbackBlocks = 10_000) {
     const latest = await provider.getBlockNumber();
@@ -354,11 +346,6 @@ async function main() {
     const payloadHash = checkpoint.payloadHash || ethers.keccak256(ethers.toUtf8Bytes(
         `CHARON_E4B_HYPERLANE_PAYLOAD:${runId}`));
     checkpoint.payloadHash = payloadHash;
-    // A public relayer can deliver the forward message before the process that
-    // submitted router.dispatch completes its follow-up RPC reads. If that read
-    // fails, the checkpoint may still say ROUTE_SELECTED although the on-chain
-    // route and adapter message already exist. Reconcile instead of dispatching
-    // a duplicate canonical message on resume.
     if (checkpoint.stage === "ROUTE_SELECTED") {
         const onchainRoute = await router.getRoute(checkpoint.routeDecisionHash);
         if (Number(onchainRoute.status) >= 2 && onchainRoute.messageId !== ethers.ZeroHash) {

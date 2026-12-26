@@ -14,7 +14,6 @@ async function test() {
     const poseidon = await buildPoseidon();
     const F = poseidon.F, D = 20;
 
-    // Create a dummy batch of 2 transactions
     const batch = [
         { source: "0x71dc3Dd62f755a8762DFE4F467cc0eE14EFe2eE8", to: "0x3Bf9d3C0D5BAb03e286947041fb035e9936BD960", data: "0x1234", nonce: 1 },
         { source: "0x71dc3Dd62f755a8762DFE4F467cc0eE14EFe2eE8", to: "0x3Bf9d3C0D5BAb03e286947041fb035e9936BD960", data: "0x5678", nonce: 2 }
@@ -62,7 +61,6 @@ async function test() {
 
     console.log("Proof generated! Public signal (merkleRoot):", zk.publicSignals[0]);
 
-    // Connect to RC5
     const prov = new ethers.JsonRpcProvider("http://127.0.0.1:8554");
     const verifierAddr = require("../deployments/relayChain5/Groth16Verifier.json").address;
     const regAddr = require("../deployments/relayChain5/RelayRegistry.json").address;

@@ -1,11 +1,4 @@
 #!/usr/bin/env python3
-"""Render the mathematically precise bounded-policy activation figures.
-
-The figure is descriptive only: it preserves the frozen Scenario-1 counts
-and movement summaries and does not recompute or alter any experiment.  The
-standalone projection schematic belongs with the method, while the flow and
-movement panels remain an evaluation figure.
-"""
 from __future__ import annotations
 
 import shutil
@@ -57,12 +50,9 @@ def panel_geometry(ax: plt.Axes, panel_label: Optional[str] = "(a)") -> None:
     ax.set_ylim(0, 1)
     ax.axis("off")
 
-    # The shaded rectangle depicts coordinate bounds only. The true feasible
-    # set additionally lies on the constant-sum hyperplane (omitted in 2-D).
     coordinate_box = Rectangle((0.18, 0.16), 0.72, 0.68,
                                facecolor="#EEF1F4", edgecolor="none", zorder=0)
     ax.add_patch(coordinate_box)
-    # Illustrative L-infinity movement box around the current policy.
     rate_box = Rectangle((0.34, 0.27), 0.38, 0.38,
                          facecolor=SKY, alpha=0.22, edgecolor=BLUE,
                          linewidth=0.9, linestyle="--", zorder=1)
@@ -72,12 +62,8 @@ def panel_geometry(ax: plt.Axes, panel_label: Optional[str] = "(a)") -> None:
 
     wk = (0.60, 0.40)
     proposal = (0.28, 0.73)
-    # Place the projected proposal on the upper boundary of the illustrated
-    # feasible box. This makes the 2-D Euclidean-projection geometry explicit.
     projected = (0.50, 0.65)
 
-    # Draw the proposal vector and its arrowhead separately so the head can
-    # sit near v without touching either marker or the projection path.
     orange_tail = (0.585, 0.415)
     orange_base = (0.322, 0.687)
     orange_tip = (0.300, 0.710)
@@ -89,9 +75,6 @@ def panel_geometry(ax: plt.Axes, panel_label: Optional[str] = "(a)") -> None:
         closed=True, facecolor=ORANGE, edgecolor=ORANGE,
         linewidth=0.35, zorder=3,
     ))
-    # Draw the projection path and arrowhead separately. This avoids the
-    # malformed last dash produced when a dashed FancyArrowPatch joins a
-    # short path to an arrowhead, and keeps it clear of the orange vector.
     curve_start = (0.302, 0.742)
     curve_control = (0.385, 0.738)
     arrow_base = (0.458, 0.670)
@@ -122,8 +105,6 @@ def panel_geometry(ax: plt.Axes, panel_label: Optional[str] = "(a)") -> None:
                 arrowprops=dict(arrowstyle="<->", linewidth=0.8, color=BLUE))
     ax.text(0.79, 0.525, r"$\Delta_{\max}$", color=BLUE, va="center", fontsize=7)
 
-    # Coordinate axes are schematic, not numerical. Draw each axis as one
-    # continuous patch so the shaft and arrowhead meet without a visible kink.
     axis_style = dict(
         arrowstyle="->",
         mutation_scale=8.5,
@@ -238,8 +219,6 @@ def panel_movement(ax: plt.Axes, panel_label: str = "(c)") -> None:
 def build() -> plt.Figure:
     configure_style()
     fig = plt.figure(figsize=(7.15, 2.55))
-    # Explicit panel placement removes the unused (a)-(b) gutter while
-    # reserving enough left margin for panel (c)'s mathematical tick labels.
     panel_geometry(fig.add_axes([0.015, 0.20, 0.22, 0.70]))
     panel_flow(fig.add_axes([0.235, 0.20, 0.44, 0.70]))
     panel_movement(fig.add_axes([0.75, 0.20, 0.235, 0.70]))
@@ -247,7 +226,6 @@ def build() -> plt.Figure:
 
 
 def build_schematic() -> plt.Figure:
-    """Build the standalone illustrative method schematic."""
     configure_style()
     fig = plt.figure(figsize=(3.35, 2.55))
     panel_geometry(fig.add_axes([0.02, 0.08, 0.96, 0.88]), panel_label=None)
@@ -255,7 +233,6 @@ def build_schematic() -> plt.Figure:
 
 
 def build_evaluation() -> plt.Figure:
-    """Build the two-panel frozen evaluation result."""
     configure_style()
     fig = plt.figure(figsize=(7.15, 2.55))
     panel_flow(fig.add_axes([0.025, 0.20, 0.56, 0.70]), panel_label="(a)")
@@ -271,8 +248,6 @@ def save_figure(fig: plt.Figure, stem: str) -> None:
         try:
             shutil.copyfile(target, CURRENT / target.name)
         except PermissionError:
-            # A desktop PDF preview can temporarily lock the current alias.
-            # The canonical public artifact has already been written safely.
             print(f"Warning: current alias is open and was not replaced: {CURRENT / target.name}")
 
 

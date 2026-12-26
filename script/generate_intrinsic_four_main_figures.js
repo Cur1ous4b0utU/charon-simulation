@@ -1,6 +1,5 @@
 "use strict";
 
-// Dependency-free SVG figures sourced only from frozen intrinsic-four evidence.
 const fs = require("fs");
 const path = require("path");
 const ROOT = path.resolve(__dirname, "..");

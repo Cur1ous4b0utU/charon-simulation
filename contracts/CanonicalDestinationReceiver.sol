@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-/// @title CanonicalDestinationReceiver
-/// @notice Replay-protected destination execution endpoint for the E2C attested profile.
 contract CanonicalDestinationReceiver {
     bytes32 public constant EXECUTE_DOMAIN = keccak256("CHARON_E2C_RECEIVER_EXECUTE_V1");
     bytes32 public constant RECEIPT_DOMAIN = keccak256("CHARON_E2C_RECEIVER_RECEIPT_V1");
@@ -42,7 +40,6 @@ contract CanonicalDestinationReceiver {
         }
     }
 
-    /// @notice One-time binding used because receiver and source adapter live on different chains.
     function bindSourceAdapter(address adapter) external {
         if (msg.sender != owner || adapter == address(0) || sourceAdapter != address(0)) {
             revert InvalidConfiguration();
@@ -70,7 +67,6 @@ contract CanonicalDestinationReceiver {
         bytes32 payloadHash = keccak256(payload);
         _verifyQuorum(executionDigest(messageId, routeDecisionHash, target,
             payloadHash, sourceReceiptHash), signatures);
-        // Mark before the external call. A target revert rolls this write back.
         executionReceipts[messageId] = bytes32(uint256(1));
         bool success;
         (success, returnData) = target.call(payload);

@@ -72,7 +72,7 @@ function errorName(contract, error) {
     const values = [error?.data, error?.error?.data, error?.info?.error?.data, error?.info?.error?.data?.data, error?.revert?.data];
     for (const value of values) {
         if (typeof value !== "string" || !value.startsWith("0x")) continue;
-        try { return contract.interface.parseError(value)?.name || null; } catch { /* continue */ }
+        try { return contract.interface.parseError(value)?.name || null; } catch { }
     }
     return error?.revert?.name || error?.reason || error?.shortMessage || error?.message || "UNKNOWN_REVERT";
 }

@@ -47,8 +47,6 @@ function mutateStatement(statement, faultId, trial) {
   else if (faultId === "candidate_mutation_or_omission") mutated.candidateRoot = ethers.ZeroHash;
   else if (faultId === "provider_substitution") mutated.providerHash = replacement;
   else if (faultId !== "context_replay") throw new Error(`Unknown fault ${faultId}`);
-  // Keep the binding claimed for the canonical route; this models substitution
-  // after the policy statement was produced.
   return mutated;
 }
 
@@ -85,7 +83,7 @@ async function waitForRpc(url, child) {
     try {
       const response = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_chainId", params: [] }) });
       if (response.ok) return;
-    } catch (_) { /* retry */ }
+    } catch (_) { }
     await new Promise((resolve) => setTimeout(resolve, 200));
   }
   throw new Error("Timed out waiting for Phase-10 local JSON-RPC");

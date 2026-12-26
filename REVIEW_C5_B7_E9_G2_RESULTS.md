@@ -1,4 +1,4 @@
-# Q1 review closure: C5, B7, E9, and G2
+# C5, B7, E9, and G2 results
 
 Date: 2026-09-14
 

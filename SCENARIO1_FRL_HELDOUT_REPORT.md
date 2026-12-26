@@ -74,7 +74,7 @@ controls still pass at the 80 tx/s upper boundary. Therefore Charon has no
 sustainable-throughput advantage in this simulation, and the result is not a
 public-chain TPS measurement.
 
-## Reviewer-safe conclusion
+## Conclusion
 
 Across 20 independent robust-FRL training runs and 20 disjoint held-out
 workloads, Charon preserves balanced utility relative to Acheron and reduces

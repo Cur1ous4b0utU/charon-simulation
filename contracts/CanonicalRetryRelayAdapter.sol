@@ -8,10 +8,6 @@ interface ICanonicalRetryLifecycleRouter {
     function failRoute(bytes32 routeDecisionHash, bytes32 messageId, bytes32 failureHash) external;
 }
 
-/// @title CanonicalRetryRelayAdapter
-/// @notice A bounded-retry provider adapter for the canonical CHARON lifecycle.
-/// @dev The router sees one stable message ID. Provider attempts remain internal to
-///      this adapter until source confirmation or terminal failure.
 contract CanonicalRetryRelayAdapter {
     enum MessageStatus {
         None,
@@ -103,7 +99,6 @@ contract CanonicalRetryRelayAdapter {
         _retryOrFail(messageId, message, failureHash);
     }
 
-    /// @notice Anyone may advance an expired attempt, preventing executor-induced deadlock.
     function expireAttempt(bytes32 messageId) external {
         Message storage message = _active(messageId);
         if (block.number <= message.deadlineBlock) revert AttemptNotExpired();

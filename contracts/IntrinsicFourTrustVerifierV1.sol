@@ -1,9 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-/// @title IntrinsicFourTrustVerifierV1
-/// @notice Arithmetic adjudicator for the frozen Phase-11 intrinsic-four fixed actor.
-/// @dev This is namespaced away from the centered-five 21,258-parameter/5D verifier.
 contract IntrinsicFourTrustVerifierV1 {
     int256 public constant SCALE = 1_000_000_000;
     int256 public constant LN2 = 693_147_181;
@@ -257,7 +254,9 @@ contract IntrinsicFourTrustVerifierV1 {
             || vectorHash(challenge.intrinsicAction) != expectedIntrinsicActionHash
             || vectorHash(challenge.mappedAction) != expectedMappedActionHash
             || vectorHash(challenge.projectedWeights) != expectedProjectedWeightHash
-            || vectorHash(challenge.acceptedWeights) != expectedAcceptedWeightHash) return true;
+            || vectorHash(challenge.acceptedWeights) != expectedAcceptedWeightHash) {
+            revert InvalidVectorCommitment();
+        }
         int256[] memory mapped = liftIntrinsic(challenge.intrinsicAction);
         int256[] memory projected = projectWeights(challenge.currentWeights, challenge.mappedAction);
         bool shouldAccept = proposedExpectedScore >= holdExpectedScore - maximumDegradation;

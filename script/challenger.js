@@ -1,7 +1,3 @@
-/**
- * Challenger (Fisherman) - Monitors OptimisticModelRegistry for proposals,
- * probabilistically challenges fraudulent ones, auto-finalizes valid ones.
- */
 const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, '../.env') });
 const { ethers } = require("ethers");

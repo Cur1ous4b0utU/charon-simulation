@@ -6,7 +6,7 @@ Lock date: `2026-07-27`
 
 This document is the normative specification for the V2 controller and the
 experiments affected by it. When this document conflicts with an older report,
-plot, script default, or manuscript statement, this document takes precedence.
+plot, or script default, this document takes precedence.
 No result from final-test seeds 41--60 may be inspected until the final-test
 lock manifest described in Section 13 has been created.
 

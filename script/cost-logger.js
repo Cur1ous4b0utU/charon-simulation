@@ -1,7 +1,3 @@
-/**
- * @module cost-logger
- * @description Gas cost tracking utility for detailed cost analysis.
- */
 const fs = require("fs");
 const path = require("path");
 

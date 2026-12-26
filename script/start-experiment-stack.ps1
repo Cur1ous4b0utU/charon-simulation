@@ -34,9 +34,6 @@ function Start-TrackedProcess {
     $nodeIdsBefore = @(Get-Process node -ErrorAction SilentlyContinue | ForEach-Object Id)
     $stdout = Join-Path $logDir "$Name.out.log"
     $stderr = Join-Path $logDir "$Name.err.log"
-    # PowerShell 5 Start-Process can fail when the inherited Windows environment
-    # contains Path/PATH duplicates. Use shell execution so Windows inherits the
-    # environment directly, while cmd performs per-service log redirection.
     $psi = New-Object System.Diagnostics.ProcessStartInfo
     $psi.FileName = "cmd.exe"
     $psi.Arguments = "/d /c $Command 1>>`"$stdout`" 2>>`"$stderr`""

@@ -1,7 +1,3 @@
-/**
- * Register and activate 10 relay chains in NewRelayRegistry.
- * Usage: npx hardhat run script/registerRelays.js --network relayChain1
- */
 require("dotenv").config();
 const hre = require("hardhat");
 
@@ -23,7 +19,6 @@ async function main() {
     const NUM_RELAYS = 10;
 
     try {
-        // Register relays
         console.log(`\n📝 Registering ${NUM_RELAYS} relays...`);
         for (let i = 1; i <= NUM_RELAYS; i++) {
             const name = `RC${i}`;
@@ -38,7 +33,6 @@ async function main() {
             console.log(`    ✅ Registered`);
         }
 
-        // Activate relays
         console.log(`\n⚡ Activating ${NUM_RELAYS} relays...`);
         for (let i = 1; i <= NUM_RELAYS; i++) {
             const name = `RC${i}`;
@@ -54,7 +48,6 @@ async function main() {
             }
         }
 
-        // Verify
         const activeIds = await registry.getActiveRelayIds();
         console.log(`\n🎉 ${activeIds.length} relays active!`);
 

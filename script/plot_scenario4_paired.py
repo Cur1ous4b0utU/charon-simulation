@@ -1,5 +1,3 @@
-"""One compact two-panel publication figure for paired Scenario 4 evidence."""
-
 from pathlib import Path
 import argparse
 import pandas as pd

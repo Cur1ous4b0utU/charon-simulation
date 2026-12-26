@@ -1,0 +1,624 @@
+{
+ "means": {
+  "clean|refined_static": {
+   "constrainedUtility": -0.08520880372785158,
+   "failureRate": 0.04133333333333334,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 180.61704991622514,
+   "p95E2eMs": 375.0142839833314,
+   "meanCostGwei": 28.890310973958332,
+   "relaySwitchRate": 0.48050865124035846,
+   "meanL1Move": 0.0
+  },
+  "clean|acheron_equal": {
+   "constrainedUtility": -0.1033462306534213,
+   "failureRate": 0.040713541666666665,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 185.8861738788031,
+   "p95E2eMs": 437.21732529582397,
+   "meanCostGwei": 31.003578979166672,
+   "relaySwitchRate": 0.4285959974984365,
+   "meanL1Move": 0.0
+  },
+  "clean|acheron_security": {
+   "constrainedUtility": -0.10494183419951457,
+   "failureRate": 0.04060416666666666,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 178.50831240635512,
+   "p95E2eMs": 418.15032206666547,
+   "meanCostGwei": 31.772624286458335,
+   "relaySwitchRate": 0.4227485928705441,
+   "meanL1Move": 0.0
+  },
+  "clean|acheron_cost": {
+   "constrainedUtility": -4.692337188448167,
+   "failureRate": 0.041442708333333335,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 4213.652054354815,
+   "p95E2eMs": 18778.00120454378,
+   "meanCostGwei": 22.339165234374995,
+   "relaySwitchRate": 0.20375234521575983,
+   "meanL1Move": 0.0
+  },
+  "clean|acheron_fitted": {
+   "constrainedUtility": -0.07634292253427873,
+   "failureRate": 0.04108333333333334,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 158.14468177664122,
+   "p95E2eMs": 307.36358670416666,
+   "meanCostGwei": 29.645709604166672,
+   "relaySwitchRate": 0.4960548259328747,
+   "meanL1Move": 0.0
+  },
+  "clean|fitted_bounded": {
+   "constrainedUtility": -0.08131098461409068,
+   "failureRate": 0.04084895833333334,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 159.0577282993497,
+   "p95E2eMs": 328.1212961000064,
+   "meanCostGwei": 30.74758479687501,
+   "relaySwitchRate": 0.472889305816135,
+   "meanL1Move": 0.0
+  },
+  "clean|search_d1": {
+   "constrainedUtility": -0.08082646146818231,
+   "failureRate": 0.04109375,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 173.93743058679763,
+   "p95E2eMs": 364.1168323666581,
+   "meanCostGwei": 29.651091302083337,
+   "relaySwitchRate": 0.4742599541380029,
+   "meanL1Move": 1.9353333333333331
+  },
+  "clean|search_d2": {
+   "constrainedUtility": -0.07933402267008767,
+   "failureRate": 0.04119791666666666,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 170.11554626614688,
+   "p95E2eMs": 360.8327919291776,
+   "meanCostGwei": 30.313079187500005,
+   "relaySwitchRate": 0.4664425682718366,
+   "meanL1Move": 4.249777777777778
+  },
+  "clean|search_d4": {
+   "constrainedUtility": -0.07167876808032972,
+   "failureRate": 0.040953125,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 166.76180401020932,
+   "p95E2eMs": 361.07386333749724,
+   "meanCostGwei": 31.101002223958336,
+   "relaySwitchRate": 0.45750469043151964,
+   "meanL1Move": 6.79522222222222
+  },
+  "clean|search_d8": {
+   "constrainedUtility": -0.06561418936492673,
+   "failureRate": 0.04084895833333333,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 165.25620892033945,
+   "p95E2eMs": 366.4686158645791,
+   "meanCostGwei": 31.614870250000003,
+   "relaySwitchRate": 0.45359078590785906,
+   "meanL1Move": 7.963333333333333
+  },
+  "clean|search_d16": {
+   "constrainedUtility": -0.06538967551925537,
+   "failureRate": 0.040890625,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 165.07834015656337,
+   "p95E2eMs": 366.16778336249246,
+   "meanCostGwei": 31.61217532291667,
+   "relaySwitchRate": 0.45371586408171777,
+   "meanL1Move": 7.972222222222221
+  },
+  "clean|charon_d4_b12-38": {
+   "constrainedUtility": -0.07270917402898731,
+   "failureRate": 0.040904427083333326,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 165.38670658605312,
+   "p95E2eMs": 358.8901200673988,
+   "meanCostGwei": 31.307227399739585,
+   "relaySwitchRate": 0.4532241505107359,
+   "meanL1Move": 4.427910877930429
+  },
+  "clean|charon_d1_b12-38": {
+   "constrainedUtility": -0.08126712411464193,
+   "failureRate": 0.04104374999999999,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 174.55121076965472,
+   "p95E2eMs": 364.2830121501057,
+   "meanCostGwei": 29.553624848697922,
+   "relaySwitchRate": 0.47471570773400046,
+   "meanL1Move": 1.1623199228049066
+  },
+  "clean|charon_d2_b12-38": {
+   "constrainedUtility": -0.07870057100389478,
+   "failureRate": 0.04102838541666667,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 169.99546850851394,
+   "p95E2eMs": 358.64376768396147,
+   "meanCostGwei": 30.23436535442709,
+   "relaySwitchRate": 0.4666849072336878,
+   "meanL1Move": 2.2898090525289896
+  },
+  "clean|charon_d8_b12-38": {
+   "constrainedUtility": -0.06415570047301722,
+   "failureRate": 0.040662500000000004,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 165.92720109381978,
+   "p95E2eMs": 377.3900127073958,
+   "meanCostGwei": 32.22811724661458,
+   "relaySwitchRate": 0.43808969147383775,
+   "meanL1Move": 7.753335501397387
+  },
+  "clean|charon_d4_b8-44": {
+   "constrainedUtility": -0.07293124940076884,
+   "failureRate": 0.040948958333333334,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 164.4873233504346,
+   "p95E2eMs": 356.59968539771,
+   "meanCostGwei": 31.42341537213542,
+   "relaySwitchRate": 0.4538526683343757,
+   "meanL1Move": 4.60706158200782
+  },
+  "clean|charon_d4_b5-60": {
+   "constrainedUtility": -0.07302577541768372,
+   "failureRate": 0.040945312500000004,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 164.4699402941299,
+   "p95E2eMs": 356.5649537430233,
+   "meanCostGwei": 31.43035099661459,
+   "relaySwitchRate": 0.45389227642276425,
+   "meanL1Move": 4.613444732124885
+  },
+  "clean|charon_d4_b15-30": {
+   "constrainedUtility": -0.07685066255961648,
+   "failureRate": 0.04075234375,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 169.950984045898,
+   "p95E2eMs": 379.364051125002,
+   "meanCostGwei": 31.47817659583334,
+   "relaySwitchRate": 0.44251433187408795,
+   "meanL1Move": 4.0780996552845306
+  },
+  "outage|refined_static": {
+   "constrainedUtility": -0.28297479140236675,
+   "failureRate": 0.05140104166666667,
+   "unservedRate": 0.04502604166666666,
+   "meanE2eMs": 176.33653812750123,
+   "p95E2eMs": 375.61603716667827,
+   "meanCostGwei": 30.83729041666667,
+   "relaySwitchRate": 0.47062226391494677,
+   "meanL1Move": 0.0
+  },
+  "outage|acheron_equal": {
+   "constrainedUtility": -0.3082690534448721,
+   "failureRate": 0.050697916666666676,
+   "unservedRate": 0.04502604166666666,
+   "meanE2eMs": 179.61288547073022,
+   "p95E2eMs": 438.2162483250031,
+   "meanCostGwei": 33.53439755729167,
+   "relaySwitchRate": 0.421080883885762,
+   "meanL1Move": 0.0
+  },
+  "outage|acheron_security": {
+   "constrainedUtility": -0.3125628204644955,
+   "failureRate": 0.05044270833333333,
+   "unservedRate": 0.04502604166666666,
+   "meanE2eMs": 171.93234042000077,
+   "p95E2eMs": 417.75373078540616,
+   "meanCostGwei": 34.47269203645833,
+   "relaySwitchRate": 0.4164373566812592,
+   "meanL1Move": 0.0
+  },
+  "outage|acheron_cost": {
+   "constrainedUtility": -4.481473327385276,
+   "failureRate": 0.051864583333333325,
+   "unservedRate": 0.04502604166666666,
+   "meanE2eMs": 3795.0060827445022,
+   "p95E2eMs": 17103.046120145857,
+   "meanCostGwei": 24.087191244791665,
+   "relaySwitchRate": 0.19755576401917865,
+   "meanL1Move": 0.0
+  },
+  "outage|acheron_fitted": {
+   "constrainedUtility": -0.2749867788806399,
+   "failureRate": 0.05113541666666667,
+   "unservedRate": 0.04502604166666666,
+   "meanE2eMs": 154.9849010571101,
+   "p95E2eMs": 313.1116488541669,
+   "meanCostGwei": 31.465406109375003,
+   "relaySwitchRate": 0.4862049197415052,
+   "meanL1Move": 0.0
+  },
+  "outage|fitted_bounded": {
+   "constrainedUtility": -0.2825982541018043,
+   "failureRate": 0.05088020833333332,
+   "unservedRate": 0.04502604166666666,
+   "meanE2eMs": 154.59932808734442,
+   "p95E2eMs": 331.5606516583379,
+   "meanCostGwei": 32.873671994791664,
+   "relaySwitchRate": 0.4645194913487597,
+   "meanL1Move": 0.0
+  },
+  "outage|search_d4": {
+   "constrainedUtility": -0.2699296159021519,
+   "failureRate": 0.050875000000000004,
+   "unservedRate": 0.04502604166666666,
+   "meanE2eMs": 164.75994520002737,
+   "p95E2eMs": 368.26504473333904,
+   "meanCostGwei": 32.90741325520834,
+   "relaySwitchRate": 0.4506253908692933,
+   "meanL1Move": 6.685444444444445
+  },
+  "outage|charon_d4_b12-38": {
+   "constrainedUtility": -0.27227787883252186,
+   "failureRate": 0.05087317708333333,
+   "unservedRate": 0.04502604166666666,
+   "meanE2eMs": 160.8123126581717,
+   "p95E2eMs": 360.8849839767739,
+   "meanCostGwei": 33.48396437708333,
+   "relaySwitchRate": 0.4447568792995622,
+   "meanL1Move": 4.397540031615017
+  },
+  "congestion|refined_static": {
+   "constrainedUtility": -0.17714302349193367,
+   "failureRate": 0.041359375,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 251.5970452697402,
+   "p95E2eMs": 846.8850228416671,
+   "meanCostGwei": 31.25266095833333,
+   "relaySwitchRate": 0.47583906608296866,
+   "meanL1Move": 0.0
+  },
+  "congestion|acheron_equal": {
+   "constrainedUtility": -0.2023958310599165,
+   "failureRate": 0.04060416666666667,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 254.5158464888547,
+   "p95E2eMs": 906.2393017229158,
+   "meanCostGwei": 34.000852953125005,
+   "relaySwitchRate": 0.4244579945799458,
+   "meanL1Move": 0.0
+  },
+  "congestion|acheron_security": {
+   "constrainedUtility": -0.2068664321989575,
+   "failureRate": 0.04038541666666667,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 246.58982947523458,
+   "p95E2eMs": 887.4974802916597,
+   "meanCostGwei": 34.96805045833334,
+   "relaySwitchRate": 0.419110902647488,
+   "meanL1Move": 0.0
+  },
+  "congestion|acheron_cost": {
+   "constrainedUtility": -33.446012131840476,
+   "failureRate": 0.04172916666666667,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 29256.46017991601,
+   "p95E2eMs": 139461.73048315203,
+   "meanCostGwei": 22.55834133333334,
+   "relaySwitchRate": 0.20126120491974153,
+   "meanL1Move": 0.0
+  },
+  "congestion|acheron_fitted": {
+   "constrainedUtility": -0.16906913754522612,
+   "failureRate": 0.041036458333333324,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 229.7107513281773,
+   "p95E2eMs": 787.2872301041693,
+   "meanCostGwei": 31.943270130208333,
+   "relaySwitchRate": 0.48981655201167396,
+   "meanL1Move": 0.0
+  },
+  "congestion|fitted_bounded": {
+   "constrainedUtility": -0.17682665791968855,
+   "failureRate": 0.040796874999999996,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 229.16577628546898,
+   "p95E2eMs": 806.0567119833295,
+   "meanCostGwei": 33.36904526041668,
+   "relaySwitchRate": 0.467656868876381,
+   "meanL1Move": 0.0
+  },
+  "congestion|search_d4": {
+   "constrainedUtility": -0.1639163914849816,
+   "failureRate": 0.040890625,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 239.8457284278914,
+   "p95E2eMs": 842.1633248437622,
+   "meanCostGwei": 33.36882313020833,
+   "relaySwitchRate": 0.45430998540754636,
+   "meanL1Move": 6.824333333333333
+  },
+  "congestion|charon_d4_b12-38": {
+   "constrainedUtility": -0.16572729056427427,
+   "failureRate": 0.04077682291666667,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 235.9352578517663,
+   "p95E2eMs": 833.5124822712501,
+   "meanCostGwei": 33.9298865890625,
+   "relaySwitchRate": 0.44886595789034817,
+   "meanL1Move": 4.413751504911889
+  },
+  "fee_spike|refined_static": {
+   "constrainedUtility": -0.12733741801720447,
+   "failureRate": 0.04128125,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 178.95743355242297,
+   "p95E2eMs": 374.2030453583317,
+   "meanCostGwei": 32.43072920833334,
+   "relaySwitchRate": 0.47983114446529085,
+   "meanL1Move": 0.0
+  },
+  "fee_spike|acheron_equal": {
+   "constrainedUtility": -0.15242722943936754,
+   "failureRate": 0.040614583333333336,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 183.78973027138116,
+   "p95E2eMs": 435.7698344229314,
+   "meanCostGwei": 34.970027130208344,
+   "relaySwitchRate": 0.4315249114029601,
+   "meanL1Move": 0.0
+  },
+  "fee_spike|acheron_security": {
+   "constrainedUtility": -0.15631944499655823,
+   "failureRate": 0.04036458333333333,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 175.83152752354232,
+   "p95E2eMs": 415.4231208562387,
+   "meanCostGwei": 35.88680559895834,
+   "relaySwitchRate": 0.4266729205753596,
+   "meanL1Move": 0.0
+  },
+  "fee_spike|acheron_cost": {
+   "constrainedUtility": -4.491252963961379,
+   "failureRate": 0.041666666666666664,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 3944.1058099714273,
+   "p95E2eMs": 17530.509211127082,
+   "meanCostGwei": 25.593134432291663,
+   "relaySwitchRate": 0.20893266624973944,
+   "meanL1Move": 0.0
+  },
+  "fee_spike|acheron_fitted": {
+   "constrainedUtility": -0.12008297060298463,
+   "failureRate": 0.04101041666666667,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 156.02279424671934,
+   "p95E2eMs": 311.5993933562513,
+   "meanCostGwei": 33.15718019270834,
+   "relaySwitchRate": 0.49196372732958105,
+   "meanL1Move": 0.0
+  },
+  "fee_spike|fitted_bounded": {
+   "constrainedUtility": -0.12736858022248204,
+   "failureRate": 0.040786458333333345,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 156.92492424377664,
+   "p95E2eMs": 329.8788100083427,
+   "meanCostGwei": 34.46558696875,
+   "relaySwitchRate": 0.473499061913696,
+   "meanL1Move": 0.0
+  },
+  "fee_spike|search_d4": {
+   "constrainedUtility": -0.11446497236662241,
+   "failureRate": 0.04074479166666667,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 168.1343098383865,
+   "p95E2eMs": 367.37807630417774,
+   "meanCostGwei": 34.342559046875,
+   "relaySwitchRate": 0.4610798415676465,
+   "meanL1Move": 6.824777777777778
+  },
+  "fee_spike|charon_d4_b12-38": {
+   "constrainedUtility": -0.11711898234875694,
+   "failureRate": 0.04074244791666667,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 163.68711125807914,
+   "p95E2eMs": 359.0325498455246,
+   "meanCostGwei": 35.04881355182292,
+   "relaySwitchRate": 0.45518396914738374,
+   "meanL1Move": 4.404000525261998
+  },
+  "clean|charon_main": {
+   "constrainedUtility": -0.07117561583829354,
+   "failureRate": 0.04097291666666667,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 160.08972388835502,
+   "p95E2eMs": 344.1798113859384,
+   "meanCostGwei": 31.626361887500007
+  }
+ },
+ "charonMinus": {
+  "clean|charon_d4_b12-38|acheron_cost": [
+   4.61962801441918,
+   3.9941588498957823,
+   5.248334886583468
+  ],
+  "clean|charon_d4_b12-38|acheron_equal": [
+   0.030637056624433973,
+   0.028677617155654696,
+   0.032825532214900296
+  ],
+  "clean|charon_d4_b12-38|acheron_fitted": [
+   0.0036337485052914003,
+   0.0015577888721687464,
+   0.005728981133385696
+  ],
+  "clean|charon_d4_b12-38|acheron_security": [
+   0.03223266017052723,
+   0.03029065396889468,
+   0.03419207724090372
+  ],
+  "clean|charon_d4_b12-38|fitted_bounded": [
+   0.008601810585103358,
+   0.006587995152669742,
+   0.010597277361206586
+  ],
+  "clean|charon_d4_b12-38|refined_static": [
+   0.01249962969886425,
+   0.010097498726598004,
+   0.015100495512517229
+  ],
+  "clean|charon_d4_b12-38|search_d1": [
+   0.008117287439194966,
+   0.006694680613149183,
+   0.009436993745708071
+  ],
+  "clean|charon_d4_b12-38|search_d16": [
+   -0.007319498509731956,
+   -0.009489447576160747,
+   -0.00504046445432605
+  ],
+  "clean|charon_d4_b12-38|search_d2": [
+   0.006624848641100348,
+   0.004800177610553898,
+   0.008494328072110844
+  ],
+  "clean|charon_d4_b12-38|search_d4": [
+   -0.001030405948657617,
+   -0.002480072402019772,
+   0.00047025220255706335
+  ],
+  "clean|charon_d4_b12-38|search_d8": [
+   -0.007094984664060586,
+   -0.009112663002465786,
+   -0.0049958520666309285
+  ],
+  "congestion|charon_d4_b12-38|acheron_cost": [
+   33.2802848412762,
+   26.296203145772665,
+   41.53365444723592
+  ],
+  "congestion|charon_d4_b12-38|acheron_equal": [
+   0.036668540495642235,
+   0.032984199942759106,
+   0.040688975175001266
+  ],
+  "congestion|charon_d4_b12-38|acheron_fitted": [
+   0.003341846980951872,
+   0.0012222642585034424,
+   0.0055075810909267775
+  ],
+  "congestion|charon_d4_b12-38|acheron_security": [
+   0.04113914163468325,
+   0.03710638165674924,
+   0.04542827761199291
+  ],
+  "congestion|charon_d4_b12-38|fitted_bounded": [
+   0.011099367355414301,
+   0.00851422767500117,
+   0.013761409734213708
+  ],
+  "congestion|charon_d4_b12-38|refined_static": [
+   0.0114157329276594,
+   0.008599063601482985,
+   0.014825468799856818
+  ],
+  "congestion|charon_d4_b12-38|search_d4": [
+   -0.0018108990792926544,
+   -0.004534043816512105,
+   0.0008335998014778024
+  ],
+  "fee_spike|charon_d4_b12-38|acheron_cost": [
+   4.374133981612622,
+   3.806518846780877,
+   4.982469456248391
+  ],
+  "fee_spike|charon_d4_b12-38|acheron_equal": [
+   0.03530824709061059,
+   0.03224695806273673,
+   0.0386608140848908
+  ],
+  "fee_spike|charon_d4_b12-38|acheron_fitted": [
+   0.0029639882542277264,
+   0.0009463473437958924,
+   0.005006973645195727
+  ],
+  "fee_spike|charon_d4_b12-38|acheron_security": [
+   0.039200462647801325,
+   0.03596163247391916,
+   0.042603819089463396
+  ],
+  "fee_spike|charon_d4_b12-38|fitted_bounded": [
+   0.010249597873725147,
+   0.00781698392996924,
+   0.0127179655431348
+  ],
+  "fee_spike|charon_d4_b12-38|refined_static": [
+   0.010218435668447538,
+   0.007555588433768486,
+   0.013427086190873136
+  ],
+  "fee_spike|charon_d4_b12-38|search_d4": [
+   -0.0026540099821345154,
+   -0.005215997366128527,
+   -6.0081924014733634e-05
+  ],
+  "outage|charon_d4_b12-38|acheron_cost": [
+   4.209195448552754,
+   3.6544938580456696,
+   4.798474344180524
+  ],
+  "outage|charon_d4_b12-38|acheron_equal": [
+   0.035991174612350234,
+   0.032426130738171535,
+   0.03981336418994119
+  ],
+  "outage|charon_d4_b12-38|acheron_fitted": [
+   0.002708900048118008,
+   0.0006139832022013008,
+   0.004844669158428523
+  ],
+  "outage|charon_d4_b12-38|acheron_security": [
+   0.04028494163197363,
+   0.03642910164099995,
+   0.044321760672428025
+  ],
+  "outage|charon_d4_b12-38|fitted_bounded": [
+   0.010320375269282468,
+   0.007986056729995495,
+   0.012742444956904206
+  ],
+  "outage|charon_d4_b12-38|refined_static": [
+   0.010696912569844917,
+   0.007874799109156179,
+   0.014180211542650348
+  ],
+  "outage|charon_d4_b12-38|search_d4": [
+   -0.0023482629303698726,
+   -0.005120331623954127,
+   0.00045777563389949805
+  ],
+  "clean|charon_main|refined_static": [
+   0.014033187889558032,
+   0.011769571936082848,
+   0.016680599090889342
+  ],
+  "clean|charon_main|acheron_equal": [
+   0.03217061481512775,
+   0.02998690266183427,
+   0.03453750316174709
+  ],
+  "clean|charon_main|acheron_security": [
+   0.03376621836122101,
+   0.03172829991842593,
+   0.03573826945110765
+  ],
+  "clean|charon_main|acheron_cost": [
+   4.621161572609874,
+   3.9827684410411837,
+   5.26069957295718
+  ],
+  "clean|charon_main|fitted_bounded": [
+   0.01013536877579714,
+   0.008327913078291307,
+   0.011967134398849178
+  ],
+  "clean|charon_main|acheron_fitted": [
+   0.005167306695985181,
+   0.003455751883527717,
+   0.006941326149512183
+  ]
+ }
+}

@@ -6,9 +6,6 @@ param(
 $ErrorActionPreference = "Stop"
 Set-StrictMode -Version Latest
 
-# Some managed Windows shells expose both `Path` and `PATH`. Start-Process
-# treats those as duplicate dictionary keys, so canonicalize the process-local
-# environment before launching independent workers.
 $processPath = [Environment]::GetEnvironmentVariable("Path", "Process")
 [Environment]::SetEnvironmentVariable("PATH", $null, "Process")
 [Environment]::SetEnvironmentVariable("Path", $processPath, "Process")

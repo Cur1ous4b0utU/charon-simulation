@@ -142,10 +142,6 @@ function queueAwareUtility(relay, request, weights, nextAvailableAt, normalizati
     }) / 100;
 }
 
-/**
- * Encode the Protocol V2 observation. Numerical normalization must be supplied
- * explicitly so final-test code cannot silently infer scales from test data.
- */
 function encodeControllerStateV2({
     request,
     weights,
@@ -170,8 +166,6 @@ function encodeControllerStateV2({
     const { active, observable, eligible } = sets;
 
     const securityValues = observable.map(relay => relay.security);
-    // Queue is endogenous to each policy. Its current predicted wait is known
-    // before routing, so effective latency is causal and policy-specific.
     const latencyValues = observable.map(relay => relay.latencyMs + Math.max(
         0,
         (nextAvailableAt[relay.name] || 0) - request.arrivalTimeMs

@@ -56,8 +56,6 @@ function scheduleRegimes(protocol, seed, family, epochCount, fixedRegime = null)
             for (let i = 0; i < 2 && output.length < epochCount; i++) output.push(regime);
     } else {
         let previous = null;
-        // Start with a randomized two-epoch block for every regime. This
-        // guarantees coverage without destroying the declared persistence.
         for (const regime of shuffled(regimes, rng)) {
             for (let i = 0; i < 2 && output.length < epochCount; i++) output.push(regime);
             previous = regime;
@@ -112,8 +110,6 @@ function generateV27Workload(protocol, seed, scheduleFamily, relayProfile, trans
     epochRequests = protocol.workload.epochRequests, fixedRegime = null) {
     validateV27Protocol(protocol);
     if (!protocol.workload.relayProfileFamilies.includes(relayProfile)) throw new RangeError(`Unknown profile ${relayProfile}`);
-    // Relay profiles are paired transforms of exactly the same base requests,
-    // application contexts, and outcome draws.
     const base = generateScenario1V2Workload(`${seed}:v27:${scheduleFamily}:${fixedRegime ?? "mixed"}`, transactions);
     const epochCount = Math.ceil(transactions / epochRequests);
     const contexts = generateContexts(protocol, seed, scheduleFamily, epochCount, fixedRegime);
@@ -314,11 +310,6 @@ function expectedWitnessOptimizer(context) {
         requests, queue: context.queue, protocol: context.protocol }).target;
 }
 
-// A deliberately simple causal adaptive baseline. It observes only the just
-// completed epoch, exponentiates the five MAUT coordinates in proportion to
-// their measured constraint deficits, projects back to the same bounded
-// simplex, and is activated on the next epoch like every other controller.
-// It is a comparator, not an input to CHARON or a teacher for the frozen actor.
 function onlineMirrorDescentTarget(context) {
     const count = context.workload.epochRequests;
     const recentMean = key => mean(context.accounting[key].slice(-count));
@@ -352,9 +343,6 @@ function controllerDecision(type, delay, context) {
     throw new RangeError(`Unknown V2.7 controller ${type}`);
 }
 
-// Fast path for fixed-weight baselines. It uses the identical routing,
-// outcome, utility, and terminal-penalty functions as simulateV27Policy but
-// deliberately omits epoch/controller traces that a static policy cannot use.
 function simulateStaticV27Endpoint({ protocol, workload, weights }) {
     const accounting = emptyAccounting(workload); const queue = {};
     for (const request of workload.requests) {

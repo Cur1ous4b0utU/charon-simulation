@@ -100,7 +100,6 @@ $sourceFiles = @(
     "package.json",
     "package-lock.json",
     "REPRODUCE.md",
-    "IMPLEMENTATION_REVISION_REPORT.md"
     "artifact-manifest.json"
 )
 foreach ($relative in $sourceFiles) {

@@ -34,15 +34,6 @@ function denseModel(inputSize, hiddenUnits, outputSize, seedPrefix) {
     return model;
 }
 
-/**
- * Centralized SAC used by the locked V2.6 characterization protocol.
- *
- * The actor distribution is over bounded target weights. Conditional on the
- * current weights stored in the last five state coordinates, an invertible
- * affine smoothing transform produces the executable action. Replay and both
- * critics use only that effective action; raw latents and targets are retained
- * as audit metadata.
- */
 class SACAgentV26 {
     constructor(config = {}) {
         this.stateSize = config.stateSize ?? 24;
@@ -146,7 +137,6 @@ class SACAgentV26 {
     }
 
     _currentWeights(states) {
-        // The environment stores the current weights divided by 100.
         return states.slice([0, this.currentWeightOffset], [-1, MAUT_DIMENSION]).mul(100);
     }
 
@@ -159,7 +149,6 @@ class SACAgentV26 {
         const standardized = rawLatent.sub(mu).div(logStd.exp());
         const baseLogProbability = standardized.square().add(logStd.mul(2)).add(LOG_TWO_PI)
             .mul(-0.5).sum(1, true);
-        // Four independent simplex coordinates are scaled by beta.
         const effectiveLogDet = transformed.targetLogDet.add(LATENT_DIMENSION * Math.log(this.smoothingBeta));
         return { rawLatent, targetWeights: transformed.targetWeights, effectiveWeights,
             logProbability: baseLogProbability.sub(effectiveLogDet), mu, logStd };

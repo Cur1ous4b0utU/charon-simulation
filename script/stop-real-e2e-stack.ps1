@@ -18,8 +18,6 @@ foreach ($entry in $entries) {
     Write-Host "Stopped $($entry.name)"
 }
 
-# npx can detach its Node child before PID discovery. Clean up only listeners on
-# ports owned by this stack, and never touch a Node process that predated it.
 $baselineNodePids = @($state.baselineNodePids | ForEach-Object { [int]$_ })
 $startedAt = [datetime]$state.startedAtUtc
 foreach ($port in @($state.managedPorts)) {

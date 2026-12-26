@@ -1,8 +1,3 @@
-/**
- * @module resourceBased
- * @description Resource-based relay selection with multi-factor scoring.
- */
-
 const { computeWeight, calculateSuccessRate } = require('./adaptiveProperties');
 
 const RESOURCE_WEIGHTS = {

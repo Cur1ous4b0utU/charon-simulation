@@ -56,6 +56,7 @@ const NUM_BLOCKS = PROFILE.numBlocks;
 const TRACE_TREE_DEPTH = PROFILE.traceTreeDepth;
 const OFFSET = 2 ** 31;
 const WEIGHT_SCALE = 1n << 64n;
+const DISTANCE_FLOOR = 100_000_000n;
 
 const DOMAINS = Object.freeze({
     workerValue: 2101n,
@@ -86,7 +87,7 @@ function integerSqrt(value) {
 
 function inverseDistanceWeight(distanceSquared) {
     const distance = integerSqrt(distanceSquared);
-    const denominator = distance === 0n ? 1n : distance;
+    const denominator = distance < DISTANCE_FLOOR ? DISTANCE_FLOOR : distance;
     return { distance, inverseWeight: WEIGHT_SCALE / denominator };
 }
 
@@ -425,6 +426,7 @@ function coordinateWitness(commitments, iteration, coordinate) {
 
 module.exports = {
     BLOCK_SIZE,
+    DISTANCE_FLOOR,
     DOMAINS,
     ITERATIONS,
     MODEL_SIZE,

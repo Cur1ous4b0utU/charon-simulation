@@ -52,9 +52,6 @@ const runId = String(argValue("run-id", smoke
     ? diagnostic.outputDefaults.smokeRunId : diagnostic.outputDefaults.pilotRunId));
 const outputDir = path.resolve(argValue("output-dir", path.join(ROOT, "evidence",
     diagnostic.outputDefaults.folder, runId)));
-// `sourceCentralizedTrainingDir` is retained as a backwards-compatible alias for
-// the historical V2.8.x audits.  New diagnostics consume the frozen actor selected
-// by the passed federated ensemble gate, not an old four-action centralized actor.
 const sourceActorDir = path.resolve(ROOT,
     diagnostic.sourceActorTrainingDir ?? diagnostic.sourceCentralizedTrainingDir);
 const seedDomain = diagnostic.outputDefaults.seedDomain;
@@ -250,9 +247,6 @@ function summarizeByzantineRows(rows, distanceRows) {
             if (!cellGroups.has(key)) cellGroups.set(key, []);
             cellGroups.get(key).push(deltas[index]);
         }
-        // Align parameter-distance inference with the exact rounds on which task utility is evaluated.
-        // Early replay-warmup rounds can leave cleanAggregate === anchor, making a relative NRMSE
-        // denominator numerically zero even when the absolute attacked-clean RMS is negligible.
         const distance = distanceRows.filter(row => row.candidate === candidate.id
             && evaluatedRounds.has(Number(row.round)));
         const worstCell = Math.min(...[...cellGroups.values()].map(mean));

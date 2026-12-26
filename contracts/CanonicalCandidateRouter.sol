@@ -13,8 +13,6 @@ interface ICanonicalRelayAdapter {
     function dispatch(bytes32 routeDecisionHash, bytes32 payloadHash) external returns (bytes32 messageId);
 }
 
-/// @title CanonicalCandidateRouter
-/// @notice E2A candidate authorization, causal gate-score recomputation, and deterministic MAUT routing.
 contract CanonicalCandidateRouter {
     enum RouteStatus { None, Selected, Dispatched, SourceConfirmed, DestinationExecuted, DestinationFinalized, Failed }
     int256 public constant SCALE = 1_000_000_000;

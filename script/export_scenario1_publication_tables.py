@@ -1,10 +1,3 @@
-"""Export compact Scenario 1 tables from frozen canonical summaries.
-
-Uses only the Python standard library so table export remains independent of the
-plotting environment. It selects/reshapes existing summaries and never fills in
-missing experiment rows.
-"""
-
 from collections import defaultdict
 from pathlib import Path
 import csv

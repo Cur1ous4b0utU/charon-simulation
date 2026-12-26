@@ -11,9 +11,6 @@ if (!BASE_SEPOLIA_RPC_URL) {
   throw new Error('Missing BASE_SEPOLIA_RPC_URL in .env');
 }
 
-// ============================================================
-// PORT MAP: Maps relay chain names to local Hardhat node ports
-// ============================================================
 const RELAY_PORTS = {
   relayChain1:  8545,
   relayChain2:  8546,
@@ -40,7 +37,6 @@ const RELAY_KEYS = [
   process.env.RELAYER_KEY_ON_RC10
 ];
 
-// Build relay chain network configs dynamically
 const relayNetworks = {};
 Object.entries(RELAY_PORTS).forEach(([name, port], idx) => {
   relayNetworks[name] = {
@@ -49,7 +45,6 @@ Object.entries(RELAY_PORTS).forEach(([name, port], idx) => {
   };
 });
 
-/** @type import('hardhat/config').HardhatUserConfig */
 module.exports = {
   solidity: {
     version: "0.8.24",
@@ -60,21 +55,19 @@ module.exports = {
   },
 
   networks: {
-    // === LOCAL DEVELOPMENT ===
     hardhat: {
       chainId: 31337,
       allowUnlimitedContractSize: true,
       blockGasLimit: 100000000,
       mining: {
         auto: false,
-        interval: 2000,           // 2s/block (matches Base/OP L2)
+        interval: 2000,
         mempool: { order: "fifo" }
       },
-      initialBaseFeePerGas: 1000000000,  // 1 Gwei
+      initialBaseFeePerGas: 1000000000,
       gasPrice: 1000000000
     },
 
-    // === TESTNETS ===
     baseSepolia: {
       url: BASE_SEPOLIA_RPC_URL || "",
       accounts: MY_PRIVATE_KEY ? [MY_PRIVATE_KEY] : []
@@ -84,10 +77,8 @@ module.exports = {
       accounts: MY_PRIVATE_KEY ? [MY_PRIVATE_KEY] : []
     },
 
-    // === 10 LOCAL RELAY CHAINS ===
     ...relayNetworks,
 
-    // === SOURCE / DESTINATION ===
     sourceChain: {
       url: "http://127.0.0.1:8548",
       accounts: configuredAccounts(process.env.PRIVATE_KEY_SC1)

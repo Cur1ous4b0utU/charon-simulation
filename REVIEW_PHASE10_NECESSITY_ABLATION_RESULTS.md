@@ -54,10 +54,9 @@ model-to-route integrity property: when these mechanisms are deliberately
 removed, all predeclared substitutions are admitted.
 
 The `UNBOUND` arm is a property ablation, not a full ACHERON implementation.
-The manuscript may state that ACHERON supplies a control baseline but does not
-supply CHARON's evaluated cryptographic route-integrity layer. It must not say
-that this experiment found a vulnerability in ACHERON or that ACHERON promised
-this property. The run also does not compare control utility, bridge finality,
+ACHERON supplies a control baseline but not CHARON's evaluated cryptographic
+route-integrity layer. The experiment did not find a vulnerability in ACHERON,
+which does not promise this property. The run also does not compare control utility, bridge finality,
 or public-network security.
 
 ## Reproduction

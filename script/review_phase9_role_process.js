@@ -111,7 +111,6 @@ async function main() {
     const recomputedProposedRoot = rootOf(proposedLeaves);
     const recomputedCanonicalRoot = rootOf(canonicalLeaves);
     const recomputationMilliseconds = Number(process.hrtime.bigint() - recomputationStart) / 1e6;
-    // Touch the parsed graph so the measurement includes parsing and graph access.
     const graphNodesRead = Array.isArray(parsed.iterations) ? parsed.iterations.length : 0;
     localAudit = {
       challengerDownloadBytes: document.length,

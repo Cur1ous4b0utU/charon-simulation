@@ -2,7 +2,6 @@ pragma circom 2.0.0;
 
 include "geometric_median_common.circom";
 
-/* Proves floor-sqrt(distanceSquared) and q=floor(2^64/max(1,distance)). */
 template GeometricMedianInverseWeight() {
     var NUM_BLOCKS = 3889;
     var TRACE_TREE_DEPTH = 12;
@@ -12,6 +11,7 @@ template GeometricMedianInverseWeight() {
     var INVERSE_WEIGHT_DOMAIN = 2105;
     var DISTANCE_ROOT_DOMAIN = 2106;
     var WEIGHT_SCALE = 18446744073709551616;
+    var DISTANCE_FLOOR = 100000000;
 
     signal input proofDomain;
     signal input distanceTraceRootsRoot;
@@ -57,10 +57,11 @@ template GeometricMedianInverseWeight() {
     sqrtUpper.in[1] <== nextDistanceSquaredWitness;
     sqrtUpper.out === 1;
 
-    component distanceZero = IsZero();
-    distanceZero.in <== distance;
+    component belowFloor = LessThan(48);
+    belowFloor.in[0] <== distance;
+    belowFloor.in[1] <== DISTANCE_FLOOR;
     signal denominator;
-    denominator <== distance + distanceZero.out;
+    denominator <== distance + belowFloor.out * (DISTANCE_FLOOR - distance);
     signal inverseProduct;
     signal nextInverseProduct;
     inverseProduct <== inverseWeight * denominator;

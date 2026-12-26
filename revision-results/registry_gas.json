@@ -1,0 +1,50 @@
+[
+ {
+  "concurrent": 1,
+  "challengeMean": 77115,
+  "challengeMax": 77115,
+  "answerMean": 60595,
+  "answerMax": 60595,
+  "finalize": 37416
+ },
+ {
+  "concurrent": 2,
+  "challengeMean": 78521,
+  "challengeMax": 79927,
+  "answerMean": 60601,
+  "answerMax": 60607,
+  "finalize": 37416
+ },
+ {
+  "concurrent": 4,
+  "challengeMean": 79224,
+  "challengeMax": 79927,
+  "answerMean": 60604,
+  "answerMax": 60607,
+  "finalize": 37416
+ },
+ {
+  "concurrent": 8,
+  "challengeMean": 79575.5,
+  "challengeMax": 79927,
+  "answerMean": 60605.5,
+  "answerMax": 60607,
+  "finalize": 37416
+ },
+ {
+  "concurrent": 16,
+  "challengeMean": 79751.25,
+  "challengeMax": 79927,
+  "answerMean": 60606.25,
+  "answerMax": 60607,
+  "finalize": 37416
+ },
+ {
+  "concurrent": 32,
+  "challengeMean": 79839.125,
+  "challengeMax": 79927,
+  "answerMean": 60606.625,
+  "answerMax": 60607,
+  "finalize": 37416
+ }
+]

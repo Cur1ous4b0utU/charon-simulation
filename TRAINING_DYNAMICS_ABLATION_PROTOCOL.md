@@ -61,4 +61,4 @@ If centralized or independent-local passes but both federated variants fail,
 the next design targets federation cadence/aggregation. If neither
 non-federated topology passes, redesign the state/action/reward interface or
 narrow the self-healing claim. Passing this development gate does not itself
-support a paper claim and does not authorize seeds 61--80 or 41--60.
+count as final evidence and does not authorize seeds 61--80 or 41--60.

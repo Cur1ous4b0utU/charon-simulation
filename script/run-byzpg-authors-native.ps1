@@ -32,8 +32,6 @@ $version = $probe | ConvertFrom-Json
 $compatiblePython = $version.version[0] -eq 3 -and $version.version[1] -eq 8
 $dependencyProbe = $null
 try {
-    # Gym 0.23.1 prints its deprecation notice on stderr. Capture it separately so
-    # PowerShell's Stop policy does not turn a successful import probe into an error.
     $savedErrorActionPreference = $ErrorActionPreference
     $ErrorActionPreference = "Continue"
     $dependencyProbeLines = & $Python -c "import json,numpy,torch,gym; print(json.dumps({'numpy':numpy.__version__,'torch':torch.__version__,'gym':gym.__version__}))" 2>$null

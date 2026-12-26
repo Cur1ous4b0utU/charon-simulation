@@ -1,8 +1,3 @@
-/**
- * @module roundRobin
- * @description Weighted Round Robin relay selection (baseline algorithm).
- */
-
 let wrrIndex = 0;
 let expandedList = [];
 

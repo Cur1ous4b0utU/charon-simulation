@@ -1,9 +1,3 @@
-/**
- * @module echo_api
- * @description Web2 Oracle echo server for ZK-TLS attestation.
- * Watchtowers send metrics here, the server echoes them back over HTTPS,
- * allowing Reclaim Protocol to create a ZK-TLS proof of the data.
- */
 const express = require('express');
 const cors = require('cors');
 const app = express();

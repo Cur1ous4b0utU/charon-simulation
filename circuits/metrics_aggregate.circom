@@ -4,15 +4,6 @@ include "circomlib/circuits/bitify.circom";
 include "circomlib/circuits/comparators.circom";
 include "circomlib/circuits/poseidon.circom";
 
-/*
- * Fast Loop metrics aggregation circuit.
- *
- * Eight private telemetry samples are aggregated into four public integer
- * means. The sample commitment is domain-separated by the challenge statement,
- * relay, and epoch. The registry supplies the exact same public values while
- * verifying the proof, so the proof cannot be replayed for another challenge.
- */
-
 template MetricsAggregate() {
     var SAMPLE_COUNT = 8;
     var METRIC_COUNT = 4;
@@ -27,7 +18,6 @@ template MetricsAggregate() {
     signal input reportedSuccessRate;
     signal input sampleCommitment;
 
-    // samples[i] = [load, cost, latency, successRate]
     signal input samples[SAMPLE_COUNT][METRIC_COUNT];
     signal input salt;
 

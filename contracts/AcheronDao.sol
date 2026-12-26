@@ -3,12 +3,6 @@ pragma solidity ^0.8.24;
 
 import "./NewRelayRegistry.sol";
 
-/**
- * @title AcheronDAO
- * @notice Governance contract for the Charon routing network.
- * @dev Provides governor-controlled access to critical registry operations:
- *      relay registration/activation, watchtower whitelisting, weight updates.
- */
 contract AcheronDAO {
     NewRelayRegistry public registry;
     address public governor;

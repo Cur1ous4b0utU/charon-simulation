@@ -29,17 +29,6 @@ function denseModel(inputSize, hiddenUnits, outputSize, seedPrefix) {
     return model;
 }
 
-/**
- * Independently trained empirical constrained-SAC comparator.
- *
- * This is SAC-Lagrangian: twin reward critics, twin non-negative constraint-cost
- * critics whose estimates are clamped at zero in Bellman/actor objectives, and
- * a projected learned multiplier.  It deliberately inherits only
- * the actor/action machinery from CHARON's SAC implementation.  It consumes no
- * teacher, DAgger labels, federated/global checkpoint, MPC action, or DAO action.
- * The class supplies an empirical comparator; it does not establish a formal
- * safe-RL guarantee.
- */
 class SACLagrangianAgent extends SACResidualAgentV28 {
     constructor(config = {}) {
         super(config);
@@ -171,9 +160,6 @@ class SACLagrangianAgent extends SACResidualAgentV28 {
             const blended = targets.map((tensor, index) => tf.tidy(() => tensor
                 .mul(1 - this.targetPolyakTau).add(sources[index].mul(this.targetPolyakTau))));
             targetModel.setWeights(blended);
-            // Match tfjs-layers ownership semantics used by the reward critics:
-            // getWeights() views remain model-owned, while only the new blended
-            // tensors are caller-owned and must be disposed here.
             blended.forEach(tensor => tensor.dispose());
         };
         update(this.targetCostQ1, this.costQ1);

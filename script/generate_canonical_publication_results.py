@@ -1,11 +1,4 @@
 #!/usr/bin/env python3
-"""Build the fail-closed CHARON V2.9.4 result package and publication figures.
-
-This script intentionally consumes only the canonical evidence paths declared
-below.  Historical DQN, FedAvg, VDF, and superseded SAC development runs are
-not eligible inputs.
-"""
-
 from __future__ import annotations
 
 import csv
@@ -170,7 +163,6 @@ def scenario1(rows, results):
         stats.append((policy, mean, low, high))
         add_row(rows, 1, "mean constrained utility", policy, len(values), mean, low, high,
                 "SYNTHETIC_COMMON_ROUTING_WORKLOAD")
-    # Panel (a): the primary, one-time locked final comparison (seeds 41--60).
     primary_order = ["Static ACHERON", "Causal MPC", "Periodic DAO", "Event DAO"]
     primary_keys = ["clean_vs_retuned_static", "clean_vs_causal_mpc", "clean_vs_periodic_dao", "clean_vs_event_dao"]
     primary = [final["bootstraps"][key] for key in primary_keys]
@@ -189,7 +181,6 @@ def scenario1(rows, results):
         add_row(rows, 1, "primary paired constrained-utility difference", f"CHARON - {label}", 120,
                 item["mean"], item["low"], item["high"], "LOCKED_ONE_TIME_FINAL_EVALUATION")
 
-    # Panel (b): deliberately labelled secondary protocol abstractions.
     x = np.arange(len(order))
     means = np.array([item[1] for item in stats])
     secondary_labels = ["CHARON", "ACHERON", "LZ-inspired\n(sim.)", "zkB-inspired\n(sim.)"]

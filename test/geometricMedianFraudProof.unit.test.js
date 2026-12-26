@@ -3,6 +3,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const {
+    DISTANCE_FLOOR,
     MODEL_SIZE, NUM_BLOCKS, NUM_WORKERS, WEIGHT_SCALE,
     buildMerkleTree, distanceTrace, integerSqrt, inverseDistanceWeight,
     merklePath, roundedFedAvg, roundedWeightedCoordinate,
@@ -23,7 +24,7 @@ test("integer square root and inverse-distance floor relations are exact", () =>
         assert.ok(root * root <= value);
         assert.ok((root + 1n) * (root + 1n) > value);
         const result = inverseDistanceWeight(value);
-        const denominator = result.distance === 0n ? 1n : result.distance;
+        const denominator = result.distance < DISTANCE_FLOOR ? DISTANCE_FLOOR : result.distance;
         assert.ok(result.inverseWeight * denominator <= WEIGHT_SCALE);
         assert.ok((result.inverseWeight + 1n) * denominator > WEIGHT_SCALE);
     }

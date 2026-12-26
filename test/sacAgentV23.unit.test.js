@@ -99,8 +99,6 @@ test("continuous oracle can add the exact off-grid current vector as a hold acti
         config: v23Config, includeCurrentHold: true });
     const hold = result.isExactHold ? result : null;
     assert.ok(result.candidateId === -1 || hold === null);
-    // Inspecting all candidates through the standalone helper verifies that
-    // the exact current vector is admitted even when it is absent from grid targets.
     const standalone = delayMatchedContinuousOracle({ workload, decisionIndex: 0,
         currentWeights: current, availability: {}, candidateTargets: [[20,20,20,20,20]],
         config: v23Config, includeCurrentHold: true });

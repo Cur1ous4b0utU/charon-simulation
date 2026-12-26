@@ -67,8 +67,7 @@ $sourceFiles = @(
     "circuits\proof.circom",
     "package.json",
     "package-lock.json",
-    "REPRODUCE.md",
-    "IMPLEMENTATION_REVISION_REPORT.md"
+    "REPRODUCE.md"
 )
 foreach ($relative in $sourceFiles) {
     $source = Join-Path $projectRoot $relative
@@ -90,8 +89,6 @@ foreach ($entry in $included) {
     }
 }
 
-# Fail closed if a shareable text artifact contains a common secret assignment
-# or a Hardhat private-key banner.
 $secretPattern = '(?i)(MY_PRIVATE_KEY|WATCHTOWER_PRIVATE_KEY|RELAYER_KEY_ON_RC\d+|RECLAIM_SECRET)\s*=|Private Key\s*:'
 $secretHits = @()
 foreach ($entry in $included) {

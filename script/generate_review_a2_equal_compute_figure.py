@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-"""Generate the manuscript-ready Review A2 compute/utility frontier."""
-
 from __future__ import annotations
 
 import json

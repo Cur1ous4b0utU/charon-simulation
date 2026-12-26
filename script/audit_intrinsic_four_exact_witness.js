@@ -1,9 +1,5 @@
 "use strict";
 
-// Reconstructs the terminal clean federation transition from the persisted
-// Phase-11 local tensors.  This is deliberately an audit, not training: it
-// never samples an environment, changes an actor, or writes into Phase-11.
-
 const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
@@ -79,9 +75,6 @@ function main() {
         rows.push(vector);
     }
 
-    // This duplicates the final clean transition in train_v286_federated_sac:
-    // the anchor is retained for provenance; rows 1..30 are aggregated with
-    // the predeclared joint actor+Q1+Q2, ten-iteration Weiszfeld operator.
     const aggregate = aggregateFlat(rows.slice(metadata.workerRowStart), "geometric_median",
         { iterations: 10, tolerance: 1e-6 });
     const aggregateActor = aggregate.slice(0, frozen.actorParameterCount);

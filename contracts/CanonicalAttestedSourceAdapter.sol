@@ -8,11 +8,6 @@ interface ICanonicalAttestedLifecycleRouter {
     function failRoute(bytes32 routeDecisionHash, bytes32 messageId, bytes32 failureHash) external;
 }
 
-/// @title CanonicalAttestedSourceAdapter
-/// @notice Source-chain adapter for the canonical CHARON route lifecycle.
-/// @dev Destination facts are accepted only after a fixed reporter quorum signs
-///      chain-, contract-, message-, and stage-specific attestations. This is an
-///      explicit threshold-attested trust profile, not a destination light client.
 contract CanonicalAttestedSourceAdapter {
     bytes32 public constant MESSAGE_DOMAIN = keccak256("CHARON_E2C_MESSAGE_V1");
     bytes32 public constant SOURCE_DOMAIN = keccak256("CHARON_E2C_SOURCE_RECEIPT_V1");

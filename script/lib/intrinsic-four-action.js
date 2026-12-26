@@ -4,9 +4,6 @@ const INTRINSIC_DIMENSION = 4;
 const MAUT_DIMENSION = 5;
 const BASIS_ID = "helmert_zero_sum_5x4_v1";
 
-// The first four columns of the normalized Helmert matrix.  Column j has
-// j + 1 identical positive entries, one compensating negative entry, and
-// zeros thereafter.  Hence B^T B = I_4 and 1^T B = 0 by construction.
 const BASIS = Array.from({ length: MAUT_DIMENSION }, () =>
     Array(INTRINSIC_DIMENSION).fill(0));
 for (let column = 0; column < INTRINSIC_DIMENSION; column++) {
@@ -66,8 +63,6 @@ function covarianceAndEigenvalues(rows) {
         Array.from({ length: INTRINSIC_DIMENSION }, (_, right) => rows.reduce((sum, row) =>
             sum + (row[left] - mean[left]) * (row[right] - mean[right]), 0) / denominator));
 
-    // Symmetric Jacobi diagonalization is deterministic and sufficient for the
-    // four-dimensional audit matrix; no external numerical dependency is used.
     const matrix = covariance.map(row => [...row]);
     for (let sweep = 0; sweep < 64; sweep++) {
         let p = 0; let q = 1; let largest = 0;

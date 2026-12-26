@@ -83,7 +83,6 @@ $sourceFiles = @(
     "script\freeze-zktls-evidence.ps1",
     "test\zktlsBenchmark.unit.test.js",
     "ZKTLS_ENGINEERING_REPORT.md",
-    "IMPLEMENTATION_REVISION_REPORT.md",
     "REPRODUCE.md",
     "package.json"
 )

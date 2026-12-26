@@ -1,10 +1,5 @@
 "use strict";
 
-/**
- * Canonical E2C public-testnet evidence collector.
- * Safe default: preflight only. --send authorizes the routed experiment and
- * requires a fresh run ID. Deployment is handled separately.
- */
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");

@@ -2,8 +2,6 @@
 
 const { keccak256, solidityPackedKeccak256, toBeHex, toUtf8Bytes, zeroPadValue } = require("ethers");
 
-// RSA-2048 from the retired RSA Factoring Challenge. Its factorization is not
-// known; using it avoids introducing an author-held trapdoor in this prototype.
 const RSA_2048_MODULUS = BigInt(
     "0xc7970ceedcc3b0754490201a7aa613cd73911081c790f5f1a8726f463550bb5b" +
     "7ff0db8e1ea1189ec72f93d1650011bd721aeeacc2acde32a04107f0648c2813" +
@@ -90,7 +88,6 @@ function deriveChallengePrime(seed, delay, output) {
         ["bytes32", "bytes32", "uint256", "bytes"],
         [CHALLENGE_DOMAIN, seedBytes32, delayNumber, outputHex]
     );
-    // A 255-bit challenge leaves headroom for the deterministic next-prime scan.
     let candidate = (BigInt(digest) >> 1n) | (1n << 254n) | 1n;
     for (let attempts = 0; attempts < MAX_HASH_TO_PRIME_STEPS; attempts += 1) {
         if (isProbablePrime(candidate)) return { prime: candidate, attempts: attempts + 1 };

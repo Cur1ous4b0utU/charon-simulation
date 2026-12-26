@@ -204,9 +204,6 @@ async function main() {
 
     const floatActorFile = config.sourceEvidence.floatActorFile
         ? path.join(sourceDir, config.sourceEvidence.floatActorFile) : null;
-    // The Phase-11 terminal source stores all final local vectors rather than
-    // a duplicate aggregate file. Reconstruct it deterministically when that
-    // is the declared source, then bind it to the exact-witness audit above.
     const floatActor = floatActorFile && fs.existsSync(floatActorFile)
         ? readFloat64(floatActorFile, a.actorParameters)
         : aggregateFlat(workerFloats, "geometric_median", { iterations: a.weiszfeldIterations, tolerance: 1e-6 })
@@ -218,7 +215,6 @@ async function main() {
     }
     const rms = Math.sqrt(squared / a.actorParameters);
 
-    // Check sample values are canonical in the field in both directions.
     for (const worker of [0, 7, 29]) for (const coordinate of [0, 1, a.liveParameters - 1]) {
         const value = workerModels[worker][coordinate];
         if (decodeSignedInt64(encodeSignedInt64(value)) !== value) throw new Error("Signed field round-trip failure");

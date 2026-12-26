@@ -298,9 +298,6 @@ function summarize(rows) {
     const post = shiftStep === null ? rows : rows.filter(row => row.step >= shiftStep);
     const lastArrival = Number(rows.at(-1).arrival_time_ms);
     const lastCompletion = Math.max(...rows.map(row => Number(row.completion_time_ms)));
-    // Synthetic traces start at time zero. Use a common time origin and include
-    // the terminal drain so short runs cannot report throughput_ratio > 1 from
-    // mismatched (n versus n-1) boundary conventions.
     const actualOfferedTps = rows.length * 1000 / Math.max(1, lastArrival);
     const successful = rows.reduce((sum, row) => sum + Number(row.success), 0);
     const achievedThroughputTps = successful * 1000 / Math.max(1, lastCompletion);

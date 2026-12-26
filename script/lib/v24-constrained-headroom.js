@@ -117,7 +117,6 @@ function moveTowardWeights(current, target, maxDelta, bounds) {
     if (maxDifference <= maxDelta + 1e-12) return projectedTarget;
     const alpha = maxDelta / maxDifference;
     const moved = current.map((value, index) => value + alpha * (projectedTarget[index] - value));
-    // Both endpoints lie in a convex bounded simplex, so the interpolation is valid.
     return moved;
 }
 
@@ -364,13 +363,6 @@ function cloneAccounting(accounting) {
     };
 }
 
-/**
- * Non-causal but feasible development oracle. For each possible target it
- * evaluates the complete realized remainder while preserving the current
- * queue, common outcome draws, one-epoch activation, bounded simplex and rate
- * limit. The winning constant-target continuation is a feasible witness, not
- * a mathematical upper bound on every possible dynamic policy.
- */
 function hindsightPersistentTarget(context) {
     const { protocol, workload, currentWeights, accounting, nextAvailableAt, candidates, controllerState } = context;
     const unique = new Map();
@@ -460,11 +452,6 @@ function expectedContinuationScore(context, target) {
         - penalties.reliabilityShortfallArea * reliabilityShortfallSum / n;
 }
 
-/**
- * Non-causal telemetry witness with outcome randomness integrated out. Future
- * request metadata and relay telemetry are visible, but successDrawByRelay is
- * never read. It isolates structural/telemetry headroom from outcome hindsight.
- */
 function expectedTelemetryPersistentTarget(context) {
     const unique = new Map();
     for (const target of [...context.candidates, context.currentWeights]) {
@@ -552,11 +539,6 @@ function empiricalForecastBlockScore(context, target, samples) {
         - penalties.reliabilityShortfallArea * reliabilityShortfall / count;
 }
 
-/**
- * Causal safe-policy-improvement controller. It uses only already observed
- * telemetry and changes target only when the uncertainty-adjusted candidate
- * score clears the exact-hold score by a frozen development-tuned margin.
- */
 function safeEmpiricalMpcTarget(context) {
     const cfg = context.controllerState.empiricalConfig;
     if (!cfg) throw new Error("safe empirical MPC requires controllerState.empiricalConfig");

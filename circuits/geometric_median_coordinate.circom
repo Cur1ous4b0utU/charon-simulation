@@ -2,7 +2,6 @@ pragma circom 2.0.0;
 
 include "geometric_median_common.circom";
 
-/* Proves one rounded fixed-point Weiszfeld coordinate update. */
 template GeometricMedianCoordinateTransition() {
     var NUM_WORKERS = 30;
     var MODEL_SIZE = 62218;

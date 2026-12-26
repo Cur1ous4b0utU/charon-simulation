@@ -14,10 +14,9 @@ $sourceRoots = @("contracts", "circuits", "script", "test", "configs", "zktls-be
 $cryptoRoots = @("build/zkp")
 $rootSourceNames = @(
     "package.json", "package-lock.json", "hardhat.config.js", "requirements.txt",
-    "REPRODUCE.md", "IMPLEMENTATION_REVISION_REPORT.md", "SCENARIO1_FRL_HELDOUT_REPORT.md",
+    "REPRODUCE.md", "SCENARIO1_FRL_HELDOUT_REPORT.md",
     "SCENARIO3_ENGINEERING_REPORT.md", "SCENARIO6_EXPERIMENT_REPORT.md", "ZKTLS_ENGINEERING_REPORT.md",
-    "Author Clarifications.md", "CLAIM_MATRIX.md", "PUBLICATION_EVIDENCE_MAP.md",
-    "PACKAGE_MAP.md", "artifact-manifest.json", "manuscript/CHARON_REVISED_MANUSCRIPT.md",
+    "artifact-manifest.json",
     "metrics/scenario1_4system_comparison/gen.py", "metrics/scenario2_security/gen.py",
     "metrics/scenario3_zkml_gas/gen.py", "metrics/scenario4_timescale/gen.py",
     "metrics/scenario5_convergence/gen.py", "metrics/scenario6_weight_recovery/gen.py"

@@ -1,7 +1,3 @@
-/**
- * Seed the freshly deployed local routing registry with explicit synthetic
- * telemetry so the SC->RC prover has eligible relays before the first E2E send.
- */
 const fs = require("fs");
 const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, "../.env") });

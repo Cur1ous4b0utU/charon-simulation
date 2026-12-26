@@ -1,16 +1,3 @@
-/**
- * Charon Cross-Chain Transaction Sender
- *
- * Sends cross-chain messages from Source Chain (Base Sepolia) → SourceApp contract.
- * The Prover SC→RC pipeline will pick these up, batch them with ZKP,
- * select optimal relay via AI, and forward to Destination Chain.
- *
- * Usage:
- *   node script/send_cross_chain.js                     # Send 1 message
- *   node script/send_cross_chain.js 10                  # Send 10 messages
- *   node script/send_cross_chain.js 100 --burst         # Burst 100 messages (fast)
- *   node script/send_cross_chain.js 5 --watch           # Send 5 and watch pipeline
- */
 const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, '../.env') });
 const { ethers } = require("ethers");
@@ -26,7 +13,6 @@ async function main() {
     const isWatch = args.includes('--watch');
     const DELAY = isBurst ? 500 : 3000;
 
-    // Setup
     const prov = new ethers.JsonRpcProvider(process.env.BASE_SEPOLIA_RPC_URL);
     const signer = new ethers.Wallet(process.env.MY_PRIVATE_KEY, prov);
     const srcApp = new ethers.Contract(process.env.SOURCE_APP_ADDRESS, SourceABI, signer);
@@ -106,7 +92,6 @@ async function main() {
             console.log(`   🔔 ContextSent: nonce=${nonce} from=${from.slice(0,10)}...`);
         });
 
-        // Keep process alive
         await new Promise(() => {});
     }
 }

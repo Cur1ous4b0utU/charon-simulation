@@ -11,10 +11,6 @@ Figures:
 - `q1_gate_external_evidence`: empirical gate trade-off and public-trace perturbation sensitivity.
 - `final_statistical_evidence`: final control/gate/robustness figure, generated separately and including both rate-4 and rate-8 MPC.
 
-Terminology for manuscript integration: use `Federated Controller Construction`
-in Fig. 1, report Fig. 8 chart values as percentages, and label the associated
-table column `Mean disagreement (fraction)`.
-
 Engineering outcomes for arithmetic, challenger lifecycle, necessity binding,
 ACHERON overlap, and resource accounting are emitted as exact tables rather
 than PASS/BOUND dashboards.

@@ -98,7 +98,6 @@ function normalizedDirection(models, anchor, attackers) {
     return { direction, honestMedianNorm: median(honestNorms) };
 }
 
-// Honest-scale directional poisoning: not a distant coordinate outlier.
 function normalizedAttack(models, anchor, attackerIndices, scale = 1) {
     const { length, attackers } = assertInputs(models, anchor, attackerIndices);
     if (!(scale > 0) || !Number.isFinite(scale)) throw new RangeError("normalized attack scale must be positive and finite");
@@ -108,7 +107,6 @@ function normalizedAttack(models, anchor, attackerIndices, scale = 1) {
     return replaceAttackers(models, attackers, malicious);
 }
 
-// Colluding updates remain below the median honest update norm.
 function lowNormCollusion(models, anchor, attackerIndices, scale = 0.5) {
     const { length, attackers } = assertInputs(models, anchor, attackerIndices);
     if (!(scale > 0 && scale < 1) || !Number.isFinite(scale)) {

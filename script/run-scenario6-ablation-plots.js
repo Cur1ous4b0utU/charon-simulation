@@ -7,10 +7,6 @@ const path = require("path");
 const root = path.resolve(__dirname, "..");
 const candidates = [];
 if (process.env.CHARON_PYTHON) candidates.push(process.env.CHARON_PYTHON);
-if (process.platform === "win32" && process.env.USERPROFILE) {
-    candidates.push(path.join(process.env.USERPROFILE, ".cache", "codex-runtimes",
-        "codex-primary-runtime", "dependencies", "python", "python.exe"));
-}
 candidates.push("python");
 let selected = null;
 for (const executable of [...new Set(candidates)]) {

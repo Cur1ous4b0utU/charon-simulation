@@ -1,0 +1,77 @@
+[
+ {
+  "test": "combined substitution before proposal",
+  "accepted": 0,
+  "of": 20
+ },
+ {
+  "test": "combined substitution at selection",
+  "accepted": 0,
+  "of": 20
+ },
+ {
+  "test": "weights of one epoch with snapshot of another",
+  "accepted": 0,
+  "of": 20
+ },
+ {
+  "test": "relay other than the ranked one",
+  "accepted": 0,
+  "of": 20
+ },
+ {
+  "test": "dispatch by another caller",
+  "accepted": 0,
+  "of": 20
+ },
+ {
+  "test": "confirmation from the adapter of another relay",
+  "accepted": 0,
+  "of": 20
+ },
+ {
+  "test": "destination evidence from an outsider",
+  "accepted": 0,
+  "of": 20
+ },
+ {
+  "test": "destination evidence before source confirmation",
+  "accepted": 0,
+  "of": 20
+ },
+ {
+  "test": "destination evidence for another message",
+  "accepted": 0,
+  "of": 20
+ },
+ {
+  "test": "CONTROL honest route completes",
+  "accepted": 20,
+  "of": 20
+ },
+ {
+  "test": "OUTSIDE fabricated receipt from the authorized adapter itself",
+  "accepted": 20,
+  "of": 20
+ },
+ {
+  "test": "collusive weights, challenged",
+  "accepted": 0,
+  "of": 20
+ },
+ {
+  "test": "OUTSIDE collusive weights, nobody challenges",
+  "accepted": 20,
+  "of": 20
+ },
+ {
+  "test": "CONTROL honest proposal survives a policy challenge",
+  "accepted": 20,
+  "of": 20
+ },
+ {
+  "test": "honest proposal cancelled by a made-up opening",
+  "accepted": 0,
+  "of": 20
+ }
+]

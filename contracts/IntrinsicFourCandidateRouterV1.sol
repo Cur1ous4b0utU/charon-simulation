@@ -7,8 +7,6 @@ interface IIntrinsicFourRelayAdapterV1 {
     function dispatch(bytes32 routeDecisionHash, bytes32 payloadHash) external returns (bytes32 messageId);
 }
 
-/// @title IntrinsicFourCandidateRouterV1
-/// @notice Binds a finalized intrinsic-four policy decision to a complete candidate snapshot and adapter.
 contract IntrinsicFourCandidateRouterV1 {
     enum RouteStatus { None, Selected, Dispatched, SourceConfirmed, DestinationExecuted, DestinationFinalized, Failed }
     int256 public constant SCALE = 1_000_000_000;

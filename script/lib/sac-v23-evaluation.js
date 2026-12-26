@@ -3,13 +3,6 @@
 const { rolloutExpectedAction } = require("./scenario1-v2-audit");
 const { assertWeights, smoothTargetWeights } = require("./controller-v23");
 
-/**
- * Development-only continuous-action oracle. It receives the same causal
- * workload snapshot and queue as the evaluated controller. Every target is
- * smoothed first, and its expected return starts only after the exact declared
- * activation delay. It is a bounded candidate ceiling, not a future-seeing
- * physical oracle.
- */
 function delayMatchedContinuousOracle({
     workload,
     decisionIndex,

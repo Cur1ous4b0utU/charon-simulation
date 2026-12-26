@@ -1,0 +1,858 @@
+[
+ {
+  "scenario": "clean",
+  "policy": "refined_static",
+  "cells": 120,
+  "constrainedUtility": -0.08520880372785161,
+  "failureRate": 0.04133333333333331,
+  "unservedRate": 0.03490624999999999,
+  "meanE2eMs": 180.6170499162252,
+  "p95E2eMs": 375.0142839833313,
+  "meanCostGwei": 28.890310973958343,
+  "relaySwitchRate": 0.48050865124035885,
+  "meanL1Move": 0
+ },
+ {
+  "scenario": "clean",
+  "policy": "acheron_equal",
+  "cells": 120,
+  "constrainedUtility": -0.10334623065342127,
+  "failureRate": 0.040713541666666665,
+  "unservedRate": 0.03490624999999999,
+  "meanE2eMs": 185.88617387880313,
+  "p95E2eMs": 437.21732529582385,
+  "meanCostGwei": 31.003578979166676,
+  "relaySwitchRate": 0.42859599749843647,
+  "meanL1Move": 0,
+  "minusStatic": {
+   "difference": -0.01813742692556972,
+   "lower": -0.020135022445876616,
+   "upper": -0.016284403168076216
+  }
+ },
+ {
+  "scenario": "clean",
+  "policy": "acheron_security",
+  "cells": 120,
+  "constrainedUtility": -0.10494183419951451,
+  "failureRate": 0.040604166666666684,
+  "unservedRate": 0.03490624999999999,
+  "meanE2eMs": 178.50831240635506,
+  "p95E2eMs": 418.1503220666656,
+  "meanCostGwei": 31.772624286458324,
+  "relaySwitchRate": 0.4227485928705443,
+  "meanL1Move": 0,
+  "minusStatic": {
+   "difference": -0.01973303047166295,
+   "lower": -0.02220609403396913,
+   "upper": -0.017262237273174046
+  }
+ },
+ {
+  "scenario": "clean",
+  "policy": "acheron_cost",
+  "cells": 120,
+  "constrainedUtility": -4.692337188448167,
+  "failureRate": 0.04144270833333334,
+  "unservedRate": 0.03490624999999999,
+  "meanE2eMs": 4213.652054354816,
+  "p95E2eMs": 18778.00120454378,
+  "meanCostGwei": 22.339165234375,
+  "relaySwitchRate": 0.20375234521575986,
+  "meanL1Move": 0,
+  "minusStatic": {
+   "difference": -4.607128384720316,
+   "lower": -5.241972861155356,
+   "upper": -3.990677051367348
+  }
+ },
+ {
+  "scenario": "clean",
+  "policy": "acheron_fitted",
+  "cells": 120,
+  "constrainedUtility": -0.07634292253427873,
+  "failureRate": 0.04108333333333334,
+  "unservedRate": 0.03490624999999999,
+  "meanE2eMs": 158.1446817766411,
+  "p95E2eMs": 307.36358670416666,
+  "meanCostGwei": 29.645709604166672,
+  "relaySwitchRate": 0.49605482593287487,
+  "meanL1Move": 0,
+  "minusStatic": {
+   "difference": 0.008865881193572837,
+   "lower": 0.007160998832773209,
+   "upper": 0.010673728340584084
+  }
+ },
+ {
+  "scenario": "clean",
+  "policy": "fitted_bounded",
+  "cells": 120,
+  "constrainedUtility": -0.08131098461409067,
+  "failureRate": 0.04084895833333333,
+  "unservedRate": 0.03490624999999999,
+  "meanE2eMs": 159.0577282993497,
+  "p95E2eMs": 328.1212961000065,
+  "meanCostGwei": 30.747584796875007,
+  "relaySwitchRate": 0.47288930581613525,
+  "meanL1Move": 0,
+  "minusStatic": {
+   "difference": 0.0038978191137608907,
+   "lower": 0.0015277614430110867,
+   "upper": 0.00635143575467047
+  }
+ },
+ {
+  "scenario": "clean",
+  "policy": "search_d1",
+  "cells": 120,
+  "constrainedUtility": -0.0808264614681823,
+  "failureRate": 0.04109374999999999,
+  "unservedRate": 0.03490624999999999,
+  "meanE2eMs": 173.9374305867977,
+  "p95E2eMs": 364.11683236665806,
+  "meanCostGwei": 29.651091302083334,
+  "relaySwitchRate": 0.47425995413800315,
+  "meanL1Move": 1.9353333333333333,
+  "minusStatic": {
+   "difference": 0.004382342259669282,
+   "lower": 0.0026973929891722544,
+   "upper": 0.0063823438874990365
+  }
+ },
+ {
+  "scenario": "clean",
+  "policy": "search_d2",
+  "cells": 120,
+  "constrainedUtility": -0.07933402267008764,
+  "failureRate": 0.041197916666666654,
+  "unservedRate": 0.03490624999999999,
+  "meanE2eMs": 170.11554626614688,
+  "p95E2eMs": 360.83279192917746,
+  "meanCostGwei": 30.313079187499987,
+  "relaySwitchRate": 0.46644256827183644,
+  "meanL1Move": 4.249777777777779,
+  "minusStatic": {
+   "difference": 0.005874781057763924,
+   "lower": 0.003790138565582439,
+   "upper": 0.008332895545200834
+  }
+ },
+ {
+  "scenario": "clean",
+  "policy": "search_d4",
+  "cells": 120,
+  "constrainedUtility": -0.07167876808032972,
+  "failureRate": 0.04095312499999999,
+  "unservedRate": 0.03490624999999999,
+  "meanE2eMs": 166.76180401020926,
+  "p95E2eMs": 361.073863337497,
+  "meanCostGwei": 31.10100222395834,
+  "relaySwitchRate": 0.4575046904315197,
+  "meanL1Move": 6.795222222222224,
+  "minusStatic": {
+   "difference": 0.013530035647521888,
+   "lower": 0.010992739925437813,
+   "upper": 0.016368878041776013
+  }
+ },
+ {
+  "scenario": "clean",
+  "policy": "search_d8",
+  "cells": 120,
+  "constrainedUtility": -0.06561418936492674,
+  "failureRate": 0.04084895833333334,
+  "unservedRate": 0.03490624999999999,
+  "meanE2eMs": 165.25620892033936,
+  "p95E2eMs": 366.4686158645791,
+  "meanCostGwei": 31.61487024999999,
+  "relaySwitchRate": 0.45359078590785934,
+  "meanL1Move": 7.963333333333336,
+  "minusStatic": {
+   "difference": 0.01959461436292484,
+   "lower": 0.01641302503976839,
+   "upper": 0.023318997058330987
+  }
+ },
+ {
+  "scenario": "clean",
+  "policy": "search_d16",
+  "cells": 120,
+  "constrainedUtility": -0.06538967551925537,
+  "failureRate": 0.04089062500000001,
+  "unservedRate": 0.03490624999999999,
+  "meanE2eMs": 165.07834015656329,
+  "p95E2eMs": 366.16778336249234,
+  "meanCostGwei": 31.612175322916666,
+  "relaySwitchRate": 0.45371586408171793,
+  "meanL1Move": 7.972222222222225,
+  "minusStatic": {
+   "difference": 0.019819128208596215,
+   "lower": 0.016649025155506748,
+   "upper": 0.02340312284229782
+  }
+ },
+ {
+  "scenario": "clean",
+  "policy": "charon_d4_b12-38",
+  "cells": 2400,
+  "constrainedUtility": -0.07270917402898723,
+  "failureRate": 0.04090442708333284,
+  "unservedRate": 0.0349062500000001,
+  "meanE2eMs": 165.3867065860532,
+  "p95E2eMs": 358.89012006739966,
+  "meanCostGwei": 31.307227399739585,
+  "relaySwitchRate": 0.45322415051073667,
+  "meanL1Move": 4.427910877930426,
+  "minusStatic": {
+   "difference": 0.012499629698864256,
+   "lower": 0.010074712937974626,
+   "upper": 0.015125856331359003
+  },
+  "minus_acheron_equal": {
+   "difference": 0.030637056624433973,
+   "lower": 0.028697937233713874,
+   "upper": 0.03280143220426748
+  },
+  "minus_acheron_security": {
+   "difference": 0.03223266017052721,
+   "lower": 0.030292847752958423,
+   "upper": 0.034200668588957185
+  },
+  "minus_acheron_cost": {
+   "difference": 4.61962801441918,
+   "lower": 3.9996371518739493,
+   "upper": 5.267393585413747
+  },
+  "minus_acheron_fitted": {
+   "difference": 0.0036337485052914207,
+   "lower": 0.001582437898290417,
+   "upper": 0.005650505433449094
+  },
+  "minus_fitted_bounded": {
+   "difference": 0.008601810585103365,
+   "lower": 0.006640359735977647,
+   "upper": 0.010540492061116085
+  },
+  "minus_search_d4": {
+   "difference": -0.0010304059486576287,
+   "lower": -0.0025083504167872635,
+   "upper": 0.0005121260671640417
+  }
+ },
+ {
+  "scenario": "clean",
+  "policy": "charon_d1_b12-38",
+  "cells": 2400,
+  "constrainedUtility": -0.08126712411464201,
+  "failureRate": 0.041043749999999546,
+  "unservedRate": 0.0349062500000001,
+  "meanE2eMs": 174.5512107696545,
+  "p95E2eMs": 364.2830121501054,
+  "meanCostGwei": 29.553624848697922,
+  "relaySwitchRate": 0.4747157077340007,
+  "meanL1Move": 1.1623199228049046,
+  "minusStatic": {
+   "difference": 0.003941679613209659,
+   "lower": 0.0026309572537261978,
+   "upper": 0.005356770628636282
+  }
+ },
+ {
+  "scenario": "clean",
+  "policy": "charon_d2_b12-38",
+  "cells": 2400,
+  "constrainedUtility": -0.07870057100389466,
+  "failureRate": 0.04102838541666637,
+  "unservedRate": 0.0349062500000001,
+  "meanE2eMs": 169.99546850851445,
+  "p95E2eMs": 358.64376768396176,
+  "meanCostGwei": 30.23436535442705,
+  "relaySwitchRate": 0.46668490723368716,
+  "meanL1Move": 2.2898090525289847,
+  "minusStatic": {
+   "difference": 0.0065082327239567835,
+   "lower": 0.004827719493980825,
+   "upper": 0.00838111658225478
+  }
+ },
+ {
+  "scenario": "clean",
+  "policy": "charon_d8_b12-38",
+  "cells": 2400,
+  "constrainedUtility": -0.06415570047301712,
+  "failureRate": 0.040662499999999276,
+  "unservedRate": 0.0349062500000001,
+  "meanE2eMs": 165.9272010938201,
+  "p95E2eMs": 377.3900127073954,
+  "meanCostGwei": 32.22811724661456,
+  "relaySwitchRate": 0.4380896914738377,
+  "meanL1Move": 7.7533355013973715,
+  "minusStatic": {
+   "difference": 0.02105310325483438,
+   "lower": 0.018626152541803484,
+   "upper": 0.0234610074782911
+  }
+ },
+ {
+  "scenario": "clean",
+  "policy": "charon_d4_b8-44",
+  "cells": 2400,
+  "constrainedUtility": -0.07293124940076877,
+  "failureRate": 0.040948958333332904,
+  "unservedRate": 0.0349062500000001,
+  "meanE2eMs": 164.4873233504347,
+  "p95E2eMs": 356.59968539771097,
+  "meanCostGwei": 31.423415372135388,
+  "relaySwitchRate": 0.4538526683343749,
+  "meanL1Move": 4.607061582007822,
+  "minusStatic": {
+   "difference": 0.012277554327082723,
+   "lower": 0.010035862983453778,
+   "upper": 0.014717494290543967
+  }
+ },
+ {
+  "scenario": "clean",
+  "policy": "charon_d4_b5-60",
+  "cells": 2400,
+  "constrainedUtility": -0.0730257754176835,
+  "failureRate": 0.04094531249999956,
+  "unservedRate": 0.0349062500000001,
+  "meanE2eMs": 164.46994029413023,
+  "p95E2eMs": 356.564953743024,
+  "meanCostGwei": 31.43035099661455,
+  "relaySwitchRate": 0.45389227642276314,
+  "meanL1Move": 4.613444732124887,
+  "minusStatic": {
+   "difference": 0.012183028310167862,
+   "lower": 0.01002475824507209,
+   "upper": 0.014698394485752091
+  }
+ },
+ {
+  "scenario": "clean",
+  "policy": "charon_d4_b15-30",
+  "cells": 2400,
+  "constrainedUtility": -0.07685066255961645,
+  "failureRate": 0.040752343749999594,
+  "unservedRate": 0.0349062500000001,
+  "meanE2eMs": 169.95098404589723,
+  "p95E2eMs": 379.36405112500177,
+  "meanCostGwei": 31.47817659583341,
+  "relaySwitchRate": 0.442514331874088,
+  "meanL1Move": 4.078099655284529,
+  "minusStatic": {
+   "difference": 0.0083581411682351,
+   "lower": 0.006384920594156589,
+   "upper": 0.01041748765146476
+  }
+ },
+ {
+  "scenario": "outage",
+  "policy": "refined_static",
+  "cells": 120,
+  "constrainedUtility": -0.28297479140236687,
+  "failureRate": 0.05140104166666668,
+  "unservedRate": 0.04502604166666667,
+  "meanE2eMs": 176.33653812750117,
+  "p95E2eMs": 375.61603716667827,
+  "meanCostGwei": 30.837290416666658,
+  "relaySwitchRate": 0.470622263914947,
+  "meanL1Move": 0
+ },
+ {
+  "scenario": "outage",
+  "policy": "acheron_equal",
+  "cells": 120,
+  "constrainedUtility": -0.3082690534448721,
+  "failureRate": 0.05069791666666665,
+  "unservedRate": 0.04502604166666667,
+  "meanE2eMs": 179.61288547073028,
+  "p95E2eMs": 438.2162483250032,
+  "meanCostGwei": 33.534397557291676,
+  "relaySwitchRate": 0.42108088388576204,
+  "meanL1Move": 0,
+  "minusStatic": {
+   "difference": -0.025294262042505327,
+   "lower": -0.028232670272831724,
+   "upper": -0.02249783031643562
+  }
+ },
+ {
+  "scenario": "outage",
+  "policy": "acheron_security",
+  "cells": 120,
+  "constrainedUtility": -0.31256282046449546,
+  "failureRate": 0.05044270833333333,
+  "unservedRate": 0.04502604166666667,
+  "meanE2eMs": 171.93234042000074,
+  "p95E2eMs": 417.75373078540605,
+  "meanCostGwei": 34.47269203645833,
+  "relaySwitchRate": 0.416437356681259,
+  "meanL1Move": 0,
+  "minusStatic": {
+   "difference": -0.029588029062128686,
+   "lower": -0.0336838452083142,
+   "upper": -0.025738110174069573
+  }
+ },
+ {
+  "scenario": "outage",
+  "policy": "acheron_cost",
+  "cells": 120,
+  "constrainedUtility": -4.481473327385274,
+  "failureRate": 0.05186458333333332,
+  "unservedRate": 0.04502604166666667,
+  "meanE2eMs": 3795.0060827445022,
+  "p95E2eMs": 17103.04612014586,
+  "meanCostGwei": 24.08719124479166,
+  "relaySwitchRate": 0.1975557640191786,
+  "meanL1Move": 0,
+  "minusStatic": {
+   "difference": -4.1984985359829095,
+   "lower": -4.793079578742773,
+   "upper": -3.643407287624511
+  }
+ },
+ {
+  "scenario": "outage",
+  "policy": "acheron_fitted",
+  "cells": 120,
+  "constrainedUtility": -0.27498677888064,
+  "failureRate": 0.05113541666666664,
+  "unservedRate": 0.04502604166666667,
+  "meanE2eMs": 154.9849010571101,
+  "p95E2eMs": 313.11164885416684,
+  "meanCostGwei": 31.465406109375,
+  "relaySwitchRate": 0.48620491974150526,
+  "meanL1Move": 0,
+  "minusStatic": {
+   "difference": 0.00798801252172689,
+   "lower": 0.00586401340551198,
+   "upper": 0.01052465357434285
+  }
+ },
+ {
+  "scenario": "outage",
+  "policy": "fitted_bounded",
+  "cells": 120,
+  "constrainedUtility": -0.28259825410180434,
+  "failureRate": 0.05088020833333332,
+  "unservedRate": 0.04502604166666667,
+  "meanE2eMs": 154.5993280873444,
+  "p95E2eMs": 331.56065165833814,
+  "meanCostGwei": 32.87367199479167,
+  "relaySwitchRate": 0.4645194913487597,
+  "meanL1Move": 0,
+  "minusStatic": {
+   "difference": 0.0003765373005624592,
+   "lower": -0.0022029231955948267,
+   "upper": 0.003187750465290215
+  }
+ },
+ {
+  "scenario": "outage",
+  "policy": "search_d4",
+  "cells": 120,
+  "constrainedUtility": -0.269929615902152,
+  "failureRate": 0.050874999999999976,
+  "unservedRate": 0.04502604166666667,
+  "meanE2eMs": 164.75994520002732,
+  "p95E2eMs": 368.26504473333915,
+  "meanCostGwei": 32.90741325520833,
+  "relaySwitchRate": 0.4506253908692931,
+  "meanL1Move": 6.685444444444445,
+  "minusStatic": {
+   "difference": 0.013045175500214778,
+   "lower": 0.009593428583379091,
+   "upper": 0.016803107068319827
+  }
+ },
+ {
+  "scenario": "outage",
+  "policy": "charon_d4_b12-38",
+  "cells": 2400,
+  "constrainedUtility": -0.2722778788325223,
+  "failureRate": 0.05087317708333241,
+  "unservedRate": 0.045026041666666676,
+  "meanE2eMs": 160.8123126581715,
+  "p95E2eMs": 360.88498397677375,
+  "meanCostGwei": 33.483964377083375,
+  "relaySwitchRate": 0.44475687929956165,
+  "meanL1Move": 4.397540031615013,
+  "minusStatic": {
+   "difference": 0.010696912569844931,
+   "lower": 0.00790768072790091,
+   "upper": 0.014234804290866545
+  },
+  "minus_acheron_equal": {
+   "difference": 0.03599117461235025,
+   "lower": 0.03242935726344141,
+   "upper": 0.039909789893173626
+  },
+  "minus_acheron_security": {
+   "difference": 0.040284941631973596,
+   "lower": 0.03638352111245577,
+   "upper": 0.04438350804013104
+  },
+  "minus_acheron_cost": {
+   "difference": 4.209195448552753,
+   "lower": 3.6614847149977403,
+   "upper": 4.801194185390777
+  },
+  "minus_acheron_fitted": {
+   "difference": 0.0027089000481180263,
+   "lower": 0.000623634541391521,
+   "upper": 0.004813677247397694
+  },
+  "minus_fitted_bounded": {
+   "difference": 0.01032037526928246,
+   "lower": 0.008023473140866284,
+   "upper": 0.012789028039307473
+  },
+  "minus_search_d4": {
+   "difference": -0.0023482629303698626,
+   "lower": -0.00524062387556272,
+   "upper": 0.0003824220869177791
+  }
+ },
+ {
+  "scenario": "congestion",
+  "policy": "refined_static",
+  "cells": 120,
+  "constrainedUtility": -0.1771430234919339,
+  "failureRate": 0.04135937499999998,
+  "unservedRate": 0.03490624999999999,
+  "meanE2eMs": 251.59704526974014,
+  "p95E2eMs": 846.8850228416669,
+  "meanCostGwei": 31.252660958333344,
+  "relaySwitchRate": 0.47583906608296866,
+  "meanL1Move": 0
+ },
+ {
+  "scenario": "congestion",
+  "policy": "acheron_equal",
+  "cells": 120,
+  "constrainedUtility": -0.20239583105991651,
+  "failureRate": 0.040604166666666656,
+  "unservedRate": 0.03490624999999999,
+  "meanE2eMs": 254.51584648885466,
+  "p95E2eMs": 906.2393017229158,
+  "meanCostGwei": 34.000852953125005,
+  "relaySwitchRate": 0.4244579945799459,
+  "meanL1Move": 0,
+  "minusStatic": {
+   "difference": -0.025252807567982816,
+   "lower": -0.028429707620716987,
+   "upper": -0.022250274847725016
+  }
+ },
+ {
+  "scenario": "congestion",
+  "policy": "acheron_security",
+  "cells": 120,
+  "constrainedUtility": -0.20686643219895748,
+  "failureRate": 0.04038541666666666,
+  "unservedRate": 0.03490624999999999,
+  "meanE2eMs": 246.5898294752345,
+  "p95E2eMs": 887.4974802916598,
+  "meanCostGwei": 34.968050458333344,
+  "relaySwitchRate": 0.4191109026474879,
+  "meanL1Move": 0,
+  "minusStatic": {
+   "difference": -0.029723408707023825,
+   "lower": -0.033902422215768856,
+   "upper": -0.02574384632868993
+  }
+ },
+ {
+  "scenario": "congestion",
+  "policy": "acheron_cost",
+  "cells": 120,
+  "constrainedUtility": -33.44601213184047,
+  "failureRate": 0.04172916666666668,
+  "unservedRate": 0.03490624999999999,
+  "meanE2eMs": 29256.460179916,
+  "p95E2eMs": 139461.73048315203,
+  "meanCostGwei": 22.558341333333328,
+  "relaySwitchRate": 0.20126120491974145,
+  "meanL1Move": 0,
+  "minusStatic": {
+   "difference": -33.26886910834854,
+   "lower": -41.59610870380892,
+   "upper": -26.27465161195989
+  }
+ },
+ {
+  "scenario": "congestion",
+  "policy": "acheron_fitted",
+  "cells": 120,
+  "constrainedUtility": -0.1690691375452262,
+  "failureRate": 0.04103645833333333,
+  "unservedRate": 0.03490624999999999,
+  "meanE2eMs": 229.71075132817722,
+  "p95E2eMs": 787.2872301041698,
+  "meanCostGwei": 31.94327013020834,
+  "relaySwitchRate": 0.4898165520116741,
+  "meanL1Move": 0,
+  "minusStatic": {
+   "difference": 0.008073885946707538,
+   "lower": 0.006098155024460117,
+   "upper": 0.010453731742320626
+  }
+ },
+ {
+  "scenario": "congestion",
+  "policy": "fitted_bounded",
+  "cells": 120,
+  "constrainedUtility": -0.17682665791968866,
+  "failureRate": 0.04079687500000002,
+  "unservedRate": 0.03490624999999999,
+  "meanE2eMs": 229.16577628546892,
+  "p95E2eMs": 806.0567119833297,
+  "meanCostGwei": 33.369045260416655,
+  "relaySwitchRate": 0.4676568688763811,
+  "meanL1Move": 0,
+  "minusStatic": {
+   "difference": 0.0003163655722451084,
+   "lower": -0.0023731545186425553,
+   "upper": 0.0031044701012017954
+  }
+ },
+ {
+  "scenario": "congestion",
+  "policy": "search_d4",
+  "cells": 120,
+  "constrainedUtility": -0.16391639148498174,
+  "failureRate": 0.040890625,
+  "unservedRate": 0.03490624999999999,
+  "meanE2eMs": 239.8457284278914,
+  "p95E2eMs": 842.1633248437619,
+  "meanCostGwei": 33.36882313020833,
+  "relaySwitchRate": 0.45430998540754625,
+  "meanL1Move": 6.824333333333331,
+  "minusStatic": {
+   "difference": 0.01322663200695206,
+   "lower": 0.009935981409897456,
+   "upper": 0.016730858891580373
+  }
+ },
+ {
+  "scenario": "congestion",
+  "policy": "charon_d4_b12-38",
+  "cells": 2400,
+  "constrainedUtility": -0.1657272905642744,
+  "failureRate": 0.04077682291666609,
+  "unservedRate": 0.0349062500000001,
+  "meanE2eMs": 235.9352578517668,
+  "p95E2eMs": 833.5124822712529,
+  "meanCostGwei": 33.92988658906248,
+  "relaySwitchRate": 0.44886595789034744,
+  "meanL1Move": 4.413751504911883,
+  "minusStatic": {
+   "difference": 0.011415732927659412,
+   "lower": 0.008572613650370098,
+   "upper": 0.014888014575507574
+  },
+  "minus_acheron_equal": {
+   "difference": 0.03666854049564223,
+   "lower": 0.03295066420250274,
+   "upper": 0.04073700739175261
+  },
+  "minus_acheron_security": {
+   "difference": 0.04113914163468321,
+   "lower": 0.03707176002110508,
+   "upper": 0.045381557513099316
+  },
+  "minus_acheron_cost": {
+   "difference": 33.28028484127623,
+   "lower": 26.318218978936653,
+   "upper": 41.407252386622005
+  },
+  "minus_acheron_fitted": {
+   "difference": 0.0033418469809518726,
+   "lower": 0.0012570847909488788,
+   "upper": 0.005480297195919495
+  },
+  "minus_fitted_bounded": {
+   "difference": 0.011099367355414294,
+   "lower": 0.008579047372401553,
+   "upper": 0.013739432071843593
+  },
+  "minus_search_d4": {
+   "difference": -0.0018108990792926514,
+   "lower": -0.00458465335752983,
+   "upper": 0.0007872938922118959
+  }
+ },
+ {
+  "scenario": "fee_spike",
+  "policy": "refined_static",
+  "cells": 120,
+  "constrainedUtility": -0.1273374180172045,
+  "failureRate": 0.04128125000000001,
+  "unservedRate": 0.03490624999999999,
+  "meanE2eMs": 178.95743355242297,
+  "p95E2eMs": 374.20304535833174,
+  "meanCostGwei": 32.430729208333325,
+  "relaySwitchRate": 0.47983114446529107,
+  "meanL1Move": 0
+ },
+ {
+  "scenario": "fee_spike",
+  "policy": "acheron_equal",
+  "cells": 120,
+  "constrainedUtility": -0.15242722943936748,
+  "failureRate": 0.040614583333333336,
+  "unservedRate": 0.03490624999999999,
+  "meanE2eMs": 183.78973027138116,
+  "p95E2eMs": 435.7698344229313,
+  "meanCostGwei": 34.97002713020833,
+  "relaySwitchRate": 0.4315249114029603,
+  "meanL1Move": 0,
+  "minusStatic": {
+   "difference": -0.025089811422163055,
+   "lower": -0.02742229567910006,
+   "upper": -0.022916264985462186
+  }
+ },
+ {
+  "scenario": "fee_spike",
+  "policy": "acheron_security",
+  "cells": 120,
+  "constrainedUtility": -0.15631944499655825,
+  "failureRate": 0.04036458333333333,
+  "unservedRate": 0.03490624999999999,
+  "meanE2eMs": 175.83152752354226,
+  "p95E2eMs": 415.42312085623865,
+  "meanCostGwei": 35.886805598958325,
+  "relaySwitchRate": 0.42667292057535966,
+  "meanL1Move": 0,
+  "minusStatic": {
+   "difference": -0.028982026979353776,
+   "lower": -0.03218111872213954,
+   "upper": -0.025974396615490707
+  }
+ },
+ {
+  "scenario": "fee_spike",
+  "policy": "acheron_cost",
+  "cells": 120,
+  "constrainedUtility": -4.491252963961377,
+  "failureRate": 0.04166666666666666,
+  "unservedRate": 0.03490624999999999,
+  "meanE2eMs": 3944.1058099714264,
+  "p95E2eMs": 17530.509211127086,
+  "meanCostGwei": 25.593134432291663,
+  "relaySwitchRate": 0.20893266624973938,
+  "meanL1Move": 0,
+  "minusStatic": {
+   "difference": -4.363915545944174,
+   "lower": -4.982477574636714,
+   "upper": -3.805167871348768
+  }
+ },
+ {
+  "scenario": "fee_spike",
+  "policy": "acheron_fitted",
+  "cells": 120,
+  "constrainedUtility": -0.12008297060298473,
+  "failureRate": 0.041010416666666646,
+  "unservedRate": 0.03490624999999999,
+  "meanE2eMs": 156.0227942467194,
+  "p95E2eMs": 311.59939335625126,
+  "meanCostGwei": 33.15718019270835,
+  "relaySwitchRate": 0.491963727329581,
+  "meanL1Move": 0,
+  "minusStatic": {
+   "difference": 0.007254447414219829,
+   "lower": 0.00533226628567183,
+   "upper": 0.009463355182080625
+  }
+ },
+ {
+  "scenario": "fee_spike",
+  "policy": "fitted_bounded",
+  "cells": 120,
+  "constrainedUtility": -0.12736858022248207,
+  "failureRate": 0.04078645833333332,
+  "unservedRate": 0.03490624999999999,
+  "meanE2eMs": 156.92492424377662,
+  "p95E2eMs": 329.8788100083429,
+  "meanCostGwei": 34.46558696875,
+  "relaySwitchRate": 0.4734990619136962,
+  "meanL1Move": 0,
+  "minusStatic": {
+   "difference": -0.00003116220527759756,
+   "lower": -0.0022574447902010885,
+   "upper": 0.0023361139703510004
+  }
+ },
+ {
+  "scenario": "fee_spike",
+  "policy": "search_d4",
+  "cells": 120,
+  "constrainedUtility": -0.11446497236662245,
+  "failureRate": 0.04074479166666665,
+  "unservedRate": 0.03490624999999999,
+  "meanE2eMs": 168.13430983838649,
+  "p95E2eMs": 367.3780763041778,
+  "meanCostGwei": 34.34255904687502,
+  "relaySwitchRate": 0.46107984156764636,
+  "meanL1Move": 6.824777777777775,
+  "minusStatic": {
+   "difference": 0.012872445650582053,
+   "lower": 0.010110227431682602,
+   "upper": 0.015845293846855586
+  }
+ },
+ {
+  "scenario": "fee_spike",
+  "policy": "charon_d4_b12-38",
+  "cells": 2400,
+  "constrainedUtility": -0.11711898234875705,
+  "failureRate": 0.04074244791666595,
+  "unservedRate": 0.0349062500000001,
+  "meanE2eMs": 163.68711125807923,
+  "p95E2eMs": 359.03254984552575,
+  "meanCostGwei": 35.04881355182293,
+  "relaySwitchRate": 0.45518396914738396,
+  "meanL1Move": 4.404000525262004,
+  "minusStatic": {
+   "difference": 0.010218435668447544,
+   "lower": 0.007512534316190927,
+   "upper": 0.01340628199272642
+  },
+  "minus_acheron_equal": {
+   "difference": 0.03530824709061062,
+   "lower": 0.03222601952421956,
+   "upper": 0.03868457192818988
+  },
+  "minus_acheron_security": {
+   "difference": 0.039200462647801325,
+   "lower": 0.03591368392434595,
+   "upper": 0.04258043482394006
+  },
+  "minus_acheron_cost": {
+   "difference": 4.374133981612625,
+   "lower": 3.821068026325944,
+   "upper": 4.985839415507242
+  },
+  "minus_acheron_fitted": {
+   "difference": 0.0029639882542277186,
+   "lower": 0.000944683944148802,
+   "upper": 0.004970017726752197
+  },
+  "minus_fitted_bounded": {
+   "difference": 0.010249597873725147,
+   "lower": 0.007846521527544609,
+   "upper": 0.012718785355525912
+  },
+  "minus_search_d4": {
+   "difference": -0.002654009982134508,
+   "lower": -0.005196690083931295,
+   "upper": -0.00006398395108089323
+  }
+ }
+]

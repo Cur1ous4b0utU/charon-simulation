@@ -7,16 +7,12 @@ async function main() {
     console.log("  🎣 CHARON FISHERMAN (ZK-ML CHALLENGER)");
     console.log("==========================================\n");
 
-    const OMR_ADDRESS = process.env.OMR_ADDRESS || "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"; // Default hardhat 4th deploy
+    const OMR_ADDRESS = process.env.OMR_ADDRESS || "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0";
 
-    // Connect to contract
     const omr = await hre.ethers.getContractAt("OptimisticModelRegistry", OMR_ADDRESS);
     
-    // Get total proposals
     let proposalCount;
     try {
-        // We can get the ID by querying the proposals array directly or looking at the last emitted event.
-        // For simplicity, we just try to fetch proposal 0, 1, 2... until it fails to find the latest
         let i = 0;
         while(true) {
             try {
@@ -43,14 +39,13 @@ async function main() {
     console.log(`   Proposer: ${p.proposer}`);
     console.log(`   Status: ${p.status === 0n ? "PENDING" : p.status === 1n ? "CHALLENGED" : p.status === 2n ? "FINALIZED" : "CANCELLED"}`);
 
-    if (p.status !== 0n) { // PENDING = 0
+    if (p.status !== 0n) {
         console.log("\n❌ Proposal is not in PENDING state. Cannot challenge.");
         return;
     }
 
-    // Connect with a different signer (the fisherman)
     const signers = await hre.ethers.getSigners();
-    const fisherman = signers[1]; // Use account 1 as fisherman
+    const fisherman = signers[1];
 
     console.log(`\n🚀 Sending Challenge tx using Fisherman (${fisherman.address})...`);
     console.log("   Staking 0.1 ETH bond...");

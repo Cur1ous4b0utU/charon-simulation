@@ -12,8 +12,6 @@ param(
 $ErrorActionPreference = "Stop"
 Set-StrictMode -Version Latest
 
-# Managed Windows shells can expose both Path and PATH. Start-Process treats
-# those case-insensitive names as duplicate dictionary keys.
 $processPath = [Environment]::GetEnvironmentVariable("Path", "Process")
 [Environment]::SetEnvironmentVariable("PATH", $null, "Process")
 [Environment]::SetEnvironmentVariable("Path", $processPath, "Process")

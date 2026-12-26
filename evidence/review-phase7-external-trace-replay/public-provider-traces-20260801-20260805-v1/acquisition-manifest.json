@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "review-phase7-external-trace-replay-v1",
+  "runId": "public-provider-traces-20260801-20260805-v1",
+  "configPath": "configs/review-phase7-external-trace-replay-v1.json",
+  "configSha256": "3aebb367f8ff9ea8c350744db84263b4effc8ae3f4d7bdd263c9fac53d38f4c2",
+  "acquiredAtUtc": "2026-12-26T16:29:42.500Z",
+  "canonicalRecords": 7624,
+  "providerCounts": {
+    "hyperlane": 3427,
+    "layerzero": 4197
+  },
+  "canonicalJsonlSha256": "51715203f640c772d14aa76eca21d2edd7d67c0a4fce21f04891231757de7e70",
+  "duplicateCanonicalRecords": 0,
+  "rawPaginationDuplicatesRemoved": 1,
+  "outOfWindowCanonicalRecords": 0,
+  "rawPageCounts": {
+    "hyperlane": 35,
+    "layerzero": 317
+  },
+  "temporalWindow": {
+    "start": "2026-08-01T00:00:00.000Z",
+    "calibrationEnd": "2026-08-03T00:00:00.000Z",
+    "end": "2026-08-05T00:00:00.000Z"
+  },
+  "claimBoundary": {
+    "allowed": "temporal replay on independently measured public provider/path observations from the two named explorer APIs",
+    "notAllowed": [
+      "prospective production validation",
+      "causal effect of provider choice",
+      "comparative security validation",
+      "formal safe-RL guarantee",
+      "universal provider ranking",
+      "liquidity resilience"
+    ]
+  }
+}

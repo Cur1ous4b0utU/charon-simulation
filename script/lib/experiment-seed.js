@@ -10,9 +10,6 @@ function domainSeparatedSeed({ scenario, mode, seed, version = "v1" }) {
 
 function canonicalScenario6Seed(seed) {
     const label = String(seed);
-    // seedrandom 3.0.5 maps raw strings "1" and "11" to the same stream.
-    // Preserve every non-colliding legacy stream so existing seeds remain
-    // reproducible, and remap only the later duplicate in the canonical 1..20 set.
     return label === "11" ? "scenario6:canonical-seed:11:collision-fix-v2" : label;
 }
 

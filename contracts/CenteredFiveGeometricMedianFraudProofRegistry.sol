@@ -25,17 +25,6 @@ interface IGeometricMedianCoordinateVerifier {
     ) external view returns (bool);
 }
 
-/**
- * @notice Optimistic verification of the fixed-point deployment profile for
- * Charon's 30-worker, 62,732-parameter centered-five geometric-median federation.
- *
- * The contract does not assert bit-for-bit equivalence with the JavaScript
- * float64 training implementation. A proposal publishes the fixed-point
- * transcript roots and a DA commitment. During the challenge window any one
- * initialization coordinate, distance block, inverse-distance calculation,
- * or Weiszfeld coordinate transition can be challenged. An unavailable or
- * invalid transition cancels the proposal.
- */
 contract CenteredFiveGeometricMedianFraudProofRegistry {
     uint256 public constant MODEL_SIZE = 62_732;
     uint256 public constant NUM_WORKERS = 30;
@@ -206,9 +195,6 @@ contract CenteredFiveGeometricMedianFraudProofRegistry {
         if (msg.sender != proposal.proposer) revert NotProposer();
         bool valid = _verify(proposal, challenged, pA, pB, pC);
         if (valid) {
-            // A valid response defeats only this challenge. It must not
-            // finalize the whole transcript because another transition may
-            // still be invalid and challengeable during the original window.
             proposal.status = Status.PENDING;
             delete _challenges[proposalId];
             _pay(proposal.proposer, BOND);

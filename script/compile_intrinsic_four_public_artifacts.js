@@ -1,8 +1,5 @@
 "use strict";
 
-// Builds the three architecture-specific deployment artifacts without asking
-// Hardhat to download a compiler.  The generic Hyperlane/attested artifacts
-// remain the already-built canonical contracts in artifacts/contracts/.
 const fs = require("fs");
 const path = require("path");
 const solc = require("solc");

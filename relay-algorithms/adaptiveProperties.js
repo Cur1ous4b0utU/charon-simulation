@@ -1,13 +1,6 @@
-/**
- * @module adaptiveProperties
- * @description Adaptive weight computation for relay chain selection.
- * Computes dynamic weights based on relay health, load, latency, and gas metrics.
- */
+const ALPHA = 0.3;
+const GAMMA = 0.5;
 
-const ALPHA = 0.3;  // EMA smoothing factor
-const GAMMA = 0.5;  // Historical reliability weight
-
-// Track historical metrics per relay
 const relayHistory = {};
 
 function getOrCreateHistory(relayName) {
@@ -25,17 +18,11 @@ function getOrCreateHistory(relayName) {
     return relayHistory[relayName];
 }
 
-/**
- * Update EMA (Exponential Moving Average) for a metric
- */
 function updateEMA(prevEma, newValue) {
     if (prevEma === null) return newValue;
     return ALPHA * newValue + (1 - ALPHA) * prevEma;
 }
 
-/**
- * Record a new metrics snapshot for a relay
- */
 function recordMetrics(relayName, metrics) {
     const h = getOrCreateHistory(relayName);
     const { latency, load, gasPrice, success } = metrics;
@@ -45,21 +32,16 @@ function recordMetrics(relayName, metrics) {
     h.gasPriceHistory.push(gasPrice);
     h.successHistory.push(success ? 1 : 0);
 
-    // Keep last 100 entries
     if (h.latencyHistory.length > 100) h.latencyHistory.shift();
     if (h.loadHistory.length > 100) h.loadHistory.shift();
     if (h.gasPriceHistory.length > 100) h.gasPriceHistory.shift();
     if (h.successHistory.length > 100) h.successHistory.shift();
 
-    // Update EMAs
     h.emaLatency = updateEMA(h.emaLatency, latency);
     h.emaLoad = updateEMA(h.emaLoad, load);
     h.emaGas = updateEMA(h.emaGas, gasPrice);
 }
 
-/**
- * Calculate historical reliability score (0-1)
- */
 function getReliabilityScore(relayName) {
     const h = getOrCreateHistory(relayName);
     if (h.successHistory.length === 0) return 1.0;
@@ -67,10 +49,6 @@ function getReliabilityScore(relayName) {
     return recentSuccess.reduce((a, b) => a + b, 0) / recentSuccess.length;
 }
 
-/**
- * Compute adaptive weight for a relay based on current metrics
- * Higher weight = relay can handle more traffic
- */
 function computeWeight(relay) {
     if (!relay.healthy) return 0;
 
@@ -90,18 +68,12 @@ function computeWeight(relay) {
     return Math.max(1, Math.round(weight * 10));
 }
 
-/**
- * Calculate success rate for a relay
- */
 function calculateSuccessRate(relay) {
     if (relay.successRate !== undefined) return relay.successRate;
     if (relay.totalRequests === 0) return 1.0;
     return (relay.successCount || relay.totalRequests) / relay.totalRequests;
 }
 
-/**
- * Get latency trend (increasing/decreasing/stable)
- */
 function getLatencyTrend(relayName) {
     const h = getOrCreateHistory(relayName);
     if (h.latencyHistory.length < 5) return 'stable';

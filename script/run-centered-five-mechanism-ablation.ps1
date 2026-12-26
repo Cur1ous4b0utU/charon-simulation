@@ -23,9 +23,6 @@ function ConvertTo-NativeArgument([string]$Value) {
 }
 
 function Start-NodeProcess([string[]]$Arguments) {
-    # Avoid Windows PowerShell Start-Process failing when the inherited
-    # environment contains both Path and PATH. The child inherits this
-    # console, so parallel training progress remains visible.
     $info = [System.Diagnostics.ProcessStartInfo]::new()
     $info.FileName = (Get-Command node -ErrorAction Stop).Source
     $info.Arguments = (($Arguments | ForEach-Object { ConvertTo-NativeArgument $_ }) -join ' ')

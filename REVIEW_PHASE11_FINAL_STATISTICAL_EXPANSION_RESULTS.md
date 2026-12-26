@@ -44,9 +44,8 @@ The frozen secondary diagnostic was also unfavorable to CHARON:
 |---|---:|---:|
 | CHARON - objective-matched causal optimizer under equal simulator transitions | -0.005560 | [-0.006083, -0.005031] |
 
-The final manuscript therefore may not claim that the learned CHARON policy
-matches or beats the strongest evaluated causal optimization methods. Its
-supported performance claim is narrower: it improves over the frozen refined
+The learned CHARON policy therefore does not match or beat the strongest
+evaluated causal optimization methods. The supported result is narrower: it improves over the frozen refined
 static policy and the evaluated independent learned comparator on the
 predeclared workload family.
 

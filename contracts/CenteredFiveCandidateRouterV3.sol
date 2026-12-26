@@ -7,8 +7,6 @@ interface ICenteredFiveRelayAdapterV3 {
     function dispatch(bytes32 routeDecisionHash, bytes32 payloadHash) external returns (bytes32 messageId);
 }
 
-/// @title CenteredFiveCandidateRouterV3
-/// @notice Binds a finalized V3 policy decision to a complete candidate snapshot and adapter.
 contract CenteredFiveCandidateRouterV3 {
     enum RouteStatus { None, Selected, Dispatched, SourceConfirmed, DestinationExecuted, DestinationFinalized, Failed }
     int256 public constant SCALE = 1_000_000_000;

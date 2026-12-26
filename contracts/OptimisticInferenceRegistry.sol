@@ -3,10 +3,6 @@ pragma solidity ^0.8.24;
 
 import "./FixedPointInferenceVerifier.sol";
 
-/// @title OptimisticInferenceRegistry
-/// @notice Bonded challenge lifecycle for CHARON canonical fixed-point actor inference.
-/// @dev Revision 1 verifies neuron arithmetic and final tanh only. DA and MAUT projection
-///      verification are separate mandatory gates before a complete trust-closure claim.
 contract OptimisticInferenceRegistry {
     enum Status { None, Pending, Rejected, Finalized }
 

@@ -110,7 +110,7 @@ async function waitForRpc(url, child) {
         body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_chainId", params: [] })
       });
       if (response.ok) return;
-    } catch (_) { /* retry */ }
+    } catch (_) { }
     await new Promise((resolve) => setTimeout(resolve, 250));
   }
   throw new Error("Timed out waiting for the Phase-9 Hardhat JSON-RPC node");

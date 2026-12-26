@@ -1,4 +1,3 @@
-"""Render the final intrinsic-four federation dynamics with Miniconda Matplotlib."""
 from __future__ import annotations
 
 import csv

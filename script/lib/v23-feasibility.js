@@ -20,9 +20,6 @@ function setOptions(config) {
 }
 
 function causalObservation(workload, index, telemetryLagSteps) {
-    // Workload requests are immutable in these audit runners. With zero lag,
-    // the actual snapshot is exactly the causal observation, so cloning all
-    // relay objects would add substantial cost without changing semantics.
     return telemetryLagSteps === 0 ? workload.requests[index] : observationAt(workload, index, telemetryLagSteps);
 }
 

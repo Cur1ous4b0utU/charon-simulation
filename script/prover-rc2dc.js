@@ -1,7 +1,3 @@
-/**
- * Prover RC→DC: Listens for RelayedFromSource on all 10 local relays,
- * batches transactions, generates ZKP, sends to TargetReceiver on Ethereum Sepolia.
- */
 const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, '../.env') });
 const { ethers } = require("ethers");
@@ -23,7 +19,6 @@ const zkeyPath = path.join(__dirname, "../build/zkp/proof_final.zkey");
 const RelayABI = require("../artifacts/contracts/RelayRegistry.sol/RelayRegistry.json").abi;
 const TargetABI = require("../artifacts/contracts/TargetReceiver.sol/TargetReceiver.json").abi;
 
-// === DESTINATION CHAIN ===
 const destinationRpc = process.env.CHARON_DESTINATION_RPC_URL || process.env.ETHEREUM_SEPOLIA_RPC_URL;
 const dcProv = new ethers.JsonRpcProvider(destinationRpc);
 let dcSigner = null;
@@ -42,7 +37,6 @@ const METRICS_DIR = process.env.EXPERIMENT_OUTPUT_DIR
 const ACTIVE_RUN = (process.env.EXPERIMENT_RUN_ID || process.env.EXPERIMENT_SEED || "untracked").replace(/[^a-zA-Z0-9_-]/g, "_");
 const STAGE_LOGGER = createStageLogger("prover_rc2dc", METRICS_DIR, ACTIVE_RUN);
 
-// === RELAY CHAIN CONFIG ===
 const PORT_MAP = {
     RelayChain1:8545,RelayChain2:8546,RelayChain3:8547,
     RelayChain4:8553,RelayChain5:8554,RelayChain6:8566,
@@ -96,7 +90,6 @@ async function recoverAmbiguousDestinationSubmission(correlationKeys) {
     return null;
 }
 
-// === ZKP ===
 async function genProof(batch) {
     if(!poseidon) poseidon=await buildPoseidon();
     const F=poseidon.F, D=20;
@@ -127,7 +120,6 @@ async function genProof(batch) {
     };
 }
 
-// === PAD BATCH TO FIXED CIRCUIT SIZE ===
 function padBatch(rawBatch) {
     const padded = [...rawBatch];
     while (padded.length < BATCH_SIZE) {
@@ -171,7 +163,6 @@ async function submitDestinationBatchWithRetry({
     throw new Error(`Destination batch ${batchId} exhausted retries`);
 }
 
-// === PROCESS BATCH ===
 async function processBatch() {
     if(!txBuffer.length)return;
     const rawBatch = txBuffer.splice(0, BATCH_SIZE);
@@ -201,7 +192,6 @@ async function processBatch() {
             }catch(e){
                 const detailedReason = e.reason || (e.info && e.info.error && e.info.error.message) || e.shortMessage || e.message;
                 console.error("❌ DC send:", detailedReason, e.data ? `Data: ${e.data}` : "");
-                // Reset nonce from chain after any failure
                 globalNonce = await dcProv.getTransactionCount(dcSigner.address,"pending");
             }
         });
@@ -221,7 +211,6 @@ async function drainBuffer(forceAll = false) {
     }
 }
 
-// === MAIN ===
 async function main() {
     if (!destinationRpc) throw new Error("Missing destination RPC URL");
     if (!targetAddr) throw new Error("Missing destination TargetReceiver address");
@@ -245,8 +234,6 @@ async function main() {
             await prov.getNetwork();
             const reg=new ethers.Contract(addr,RelayABI,prov);
             reg.on("RelayedFromSource",(source,target,data,nonce)=>{
-                // Padding is identified by its zero source. Nonce 0 is a valid
-                // first SourceApp message and must continue through the pipeline.
                 if (source === ethers.ZeroAddress) return;
                 const key = messageCorrelationKey(data, nonce);
                 STAGE_LOGGER.write("relay_event_observed", { correlationKey: key, sourceNonce: nonce.toString(), relay: name });

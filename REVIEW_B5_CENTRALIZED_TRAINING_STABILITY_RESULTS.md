@@ -58,21 +58,13 @@ Across episode summaries, alpha ranges from 0.047173 to 0.100000. Final alpha ac
 
 ### Utility and actor-degeneracy diagnostics
 
-The median across-seed mean constrained utility changes from 0.067369 in the early trained window to 0.124112 in the late window. The broad episode-level range reflects the training curriculum and scheduled workload regimes; it should not be presented as a monotone learning curve.
+The median across-seed mean constrained utility changes from 0.067369 in the early trained window to 0.124112 in the late window. The broad episode-level range reflects the training curriculum and scheduled workload regimes; it is not a monotone learning curve. Critic error does not decrease monotonically, and the data give no theoretical convergence guarantee.
 
 All 20 retained actors have distinct SHA-256 hashes. The minimum intrinsic-action covariance eigenvalue across seeds is 0.147536, and sampled policy entropy ranges from 1.306037 to 1.835876 nats (median 1.670488). These checks do not indicate a degenerate common actor or collapsed intrinsic action dimension.
 
-## Manuscript-ready interpretation
-
-Suggested compact result text:
-
-> Across the 20 retained centralized training seeds, all 50,020 gradient-update records and 4,000 episode records remained finite. Twin-critic losses and TD errors remained bounded without numerical divergence. The automatically tuned entropy temperature decreased from 0.1 to a final median of 0.0477 and never reached its configured bounds. The 20 selected actors remained distinct and retained non-degenerate intrinsic-action covariance. These observations characterize empirical numerical stability; they do not constitute a theoretical convergence guarantee.
-
-Do not write that critic error monotonically decreases or that training theoretically converges. The data do not support those stronger statements.
-
 ## Figure and exact data
 
-- Manuscript PDF: `assets/current/q1_centralized_training_stability.pdf`
+- Figure PDF: `assets/current/q1_centralized_training_stability.pdf`
 - Preview PNG: `assets/current/q1_centralized_training_stability.png`
 - Figure source data: `assets/current/q1_centralized_training_stability.csv`
 - Caption/provenance: `assets/current/q1_centralized_training_stability.README.md`

@@ -2,7 +2,7 @@
 
 ## Status and purpose
 
-This protocol addresses two reviewer concerns without changing Phase 11/11A, retraining the final CHARON actors, or consuming validation/final seeds 901--940:
+This protocol addresses two questions without changing Phase 11/11A, retraining the final CHARON actors, or consuming validation/final seeds 901--940:
 
 1. recent robust-FRL methods must be confronted with explicit implementation lineage; and
 2. Byzantine robustness must be evaluated with poisoned aggregates feeding back into later training rounds.
@@ -90,10 +90,10 @@ Only after the diagnostic evidence passes integrity/potency review, run the pred
 
 `-Resume` skips completed condition/seed outputs. An incomplete condition directory is never overwritten because an exact replay-buffer/optimizer checkpoint is not currently serialized; archive that isolated directory before rerunning only that condition.
 
-Smoke tests use separate seeds and run IDs and do not authorize manuscript claims.
+Smoke tests use separate seeds and run IDs and are not evidence.
 
 ## Allowed interpretation
 
 The closure can support only empirical statements for the named attacks, corruption levels, timing schedules, participation rates, local-episode counts, Non-IID regimes, and independently implemented baselines. It does not establish a formal federated-training guarantee, universal Byzantine robustness, an exact continuous-action ByzPG reproduction, or author validation of either adapted comparator.
 
-Consequently, this protocol substantially strengthens but does not literally close a demand for an exact or author-validated recent robust-FRL implementation in the CHARON domain. That stronger requirement remains dependent on compatible author code or external author validation. Manuscript language must say exactly which native reproduction, port, and independent implementation were evaluated.
+Consequently, this protocol does not provide an exact or author-validated recent robust-FRL implementation in the CHARON domain. That would require compatible author code or external author validation.

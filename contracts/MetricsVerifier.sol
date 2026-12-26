@@ -1,10 +1,4 @@
 // SPDX-License-Identifier: GPL-3.0
-/*
-    MetricsVerifier - Groth16 verifier for metrics data integrity proofs.
-    Verifies that watchtower-reported metrics (load, cost, successRate) are genuine
-    via Poseidon hash commitment + ZK proof.
-    1 public signal = poseidonHash(load, cost, successRate, salt)
-*/
 pragma solidity >=0.7.0 <0.9.0;
 
 contract MetricsVerifier {

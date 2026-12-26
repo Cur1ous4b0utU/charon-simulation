@@ -1,10 +1,4 @@
 #!/usr/bin/env python3
-"""Generate the final held-out statistical evidence figure and summary table.
-
-The generator reads only the frozen canonical gate and its raw policy/robustness
-tables. Visible figure text deliberately omits internal phase and release names.
-"""
-
 from __future__ import annotations
 
 import argparse

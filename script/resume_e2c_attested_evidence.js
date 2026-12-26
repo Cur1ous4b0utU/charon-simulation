@@ -1,13 +1,5 @@
 "use strict";
 
-/**
- * Resume an interrupted canonical E2C public-testnet evidence run.
- *
- * This command never creates another snapshot or inference proposal. It
- * recovers those immutable values from the existing checkpoint and chain,
- * checkpoints every newly submitted transaction before waiting for a receipt,
- * and treats already-completed lifecycle transitions as idempotent success.
- */
 const fs = require("fs");
 const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, "../.env") });
@@ -121,8 +113,6 @@ async function recoverSubmittedStage(provider, state, operation, save, metadata 
 async function recoverEventReceipt(contract, filter, provider, fromBlock, operation, state, save) {
     if (findTransaction(state, operation)) return;
     const latest = await provider.getBlockNumber();
-    // Alchemy's free tier limits eth_getLogs to ten blocks. Search forward in
-    // bounded windows and stop as soon as the unique lifecycle event appears.
     let recovered = null;
     for (let start = fromBlock; start <= latest && !recovered; start += 10) {
         const events = await contract.queryFilter(filter, start, Math.min(start + 9, latest));

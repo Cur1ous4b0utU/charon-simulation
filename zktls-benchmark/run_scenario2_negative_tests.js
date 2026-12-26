@@ -101,8 +101,6 @@ async function main() {
     const rng = seedrandom(seed);
     for (let i = 0; i < fuzzCount; i++) {
         const mutated = clone(base); const signatureValue = mutated.signatures[0];
-        // Mutate r/s only. The last byte is the recovery id and alternate encodings
-        // can recover the same signer without changing the signed message.
         const position = 2 + Math.floor(rng() * (signatureValue.length - 4));
         mutated.signatures[0] = flipHex(signatureValue, position);
         cases.push(await evaluate(`fuzz_signature_${String(i + 1).padStart(3, "0")}`, mutated));

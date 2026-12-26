@@ -64,8 +64,6 @@ while ($pending.Count -gt 0 -or $active.Count -gt 0) {
             $remaining += $job
             continue
         }
-        # With redirected output, Windows PowerShell may expose a null ExitCode
-        # until WaitForExit has completed the asynchronous stream drain.
         $job.Process.WaitForExit()
         $job.Process.Refresh()
         $exitCode = $job.Process.ExitCode
@@ -81,9 +79,6 @@ while ($pending.Count -gt 0 -or $active.Count -gt 0) {
                 $artifactComplete = $false
             }
         }
-        # The canonical completion artifact is the authoritative result. Some
-        # Windows PowerShell versions return a null ExitCode for processes with
-        # redirected streams even after successful completion.
         if (-not $artifactComplete) {
             Write-Host "Seed $($job.Seed) failed; stderr tail:"
             if (Test-Path -LiteralPath $job.Stderr) { Get-Content -LiteralPath $job.Stderr -Tail 30 }

@@ -1,5 +1,3 @@
-"""Plot the post-final V2.9.5 component ablation without changing its statistics."""
-
 from __future__ import annotations
 
 import argparse
@@ -70,9 +68,6 @@ def main() -> None:
     ax.grid(axis="y", alpha=0.25)
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.23), ncol=3, frameon=False)
 
-    # FedAvg collapses by roughly two orders of magnitude for two attacks.
-    # Preserve that full scale while making the geometric-median near-zero
-    # effects and confidence intervals readable in a transparent inset.
     zoom = ax.inset_axes([0.39, 0.42, 0.57, 0.30])
     zoom.axhline(0, color="#222222", linewidth=0.8)
     for variant, color, offset in zip(variants, colors, offsets):
@@ -95,7 +90,7 @@ def main() -> None:
     completion = json.loads((source / "complete.json").read_text(encoding="utf-8"))
     environment_seeds = len(completion["environmentSeeds"])
     cells_per_seed = workload_cells // max(1, environment_seeds)
-    scope = "Pilot/schema check; not manuscript evidence." if summary.get("pilot") else "Secondary explanatory evidence."
+    scope = "Pilot/schema check; not final evidence." if summary.get("pilot") else "Secondary explanatory evidence."
     fig.text(0.5, 0.012,
              f"{model_seeds} model seeds x {environment_seeds} fresh environment seeds x {cells_per_seed} cells; "
              "points are paired means, "

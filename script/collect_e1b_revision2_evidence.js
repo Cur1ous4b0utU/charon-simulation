@@ -40,8 +40,6 @@ async function main() {
         "e1b-optimistic-inference-local-02", "data-availability-artifact.json")));
     if (!fs.existsSync(actorFile) || !fs.existsSync(sourceArtifactFile)) throw new Error("Missing E0 actor or E1B source artifact");
     const model = readJson(actorFile); const sourceArtifact = readJson(sourceArtifactFile);
-    // The revision-1 DA artifact stores canonical Q=1e9 integers, whereas
-    // buildInferenceTrace accepts the original finite observation values.
     const observation = sourceArtifact.observation.map(value => Number(value) / Number(SCALE));
     const trace = buildInferenceTrace(model, observation);
     const availability = buildAvailabilityArtifact(model, trace);

@@ -3,8 +3,6 @@ pragma solidity ^0.8.24;
 
 import "./IntrinsicFourTrustVerifierV1.sol";
 
-/// @title IntrinsicFourTrustRegistryV1
-/// @notice Optimistic intrinsic-four statement registry with replay protection and reveal-or-slash DA.
 contract IntrinsicFourTrustRegistryV1 {
     enum Status { None, Pending, Rejected, Finalized }
     enum AvailabilityStatus { None, Pending, Responded, Expired }

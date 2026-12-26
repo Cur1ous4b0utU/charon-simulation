@@ -1,0 +1,651 @@
+{
+ "start": [
+  12,
+  36,
+  24,
+  12,
+  16
+ ],
+ "means": {
+  "static": {
+   "constrainedUtility": -0.08520880372785154,
+   "meanBaseUtility": 0.42612011038650655,
+   "costBudgetOvershoot": 0,
+   "riskBudgetExcess": 0.06857060486330915,
+   "meanLatencyViolation": 0.13214294989826608,
+   "meanCostViolation": 0.2730101069775318,
+   "meanLoadViolation": 0.06420871253924225,
+   "meanReliabilityShortfall": 0.035763990114583324,
+   "meanSecurityShortfall": 0.03490625,
+   "aggregateOperationalViolation": 0.6086026143929326,
+   "failureRate": 0.04133333333333331,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 180.6170499162252,
+   "p95E2eMs": 375.0142839833314,
+   "meanCostGwei": 28.890310973958343
+  },
+  "mpc_E2": {
+   "constrainedUtility": -0.08066644951319138,
+   "meanBaseUtility": 0.4301705747364782,
+   "costBudgetOvershoot": 0.0002540549407197763,
+   "riskBudgetExcess": 0.06836405964655724,
+   "meanLatencyViolation": 0.11660801133226407,
+   "meanCostViolation": 0.2900582862570212,
+   "meanLoadViolation": 0.06294821527328912,
+   "meanReliabilityShortfall": 0.03575187603645829,
+   "meanSecurityShortfall": 0.03490625,
+   "aggregateOperationalViolation": 0.6088907534863097,
+   "failureRate": 0.04095312500000002,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 170.31655599731857,
+   "p95E2eMs": 349.02407810001296,
+   "meanCostGwei": 29.54768790625001
+  },
+  "mpc_E4": {
+   "constrainedUtility": -0.07373275632200298,
+   "meanBaseUtility": 0.434303065425811,
+   "costBudgetOvershoot": 0.0011746167327235065,
+   "riskBudgetExcess": 0.06827509348976933,
+   "meanLatencyViolation": 0.100285384485607,
+   "meanCostViolation": 0.3019758754332235,
+   "meanLoadViolation": 0.059715671186859935,
+   "meanReliabilityShortfall": 0.03570623060416667,
+   "meanSecurityShortfall": 0.03490625,
+   "aggregateOperationalViolation": 0.60203912193235,
+   "failureRate": 0.04083854166666668,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 161.68347332515688,
+   "p95E2eMs": 333.7023827541681,
+   "meanCostGwei": 30.510850921875008
+  },
+  "mpc_E8": {
+   "constrainedUtility": -0.0738042264281121,
+   "meanBaseUtility": 0.4343575036505239,
+   "costBudgetOvershoot": 0.0011649303884979693,
+   "riskBudgetExcess": 0.06825813579848052,
+   "meanLatencyViolation": 0.10053875352419363,
+   "meanCostViolation": 0.30218735168041466,
+   "meanLoadViolation": 0.059769611916306364,
+   "meanReliabilityShortfall": 0.03570504454687498,
+   "meanSecurityShortfall": 0.03490625,
+   "aggregateOperationalViolation": 0.6025300778547681,
+   "failureRate": 0.04080729166666667,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 161.78273408093816,
+   "p95E2eMs": 333.68751268124777,
+   "meanCostGwei": 30.500458854166666
+  },
+  "mpc_E16": {
+   "constrainedUtility": -0.07179526862900268,
+   "meanBaseUtility": 0.4335245387677302,
+   "costBudgetOvershoot": 0.0008138786887943411,
+   "riskBudgetExcess": 0.06827935384448608,
+   "meanLatencyViolation": 0.10087315980163665,
+   "meanCostViolation": 0.2937407553921126,
+   "meanLoadViolation": 0.05981983975694482,
+   "meanReliabilityShortfall": 0.03570698097916665,
+   "meanSecurityShortfall": 0.03490625,
+   "aggregateOperationalViolation": 0.5941402184631409,
+   "failureRate": 0.04090104166666668,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 164.1947504071101,
+   "p95E2eMs": 340.4056953624985,
+   "meanCostGwei": 30.34467388020834
+  },
+  "mpc_E24": {
+   "constrainedUtility": -0.07135724448572933,
+   "meanBaseUtility": 0.4331818222869182,
+   "costBudgetOvershoot": 0.0007585583780930794,
+   "riskBudgetExcess": 0.06822641588011581,
+   "meanLatencyViolation": 0.10267884483565246,
+   "meanCostViolation": 0.2900837590898575,
+   "meanLoadViolation": 0.059851628533614545,
+   "meanReliabilityShortfall": 0.03572134908854165,
+   "meanSecurityShortfall": 0.03490625,
+   "aggregateOperationalViolation": 0.5922268058058753,
+   "failureRate": 0.04092708333333335,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 165.39161074440167,
+   "p95E2eMs": 342.4013372875187,
+   "meanCostGwei": 30.259061437499998
+  },
+  "mpc_Efull": {
+   "constrainedUtility": -0.06816858288716117,
+   "meanBaseUtility": 0.4360843958964922,
+   "costBudgetOvershoot": 0.0013311446174739496,
+   "riskBudgetExcess": 0.06812871082633382,
+   "meanLatencyViolation": 0.09005300530221905,
+   "meanCostViolation": 0.30451736012225494,
+   "meanLoadViolation": 0.05782365622514531,
+   "meanReliabilityShortfall": 0.035691826286458325,
+   "meanSecurityShortfall": 0.03490625,
+   "aggregateOperationalViolation": 0.5924519533798855,
+   "failureRate": 0.04085416666666667,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 159.1215223287769,
+   "p95E2eMs": 345.7688592166688,
+   "meanCostGwei": 31.941978432291688
+  },
+  "mpc_rate8": {
+   "constrainedUtility": -0.058964740971119624,
+   "meanBaseUtility": 0.43596268724600756,
+   "costBudgetOvershoot": 0.0015234994610449075,
+   "riskBudgetExcess": 0.06825822636822453,
+   "meanLatencyViolation": 0.07947619184453769,
+   "meanCostViolation": 0.2871172970523456,
+   "meanLoadViolation": 0.057866102285570785,
+   "meanReliabilityShortfall": 0.035699258666666664,
+   "meanSecurityShortfall": 0.03490625,
+   "aggregateOperationalViolation": 0.5648468256783902,
+   "failureRate": 0.040770833333333326,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 159.4272312868238,
+   "p95E2eMs": 356.27215435209104,
+   "meanCostGwei": 32.48010706250002
+  },
+  "search_rate4": {
+   "constrainedUtility": -0.07140249288813508,
+   "meanBaseUtility": 0.4333305189969776,
+   "costBudgetOvershoot": 0.0006641704269410742,
+   "riskBudgetExcess": 0.06829229167061726,
+   "meanLatencyViolation": 0.0976654909265795,
+   "meanCostViolation": 0.2957929042654512,
+   "meanLoadViolation": 0.059279105688518643,
+   "meanReliabilityShortfall": 0.035709734479166665,
+   "meanSecurityShortfall": 0.03490625,
+   "aggregateOperationalViolation": 0.5923099474572744,
+   "failureRate": 0.040973958333333324,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 164.8871404746364,
+   "p95E2eMs": 357.0958308541828,
+   "meanCostGwei": 31.24662397916666
+  },
+  "search_rate8": {
+   "constrainedUtility": -0.06554921329358362,
+   "meanBaseUtility": 0.4336778786860745,
+   "costBudgetOvershoot": 0.0005773434984122267,
+   "riskBudgetExcess": 0.06821260829553669,
+   "meanLatencyViolation": 0.0892096592362366,
+   "meanCostViolation": 0.2892497848952628,
+   "meanLoadViolation": 0.05926876926048693,
+   "meanReliabilityShortfall": 0.03571377826562498,
+   "meanSecurityShortfall": 0.03490625,
+   "aggregateOperationalViolation": 0.5771381934515601,
+   "failureRate": 0.040796875,
+   "unservedRate": 0.03490625,
+   "meanE2eMs": 163.21160677765712,
+   "p95E2eMs": 360.2884904104246,
+   "meanCostGwei": 31.812712489583326
+  },
+  "charon": {
+   "constrainedUtility": -0.07117561583829377,
+   "meanBaseUtility": 0.43610380199243926,
+   "costBudgetOvershoot": 0.0017140315338942925,
+   "riskBudgetExcess": 0.0683264283032039,
+   "meanLatencyViolation": 0.09441151410352176,
+   "meanCostViolation": 0.30717343958498605,
+   "meanLoadViolation": 0.057549132905667155,
+   "meanReliabilityShortfall": 0.03568109736484378,
+   "meanSecurityShortfall": 0.03490624999999984,
+   "aggregateOperationalViolation": 0.5997618937961161,
+   "failureRate": 0.04097291666666601,
+   "unservedRate": 0.03490624999999984,
+   "meanE2eMs": 160.08972388835494,
+   "p95E2eMs": 344.1798113859391,
+   "meanCostGwei": 31.626361887500057
+  },
+  "charon_no_hold": {
+   "constrainedUtility": -0.0711946018874528,
+   "meanBaseUtility": 0.43614440147227546,
+   "costBudgetOvershoot": 0.0017206825711413608,
+   "riskBudgetExcess": 0.06833198224453614,
+   "meanLatencyViolation": 0.0943057385219089,
+   "meanCostViolation": 0.3074245910935601,
+   "meanLoadViolation": 0.057524137542274735,
+   "meanReliabilityShortfall": 0.03568066123906255,
+   "meanSecurityShortfall": 0.03490624999999984,
+   "aggregateOperationalViolation": 0.5998940432124836,
+   "failureRate": 0.04097421874999936,
+   "unservedRate": 0.03490624999999984,
+   "meanE2eMs": 160.0158100856662,
+   "p95E2eMs": 344.09929726396035,
+   "meanCostGwei": 31.640934615885435
+  }
+ },
+ "charonMinus": {
+  "static": {
+   "difference": 0.01403318788955804,
+   "ci95": [
+    0.011794644614743489,
+    0.01667126678859886
+   ],
+   "ci9833": [
+    0.011399801072059507,
+    0.01733152427996454
+   ],
+   "standardError": 0.0012422885169844577
+  },
+  "mpc_E2": {
+   "difference": 0.00949083367489779,
+   "ci95": [
+    0.007608850400118729,
+    0.011682005458959725
+   ],
+   "ci9833": [
+    0.007230156374629288,
+    0.01226576315553768
+   ],
+   "standardError": 0.0010374571483229742
+  },
+  "mpc_E4": {
+   "difference": 0.002557140483709471,
+   "ci95": [
+    0.0010738086742557455,
+    0.004077944645014049
+   ],
+   "ci9833": [
+    0.0007264034814082232,
+    0.004438298229735592
+   ],
+   "standardError": 0.0007663022759559975
+  },
+  "mpc_E8": {
+   "difference": 0.0026286105898185607,
+   "ci95": [
+    0.0011617814767143815,
+    0.004194838429905989
+   ],
+   "ci9833": [
+    0.0008732890196367993,
+    0.004558039642080582
+   ],
+   "standardError": 0.0007744547190766066
+  },
+  "mpc_E16": {
+   "difference": 0.0006196527907091563,
+   "ci95": [
+    -0.0009675527447491872,
+    0.00221541749898239
+   ],
+   "ci9833": [
+    -0.0013440847873517757,
+    0.002567537246220612
+   ],
+   "standardError": 0.0008122073325272392
+  },
+  "mpc_E24": {
+   "difference": 0.0001816286474357464,
+   "ci95": [
+    -0.0012874137531779936,
+    0.0017197619607769504
+   ],
+   "ci9833": [
+    -0.0016027019599115422,
+    0.002047778800967526
+   ],
+   "standardError": 0.0007630974485254885
+  },
+  "mpc_Efull": {
+   "difference": -0.003007032951132378,
+   "ci95": [
+    -0.004583989700383068,
+    -0.0012993624343609045
+   ],
+   "ci9833": [
+    -0.004903989834332589,
+    -0.0008695728169357221
+   ],
+   "standardError": 0.0008398052692533082
+  },
+  "mpc_rate8": {
+   "difference": -0.012210874867173942,
+   "ci95": [
+    -0.013720268958247128,
+    -0.010744867283595996
+   ],
+   "ci9833": [
+    -0.014096824565552033,
+    -0.010445506458586575
+   ],
+   "standardError": 0.0007593186232151085
+  },
+  "search_rate4": {
+   "difference": 0.00022687704984153477,
+   "ci95": [
+    -0.0018187456537014054,
+    0.0024066397787299246
+   ],
+   "ci9833": [
+    -0.002217851633737521,
+    0.0029349616831675597
+   ],
+   "standardError": 0.0010844948563608423
+  },
+  "search_rate8": {
+   "difference": -0.005626402544709908,
+   "ci95": [
+    -0.007391030295491996,
+    -0.0037492813213630192
+   ],
+   "ci9833": [
+    -0.007740466743667354,
+    -0.0033487963767903283
+   ],
+   "standardError": 0.0009293749721468019
+  },
+  "charon_no_hold": {
+   "difference": 0.000018986049159000276,
+   "ci95": [
+    -0.00004567080416097786,
+    0.00009768500145393873
+   ],
+   "ci9833": [
+    -0.0000594696797077313,
+    0.00011888958618932379
+   ],
+   "standardError": 0.000036113333959629005
+  }
+ },
+ "holdRule": {
+  "violation": {
+   "difference": -0.0001321494163667991,
+   "ci95": [
+    -0.0003543930175203501,
+    0.000019914975974249378
+   ],
+   "ci9833": [
+    -0.00043205059456425955,
+    0.00005183502513113642
+   ],
+   "standardError": 0.0000956944147302181
+  }
+ },
+ "sensitivity": {
+  "canonical": {
+   "means": {
+    "static": -0.08520880372785154,
+    "charon": -0.0711756158382938,
+    "mpc_Efull": -0.0681685828871612
+   },
+   "minusStatic": {
+    "difference": 0.014033187889558046,
+    "ci95": [
+     0.011818549537506894,
+     0.01664752739746606
+    ],
+    "ci9833": [
+     0.011375526630753646,
+     0.017346829682421315
+    ],
+    "standardError": 0.0012401679299185455
+   },
+   "minusMpc": {
+    "difference": -0.0030070329511323775,
+    "ci95": [
+     -0.00457332020850358,
+     -0.0012641530814231244
+    ],
+    "ci9833": [
+     -0.004886530776481839,
+     -0.0008426687182227963
+    ],
+    "standardError": 0.0008471000673853398
+   }
+  },
+  "lambda_c_half": {
+   "means": {
+    "static": -0.08520880372785154,
+    "charon": -0.07096136189655693,
+    "mpc_Efull": -0.06800218980997695
+   },
+   "minusStatic": {
+    "difference": 0.014247441831294836,
+    "ci95": [
+     0.012060859535346944,
+     0.016822779920153904
+    ],
+    "ci9833": [
+     0.01167954603956371,
+     0.01744887325918945
+    ],
+    "standardError": 0.00121707551233455
+   },
+   "minusMpc": {
+    "difference": -0.0029591720865798326,
+    "ci95": [
+     -0.004501887010929007,
+     -0.001274029137931684
+    ],
+    "ci9833": [
+     -0.00480883397439018,
+     -0.0008455465101871465
+    ],
+    "standardError": 0.0008220070179757456
+   }
+  },
+  "lambda_c_double": {
+   "means": {
+    "static": -0.08520880372785154,
+    "charon": -0.07160412372176723,
+    "mpc_Efull": -0.06850136904152967
+   },
+   "minusStatic": {
+    "difference": 0.013604680006084464,
+    "ci95": [
+     0.011244853473806079,
+     0.01636068048779676
+    ],
+    "ci9833": [
+     0.010822233071089935,
+     0.0170051056648262
+    ],
+    "standardError": 0.0013104325658301066
+   },
+   "minusMpc": {
+    "difference": -0.0031027546802374554,
+    "ci95": [
+     -0.0047654320093223155,
+     -0.0012389075071190497
+    ],
+    "ci9833": [
+     -0.005040575183231472,
+     -0.0007711488087266107
+    ],
+    "standardError": 0.0008961987470381102
+   }
+  },
+  "lambda_r_half": {
+   "means": {
+    "static": 0.017647103567112098,
+    "charon": 0.031314026616512315,
+    "mpc_Efull": 0.03402448335233953
+   },
+   "minusStatic": {
+    "difference": 0.013666923049400224,
+    "ci95": [
+     0.011544527799354436,
+     0.016232658306542688
+    ],
+    "ci9833": [
+     0.011216102041589375,
+     0.01689228340635746
+    ],
+    "standardError": 0.0011964416322673703
+   },
+   "minusMpc": {
+    "difference": -0.0027104567358271887,
+    "ci95": [
+     -0.004141382256502342,
+     -0.0011736611157205574
+    ],
+    "ci9833": [
+     -0.0044342289283806555,
+     -0.0008033534231386544
+    ],
+    "standardError": 0.0007582979677220775
+   }
+  },
+  "lambda_r_double": {
+   "means": {
+    "static": -0.29092061831777893,
+    "charon": -0.27615490074790483,
+    "mpc_Efull": -0.2725547153661625
+   },
+   "minusStatic": {
+    "difference": 0.01476571756987365,
+    "ci95": [
+     0.01208694270993977,
+     0.017644060518192083
+    ],
+    "ci9833": [
+     0.01157031801852818,
+     0.01833957541078739
+    ],
+    "standardError": 0.001424876761554202
+   },
+   "minusMpc": {
+    "difference": -0.003600185381742728,
+    "ci95": [
+     -0.005575647158570495,
+     -0.0014659718900754798
+    ],
+    "ci9833": [
+     -0.005985248922494148,
+     -0.001016230490416416
+    ],
+    "standardError": 0.0010464439707877171
+   }
+  },
+  "lambda_soft_half": {
+   "means": {
+    "static": -0.003070494080219551,
+    "charon": 0.009172849315686953,
+    "mpc_Efull": 0.011000370901522208
+   },
+   "minusStatic": {
+    "difference": 0.01224334339590655,
+    "ci95": [
+     0.010490046228178992,
+     0.01408372602819563
+    ],
+    "ci9833": [
+     0.010107878864750987,
+     0.014523229593908282
+    ],
+    "standardError": 0.0009126248191318068
+   },
+   "minusMpc": {
+    "difference": -0.001827521585835257,
+    "ci95": [
+     -0.003089608566354136,
+     -0.0005055992962988845
+    ],
+    "ci9833": [
+     -0.0033832971219694362,
+     -0.00016823121684841823
+    ],
+    "standardError": 0.0006627472169182107
+   }
+  },
+  "lambda_soft_double": {
+   "means": {
+    "static": -0.24948542302311563,
+    "charon": -0.23187254614625455,
+    "mpc_Efull": -0.2265064904645279
+   },
+   "minusStatic": {
+    "difference": 0.017612876876861,
+    "ci95": [
+     0.013769051430549472,
+     0.02219605769423395
+    ],
+    "ci9833": [
+     0.01309856326934659,
+     0.023384769329622922
+    ],
+    "standardError": 0.0021603013096881817
+   },
+   "minusMpc": {
+    "difference": -0.0053660556817266315,
+    "ci95": [
+     -0.008050787780585758,
+     -0.002364836345767764
+    ],
+    "ci9833": [
+     -0.008631459087316377,
+     -0.0016616127513694695
+    ],
+    "standardError": 0.0014493054578385623
+   }
+  },
+  "lambda_hard_half": {
+   "means": {
+    "static": -0.014538563613268248,
+    "charon": -0.0005882684734498161,
+    "mpc_Efull": 0.0024294933992971574
+   },
+   "minusStatic": {
+    "difference": 0.01395029513981846,
+    "ci95": [
+     0.011733447388962742,
+     0.0165100039144221
+    ],
+    "ci9833": [
+     0.011313542486754733,
+     0.017249023418269754
+    ],
+    "standardError": 0.0012388484152633544
+   },
+   "minusMpc": {
+    "difference": -0.0030177618727469614,
+    "ci95": [
+     -0.004584150157336828,
+     -0.001292796574898388
+    ],
+    "ci9833": [
+     -0.00490294757312474,
+     -0.0009065590753092237
+    ],
+    "standardError": 0.0008380254889467347
+   }
+  },
+  "lambda_hard_double": {
+   "means": {
+    "static": -0.22654928395701818,
+    "charon": -0.21235031056798118,
+    "mpc_Efull": -0.20936473546007778
+   },
+   "minusStatic": {
+    "difference": 0.014198973389037235,
+    "ci95": [
+     0.011957372053712978,
+     0.0168497505783703
+    ],
+    "ci9833": [
+     0.011544541412993542,
+     0.017510644427322496
+    ],
+    "standardError": 0.001252433681795168
+   },
+   "minusMpc": {
+    "difference": -0.0029855751079032235,
+    "ci95": [
+     -0.004577060161097938,
+     -0.0012673074961011544
+    ],
+    "ci9833": [
+     -0.004919094678582853,
+     -0.0008756714602461271
+    ],
+    "standardError": 0.0008410164301619285
+   }
+  }
+ },
+ "variation": {
+  "sdBetweenActors": 0.0006684792784625024,
+  "sdOfDifferenceBetweenWorkloads": {
+   "static": 0.005672050191806733,
+   "mpc_Efull": 0.003784731379025266
+  }
+ }
+}

@@ -80,7 +80,6 @@ foreach ($asset in @("assets/centered_five_canonical_evidence.png", "assets/cent
     if (Test-Path $asset) { Copy-Item -LiteralPath $asset -Destination (Join-Path $snapshot "assets") }
 }
 
-# The snapshot is built from an explicit allowlist and never copies the repository root.
 if (Test-Path (Join-Path $snapshot ".env")) { throw "Safety check failed: .env entered artifact" }
 $sourceCommit = (& git rev-parse HEAD).Trim()
 $sourceDirty = @(& git status --porcelain)

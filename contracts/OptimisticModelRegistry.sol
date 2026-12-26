@@ -1,29 +1,11 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-/**
- * @title OptimisticModelRegistry
- * @notice Optimistic, commitment-bound fraud proofs for Charon's robust FRL aggregation.
- *
- * Each proposal commits to all 30 worker DQN models, the aggregated global
- * model, and all worker MAUT vectors. A challenger selects one DQN coordinate.
- * The Groth16 circuit proves that the committed global coordinate is the exact
- * coordinate-wise median and, in the same proof, verifies all five normalized
- * MAUT weights from the 30 committed worker vectors.
- *
- * Correctness is cryptographically bound to the proposal roots. As in any
- * optimistic fraud-proof protocol, detection still assumes that committed
- * model/update data are available to at least one honest challenger.
- */
-
 interface IRelayRegistry {
     function updateMautWeights(uint256 s, uint256 l, uint256 c, uint256 ld, uint256 r) external;
 }
 
 interface IRobustAggregationVerifier {
-    // Public signals:
-    // [proofDomain, workerModelRootsRoot, globalModelRoot, workerMautCommitment,
-    //  challengedCoordinate, security, latency, cost, load, reliability]
     function verifyProof(
         uint256[2] calldata pA,
         uint256[2][2] calldata pB,

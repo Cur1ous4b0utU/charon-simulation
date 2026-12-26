@@ -36,8 +36,6 @@ function l2Norm(vector) {
     return Math.sqrt(squared);
 }
 
-// Faithful JavaScript translation of rfa_aggregate in the authors' public
-// AAMAS'24 repository, evaluated on actor updates rather than PAGE-PG gradients.
 function rfaAggregateUpdates(updates, options = {}) {
     const length = assertVectors(updates);
     const iterations = options.iterations ?? 8; const nu = options.nu ?? 0.1;

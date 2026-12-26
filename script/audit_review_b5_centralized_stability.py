@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-"""Audit and plot retained Phase-11 centralized SAC training stability."""
-
 from __future__ import annotations
 
 import argparse

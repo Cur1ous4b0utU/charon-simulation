@@ -11,7 +11,6 @@ const {
 
 function canonicalActor() {
     const flatActor = Array(21_000).fill(0);
-    // Make every hidden unit a small positive affine function and keep the final actor non-trivial.
     for (let input = 0; input < 26; input++) for (let output = 0; output < 128; output++) {
         flatActor[input * 128 + output] = (output % 7 - 3) * 0.0005;
     }

@@ -46,8 +46,6 @@ interface IReclaimVerifier {
 }
 
 interface IMetricsAggregateVerifier {
-    // [challengeField, relayField, epoch, load, cost, latency,
-    //  successRate, privateSampleCommitment]
     function verifyProof(
         uint256[2] calldata pA,
         uint256[2][2] calldata pB,
@@ -56,24 +54,8 @@ interface IMetricsAggregateVerifier {
     ) external view returns (bool);
 }
 
-/**
- * @title NewRelayRegistry (Charon Architecture)
- * @notice Central orchestration contract for the Charon decentralized routing system.
- * @dev Manages relay registration, watchtower metrics reporting, and MAUT scoring.
- *      The integrated path atomically verifies Reclaim provenance, an RSA-2048
- *      Wesolowski proof, and a Groth16 private-sample aggregation proof.
- *
- * Architecture:
- *   - Relay registration & lifecycle managed by AcheronDAO
- *   - Metrics updated by authorized Watchtowers via challenge-response protocol
- *   - MAUT scoring normalized to 0-10000 scale (100.00%)
- *   - Binds all Fast Loop proofs to one relay/challenge/epoch/metrics statement
- */
 contract NewRelayRegistry is RelayRegistry {
 
-    // ============================================================
-    // EVENTS
-    // ============================================================
     event RelayRegistered(bytes32 indexed id, address operator, uint256 totalStake);
     event RelayStatusChanged(bytes32 indexed id, bool active);
     event WatchtowerStatusChanged(address indexed watchtower, bool isRegistered);
@@ -93,9 +75,6 @@ contract NewRelayRegistry is RelayRegistry {
         bytes32 reclaimIdentifier
     );
 
-    // ============================================================
-    // ERRORS
-    // ============================================================
     error OnlyDAO();
     error OnlyWatchtower();
     error RelayNotFound();
@@ -112,20 +91,14 @@ contract NewRelayRegistry is RelayRegistry {
     error StatementBindingMissing();
     error WatchtowerBindingMissing();
 
-    // ============================================================
-    // DATA STRUCTURES
-    // ============================================================
-
-    /// @notice Dynamic performance metrics reported by Watchtowers
     struct RelayMetrics {
-        uint256 lastUpdated;     // block.timestamp of last update
-        uint256 latency;         // Latency in ms
-        uint256 load;            // Load (0-10000 = 0%-100%)
-        uint256 transactionCost; // Average tx cost in gwei
-        uint256 successRate;     // Success rate (0-10000 = 0%-100%)
+        uint256 lastUpdated;
+        uint256 latency;
+        uint256 load;
+        uint256 transactionCost;
+        uint256 successRate;
     }
 
-    /// @notice Relay chain registration data
     struct Relay {
         bytes32 id;
         address payable operator;
@@ -135,7 +108,6 @@ contract NewRelayRegistry is RelayRegistry {
         RelayMetrics metrics;
     }
 
-    /// @notice MAUT weight configuration (sum must equal 100)
     struct MautWeights {
         uint256 securityWeight;
         uint256 latencyWeight;
@@ -144,7 +116,6 @@ contract NewRelayRegistry is RelayRegistry {
         uint256 reliabilityWeight;
     }
 
-    /// @notice Active VDF challenge for a watchtower
     struct ActiveChallenge {
         bytes32 targetRelayId;
         uint256 nonce;
@@ -153,9 +124,6 @@ contract NewRelayRegistry is RelayRegistry {
         bool exists;
     }
 
-    // ============================================================
-    // STATE
-    // ============================================================
     address public acheronDAO;
     address public optimisticRegistry;
     mapping(address => bool) public isWatchtower;
@@ -173,9 +141,6 @@ contract NewRelayRegistry is RelayRegistry {
     mapping(bytes32 => bool) public usedTelemetryClaims;
     mapping(bytes32 => uint256) public relayEpoch;
 
-    // ============================================================
-    // CONSTANTS
-    // ============================================================
     uint256 private constant NORMALIZATION_FACTOR = 1_000_000;
     uint256 private constant MAX_PERCENTAGE = 10000;
     uint256 public constant MAX_CHALLENGE_WINDOW = 120 seconds;
@@ -186,15 +151,11 @@ contract NewRelayRegistry is RelayRegistry {
     bytes32 public constant FAST_LOOP_DOMAIN = keccak256("CHARON_INTEGRATED_FAST_LOOP_V1");
     uint256 public constant TELEMETRY_CLOCK_SKEW = 30 seconds;
 
-    // MAUT normalization caps
     uint256 public constant MAX_STAKE_CAP = 1000 ether;
-    uint256 public constant MAX_LATENCY_CAP = 1000;      // 1000ms
+    uint256 public constant MAX_LATENCY_CAP = 1000;
     uint256 public constant MAX_COST_CAP = 100 gwei;
     uint256 public constant BASIS_POINT = 10000;
 
-    // ============================================================
-    // MODIFIERS
-    // ============================================================
     modifier onlyDAO() {
         if (msg.sender != acheronDAO) revert OnlyDAO();
         _;
@@ -205,9 +166,6 @@ contract NewRelayRegistry is RelayRegistry {
         _;
     }
 
-    // ============================================================
-    // CONSTRUCTOR
-    // ============================================================
     constructor(
         address _verifierAddress,
         address _initialDAOAddress,
@@ -218,7 +176,6 @@ contract NewRelayRegistry is RelayRegistry {
         if (_initialDAOAddress == address(0)) revert ZeroAddress();
         acheronDAO = _initialDAOAddress;
 
-        // Default balanced MAUT weights
         mautWeights = MautWeights({
             securityWeight: 20,
             latencyWeight: 20,
@@ -234,10 +191,6 @@ contract NewRelayRegistry is RelayRegistry {
         emit DAOAddressUpdated(_initialDAOAddress);
         emit MautWeightsUpdated(mautWeights);
     }
-
-    // ============================================================
-    // DAO GOVERNANCE
-    // ============================================================
 
     function updateDAO(address _newDAOAddress) external onlyDAO {
         if (_newDAOAddress == address(0)) revert ZeroAddress();
@@ -260,15 +213,12 @@ contract NewRelayRegistry is RelayRegistry {
         poseidonHasher = IPoseidon(_poseidon);
     }
 
-    /// @notice Installs the bytes-based RSA-2048 Wesolowski verifier without
-    ///         changing the legacy uint256 verifier used by historical paths.
     function setVdfVerifierV2(address _vdfV2) external onlyDAO {
         if (_vdfV2 == address(0)) revert ZeroAddress();
         vdfVerifierV2 = IWesolowskiVDFVerifierV2(_vdfV2);
         emit VDFVerifierV2Updated(_vdfV2);
     }
 
-    /// @notice Installs the two verifiers required in addition to Wesolowski.
     function setIntegratedVerifiers(address _reclaim, address _metrics) external onlyDAO {
         if (_reclaim == address(0) || _metrics == address(0)) revert ZeroAddress();
         reclaimVerifier = IReclaimVerifier(_reclaim);
@@ -291,12 +241,6 @@ contract NewRelayRegistry is RelayRegistry {
         emit MautWeightsUpdated(_newWeights);
     }
 
-    /**
-     * @notice Overload called by OptimisticModelRegistry after ZK-ML proof validates FedAvg.
-     *         Accepts 5 separate uint256 values matching OptimisticModelRegistry's IRelayRegistry interface.
-     * @dev Only callable by the registered optimisticRegistry address.
-     *      Selector: updateMautWeights(uint256,uint256,uint256,uint256,uint256)
-     */
     function updateMautWeights(
         uint256 s, uint256 l, uint256 c, uint256 ld, uint256 r
     ) external {
@@ -312,10 +256,6 @@ contract NewRelayRegistry is RelayRegistry {
         });
         emit MautWeightsUpdated(mautWeights);
     }
-
-    // ============================================================
-    // RELAY MANAGEMENT
-    // ============================================================
 
     function registerRelay(
         bytes32 _id,
@@ -363,11 +303,6 @@ contract NewRelayRegistry is RelayRegistry {
         emit RelayStatusChanged(_id, false);
     }
 
-    // ============================================================
-    // WATCHTOWER METRICS (3 Paths)
-    // ============================================================
-
-    /// @notice Path 1: Direct metrics update (simple, for testing)
     function updateRelayMetrics(
         bytes32 _id, uint256 _latency, uint256 _load,
         uint256 _cost, uint256 _successRate
@@ -384,7 +319,6 @@ contract NewRelayRegistry is RelayRegistry {
         emit RelayMetricsUpdated(_id, r.metrics);
     }
 
-    /// @notice Path 2a: Request a freshness-bound metrics challenge.
     function requestMetricUpdate(bytes32 _relayId) external onlyWatchtower {
         if (relays[_relayId].operator == address(0)) revert RelayNotFound();
         uint256 nonce = uint256(keccak256(abi.encodePacked(block.timestamp, msg.sender, _relayId)));
@@ -398,8 +332,6 @@ contract NewRelayRegistry is RelayRegistry {
         emit ChallengeRequested(msg.sender, _relayId, nonce, block.timestamp);
     }
 
-    /// @notice Path 2b: Submit work-statement + Groth16-verified metrics.
-    /// @dev The elapsed block time is challenge-response inclusion time, not physical RTT.
     function submitVerifiedMetrics(
         uint256 _load, uint256 _cost, uint256 _successRate, uint256 _salt,
         uint256 _vdfOutput,
@@ -412,19 +344,16 @@ contract NewRelayRegistry is RelayRegistry {
             revert ChallengeExpiredOrInvalid();
         }
 
-        // 1. Verify the exact modular-exponentiation relation implemented by the verifier.
         bool vdfValid = vdfVerifier.verify(challenge.nonce, VDF_ITERATIONS, _vdfOutput, "");
         if (!vdfValid) revert InvalidVDFProof();
         uint256 challengeElapsedMs = (block.timestamp - challenge.timestamp) * 1000;
 
-        // 2. Verify ZK (proves data integrity)
         uint256[4] memory poseidonInputs = [_load, _cost, _successRate, _salt];
         uint256 computedHash = poseidonHasher.poseidon(poseidonInputs);
         uint256[1] memory zkInputs = [computedHash];
         bool zkValid = zkVerifier.verifyProof(_pA, _pB, _pC, zkInputs);
         if (!zkValid) revert InvalidZKProof();
 
-        // 3. Update metrics
         Relay storage r = relays[challenge.targetRelayId];
         r.metrics = RelayMetrics({
             lastUpdated: block.timestamp,
@@ -438,10 +367,6 @@ contract NewRelayRegistry is RelayRegistry {
         emit RelayMetricsUpdated(challenge.targetRelayId, r.metrics);
     }
 
-    /// @notice VDF-v2 counterpart of submitVerifiedMetrics.
-    /// @dev Verifies a full RSA-2048 Wesolowski proof bound to the active
-    ///      challenge nonce. The elapsed block interval remains inclusion time,
-    ///      not a physical RTT or geographic-distance measurement.
     function submitVerifiedMetricsV2(
         uint256 _load, uint256 _cost, uint256 _successRate, uint256 _salt,
         bytes calldata _vdfOutput, bytes calldata _vdfProof,
@@ -477,23 +402,6 @@ contract NewRelayRegistry is RelayRegistry {
         emit RelayMetricsUpdated(challenge.targetRelayId, r.metrics);
     }
 
-    /**
-     * @notice Fully integrated Fast Loop verification path.
-     * @dev The three proof systems remain independently verifiable but are
-     *      atomically accepted only when they bind to the same statement:
-     *
-     *      Reclaim signed HTTPS claim
-     *          -> parameters and context contain statementHash
-     *      RSA-2048 Wesolowski
-     *          -> seed is statementHash
-     *      Groth16 metrics aggregation
-     *          -> challengeField derives from challengeBinding and public
-     *             metrics/sample commitment are the values in statementHash
-     *
-     *      This proves authenticated statement provenance, sequential work,
-     *      and private-sample aggregation. It does not turn the VDF into a
-     *      physical-distance or network-RTT proof.
-     */
     function submitIntegratedMetrics(
         uint256 latency,
         uint256 load,
@@ -553,7 +461,6 @@ contract NewRelayRegistry is RelayRegistry {
         }
 
         try reclaimVerifier.verifyProof(telemetryProof) {
-            // Reclaim verifier reverts on an invalid signed claim.
         } catch {
             revert InvalidTelemetryProof();
         }
@@ -666,10 +573,6 @@ contract NewRelayRegistry is RelayRegistry {
         }
     }
 
-    /// @notice Path 3 prototype: submit metrics with a serialized endpoint payload.
-    /// @dev This function verifies challenge binding and the modular-exponentiation relation,
-    ///      then records a payload hash. It does NOT verify a Reclaim/ZK-TLS attestation and
-    ///      must not be described as proof of physical latency or authenticated provenance.
     function submitMetricsWithZKTLS(
         uint256 _load, uint256 _cost, uint256 _latency, uint256 _successRate,
         uint256 _challengeNonce, uint256 _vdfOutput,
@@ -680,7 +583,6 @@ contract NewRelayRegistry is RelayRegistry {
         require(pendingChallenges[msg.sender].exists, "Challenge not found");
         require(pendingChallenges[msg.sender].nonce == _challengeNonce, "Invalid nonce");
 
-        // 1. The off-chain computation must match the exact relation checked on-chain.
         bool workValid;
         try vdfVerifier.verify(_challengeNonce, VDF_ITERATIONS, _vdfOutput, "") returns (bool valid) {
             workValid = valid;
@@ -689,11 +591,9 @@ contract NewRelayRegistry is RelayRegistry {
         }
         if (!workValid) revert InvalidVDFProof();
 
-        // 2. Record opaque endpoint-payload bytes for auditability only.
         bytes32 proofHash = keccak256(_serializedProof);
         emit EndpointPayloadRecorded(relayId, msg.sender, proofHash);
 
-        // 3. Update relay metrics. Provenance status is maintained off-chain in this prototype.
         relays[relayId].metrics = RelayMetrics({
             lastUpdated: block.timestamp,
             latency: _latency,
@@ -706,19 +606,6 @@ contract NewRelayRegistry is RelayRegistry {
         emit RelayMetricsUpdated(relayId, relays[relayId].metrics);
     }
 
-    // ============================================================
-    // MAUT SCORING ENGINE
-    // ============================================================
-
-    /**
-     * @notice Calculate MAUT utility score for a relay (0-10000 scale)
-     * @dev Score = Σ(normalized_metric_i × weight_i)
-     *      Security:    stake/MAX_CAP × weight (higher is better)
-     *      Latency:     (MAX-lat)/MAX × weight (lower is better)
-     *      Cost:        (MAX-cost)/MAX × weight (lower is better)
-     *      Load:        (10000-load)/100 × weight (lower is better)
-     *      Reliability: successRate/100 × weight (higher is better)
-     */
     function calculateUtilityScore(bytes32 _id) public view returns (uint256) {
         Relay storage r = relays[_id];
         if (!r.active || r.operator == address(0)) return 0;
@@ -726,40 +613,30 @@ contract NewRelayRegistry is RelayRegistry {
         MautWeights memory w = mautWeights;
         RelayMetrics memory m = r.metrics;
 
-        // 1. Security Score (higher stake = better)
         uint256 stakeCapped = r.totalStake > MAX_STAKE_CAP ? MAX_STAKE_CAP : r.totalStake;
         uint256 securityScore = (stakeCapped * w.securityWeight * 100) / MAX_STAKE_CAP;
 
-        // 2. Latency Score (lower latency = better)
         uint256 latencyScore = 0;
         if (m.latency < MAX_LATENCY_CAP) {
             latencyScore = ((MAX_LATENCY_CAP - m.latency) * w.latencyWeight * 100) / MAX_LATENCY_CAP;
         }
 
-        // 3. Cost Score (lower cost = better)
         uint256 costScore = 0;
         uint256 maxCostVal = MAX_COST_CAP / 1 gwei;
         if (m.transactionCost < maxCostVal) {
             costScore = ((maxCostVal - m.transactionCost) * w.costWeight * 100) / maxCostVal;
         }
 
-        // 4. Load Score (lower load = better)
         uint256 loadScore = 0;
         if (m.load < 10000) {
             loadScore = ((10000 - m.load) * w.loadWeight) / 100;
         }
 
-        // 5. Reliability Score (higher success rate = better)
         uint256 reliabilityScore = (m.successRate * w.reliabilityWeight) / 100;
 
         return securityScore + latencyScore + costScore + loadScore + reliabilityScore;
     }
 
-    /**
-     * @notice Find the optimal relay chain based on MAUT scores
-     * @return bestRelayId ID of the highest-scoring active relay
-     * @return bestScore   The MAUT score of the optimal relay
-     */
     function getOptimalRelay() external view returns (bytes32 bestRelayId, uint256 bestScore) {
         bestScore = 0;
         bool foundActive = false;
@@ -783,10 +660,6 @@ contract NewRelayRegistry is RelayRegistry {
             return (bytes32(0), 0);
         }
     }
-
-    // ============================================================
-    // GETTERS
-    // ============================================================
 
     function getRelay(bytes32 _id) external view returns (Relay memory) {
         if (relays[_id].operator == address(0)) revert RelayNotFound();

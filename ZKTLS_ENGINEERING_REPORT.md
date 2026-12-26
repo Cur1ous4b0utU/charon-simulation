@@ -58,7 +58,7 @@ The frozen receipt bundle is `archive/zktls-reclaim-zktls-testnet-01-20260720-14
 - Off-chain verification semantics: current-witness signature verification plus strict hash/content binding through the Reclaim JS SDK.
 - On-chain verification semantics: Reclaim signed-claim/witness-attestation verification. It is not direct execution of a STWO or SNARK verifier inside the EVM.
 
-Consequently, the defensible paper wording is “third-party Reclaim zkFetch integration and signed proof-package verification,” not “Charon implements a ZK-TLS circuit,” not “the EVM verifies a TLS SNARK,” and not “VDF and ZK-TLS are combined in one SNARK.”
+Charon therefore integrates third-party Reclaim zkFetch and verifies signed proof packages. It does not implement a ZK-TLS circuit, the EVM does not verify a TLS SNARK, and VDF and ZK-TLS are not combined in one SNARK.
 
 ## Reproduction
 

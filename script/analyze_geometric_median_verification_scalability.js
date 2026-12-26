@@ -63,7 +63,7 @@ async function main() {
         });
         const circuit = `geometric_median_${kind}`;
         const artifactManifest = readJson(path.join(artifactDir, `${circuit}_artifact_manifest.json`));
-        const proofBytes = rows.map(row => 8 * 32); // Groth16 A(2), B(4), C(2) field elements.
+        const proofBytes = rows.map(row => 8 * 32);
         const resolveBytes = rows.map(row => bytes(row.resolveCalldata));
         byType[kind] = {
             constraints: artifactManifest.r1cs.constraints,

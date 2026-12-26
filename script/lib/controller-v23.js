@@ -23,11 +23,6 @@ function assertWeights(weights, bounds = DEFAULT_BOUNDS, label = "weights") {
     }
 }
 
-/**
- * Bijection from R^4 to the interior of the five-dimensional bounded simplex.
- * Sequential feasible intervals make every prefix completable while retaining
- * an exact triangular Jacobian for SAC's transformed log probability.
- */
 function boundedStickBreaking(latents, bounds = DEFAULT_BOUNDS) {
     if (!Array.isArray(latents) || latents.length !== LATENT_ACTION_DIMENSION || !latents.every(Number.isFinite)) {
         throw new RangeError("latents must contain four finite coordinates");
@@ -44,10 +39,6 @@ function boundedStickBreaking(latents, bounds = DEFAULT_BOUNDS) {
         const lower = Math.max(0, remaining - residualCap * remainingDimensions);
         const upper = Math.min(residualCap, remaining);
         const width = upper - lower;
-        // Centre each conditional interval on an equal share of the residual
-        // mass. Thus z=[0,0,0,0] maps to [20,20,20,20,20] instead of
-        // privileging objectives that occur early in the stick order. The
-        // offset depends only on prior coordinates, preserving triangularity.
         const equalShare = remaining / (remainingDimensions + 1);
         const centreUnit = Math.min(1 - 1e-7, Math.max(1e-7, (equalShare - lower) / width));
         const centreLogit = Math.log(centreUnit / (1 - centreUnit));
@@ -60,7 +51,6 @@ function boundedStickBreaking(latents, bounds = DEFAULT_BOUNDS) {
     }
     residuals.push(remaining);
     const weights = residuals.map(value => bounds.min + value);
-    // Make the sum exact up to one floating-point correction on the dependent coordinate.
     weights[MAUT_DIMENSION - 1] += bounds.total - weights.reduce((sum, value) => sum + value, 0);
     assertWeights(weights, bounds, "actor weights");
     return { weights, logAbsDetJacobian };

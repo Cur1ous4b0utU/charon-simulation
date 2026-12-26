@@ -25,17 +25,6 @@ interface IGeometricMedianCoordinateVerifier {
     ) external view returns (bool);
 }
 
-/**
- * @notice Optimistic verification of the fixed-point deployment profile for
- * Charon's 30-worker, 62,218-parameter geometric-median federation.
- *
- * The contract does not assert bit-for-bit equivalence with the JavaScript
- * float64 training implementation. A proposal publishes the fixed-point
- * transcript roots and a DA commitment. During the challenge window any one
- * initialization coordinate, distance block, inverse-distance calculation,
- * or Weiszfeld coordinate transition can be challenged. An unavailable or
- * invalid transition cancels the proposal.
- */
 contract GeometricMedianFraudProofRegistry {
     uint256 public constant MODEL_SIZE = 62_218;
     uint256 public constant NUM_WORKERS = 30;
@@ -47,7 +36,8 @@ contract GeometricMedianFraudProofRegistry {
     uint256 public constant SNARK_FIELD =
         21888242871839275222246405745257275088548364400416034343698204186575808495617;
 
-    enum Status { NONE, PENDING, CHALLENGED, FINALIZED, CANCELLED }
+    enum Status { NONE, PENDING, FINALIZED, CANCELLED }
+    enum ChallengeStatus { NONE, OPEN, ANSWERED, UPHELD, REFUNDED }
     enum ChallengeKind { INITIAL, DISTANCE, INVERSE, COORDINATE }
 
     struct Proposal {
@@ -60,11 +50,14 @@ contract GeometricMedianFraudProofRegistry {
         uint256[10] distanceTraceRootsRoots;
         uint256[10] inverseWeightRoots;
         bytes32 dataAvailabilityCommitment;
+        uint32 openChallenges;
+        uint32 challengeCount;
     }
 
     struct Challenge {
         address challenger;
         uint64 challengedAt;
+        ChallengeStatus status;
         ChallengeKind kind;
         uint8 iteration;
         uint8 worker;
@@ -78,7 +71,8 @@ contract GeometricMedianFraudProofRegistry {
     IGeometricMedianCoordinateVerifier public immutable coordinateVerifier;
     uint256 public proposalCount;
     mapping(uint256 => Proposal) private _proposals;
-    mapping(uint256 => Challenge) private _challenges;
+    mapping(uint256 => mapping(uint256 => Challenge)) private _challenges;
+    mapping(address => uint256) public credits;
 
     event TranscriptProposed(
         uint256 indexed proposalId,
@@ -90,6 +84,7 @@ contract GeometricMedianFraudProofRegistry {
     );
     event TransitionChallenged(
         uint256 indexed proposalId,
+        uint256 indexed challengeId,
         address indexed challenger,
         ChallengeKind kind,
         uint256 iteration,
@@ -97,7 +92,7 @@ contract GeometricMedianFraudProofRegistry {
         uint256 blockIndex,
         uint256 coordinate
     );
-    event ChallengeResolved(uint256 indexed proposalId, bool proposerWon);
+    event ChallengeResolved(uint256 indexed proposalId, uint256 indexed challengeId, bool proposerWon);
     event TranscriptFinalized(uint256 indexed proposalId, uint256 finalIterateRoot);
 
     error InvalidBond();
@@ -167,7 +162,7 @@ contract GeometricMedianFraudProofRegistry {
         uint8 worker,
         uint16 blockIndex,
         uint32 coordinate
-    ) external payable {
+    ) external payable returns (uint256 challengeId) {
         if (msg.value != BOND) revert InvalidBond();
         Proposal storage proposal = _proposals[proposalId];
         if (proposal.status != Status.PENDING || block.timestamp > proposal.proposedAt + CHALLENGE_PERIOD) {
@@ -179,66 +174,91 @@ contract GeometricMedianFraudProofRegistry {
             revert InvalidIndex();
         }
         if (kind == ChallengeKind.DISTANCE && blockIndex >= NUM_BLOCKS) revert InvalidIndex();
-        proposal.status = Status.CHALLENGED;
-        _challenges[proposalId] = Challenge({
+        challengeId = proposal.challengeCount++;
+        proposal.openChallenges++;
+        _challenges[proposalId][challengeId] = Challenge({
             challenger: msg.sender,
             challengedAt: uint64(block.timestamp),
+            status: ChallengeStatus.OPEN,
             kind: kind,
             iteration: iteration,
             worker: worker,
             blockIndex: blockIndex,
             coordinate: coordinate
         });
-        emit TransitionChallenged(proposalId, msg.sender, kind, iteration, worker, blockIndex, coordinate);
+        emit TransitionChallenged(proposalId, challengeId, msg.sender, kind, iteration, worker, blockIndex, coordinate);
     }
 
     function resolve(
         uint256 proposalId,
+        uint256 challengeId,
         uint256[2] calldata pA,
         uint256[2][2] calldata pB,
         uint256[2] calldata pC
     ) external {
         Proposal storage proposal = _proposals[proposalId];
-        Challenge storage challenged = _challenges[proposalId];
-        if (proposal.status != Status.CHALLENGED || block.timestamp > challenged.challengedAt + RESPONSE_PERIOD) {
-            revert InvalidStatus();
-        }
+        Challenge storage challenged = _challenges[proposalId][challengeId];
+        if (
+            proposal.status != Status.PENDING || challenged.status != ChallengeStatus.OPEN ||
+            block.timestamp > challenged.challengedAt + RESPONSE_PERIOD
+        ) revert InvalidStatus();
         if (msg.sender != proposal.proposer) revert NotProposer();
         bool valid = _verify(proposal, challenged, pA, pB, pC);
+        proposal.openChallenges--;
         if (valid) {
-            // A valid response defeats only this challenge. It must not
-            // finalize the whole transcript because another transition may
-            // still be invalid and challengeable during the original window.
-            proposal.status = Status.PENDING;
-            delete _challenges[proposalId];
-            _pay(proposal.proposer, BOND);
+            challenged.status = ChallengeStatus.ANSWERED;
+            credits[proposal.proposer] += BOND;
         } else {
-            proposal.status = Status.CANCELLED;
-            _pay(challenged.challenger, BOND * 2);
+            _uphold(proposal, challenged);
         }
-        emit ChallengeResolved(proposalId, valid);
+        emit ChallengeResolved(proposalId, challengeId, valid);
+    }
+
+    function claimResponseTimeout(uint256 proposalId, uint256 challengeId) external {
+        Proposal storage proposal = _proposals[proposalId];
+        Challenge storage challenged = _challenges[proposalId][challengeId];
+        if (
+            proposal.status != Status.PENDING || challenged.status != ChallengeStatus.OPEN ||
+            block.timestamp <= challenged.challengedAt + RESPONSE_PERIOD
+        ) revert InvalidStatus();
+        proposal.openChallenges--;
+        _uphold(proposal, challenged);
+        emit ChallengeResolved(proposalId, challengeId, false);
+    }
+
+    function refundChallenge(uint256 proposalId, uint256 challengeId) external {
+        Challenge storage challenged = _challenges[proposalId][challengeId];
+        if (_proposals[proposalId].status != Status.CANCELLED || challenged.status != ChallengeStatus.OPEN) {
+            revert InvalidStatus();
+        }
+        challenged.status = ChallengeStatus.REFUNDED;
+        credits[challenged.challenger] += BOND;
     }
 
     function finalize(uint256 proposalId) external {
         Proposal storage proposal = _proposals[proposalId];
-        if (proposal.status != Status.PENDING || block.timestamp <= proposal.proposedAt + CHALLENGE_PERIOD) {
-            revert InvalidStatus();
-        }
+        if (
+            proposal.status != Status.PENDING || proposal.openChallenges != 0 ||
+            block.timestamp <= proposal.proposedAt + CHALLENGE_PERIOD
+        ) revert InvalidStatus();
         proposal.status = Status.FINALIZED;
-        _pay(proposal.proposer, BOND);
+        credits[proposal.proposer] += BOND;
         emit TranscriptFinalized(proposalId, proposal.iterateRoots[ITERATIONS]);
     }
 
-    function claimResponseTimeout(uint256 proposalId) external {
-        Proposal storage proposal = _proposals[proposalId];
-        Challenge storage challenged = _challenges[proposalId];
-        if (
-            proposal.status != Status.CHALLENGED ||
-            block.timestamp <= challenged.challengedAt + RESPONSE_PERIOD
-        ) revert InvalidStatus();
-        proposal.status = Status.CANCELLED;
-        _pay(challenged.challenger, BOND * 2);
-        emit ChallengeResolved(proposalId, false);
+    function withdraw() external {
+        uint256 amount = credits[msg.sender];
+        credits[msg.sender] = 0;
+        (bool sent,) = payable(msg.sender).call{value: amount}("");
+        if (!sent) revert TransferFailed();
+    }
+
+    function challengeSummary(uint256 proposalId, uint256 challengeId) external view returns (Challenge memory) {
+        return _challenges[proposalId][challengeId];
+    }
+
+    function openChallenges(uint256 proposalId) external view returns (uint256) {
+        return _proposals[proposalId].openChallenges;
     }
 
     function proposalSummary(uint256 proposalId) external view returns (
@@ -308,8 +328,9 @@ contract GeometricMedianFraudProofRegistry {
         catch { return false; }
     }
 
-    function _pay(address recipient, uint256 amount) private {
-        (bool sent,) = payable(recipient).call{value: amount}("");
-        if (!sent) revert TransferFailed();
+    function _uphold(Proposal storage proposal, Challenge storage challenged) private {
+        challenged.status = ChallengeStatus.UPHELD;
+        proposal.status = Status.CANCELLED;
+        credits[challenged.challenger] += BOND * 2;
     }
 }

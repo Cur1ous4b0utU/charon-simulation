@@ -48,9 +48,6 @@ function runSacPolicy({workload,config,flatModel,agentSeed="evaluation",initialW
     return {trace,decisions};
 }
 
-// The SAC controller decides after routing the current request. This oracle
-// therefore starts its cloned rollout at the next request and never executes
-// the just-completed request twice.
 function postRouteExpectedTarget({workload,decisionIndex,currentWeights,availability,candidateTargets,config,includeCurrentHold=false}) {
     const delay=config.controller.activationDelayRequests,horizon=config.controller.updateCadenceRequests;
     const targetEntries=candidateTargets.map((targetWeights,candidateId)=>({targetWeights,candidateId,isExactHold:false}));

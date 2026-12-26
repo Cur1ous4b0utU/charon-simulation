@@ -1,19 +1,14 @@
-/**
- * Charon Edge Worker Node (29 instances)
- * Fix v2: Improved reward + absolute metrics paths
- */
 const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, '../.env') });
 const WID = process.argv[2] || process.env.WORKER_ID || "1";
 const { init: initRNG, getSeed } = require("./rng");
 const EXPERIMENT_SEED = process.env.EXPERIMENT_SEED || "Charon2026";
-initRNG(`${EXPERIMENT_SEED}_worker_${WID}`); // Reproducible but distinct Non-IID stream per worker
+initRNG(`${EXPERIMENT_SEED}_worker_${WID}`);
 const { ethers } = require("ethers");
 const axios = require('axios');
 const fs = require("fs");
 const { DQNAgent } = require("./DQNAgent");
 
-// === ABSOLUTE PATHS ===
 const PROJECT_ROOT = path.join(__dirname, '..');
 const METRICS_DIR = process.env.EXPERIMENT_OUTPUT_DIR
     ? path.resolve(process.env.EXPERIMENT_OUTPUT_DIR)
@@ -57,13 +52,11 @@ async function getMetrics(relay, wts) {
         const bn = await relay.provider.getBlockNumber();
         const realLat = Date.now() - start;
         const rn = parseInt(relay.name.replace("RC",""))||1;
-        const idx = rn - 1; // 0-based
+        const idx = rn - 1;
         
-        // Profiles matching watchtower.js
         const BASE_LAT = [10, 10, 150, 150, 80, 80, 50, 50, 50, 50][idx];
         const BASE_GAS = [40, 40, 5, 5, 30, 30, 15, 15, 15, 15][idx];
         
-        // Uncorrelated sine waves for dynamic latency
         lat = realLat + BASE_LAT + Math.floor(10+20*Math.sin(Date.now()/5000+rn+OFFSET));
         
         let totalGU=0n, totalGL=0n;
@@ -75,9 +68,8 @@ async function getMetrics(relay, wts) {
         const fd=await relay.provider.getFeeData();
         const networkBaseGas = fd.gasPrice||BigInt(1e9);
         
-        // Cost is BaseGas + load-driven dynamic gas
         const gasCostGwei = BigInt(BASE_GAS) + (load / 200n);
-        cost = gasCostGwei * BigInt(1e9); // Convert to wei
+        cost = gasCostGwei * BigInt(1e9);
         
         suc=load>8000n?BigInt(9500):BigInt(9999);
     } catch { lat=10000; suc=0n; }
@@ -102,21 +94,14 @@ async function telemetry() {
     }, CFG.TELE_INT);
 }
 
-/**
- * Reward function — SYNCHRONIZED with watchtower.js (4D Advantage + Reliability)
- * Critical: All FRL participants MUST use the same reward function
- * to avoid Gradient Conflict during FedAvg aggregation.
- */
 function calcReward(currentState, prevState, maxLoadInNetwork) {
     const chosenIdx = lastChosenRelay >= 0 ? lastChosenRelay : 0;
     
-    // Performance of the CHOSEN relay
     const ld = loads[chosenIdx] / 10000; 
     const lt = Math.min(([10, 10, 150, 150, 80, 80, 50, 50, 50, 50][chosenIdx] + ld * 450) / 500, 1.0); 
     const gs = Math.min(([40, 40, 5, 5, 30, 30, 15, 15, 15, 15][chosenIdx] + (loads[chosenIdx]/200)) / 75, 1.0);
     const rl = loads[chosenIdx] > 8000 ? 0.95 : 1.0; 
     
-    // Average performance of the NETWORK
     let avgLd = 0, avgLt = 0, avgGs = 0, avgRl = 0;
     for(let i=0; i<10; i++) {
         const _ld = loads[i] / 10000;
@@ -148,13 +133,12 @@ async function learning() {
         let sL=0,sLd=0,sC=0,sR=0,sT=0;
         b.forEach(x=>{sL+=x.lat;sLd+=x.load;sC+=x.cost;sR+=(x.rel||10000);sT+=(x.thr||0);});
         const mx=Math.max(...b.map(x=>x.maxNodeLoad))/10000;
-        // State normalization — MUST MATCH watchtower.js exactly
         const st=[
-            Math.min(sL/b.length/500, 1),     // Avg latency / 500 (same as Main)
-            Math.min(sLd/b.length/10000, 1),   // Avg load / 10000
-            Math.min(sC/b.length/75, 1),       // Avg gas / 75 (same as Main)
-            (sR/b.length)/10000,                // Avg reliability
-            Math.min(sT/b.length/500, 1)        // Throughput proxy
+            Math.min(sL/b.length/500, 1),
+            Math.min(sLd/b.length/10000, 1),
+            Math.min(sC/b.length/75, 1),
+            (sR/b.length)/10000,
+            Math.min(sT/b.length/500, 1)
         ];
 
         if(lastS&&lastA!==null){
@@ -169,9 +153,8 @@ async function learning() {
             if(agent.epsilon<=0.5 || rewardHistory.length % 10 === 0) saveBrain(agent);
         }
         const ai=agent.act(st), nw=agent.getWeightsFromAction(ai);
-        agent.weights = nw; // Sync local weights with action output
+        agent.weights = nw;
 
-        // === THÊM ĐOẠN NÀY ĐỂ MÔ PHỎNG HÀNH ĐỘNG CHỌN RELAY ===
         try {
             const scores = RELAYS.map((r, i) => {
                 const ld = loads[i] / 10000;
@@ -186,11 +169,9 @@ async function learning() {
             scores.sort((a, b) => b.score - a.score);
             lastChosenRelay = scores[0].idx;
         } catch { lastChosenRelay = Math.floor(Math.random() * 10); }
-        // ======================================================
 
         try{
             const res=await axios.post(CFG.AGG_URL,{workerId:CFG.WORKER_ID,weights:nw,neuralNetwork:agent.extractBrain()});
-            // Blend: 70% local + 30% global (same as Main, preserves local adaptation)
             if(res.data?.globalWeights) {
                 const gw = res.data.globalWeights;
                 agent.weights = agent.weights.map((w, i) => Math.round(w * 0.7 + gw[i] * 0.3));

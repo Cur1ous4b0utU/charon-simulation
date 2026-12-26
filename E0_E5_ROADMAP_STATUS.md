@@ -64,9 +64,8 @@ is a performance-replication qualification, not a fixed-point deployment gap.
 Locked final seeds 41--60 and validation seeds 61--80 were not reused.
 
 All experimental gates in the declared E0--E5 scope are now closed or explicitly
-qualified. The remaining owner actions are repository/Zenodo publication and
-manuscript integration. The E5 result must be reported as post-final replication
-evidence without retuning or threshold relaxation.
+qualified. The E5 result is post-final replication evidence, obtained without
+retuning or threshold relaxation.
 
 A later post-final action-coordinate diagnostic showed that the historical
 dependent-fifth residual lift is asymmetric, while the centered-five lift is

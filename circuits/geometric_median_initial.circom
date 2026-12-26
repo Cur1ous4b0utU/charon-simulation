@@ -2,10 +2,6 @@ pragma circom 2.0.0;
 
 include "geometric_median_common.circom";
 
-/*
- * Proves one coordinate of the deterministic initialization used by the
- * fixed-point deployment profile: round-half-up FedAvg over 30 workers.
- */
 template GeometricMedianInitialCoordinate() {
     var NUM_WORKERS = 30;
     var MODEL_SIZE = 62218;

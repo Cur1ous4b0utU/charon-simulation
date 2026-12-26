@@ -4,7 +4,7 @@
 
 `A5_TAWA_MULTI_SEED_CONFIRMATION_COMPLETE_RESULTS_REPORTABLE`
 
-The reviewer concern is substantively addressed for a narrow frozen-terminal-tensor scope. A bounded white-box attack can exploit the public fixed ten-step Weiszfeld schedule near the empirical corruption boundary, but the effect is not present at the paper's 9/30 operating point. This is not a persistent-feedback or universal Byzantine-robustness result.
+The audit covers a narrow frozen-terminal-tensor scope. A bounded white-box attack can exploit the public fixed ten-step Weiszfeld schedule near the empirical corruption boundary, but the effect is not present at the paper's 9/30 operating point. This is not a persistent-feedback or universal Byzantine-robustness result.
 
 ## Frozen protocol
 
@@ -62,11 +62,9 @@ The held-seed conclusion is:
 TAWA_FIXED10_TRUNCATION_EFFECT_CONFIRMED_AT_12_OF_30
 ```
 
-Allowed claim:
+Under a bounded white-box terminal-tensor attack, the deterministic ten-step Weiszfeld endpoint is indistinguishable from convergence at 9/30, but at 12/30 it exhibits a reproducible provider-choice truncation effect that diminishes with further iterations.
 
-> Under a bounded white-box terminal-tensor attack, the deterministic ten-step Weiszfeld endpoint is indistinguishable from convergence at 9/30, but at 12/30 it exhibits a reproducible provider-choice truncation effect that diminishes with further iterations.
-
-Do not claim:
+The results do not show:
 
 - that 9/30 robustness is invalidated;
 - that constrained utility significantly recovers at 12/30;

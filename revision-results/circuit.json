@@ -1,0 +1,64 @@
+{
+ "circom": "circom compiler 2.2.2",
+ "constraints": 15274,
+ "proveMsMedian": 866,
+ "provingKeyMiB": 6.3456268310546875,
+ "verificationKeyKiB": 3.5751953125,
+ "checks": [
+  {
+   "name": "far worker",
+   "valid": true,
+   "proved": true,
+   "pass": true
+  },
+  {
+   "name": "at the floor",
+   "valid": true,
+   "proved": true,
+   "pass": true
+  },
+  {
+   "name": "just above the floor",
+   "valid": true,
+   "proved": true,
+   "pass": true
+  },
+  {
+   "name": "just below the floor",
+   "valid": true,
+   "proved": true,
+   "pass": true
+  },
+  {
+   "name": "on the iterate",
+   "valid": true,
+   "proved": true,
+   "pass": true
+  },
+  {
+   "name": "on the iterate, old weight",
+   "valid": false,
+   "proved": false,
+   "pass": true
+  },
+  {
+   "name": "below the floor, old weight",
+   "valid": false,
+   "proved": false,
+   "pass": true
+  },
+  {
+   "name": "far worker, weight plus one",
+   "valid": false,
+   "proved": false,
+   "pass": true
+  }
+ ],
+ "gas": {
+  "verifierCallGas": 241751,
+  "challengeGas": 77153,
+  "resolveGas": 288582,
+  "disputeGas": 365735,
+  "honestAnswerAccepted": true
+ }
+}

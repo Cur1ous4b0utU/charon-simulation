@@ -1,14 +1,4 @@
 #!/usr/bin/env python3
-"""Plot-only typography refresh for submission Figures 3, 4, 5, and 10.
-
-The script reads frozen evidence or already-audited plot tables.  It does not
-train, evaluate, bootstrap, retune, or otherwise alter an experimental result.
-Figures 3--5 are included at 0.8\textwidth in the manuscript, so their artwork
-uses 10-pt labels and 9-pt ticks/legends; after the declared LaTeX scaling this
-is approximately 8 pt and 7.1 pt.  Figure 10 is included at full text width and
-uses 8-pt labels with 7-pt ticks/legend directly.
-"""
-
 from __future__ import annotations
 
 import csv
@@ -61,7 +51,6 @@ def sha256(path: Path) -> str:
 
 
 def read_numeric_csv(path: Path) -> dict[str, np.ndarray]:
-    """Read a numeric CSV while preserving empty cells as NaN."""
     with path.open(newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
     if not rows:
@@ -76,14 +65,10 @@ def read_numeric_csv(path: Path) -> dict[str, np.ndarray]:
 
 
 def configure_style(*, scaled_by_latex: bool) -> None:
-    # Figures 4--5 are reduced to 0.8 text width by LaTeX.  These artwork
-    # sizes therefore leave labels comfortably above 7 pt after scaling.
     label_size = 10.5 if scaled_by_latex else 8.5
     tick_size = 9.5 if scaled_by_latex else 7.5
     plt.rcParams.update(
         {
-            # STIX supplies Times-compatible layout metrics.  Before export,
-            # every text artist is bound to the actual Windows Times face.
             "font.family": "STIXGeneral",
             "font.serif": ["STIXGeneral"],
             "font.weight": "normal",
@@ -104,12 +89,6 @@ def configure_style(*, scaled_by_latex: bool) -> None:
 
 
 def apply_times_roman(fig: plt.Figure) -> None:
-    """Bind regular/bold/italic artists to explicit Times font files.
-
-    The legacy Matplotlib cache on Windows resolves the Times family name to
-    timesbd.ttf even for normal weight.  Explicit file binding prevents the
-    accidental all-bold appearance while STIX continues to render mathematics.
-    """
     faces = {
         (False, False): WINDOWS_FONTS / "times.ttf",
         (True, False): WINDOWS_FONTS / "timesbd.ttf",

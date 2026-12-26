@@ -95,8 +95,6 @@ const agentConfig = name => {
         ...base,
         stateSize: STATE_DIMENSION,
         ...(protocolV22 ? { actionSize: ACTION_DIMENSION, actionMode: "signed-with-hold" } : {}),
-        // Preserve per-request temporal schedules when one V2 action becomes a
-        // semi-MDP decision held for `cadence` requests.
         discountFactor: base.discountFactor ** cadence,
         epsilonDecay: base.epsilonDecay ** cadence,
         targetUpdateFreq: Math.max(1, Math.round(base.targetUpdateFreq / cadence)),
@@ -621,9 +619,6 @@ async function runFederatedDqn() {
         const usesMedian = trainingTopology === "median_federated";
         const globalModel = trainingTopology === "centralized" ? localModels[0]
             : aggregateTensorModels(localModels, usesMedian ? "median" : "fedavg");
-        // The median topology uses the exact circuit-bound MAUT aggregation.
-        // Other topologies use a transparent arithmetic-mean diagnostic and
-        // are not represented as robust-aggregation proof evidence.
         const globalMaut = usesMedian
             ? canonicalMautAggregation(quantizeMautVectors(localMaut)).proposed
             : projectWeights(Array.from({ length: 5 }, (_, dimension) => mean(localMaut.map(weights => weights[dimension]))));

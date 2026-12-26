@@ -1,26 +1,9 @@
-/**
- * @module hybridAdaptive
- * @description Charon's primary routing algorithm: Hybrid Adaptive MAUT with AI-driven weights.
- *
- * Architecture:
- *   1. Topic-based pre-filtering (security, speed, cost, token support)
- *   2. Dynamic normalization against peer relay metrics
- *   3. Three-component weighted scoring: Security × w_s + Performance × w_p + Cost × w_c
- *   4. Priority multiplier for transaction urgency
- *
- * Weights (w_s, w_p, w_c) are dynamically adjusted by the DQN Agent via FRL.
- */
-
 const { ethers } = require("ethers");
 
-// Capability ranking maps
 const SECURITY_LEVELS = { High: 3, Medium: 2, Low: 1 };
 const PROCESSING_SPEEDS = { Fast: 3, Normal: 2, Slow: 1 };
 const COST_TIERS = { Premium: 3, Standard: 2, Economy: 1 };
 
-/**
- * Pre-filter relays by transaction topic requirements
- */
 function filterRelaysByTopic(transactionType, requirements, relays) {
     const req = requirements[transactionType];
     if (!req) throw new Error(`❌ Unknown transaction type: ${transactionType}`);
@@ -28,7 +11,7 @@ function filterRelaysByTopic(transactionType, requirements, relays) {
     const eligible = relays.filter(relay => {
         if (!relay.healthy) return false;
         const cap = relay.capabilities;
-        if (!cap) return true; // Skip filtering if no capabilities defined
+        if (!cap) return true;
 
         const securityOK = SECURITY_LEVELS[cap.securityLevel] >= SECURITY_LEVELS[req.minSecurityLevel];
         const speedOK = PROCESSING_SPEEDS[cap.processingSpeed] >= PROCESSING_SPEEDS[req.minProcessingSpeed];
@@ -44,14 +27,10 @@ function filterRelaysByTopic(transactionType, requirements, relays) {
     return eligible;
 }
 
-/**
- * Compute MAUT score with dynamic normalization and AI-driven weights
- */
 function computeAdvancedResourceScore(relay, allRelays, transactionType, requirements, calculateSuccessRate, weights) {
     const req = requirements[transactionType];
     const w = weights || { security: 0.4, performance: 0.4, cost: 0.2 };
 
-    // Dynamic normalization against peer set
     const maxLoad = Math.max(...allRelays.map(r => r.load), 1);
     const maxLatency = Math.max(...allRelays.map(r => r.latency), 1);
     const maxGas = Math.max(...allRelays.map(r => r.gasPrice), 1);
@@ -64,19 +43,16 @@ function computeAdvancedResourceScore(relay, allRelays, transactionType, require
     const successRate = calculateSuccessRate(relay);
     const reliability = relay.performance?.reliabilityScore || 1.0;
 
-    // Three-component MAUT scoring
     const securityComponent = (successRate * 0.7) + (reliability * 0.3);
     const performanceComponent = ((1 - normalizedLoad) * 0.4) +
                                  ((1 - normalizedLatency) * 0.4) +
                                  ((1 - normalizedCongestion) * 0.2);
     const costComponent = (1 - normalizedGasPrice);
 
-    // Weighted aggregation with AI-driven weights
     const score = (securityComponent * w.security) +
                   (performanceComponent * w.performance) +
                   (costComponent * w.cost);
 
-    // Priority multiplier
     const priorityMultiplier = {
         High: 1.5, Medium: 1.2, Low: 1.0
     }[req?.priority] || 1.0;
@@ -84,9 +60,6 @@ function computeAdvancedResourceScore(relay, allRelays, transactionType, require
     return score * priorityMultiplier;
 }
 
-/**
- * Main relay selection function
- */
 function selectRelay_HybridAdaptive(relays, transactionType, requirements, calculateSuccessRate, weights) {
     console.log(`\n🎯 Hybrid Adaptive Selection for ${transactionType}`);
     console.log(`   MAUT Weights: S=${weights.security}, P=${weights.performance}, C=${weights.cost}`);
@@ -120,9 +93,6 @@ function selectRelay_HybridAdaptive(relays, transactionType, requirements, calcu
     return bestRelay;
 }
 
-/**
- * Update performance metrics for all relays
- */
 async function updatePerformanceMetrics(relays, calculateSuccessRate) {
     for (const r of relays) {
         if (!r.healthy) continue;

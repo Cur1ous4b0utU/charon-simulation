@@ -815,7 +815,7 @@ The parent `.env` requires `RECLAIM_ID`, `RECLAIM_SECRET`, and `BASE_SEPOLIA_RPC
 
 Receipt pilot `reclaim-zktls-testnet-01` subsequently completed 3/3 paid Base Sepolia verification transactions. Use that run only for transaction/receipt gas evidence; retain the 10-proof canonical run as the latency sample.
 
-The exact claim boundary, results, dependency risk, and permitted paper wording are in `ZKTLS_ENGINEERING_REPORT.md`.
+The scope, results, and dependency risk are in `ZKTLS_ENGINEERING_REPORT.md`.
 
 Freeze the completed 30-proof run into a hashed source/evidence ZIP:
 
@@ -885,7 +885,7 @@ Create a SHA-256 review inventory without duplicating the large raw files:
 .\script\package-review-artifacts.ps1
 ```
 
-Use `-CreateArchives` only after checking disk space. It creates a small source ZIP and separate evidence ZIPs so reviewers need not download all raw load-sweep rows to inspect the code or summary tables. See `PACKAGE_MAP.md`.
+Use `-CreateArchives` only after checking disk space. It creates a small source ZIP and separate evidence ZIPs so users need not download all raw load-sweep rows to inspect the code or summary tables.
 
 ## 15. What still requires new experimental engineering
 
@@ -901,7 +901,7 @@ The current revision implements the safety/reproducibility foundation, but the f
 
 The commitment-bound robust aggregation proof and the atomic Reclaim + Wesolowski + metrics-Groth16 Fast Loop are implemented. Their smoke/contract tests establish implementation correctness, but publication claims require the fresh canonical runs in Section 11. The revised Scenario 5 and dependent Scenario 1 ensemble must also be rerun because the exact MAUT aggregation semantics changed.
 
-Do not present old outputs as satisfying those revised items. Run the new canonical commands, validate the manifests and raw receipts, then freeze the resulting evidence.
+Run the new canonical commands, validate the manifests and raw receipts, then freeze the resulting evidence.
 ## 16. Protocol V2.8.6 federated SAC development gate
 
 V2.8.6 is a controlled synchronous simulation and does not require

@@ -70,7 +70,6 @@ function targetedGradientAttack(gradients, attackerIndices, target, scale) {
         if (!attackers.has(worker)) return gradient;
         const attacked = Float64Array.from(gradient); const biasOffset = dimension - target.length;
         for (let coordinate = 0; coordinate < target.length; coordinate++) {
-            // Adam minimizes the loss, so a negative target gradient pushes the output bias toward target.
             attacked[biasOffset + coordinate] = -scale * medianNorm * target[coordinate] / Math.sqrt(target.length);
         }
         return attacked;

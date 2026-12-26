@@ -2,17 +2,24 @@
 
 This repository contains the CHARON relay-routing simulator, controller and
 smart contracts, experiment configurations, and reporting scripts. Start with
-the [experimental ledger](CANONICAL_EXPERIMENTAL_LEDGER.md) for the results,
-[REPRODUCE.md](REPRODUCE.md) for the experiment commands, or the
+[REPRODUCE.md](REPRODUCE.md) for the experiment commands,
+[revision-results](revision-results/README.md) for the latest results, or the
 [demo](demo/README.md) to try the system locally.
+
+## Measured data
+
+| Data | Location |
+| --- | --- |
+| Provider trace: 7,624 Hyperlane and LayerZero messages on six paths, 1 to 5 August 2026 (UTC, end exclusive) | [`canonical-records.jsonl`](evidence/review-phase7-external-trace-replay/public-provider-traces-20260801-20260805-v1/canonical-records.jsonl), also as CSV |
+| Replay of the routing policies on that trace | [`intrinsic-four-external-trace-replay-heldout-r3-01`](evidence/review-phase7-external-trace-replay/intrinsic-four-external-trace-replay-heldout-r3-01/) |
+| Bridge quotes for 72 requests, 26 December 2026 | [`experiments/bridge_snapshot`](experiments/bridge_snapshot/) |
 
 ## Download the raw experimental evidence
 
 The [raw-evidence GitHub Release](https://github.com/Cur1ous4b0utU/charon-simulation/releases/tag/charon-raw-evidence-c353715)
 supplements the results already tracked in Git. It is tied to the code snapshot
 `c353715` and contains 18,788 files in 10 independent `.tar.gz` archives
-(3.79 GiB to download, 11.60 GiB after extraction). The repository is private;
-sign in to GitHub with an account that has access.
+(3.79 GiB to download, 11.60 GiB after extraction).
 
 1. On the Release page under **Assets**, download `MANIFEST.json`,
    `SHA256SUMS.txt`, and all 10 archives named

@@ -2,7 +2,7 @@
 
 ## Status
 
-`E6 = CLOSED FOR THE REVIEWER-REQUESTED DESCRIPTIVE SCOPE`.
+`E6 = CLOSED FOR THE DESCRIPTIVE SCOPE`.
 
 The audit compares the held-out measured-provider trace with the locked Phase-11 simulator using one common score definition. It does not retrain a model, rerun federation, alter Phase 11, or make a confirmatory distributional-equivalence claim.
 
@@ -74,11 +74,9 @@ These checks establish that the simulator margins were extracted from the same f
 
 ## Interpretation and claim boundary
 
-The result supports the following external-validity explanation:
+Under a common normalized MAUT ranking score, the locked simulator contains substantially more close top-two decision states than the two-provider measured trace. The measured replay usually presents a clear winner and therefore offers few opportunities for policy-weight adaptation to alter provider choice. This explains the measured no-switch result but does not establish that the simulator distribution is representative of production or that CHARON provides a causal adaptive benefit on the measured trace.
 
-> Under a common normalized MAUT ranking score, the locked simulator contains substantially more close top-two decision states than the two-provider measured trace. The measured replay usually presents a clear winner and therefore offers few opportunities for policy-weight adaptation to alter provider choice. This explains the measured no-switch result but does not establish that the simulator distribution is representative of production or that CHARON provides a causal adaptive benefit on the measured trace.
-
-Do not claim:
+The results do not show:
 
 - that public networks generally lack competitive routing windows;
 - that the simulator matches the production state distribution;

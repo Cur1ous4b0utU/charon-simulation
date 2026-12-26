@@ -1,10 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-/// @title FixedPointInferenceVerifier
-/// @notice Pure arithmetic adjudicator for CHARON's optimistic fixed-point actor trace.
-/// @dev This contract verifies one committed neuron or the final deterministic tanh action.
-///      It does not establish data availability or verify the MAUT projection/gate.
 contract FixedPointInferenceVerifier {
     int256 public constant SCALE = 1_000_000_000;
     int256 public constant LN2 = 693_147_181;

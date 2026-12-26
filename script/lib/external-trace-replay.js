@@ -40,8 +40,6 @@ function utcDate(value) {
     if (value instanceof Date) return new Date(value.getTime());
     const text = String(value ?? "").trim();
     if (!text) return new Date(Number.NaN);
-    // Hyperlane's Hasura timestamp columns are UTC but are serialized without
-    // an explicit zone suffix. Treat only an actually present Z/offset as zoned.
     const zoned = /(?:Z|[+-]\d{2}:?\d{2})$/i.test(text) ? text : `${text}Z`;
     return new Date(zoned);
 }

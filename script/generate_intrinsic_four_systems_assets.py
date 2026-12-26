@@ -1,4 +1,3 @@
-"""Generate manuscript-facing systems assets for the frozen intrinsic-four controller."""
 from __future__ import annotations
 
 import csv

@@ -34,9 +34,6 @@ dotenv.config({ path: path.join(ROOT, ".env"), quiet: true });
 const CHAIN_ID = 84532;
 const RECLAIM_ADDRESS = "0xF90085f5Fd1a3bEb8678623409b3811eCeC5f6A5";
 const VDF_DELAY = 65536;
-// Base Sepolia occasionally underestimates this state-dependent transaction
-// at exactly the amount of gas it later consumes. Keep a deterministic ceiling
-// so a challenge request cannot fail before proof generation begins.
 const REQUEST_METRIC_UPDATE_GAS_LIMIT = 150_000n;
 const TELEMETRY_CLOCK_SKEW_SECONDS = 30;
 const RELAY_ID = `0x${crypto.createHash("sha256").update("charon-integrated-relay-1").digest("hex")}`;
@@ -358,10 +355,6 @@ async function runTrial({
     })).wait(2);
     if (requestReceipt.status !== 1) throw new Error("Metric challenge request transaction failed");
 
-    // Read the state at the receipt's block. A load-balanced public RPC can
-    // briefly serve an older "latest" state even after wait() returns, which
-    // previously produced an all-zero challenge and therefore a statement
-    // that could never match the registry's active challenge.
     const rawChallenge = await registry.pendingChallenges.staticCall(
         signer.address,
         { blockTag: requestReceipt.blockNumber },

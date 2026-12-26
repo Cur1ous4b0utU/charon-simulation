@@ -9,17 +9,6 @@ const candidates = [];
 if (process.env.CHARON_PYTHON) candidates.push(process.env.CHARON_PYTHON);
 if (process.env.CONDA_PREFIX) candidates.push(path.join(process.env.CONDA_PREFIX, "python.exe"));
 candidates.push("E:\\Miniconda\\python.exe");
-if (process.platform === "win32" && process.env.USERPROFILE) {
-  candidates.push(path.join(
-    process.env.USERPROFILE,
-    ".cache",
-    "codex-runtimes",
-    "codex-primary-runtime",
-    "dependencies",
-    "python",
-    "python.exe",
-  ));
-}
 candidates.push("python");
 
 let selected = null;

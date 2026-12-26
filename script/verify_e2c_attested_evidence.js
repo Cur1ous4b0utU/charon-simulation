@@ -1,6 +1,5 @@
 "use strict";
 
-/** Re-fetch and verify every public-testnet receipt before evidence freezing. */
 const fs = require("fs");
 const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, "../.env") });

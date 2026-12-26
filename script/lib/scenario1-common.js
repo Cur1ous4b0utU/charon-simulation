@@ -64,17 +64,11 @@ function generateCommonWorkload(seed, transactions) {
     return { schemaVersion: 1, seed: String(seed), provenance: "SYNTHETIC_COMMON_WORKLOAD", requests };
 }
 
-/**
- * Generate the same relay process at a declared offered load. Only request
- * inter-arrival times are scaled; relay snapshots and payloads stay identical
- * for a given seed and step.
- */
 function generateOfferedLoadWorkload(seed, transactions, offeredLoadTps) {
     if (!Number.isFinite(offeredLoadTps) || offeredLoadTps <= 0) {
         throw new RangeError("offeredLoadTps must be positive");
     }
     const workload = generateCommonWorkload(seed, transactions);
-    // One v1 period: 70*260 + 30*45 = 19,550 ms for 100 requests.
     const baseMeanInterArrivalMs = 195.5;
     const scale = (1000 / offeredLoadTps) / baseMeanInterArrivalMs;
     let arrivalTimeMs = 0;

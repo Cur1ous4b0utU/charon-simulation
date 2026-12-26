@@ -103,7 +103,6 @@ function summarizeRows({ seed, policy, offeredLoadTps, rows }) {
         queue_wait_slope_ms_per_request: slope,
         mean_evaluation_utility: mean(rows.map(row => row.evaluationUtility)),
         mean_cost_gwei: mean(rows.map(row => row.costGwei)),
-        // Explicit operational definition, not a universal capacity theorem.
         sustainable_under_declared_criterion: successRate >= 0.99 && delivered >= actualOffered * 0.95 && p95Queue <= 1000 && slope <= 0.5,
     };
 }

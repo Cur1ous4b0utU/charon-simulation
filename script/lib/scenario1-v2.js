@@ -85,8 +85,6 @@ function chooseRelayV2(request, weights, nextAvailableAt, setOptions = {}) {
 function routeUtilityV2(choice, outcome, rewardConfig) {
     validateRewardConfig(rewardConfig);
     if (!choice?.relay) return 0;
-    // Service/network latency is used here. Queue delay is accounted for once,
-    // by the explicit queue penalty in realizedRewardV2.
     return scoreMetrics(rewardConfig.evaluationUtilityWeights, {
         security: choice.relay.security,
         latencyMs: outcome.serviceMs,
@@ -122,7 +120,6 @@ function predictOutcomeV2(request, choice, nextAvailableAt) {
         serviceMs,
         completionTimeMs: request.arrivalTimeMs + queueWaitMs + serviceMs,
         e2eLatencyMs: queueWaitMs + serviceMs,
-        // This is a causal expectation used only by the myopic oracle model.
         expectedFailureProbability: 1 - choice.relay.reliability,
         costGwei: Number((choice.relay.gasGwei * (1 + request.payloadKb / 256)).toFixed(3)),
         unserved: 0,

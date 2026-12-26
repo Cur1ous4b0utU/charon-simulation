@@ -1,7 +1,3 @@
-/**
- * Register and fund the Watchtower address.
- * Usage: npx hardhat run script/registerWatchtower.js --network relayChain1
- */
 require("dotenv").config();
 const hre = require("hardhat");
 
@@ -23,13 +19,11 @@ async function main() {
     const registry = new hre.ethers.Contract(registryAddress, RegistryABI, deployer);
 
     try {
-        // 1. Whitelist watchtower
         console.log("\n1️⃣  Whitelisting watchtower...");
         const tx = await registry.setWatchtowerStatus(watchtowerAddress, true);
         await tx.wait(1);
         console.log("   ✅ Watchtower whitelisted");
 
-        // 2. Fund watchtower if needed (local only)
         console.log("\n2️⃣  Checking watchtower balance...");
         const balance = await hre.ethers.provider.getBalance(watchtowerAddress);
         console.log(`   Balance: ${hre.ethers.formatEther(balance)} ETH`);

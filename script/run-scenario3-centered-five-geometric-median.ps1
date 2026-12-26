@@ -16,10 +16,6 @@ try {
         node circuits/compile.js --circuits $circuits
         if ($LASTEXITCODE -ne 0) { throw "Centered-five circuit compilation exited with code $LASTEXITCODE" }
 
-        # snarkjs exports Solidity verifier sources, but Hardhat does not know
-        # about them until its artifact cache is rebuilt.  Keep this inside the
-        # compile stage so `-Compile -Run` can proceed directly to the local EVM
-        # benchmark instead of failing after the expensive circuit setup.
         npx hardhat compile
         if ($LASTEXITCODE -ne 0) { throw "Hardhat verifier compilation exited with code $LASTEXITCODE" }
     }

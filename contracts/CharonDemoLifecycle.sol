@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-/// @notice Minimal transaction lifecycle used only by the interactive CHARON demo.
-/// It is deliberately separate from the canonical protocol contracts and evidence.
 contract CharonDemoLifecycle {
     enum Status { None, Proposed, Finalized, Acknowledged }
 

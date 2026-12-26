@@ -251,7 +251,6 @@ describe("CenteredFiveTrustRegistryV3 + CenteredFiveCandidateRouterV3", function
         await expect(f.router.connect(f.proposer).dispatch.staticCall(routeHash, payloadHash))
             .to.be.revertedWithCustomError(unavailable, "ProviderUnavailable");
         expect((await f.router.getRoute(routeHash)).status).to.equal(1n);
-        // A later owner mapping change cannot redirect an already selected route.
         await (await f.router.authorizeAdapter(f.adapterId, f.adapterContract.target)).wait();
         await expect(f.router.connect(f.proposer).dispatch.staticCall(routeHash, payloadHash))
             .to.be.revertedWithCustomError(unavailable, "ProviderUnavailable");

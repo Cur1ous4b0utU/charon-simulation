@@ -1,12 +1,4 @@
 #!/usr/bin/env python3
-"""Regenerate submission Figures 8 and 9 from frozen canonical evidence.
-
-This script performs plotting only. It does not rerun an experiment, alter an
-endpoint, or recompute confidence intervals.  The vector PDFs use the filenames
-referenced by the submission LaTeX source; 300-dpi PNGs are emitted for visual
-quality assurance.
-"""
-
 from __future__ import annotations
 
 import csv
@@ -69,8 +61,6 @@ TRACE_LABELS = {
 def configure_style() -> None:
     plt.rcParams.update(
         {
-            # STIX supplies Times-compatible metrics; explicit Times font
-            # files are applied to all text artists before export below.
             "font.family": "STIXGeneral",
             "font.serif": ["STIXGeneral"],
             "font.weight": "normal",
@@ -157,8 +147,6 @@ def generate_figure_8() -> dict[str, object]:
     )
     y = np.arange(len(order))
 
-    # A slightly wider canvas is intentionally used because tight bounding-box
-    # export yields an approximately 3.5-inch one-column PDF.
     width, height = 3.70, 2.25
     fig, (ax0, ax1) = plt.subplots(
         1,
@@ -170,9 +158,6 @@ def generate_figure_8() -> dict[str, object]:
 
     ax0.barh(y, utility, height=0.56, color=PINK, edgecolor="#A95287", linewidth=0.55)
     ax0.axvline(0, color="#4A4A4A", linewidth=0.75)
-    # Values at or extremely near zero disappear behind the reference line at
-    # print scale.  Draw a common colored edge marker for those rows without
-    # assigning any artificial non-zero data width.
     for y_value, value in zip(y, utility):
         if abs(value) < 0.001:
             ax0.vlines(0, y_value - 0.28, y_value + 0.28, color=PINK, linewidth=1.15, zorder=4)
@@ -264,8 +249,6 @@ def generate_figure_9() -> dict[str, object]:
     ax0.set_ylim(len(operators) - 0.5, -0.5)
     ax0.set_xticks(range(len(attacks)))
     ax0.set_xticklabels([])
-    # Place the three headers explicitly so the long first and middle labels
-    # retain visible whitespace at the final two-column print width.
     for x_pos, attack in zip((0.13, 0.50, 0.87), attacks):
         ax0.text(
             x_pos,
@@ -336,8 +319,6 @@ def generate_figure_9() -> dict[str, object]:
         "weiszfeld_10": (BLUE, "o"),
         "multi_krum": (GREEN, "^"),
     }
-    # Horizontal dodging separates overlapping confidence intervals while the
-    # tick labels continue to identify the shared 4/20, 8/20 and 14/20 regimes.
     offsets = {"fedavg": -0.70, "weiszfeld_10": 0.0, "multi_krum": 0.70}
     for operator in config["b7"]["operators"]:
         rows = [noniid_lookup[(regime, operator)] for regime in regimes]

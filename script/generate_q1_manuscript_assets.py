@@ -1,5 +1,3 @@
-"""Generate manuscript-specific vector figures from canonical Charon evidence."""
-
 from __future__ import annotations
 
 import argparse
@@ -144,7 +142,7 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     architecture(output)
     crypto_profile(root, output)
-    print(f"Q1 manuscript assets written to {output}")
+    print(f"Assets written to {output}")
 
 
 if __name__ == "__main__":

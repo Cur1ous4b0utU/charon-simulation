@@ -87,10 +87,6 @@ function disturbRelay(relay, spec) {
     }
 }
 
-/**
- * Apply exactly one disturbance to a pristine base workload. Callers must not
- * feed an already disturbed workload into this function.
- */
 function applyIndependentDisturbance(baseWorkload, spec) {
     if (baseWorkload.disturbance !== null) {
         throw new Error("Disturbances must be applied independently to a pristine base workload");
@@ -114,11 +110,6 @@ function applyIndependentDisturbance(baseWorkload, spec) {
     };
 }
 
-/**
- * Construct the causal observation for one request. Arrival and request-level
- * requirements are current, while relay telemetry comes from a fixed earlier
- * snapshot. The actual request remains separate for realized execution.
- */
 function observationAt(workload, requestIndex, telemetryLagSteps) {
     if (!Number.isInteger(requestIndex) || requestIndex < 0 || requestIndex >= workload.requests.length) {
         throw new RangeError("requestIndex is outside the workload");

@@ -1,6 +1,5 @@
 "use strict";
 
-/** Generate unfunded E2C reporter wallets without printing private keys. */
 const fs = require("fs");
 const path = require("path");
 const { ethers } = require("ethers");

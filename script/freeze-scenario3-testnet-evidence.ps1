@@ -93,7 +93,6 @@ $sourceFiles = @(
     "package.json",
     "package-lock.json",
     "SCENARIO3_ENGINEERING_REPORT.md",
-    "IMPLEMENTATION_REVISION_REPORT.md",
     "REPRODUCE.md"
 )
 foreach ($relative in $sourceFiles) {

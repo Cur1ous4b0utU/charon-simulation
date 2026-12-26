@@ -1,6 +1,6 @@
 # Centered-five systems closure runbook
 
-This campaign closes the experimental parts of reviewer concerns 1, 2, 3, and 11 for the
+This campaign covers the systems experiments for the
 current `26 -> 128 -> 128 -> 10` actor, five-dimensional centered action, and the exact
 `21,258 + 20,737 + 20,737 = 62,732` actor/twin-critic aggregation vector.
 

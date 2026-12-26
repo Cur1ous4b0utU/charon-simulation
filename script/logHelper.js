@@ -1,7 +1,3 @@
-/**
- * @module logHelper
- * @description CSV metrics logging utility for the Charon pipeline.
- */
 const fs = require("fs").promises;
 const path = require("path");
 

@@ -27,7 +27,7 @@ test("continuous-action ensemble geometric median rejects a distant policy actio
 });
 
 test("targeted actor attack changes only malicious mean biases", () => {
-    const shapes = [[2,2],[2],[2,4],[4]]; // final bias = 2 means + 2 log stds
+    const shapes = [[2,2],[2],[2,4],[4]];
     const models = [Float64Array.from({length:18},()=>0), Float64Array.from({length:18},()=>0)];
     const attacked = targetedActorBiasAttack(models, shapes, [1], [0.5,-0.5], 2);
     assert.deepEqual(Array.from(attacked[0]), Array(18).fill(0));

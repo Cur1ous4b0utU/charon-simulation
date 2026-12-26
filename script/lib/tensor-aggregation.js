@@ -1,5 +1,7 @@
 "use strict";
 
+const DISTANCE_FLOOR = 0.1;
+
 function assertFlatVectors(vectors) {
     if (!Array.isArray(vectors) || vectors.length === 0) throw new TypeError("At least one flat tensor is required");
     const length = vectors[0].length;
@@ -125,7 +127,7 @@ function multiKrumFlatWithDiagnostics(vectors, f, m = vectors.length - f - 2, op
     return { vector, f, neighbors, m, selectedIndices, scores: Array.from(scores), pairwiseDistances };
 }
 
-function geometricMedianFlat(vectors, iterations = 10, tolerance = 1e-6) {
+function geometricMedianFlat(vectors, iterations = 10, tolerance = 1e-6, distanceFloor = DISTANCE_FLOOR) {
     const length = assertFlatVectors(vectors);
     let current = fedAvgFlat(vectors);
     const distances = new Float64Array(vectors.length);
@@ -141,8 +143,8 @@ function geometricMedianFlat(vectors, iterations = 10, tolerance = 1e-6) {
                 squared += delta * delta;
             }
             distances[worker] = Math.sqrt(squared);
-            if (distances[worker] < tolerance) { exact = worker; break; }
-            weights[worker] = 1 / distances[worker];
+            if (distanceFloor === 0 && distances[worker] < tolerance) { exact = worker; break; }
+            weights[worker] = 1 / Math.max(distances[worker], distanceFloor);
             denominator += weights[worker];
         }
         if (exact >= 0) return Float64Array.from(vectors[exact]);
@@ -158,7 +160,7 @@ function geometricMedianFlat(vectors, iterations = 10, tolerance = 1e-6) {
             movementSquared += delta * delta;
         }
         current = next;
-        if (Math.sqrt(movementSquared) < tolerance) break;
+        if (distanceFloor === 0 && Math.sqrt(movementSquared) < tolerance) break;
     }
     return current;
 }
@@ -188,9 +190,6 @@ function geometricMedianStationarity(vectors, point, epsilon = 1e-12) {
     }
     let squared = 0;
     for (const value of gradient) squared += value * value;
-    // At a data point, the Euclidean-norm subgradient contains a unit ball for
-    // every coincident observation. Report the minimum attainable subgradient
-    // norm, not the norm obtained by silently dropping those observations.
     return Math.max(0, Math.sqrt(squared) - coincidentPoints) / vectors.length;
 }
 
@@ -198,6 +197,7 @@ function geometricMedianFlatWithDiagnostics(vectors, options = {}) {
     const length = assertFlatVectors(vectors);
     const maximumIterations = options.maximumIterations ?? options.iterations ?? 10;
     const tolerance = options.tolerance ?? 1e-6;
+    const distanceFloor = options.distanceFloor ?? DISTANCE_FLOOR;
     const stopEarly = options.stopEarly !== false;
     const traceDiagnostics = options.traceDiagnostics !== false;
     if (!Number.isInteger(maximumIterations) || maximumIterations <= 0) {
@@ -217,8 +217,8 @@ function geometricMedianFlatWithDiagnostics(vectors, options = {}) {
             let squared = 0;
             for (let i = 0; i < length; i++) squared += (Number(vectors[worker][i]) - current[i]) ** 2;
             distances[worker] = Math.sqrt(squared);
-            if (distances[worker] < tolerance) { exactWorker = worker; break; }
-            weights[worker] = 1 / distances[worker];
+            if (distanceFloor === 0 && distances[worker] < tolerance) { exactWorker = worker; break; }
+            weights[worker] = 1 / Math.max(distances[worker], distanceFloor);
             denominator += weights[worker];
         }
         let next;
@@ -340,7 +340,8 @@ function aggregateFlat(vectors, strategy, options = {}) {
         case "fedavg": return fedAvgFlat(vectors);
         case "median": return coordinateMedianFlat(vectors);
         case "trimmed_mean": return trimmedMeanFlat(vectors, options.trimRatio ?? 0.2);
-        case "geometric_median": return geometricMedianFlat(vectors, options.iterations ?? 10, options.tolerance ?? 1e-6);
+        case "geometric_median": return geometricMedianFlat(vectors, options.iterations ?? 10, options.tolerance ?? 1e-6,
+            options.distanceFloor ?? DISTANCE_FLOOR);
         case "clipped_fedavg": return clippedFedAvgFlat(vectors, options.anchor, options.clipMultiplier ?? 2);
         case "krum": return krumFlatWithDiagnostics(vectors, options.f).vector;
         case "multi_krum": return multiKrumFlatWithDiagnostics(vectors, options.f, options.m).vector;
@@ -348,7 +349,7 @@ function aggregateFlat(vectors, strategy, options = {}) {
     }
 }
 
-module.exports = { fedAvgFlat, coordinateMedianFlat, trimmedMeanFlat, geometricMedianFlat,
+module.exports = { DISTANCE_FLOOR, fedAvgFlat, coordinateMedianFlat, trimmedMeanFlat, geometricMedianFlat,
     geometricMedianObjective, geometricMedianStationarity, geometricMedianFlatWithDiagnostics,
     aggregateModulesFlat, clippedFedAvgFlat, clippedFedAvgFlatWithDiagnostics,
     pairwiseSquaredDistancesFlat, validateKrumParameters, krumScoresFlat,

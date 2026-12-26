@@ -29,19 +29,11 @@ function rotate(values, offset) {
     return values.map((_, index) => values[(index - shift + values.length) % values.length]);
 }
 
-/**
- * Deterministic, equally severe fault profiles. Rotating the same vector avoids
- * making every faulty client push the same MAUT coordinate in a fault-scale run.
- */
 function faultProfile(rank) {
     if (!Number.isInteger(rank) || rank < 0) throw new RangeError("Fault rank must be a non-negative integer");
     return rotate(BASE_FAULT_WEIGHTS, rank);
 }
 
-/**
- * Produce one seed-specific nested ordering. Fault counts 1, 5, 9 and 15 use
- * prefixes of the same ordering, making paired fault-scale comparisons valid.
- */
 function faultyWorkerIds(workerCount, faultCount, seed) {
     if (!Number.isInteger(workerCount) || workerCount < 1) throw new RangeError("workerCount must be a positive integer");
     if (!Number.isInteger(faultCount) || faultCount < 1 || faultCount > workerCount) {

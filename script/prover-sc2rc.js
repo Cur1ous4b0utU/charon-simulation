@@ -1,11 +1,7 @@
-/**
- * Prover SC→RC: Listens for SourceApp events, selects optimal relay via AI + Softmax,
- * generates Poseidon Merkle Tree ZKP, sends batch to selected Relay Chain.
- */
 const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, '../.env') });
 const { init: initRNG, getSeed } = require("./rng");
-initRNG(); // Seed Math.random() for reproducibility (use --seed CLI arg)
+initRNG();
 const fs = require("fs");
 const { ethers } = require("ethers");
 const snarkjs = require("snarkjs");
@@ -25,8 +21,6 @@ const SourceABI = require("../artifacts/contracts/SourceApp.sol/SourceApp.json")
 const RelayABI = require("../artifacts/contracts/RelayRegistry.sol/RelayRegistry.json").abi;
 const NewRegABI = require("../artifacts/contracts/NewRelayRegistry.sol/NewRelayRegistry.json").abi;
 
-// === LOGGING (absolute paths) ===
-// Real E2E runs isolate operational logs from canonical synthetic metrics.
 const METRICS_DIR = process.env.EXPERIMENT_OUTPUT_DIR
     ? path.resolve(process.env.EXPERIMENT_OUTPUT_DIR)
     : path.join(__dirname, '../metrics');
@@ -46,7 +40,6 @@ function logSc1(e) {
     fs.appendFileSync(SC1_LOG,`${Date.now()},${ACTIVE_SEED},EMULATED_LOCAL,${e.txId},${e.relay},${e.e2e_ms},${qDepth}\n`);
 }
 
-// === RELAY SETUP ===
 const REG_ADDR = process.env.LOCAL_REGISTRY_ADDRESS;
 const LOCAL_RPC = "http://127.0.0.1:8545";
 const PORTS = [8545,8546,8547,8553,8554,8566,8567,8568,8569,8570];
@@ -75,7 +68,6 @@ function getTargetAddr(name) {
 
 let txBuffer = [], poseidon = null, batchSequence = 0;
 
-// === ZKP ===
 async function genBatchProof(batch) {
     if(!poseidon) poseidon = await buildPoseidon();
     const F = poseidon.F, D = 20;
@@ -118,7 +110,6 @@ async function genBatchProof(batch) {
     };
 }
 
-// === AI RELAY SELECTION (Softmax) ===
 async function getBestRelay(localProvider) {
     if(!REG_ADDR) return null;
     try {
@@ -138,7 +129,6 @@ async function getBestRelay(localProvider) {
             } catch {}
         }
         if(!scores.length) return null;
-        // Softmax selection
         const maxSc=Math.max(...scores.map(s=>s.score)), T=5.0;
         let totExp=0;
         const exp=scores.map(s=>{const e=Math.exp((s.score-maxSc)/T);totExp+=e;return{...s,expVal:e};});
@@ -149,7 +139,6 @@ async function getBestRelay(localProvider) {
     } catch(e){console.error("   ❌ Relay selection:",e.message);return null;}
 }
 
-// === PAD BATCH TO FIXED CIRCUIT SIZE ===
 function padBatch(rawBatch, targetAddr) {
     const padded = [...rawBatch];
     while (padded.length < BATCH_SIZE) {
@@ -164,7 +153,6 @@ function padBatch(rawBatch, targetAddr) {
     return padded;
 }
 
-// === PROCESS BATCH ===
 async function processBatch() {
     if(!txBuffer.length)return;
     const rawBatch = txBuffer.splice(0, BATCH_SIZE);
@@ -224,7 +212,6 @@ async function drainBuffer(forceAll = false) {
     }
 }
 
-// === MAIN ===
 async function main() {
     const rpc = process.env.CHARON_SOURCE_RPC_URL || process.env.BASE_SEPOLIA_RPC_URL;
     if (!rpc) throw new Error("Missing source RPC URL");

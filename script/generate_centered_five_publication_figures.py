@@ -1,10 +1,4 @@
 #!/usr/bin/env python3
-"""Generate the current centered-five publication figure set from frozen evidence.
-
-The visible figure text intentionally omits internal release/version identifiers.
-Historical actor-351 evidence is not accepted by this generator.
-"""
-
 from __future__ import annotations
 
 import csv

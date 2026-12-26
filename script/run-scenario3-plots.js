@@ -11,17 +11,6 @@ if (process.env.CONDA_PREFIX) {
         process.platform === "win32" ? "python.exe" : "bin/python",
     ));
 }
-if (process.platform === "win32" && process.env.USERPROFILE) {
-    candidates.push(path.join(
-        process.env.USERPROFILE,
-        ".cache",
-        "codex-runtimes",
-        "codex-primary-runtime",
-        "dependencies",
-        "python",
-        "python.exe",
-    ));
-}
 candidates.push("python");
 
 let selected = null;

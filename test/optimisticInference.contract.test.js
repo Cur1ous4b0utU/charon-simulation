@@ -10,9 +10,6 @@ const {
 describe("OptimisticInferenceRegistry", function () {
     const proposerBond = ethers.parseEther("0.01");
     const challengerBond = ethers.parseEther("0.001");
-    // The repository's Hardhat network mines every two seconds. Keep the
-    // challenge window comfortably larger than fixture deployment latency so
-    // arithmetic tests cannot expire for wall-clock reasons.
     const challengeBlocks = 100;
 
     async function fixture(options = {}) {

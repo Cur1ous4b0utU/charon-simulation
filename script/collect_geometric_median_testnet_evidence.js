@@ -255,9 +255,6 @@ async function inspectRegistryDeployment(provider, network, verifierAddresses, r
                 address.toLowerCase() === verifierAddresses[index]?.toLowerCase());
         } catch { verifierBindingsMatch = false; }
     }
-    // The registry contains four immutable verifier addresses, so its deployed runtime
-    // hash necessarily differs for every valid binding. Code presence plus exact getter
-    // equality is the canonical artifact/binding check for this contract.
     return { ...deployment, codePresent: code !== "0x", runtimeHash, verifierBindingsMatch,
         currentArtifactMatch: code !== "0x" && verifierBindingsMatch };
 }
@@ -424,9 +421,6 @@ async function main() {
         throw new Error(`Expected chain ${networkConfig.chainId}, received ${network.chainId}`);
     }
     const artifacts = validateArtifacts();
-    // Validate and quantize the immutable source before any optional deployment.
-    // This prevents a paid deployment from preceding discovery of stale or
-    // malformed source-tensor provenance.
     const loadedSource = loadTranscriptWorkerModels(options.seed);
     const verifierInspections = {};
     for (const [kind, runtime] of Object.entries(artifacts.runtimes)) {

@@ -42,7 +42,3 @@ relay or measured utility in this campaign. The negative decision instead
 records a narrowly missed heterogeneity sub-gate relative to causal MPC. It does
 not invalidate the locked V2.9.4 final evidence and must not be converted into a
 pass by rounding, relaxing the margin or tuning after observing the result.
-
-For the manuscript, report the locked final campaign as the primary inferential
-result and this run as a fresh-seed, post-final deployment-equivalence
-replication with a qualified performance outcome.

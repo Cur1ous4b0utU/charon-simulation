@@ -1,5 +1,3 @@
-"""Plots for the crossed frozen-FRL-model x held-out-workload design."""
-
 from pathlib import Path
 import argparse
 import json
@@ -14,8 +12,6 @@ LABELS = {
     "contextual_bandit": "Contextual bandit",
 }
 
-# Main-paper comparison requested by the authors. Additional diagnostic baselines
-# remain in the raw summaries and crossed analysis, but are not drawn here.
 PUBLICATION_POLICIES = [
     "charon_frl_frozen",
     "acheron_static",

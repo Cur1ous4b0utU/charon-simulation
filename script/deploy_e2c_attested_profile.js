@@ -1,11 +1,5 @@
 "use strict";
 
-/**
- * Deploy the E2C threshold-attested adapter profile.
- * Safe default: read-only preflight. Paid writes require both --send and
- * --deploy-current. It can reuse a frozen E2 router or, only with the additional
- * --deploy-full-source-stack flag, deploy the current E1B-r2/E2 source stack.
- */
 const fs = require("fs");
 const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, "../.env") });

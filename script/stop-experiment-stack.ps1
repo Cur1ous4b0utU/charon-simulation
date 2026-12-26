@@ -22,8 +22,6 @@ foreach ($entry in $entries) {
     }
 }
 
-# npx/cmd can detach a Node child before its PID is observed. Remove only Node
-# processes created after this stack started; preserve anything already running.
 if ($null -ne $tracked.baselineNodePids) {
     $baselineNodePids = @($tracked.baselineNodePids | ForEach-Object { [int]$_ })
     $residualNodes = @(Get-Process node -ErrorAction SilentlyContinue |

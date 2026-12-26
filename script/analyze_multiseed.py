@@ -1,8 +1,3 @@
-"""Seed-level publication summaries with bootstrap confidence intervals.
-
-Raw rows are never smoothed. Inference uses one summary value per independent seed,
-avoiding pseudo-replication from treating steps within a run as independent runs.
-"""
 from pathlib import Path
 import json
 import re

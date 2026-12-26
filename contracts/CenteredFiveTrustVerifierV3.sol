@@ -1,9 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-/// @title CenteredFiveTrustVerifierV3
-/// @notice V3 arithmetic adjudicator for the 26-128-128-10 fixed actor and centered-five policy.
-/// @dev This is deliberately namespaced away from the historical 21,000-parameter/4D verifier.
 contract CenteredFiveTrustVerifierV3 {
     int256 public constant SCALE = 1_000_000_000;
     int256 public constant LN2 = 693_147_181;

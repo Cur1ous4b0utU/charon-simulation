@@ -1,12 +1,5 @@
 "use strict";
 
-// Deterministic deployment representation of the Phase-11 intrinsic-four
-// controller.  Training uses the real-valued normalized Helmert basis.  This
-// module commits a Q1e9 version of that basis for fixed-point and on-chain
-// use.  The first four lifted coordinates are rounded ties-away-from-zero;
-// the fifth is defined as their additive inverse, which preserves the exact
-// zero-sum MAUT invariant after quantization.
-
 const crypto = require("crypto");
 const {
     SCALE, roundDiv, quantize, dequantize, tanhFixed,
@@ -17,9 +10,6 @@ const BASIS_ID = "helmert_zero_sum_5x4_q1e9_v1";
 const MODEL_DOMAIN = "CHARON_INTRINSIC_FOUR_FIXED_ACTOR_V1";
 const ACTION_DOMAIN = "CHARON_INTRINSIC_FOUR_ACTION_V1";
 
-// Q1e9 rounded Helmert coefficients.  Each column has an exact zero sum.
-// The final row is derived after rounding in liftIntrinsic(), rather than
-// independently rounded, so every emitted five-dimensional delta sums to 0.
 const BASIS_Q1E9 = Object.freeze([
     Object.freeze([ 707106781n,  408248290n,  288675135n,  223606798n]),
     Object.freeze([-707106781n,  408248290n,  288675135n,  223606798n]),
@@ -72,9 +62,6 @@ function normalizeFrozenActor(source) {
         || source.actionSemantics?.mappingId !== "intrinsic_four") {
         throw new Error("Expected frozen Phase-11 intrinsic-four actor seed 7031");
     }
-    // inferFixed already supplies the exact 26-128-128-8 fixed arithmetic,
-    // but calls that historical shape dependent_fifth.  Its network inference
-    // is identical; lifting is deliberately replaced by this module.
     const inferenceModel = convertFrozenActor(source, {
         actionMapping: "dependent_fifth",
         sourceArtifactSha256: source.actorSha256,
@@ -125,9 +112,6 @@ function projectMappedWeights(currentWeights, mappedAction, options = {}) {
     if (mapped.reduce((sum, value) => sum + value, 0n) !== 0n) {
         throw new RangeError("Mapped intrinsic-four action must sum exactly to zero");
     }
-    // The historical fixed helper normalizes dependent-fifth directions.  For
-    // intrinsic-four, the active environment applies Bz directly before the
-    // bounded-simplex/rate-box projection, so reproduce that semantics here.
     const current = currentWeights.map(quantize);
     if (current.length !== 5 || current.reduce((sum, value) => sum + value, 0n) !== 100n * SCALE) {
         throw new RangeError("Current MAUT weights must be five values summing to 100");

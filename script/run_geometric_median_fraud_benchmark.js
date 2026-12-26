@@ -206,8 +206,6 @@ async function main() {
 
     const artifacts = validateArtifacts();
     ensureFreshOutputDir(outputDir);
-    // Reuse the project-local compiler cache. A per-run APPDATA would make
-    // Hardhat download solc again and would break offline reproducibility.
     const runtimeRoot = path.join(ROOT, ".run", "hardhat-vdf-development", "AppData");
     process.env.APPDATA = path.join(runtimeRoot, "Roaming");
     process.env.LOCALAPPDATA = path.join(runtimeRoot, "Local");

@@ -1,10 +1,3 @@
-/**
- * Capture transaction-linked evidence for the public-testnet -> local relay ->
- * public-testnet Charon pipeline. This is an integration evidence collector,
- * not a deterministic latency benchmark.
- *
- * Safe default: preflight only. Add --send to authorize paid transactions.
- */
 const fs = require("fs");
 const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, "../.env") });

@@ -1,5 +1,3 @@
-"""Generate a clearly scoped standalone zkTLS/VDF supplementary benchmark figure."""
-
 from __future__ import annotations
 
 import argparse

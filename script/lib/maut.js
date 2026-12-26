@@ -18,10 +18,6 @@ function normalizeCost(value, min, max) {
     return 1 - normalizeBenefit(value, min, max);
 }
 
-/**
- * Project a five-dimensional MAUT vector onto the bounded simplex.
- * The iterative redistribution is deterministic and preserves total weight.
- */
 function projectWeights(values, bounds = DEFAULT_BOUNDS) {
     assertFiniteVector(values);
     const { min, max, total } = bounds;
@@ -53,7 +49,6 @@ function projectWeights(values, bounds = DEFAULT_BOUNDS) {
     return rounded;
 }
 
-/** Five-action policy: action i increases MAUT dimension i by delta. */
 function applyIncreaseAction(weights, action, delta = 2, bounds = DEFAULT_BOUNDS) {
     assertFiniteVector(weights);
     if (!Number.isInteger(action) || action < 0 || action >= weights.length) {
@@ -66,13 +61,6 @@ function applyIncreaseAction(weights, action, delta = 2, bounds = DEFAULT_BOUNDS
     return projectWeights(candidate, bounds);
 }
 
-/**
- * Protocol V2.2 action space. Actions 0--4 increase the corresponding MAUT
- * coordinate, actions 5--9 decrease it, and action 10 holds the current
- * bounded-simplex point. Keeping the original increase actions at 0--4 makes
- * older diagnostic mappings unambiguous while adding the missing inverse and
- * no-op controls.
- */
 function applySignedAction(weights, action, delta = 2, bounds = DEFAULT_BOUNDS) {
     assertFiniteVector(weights);
     if (!Number.isInteger(action) || action < 0 || action > 10) {
@@ -97,7 +85,7 @@ function feasibleSignedActions(weights, delta = 2, bounds = DEFAULT_BOUNDS, tole
         const changed = proposed.some((value, index) => Math.abs(value - weights[index]) > tolerance);
         if (changed) feasible.push(action);
     }
-    feasible.push(10); // Hold is always feasible.
+    feasible.push(10);
     return feasible;
 }
 

@@ -1,40 +1,3 @@
-/**
- * ================================================================
- *  Isolated Sepolia Testnet Gas Cost Measurement
- * ================================================================
- *
- * PURPOSE (Reviewer Response — Environment Tách Biệt):
- *   This script measures REAL on-chain gas costs by calling verifier
- *   contracts deployed on Ethereum/Base Sepolia testnet.
- *
- *   It is COMPLETELY SEPARATE from the Hardhat local simulation.
- *   The gas numbers from this script are used in the paper's
- *   "Smart Contract Verification Cost" table.
- *
- * CONTRACTS TESTED:
- *   1. Groth16Verifier    — Batch message proof verification (~200K gas)
- *   2. WesolowskiVDF      — Proof of Data verification (~50K gas)
- *   3. MetricsVerifier    — ZK-TLS metrics proof verification (~200K gas)
- *   4. ZKMLVerifier       — Proof of Training verification (if deployed)
- *
- * METHODOLOGY:
- *   Each contract's verify function is called with valid/dummy inputs.
- *   The transaction receipt's gasUsed field is recorded.
- *   All measurements are taken on Sepolia testnet (not Hardhat local).
- *
- * USAGE:
- *   npx hardhat run script/test_sepolia_gas_only.js --network baseSepolia
- *
- * OUTPUT:
- *   metrics/sepolia_gas_report.csv
- *   Console table with gas costs per component
- *
- * NOTE FOR PAPER:
- *   "Smart contract verification costs were measured on Ethereum Sepolia
- *    testnet (chain ID 11155111) and Base Sepolia testnet (chain ID 84532)
- *    using deployed contracts. All gas figures represent actual EVM execution
- *    costs, not Hardhat simulation estimates."
- */
 const hre = require("hardhat");
 const fs = require("fs");
 const path = require("path");
@@ -44,7 +7,6 @@ const { buildPoseidon } = require("circomlibjs");
 const METRICS_DIR = path.join(__dirname, "../metrics");
 const REPORT_PATH = path.join(METRICS_DIR, "sepolia_gas_report.csv");
 
-// ==================== LOAD DEPLOYED ADDRESSES ====================
 function loadAddress(name) {
     const network = hre.network.name;
     const p = path.join(__dirname, `../deployments/${network}/${name}.json`);
@@ -78,7 +40,6 @@ async function main() {
     const gasPrice = feeData.gasPrice || 0n;
     console.log(`\n  Gas Price: ${hre.ethers.formatUnits(gasPrice, "gwei")} Gwei\n`);
 
-    // ==================== 1. Groth16Verifier (Batch ZKP) ====================
     const verifierAddr = loadAddress("Verifier");
     if (verifierAddr) {
         console.log("━".repeat(65));
@@ -94,12 +55,10 @@ async function main() {
                 console.log("     ⚠️  ZK artifacts not found. Skipping real proof generation.");
                 console.log("        Run 'node circuits/compile.js' first to build artifacts.\n");
             } else {
-                // Generate a real Groth16 proof
                 const poseidon = await buildPoseidon();
                 const F = poseidon.F;
                 const D = 20, BATCH = 10;
 
-                // Create dummy leaves
                 const leaves = [];
                 for (let i = 0; i < BATCH; i++) {
                     leaves.push(poseidon([BigInt(i + 1), BigInt(i + 100), BigInt(i + 200), BigInt(i)]));
@@ -133,7 +92,6 @@ async function main() {
                     pathElements: pE, pathIndices: pI
                 };
 
-                // Measure proof generation time and RAM
                 const memBefore = process.memoryUsage();
                 const proofStart = Date.now();
                 const { proof, publicSignals } = await snarkjs.groth16.fullProve(input, wasmPath, zkeyPath);
@@ -145,7 +103,6 @@ async function main() {
                 console.log(`     Proof generated in ${proofTime}ms`);
                 console.log(`     RAM delta: ${ramUsedMB} MB (Peak RSS: ${peakRSSMB} MB)`);
 
-                // Format for Solidity
                 const cd = await snarkjs.groth16.exportSolidityCallData(proof, publicSignals);
                 const ca = JSON.parse("[" + cd + "]");
                 const pA = [BigInt(ca[0][0]), BigInt(ca[0][1])];
@@ -153,7 +110,6 @@ async function main() {
                 const pC = [BigInt(ca[2][0]), BigInt(ca[2][1])];
                 const pubSigs = ca[3].map(s => BigInt(s));
 
-                // Call verifyProof estimateGas on Sepolia (view function)
                 const Verifier = await hre.ethers.getContractAt("Groth16Verifier", verifierAddr);
                 const gasEstimate = await Verifier.verifyProof.estimateGas(pA, pB, pC, pubSigs);
                 const gasUsed = Number(gasEstimate);
@@ -182,7 +138,6 @@ async function main() {
         console.log("  1. Groth16Verifier: NOT DEPLOYED on", network);
     }
 
-    // ==================== 2. WesolowskiVDF (Proof of Data) ====================
     const vdfAddr = loadAddress("WesolowskiVDF");
     if (vdfAddr) {
         console.log("━".repeat(65));
@@ -193,20 +148,15 @@ async function main() {
         try {
             const VDF = await hre.ethers.getContractAt("WesolowskiVDF", vdfAddr);
 
-            // Compute VDF output locally: seed^iterations mod N
             const seed = 12345n;
-            const iterations = 1000n; // Small for testnet gas measurement
+            const iterations = 1000n;
             const N_MOD = 0xC466184039382218770265147726563336718872288111663044026601n;
             let result = seed % N_MOD;
             for (let i = 0n; i < iterations; i++) result = (result * result) % N_MOD;
 
-            // Call verify on Sepolia (view function — estimateGas for cost)
             const gasEstimate = await VDF.verify.estimateGas(seed, iterations, result, "0x");
             console.log(`     ✅ Gas Used (estimateGas): ${gasEstimate}`);
 
-            // Also do a real tx to get accurate receipt
-            // VDF.verify is a view function, so we use staticCall for gas, 
-            // but to get a receipt we wrap in a helper or just log estimateGas
             const costETH = hre.ethers.formatEther(gasEstimate * gasPrice);
             console.log(`     💰 Cost: ${costETH} ETH\n`);
 
@@ -227,7 +177,6 @@ async function main() {
         console.log("  2. WesolowskiVDF: NOT DEPLOYED on", network);
     }
 
-    // ==================== 3. MetricsVerifier (ZK-TLS) ====================
     const mvAddr = loadAddress("MetricsVerifier");
     if (mvAddr) {
         console.log("━".repeat(65));
@@ -238,7 +187,6 @@ async function main() {
         try {
             const MV = await hre.ethers.getContractAt("MetricsVerifier", mvAddr);
 
-            // Use dummy proof inputs (will return false but still costs gas)
             const dummyA = [1n, 2n];
             const dummyB = [[1n, 2n], [3n, 4n]];
             const dummyC = [1n, 2n];
@@ -267,7 +215,6 @@ async function main() {
         console.log("  3. MetricsVerifier: NOT DEPLOYED on", network);
     }
 
-    // ==================== SUMMARY TABLE ====================
     console.log("\n" + "═".repeat(65));
     console.log("  SUMMARY — Sepolia Testnet Gas Costs");
     console.log("═".repeat(65));
@@ -282,7 +229,6 @@ async function main() {
     }
     console.log("  └───────────────────────┴──────────────┴────────────────────┘");
 
-    // ==================== SAVE CSV ====================
     const header = "timestamp,network,chain_id,component,contract_address,gas_used,cost_eth,proving_time_ms,peak_ram_mb\n";
     if (!fs.existsSync(REPORT_PATH)) fs.writeFileSync(REPORT_PATH, header);
 

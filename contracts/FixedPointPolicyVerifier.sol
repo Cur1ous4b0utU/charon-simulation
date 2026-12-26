@@ -1,10 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-/// @title FixedPointPolicyVerifier
-/// @notice Canonical residual-to-MAUT projection and deterministic accept/hold adjudicator.
-/// @dev Scores are committed inputs. Recomputing their telemetry-derived values belongs to
-///      the candidate/routing statement integrated at E2.
 contract FixedPointPolicyVerifier {
     int256 public constant SCALE = 1_000_000_000;
     int256 public constant MIN_WEIGHT = 12_000_000_000;

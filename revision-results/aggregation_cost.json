@@ -1,0 +1,60 @@
+{
+ "cpu": "Apple M1",
+ "node": "v26.7.0",
+ "rows": [
+  {
+   "N": 10,
+   "d": 62218,
+   "floatingMs": 14,
+   "fixedPointWithCommitmentsMs": 1467
+  },
+  {
+   "N": 30,
+   "d": 62218,
+   "floatingMs": 60,
+   "fixedPointWithCommitmentsMs": 4298
+  },
+  {
+   "N": 60,
+   "d": 62218,
+   "floatingMs": 83,
+   "fixedPointWithCommitmentsMs": 8604
+  },
+  {
+   "N": 100,
+   "d": 62218,
+   "floatingMs": 126,
+   "fixedPointWithCommitmentsMs": 14464
+  },
+  {
+   "N": 200,
+   "d": 62218,
+   "floatingMs": 253,
+   "fixedPointWithCommitmentsMs": 30142
+  },
+  {
+   "N": 30,
+   "d": 15554,
+   "floatingMs": 10,
+   "fixedPointWithCommitmentsMs": 1072
+  },
+  {
+   "N": 30,
+   "d": 31109,
+   "floatingMs": 19,
+   "fixedPointWithCommitmentsMs": 2154
+  },
+  {
+   "N": 30,
+   "d": 124436,
+   "floatingMs": 78,
+   "fixedPointWithCommitmentsMs": 8952
+  },
+  {
+   "N": 30,
+   "d": 248872,
+   "floatingMs": 160,
+   "fixedPointWithCommitmentsMs": 18404
+  }
+ ]
+}

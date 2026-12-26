@@ -1,5 +1,3 @@
-"""Publication-ready plots for the frozen Scenario 1 held-out protocol."""
-
 from pathlib import Path
 import argparse
 import json
@@ -52,7 +50,6 @@ def main():
     policies = list(dict.fromkeys(data["policy"]))
     loads = sorted(data["offered_load_tps"].unique())
 
-    # Primary endpoint with seed-level 95% bootstrap confidence intervals.
     selected_load = loads[0] if len(loads) > 1 else loads[0]
     subset = data[data["offered_load_tps"] == selected_load]
     means, low, high = [], [], []
@@ -68,7 +65,6 @@ def main():
     ax.grid(axis="y", alpha=0.25)
     save(fig, output_dir, "scenario1_heldout_primary_utility")
 
-    # Utility/latency trade-off; it intentionally avoids a universal winner rank.
     grouped = subset.groupby("policy", as_index=False).agg(
         utility=("mean_evaluation_utility", "mean"),
         p95=("p95_e2e_ms", "mean"),

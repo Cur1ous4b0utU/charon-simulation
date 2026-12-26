@@ -5,25 +5,6 @@ include "circomlib/circuits/comparators.circom";
 include "circomlib/circuits/gates.circom";
 include "circomlib/circuits/poseidon.circom";
 
-/*
- * Charon robust aggregation fraud-proof circuit.
- *
- * The proposal commits to:
- *   - 30 worker DQN model roots, collected under workerModelRootsRoot;
- *   - the coordinate-wise-median global DQN model under globalModelRoot;
- *   - all 30 x 5 worker MAUT vectors under workerMautCommitment.
- *
- * A challenge selects one of the 5,509 Protocol V2 DQN coordinates. The proof opens that
- * coordinate for every worker and for the global model, proves the even-sample
- * coordinate median exactly as lowerMiddle + upperMiddle (twice the median),
- * and proves all five normalized MAUT weights in the same proof.
- *
- * The construction is an optimistic fraud proof: every incorrect committed
- * DQN coordinate is challengeable without placing the entire model in one
- * circuit. Data availability of the committed updates remains a protocol
- * precondition for an honest challenger.
- */
-
 template CompareSwap(BITS) {
     signal input left;
     signal input right;
@@ -38,10 +19,6 @@ template CompareSwap(BITS) {
     high <== left + less.out * (right - left);
 }
 
-/*
- * Odd-even transposition is a fixed sorting network. It has deterministic
- * topology, handles duplicate values, and avoids witness-selected branches.
- */
 template OddEvenSort(N, BITS) {
     signal input values[N];
     signal output sorted[N];
@@ -124,10 +101,6 @@ template RobustAggregationFraudProof() {
     var GLOBAL_VALUE_DOMAIN = 1003;
     var MAUT_DOMAIN = 1004;
 
-    /*
-     * Public proposal binding. proofDomain is computed by the registry from
-     * chain id, contract, proposer, and proposal id before roots are accepted.
-     */
     signal input proofDomain;
     signal input workerModelRootsRoot;
     signal input globalModelRoot;
@@ -135,14 +108,12 @@ template RobustAggregationFraudProof() {
     signal input challengedCoordinate;
     signal input proposedMautWeights[NUM_MAUT];
 
-    // Private DQN coordinate openings.
     signal input workerCoordinateValues[NUM_WORKERS];
     signal input workerModelPaths[NUM_WORKERS][MODEL_TREE_DEPTH];
     signal input workerRootPaths[NUM_WORKERS][WORKER_ROOT_TREE_DEPTH];
     signal input globalCoordinateTwice;
     signal input globalModelPath[MODEL_TREE_DEPTH];
 
-    // Private worker MAUT vectors, quantized to basis points (0..10,000).
     signal input workerMautWeights[NUM_WORKERS][NUM_MAUT];
 
     component coordinateBits = Num2Bits(MODEL_TREE_DEPTH);
@@ -152,7 +123,6 @@ template RobustAggregationFraudProof() {
     coordinateInRange.in[1] <== MODEL_SIZE;
     coordinateInRange.out === 1;
 
-    // Prove every worker coordinate against its model root and the outer root.
     component workerLeaves[NUM_WORKERS];
     component workerInnerPaths[NUM_WORKERS];
     component workerRootLeaves[NUM_WORKERS];
@@ -188,7 +158,6 @@ template RobustAggregationFraudProof() {
         workerOuterPaths[worker].root === workerModelRootsRoot;
     }
 
-    // Prove that the committed global coordinate is the exact even-sample median.
     component modelSort = OddEvenSort(NUM_WORKERS, 32);
     for (var worker = 0; worker < NUM_WORKERS; worker++) {
         modelSort.values[worker] <== workerCoordinateValues[worker];
@@ -211,7 +180,6 @@ template RobustAggregationFraudProof() {
     }
     globalPath.root === globalModelRoot;
 
-    // Bind all 150 worker MAUT inputs to the proposal.
     signal mautCommitmentState[NUM_WORKERS * NUM_MAUT + 1];
     component mautSeed = Poseidon(2);
     mautSeed.inputs[0] <== MAUT_DOMAIN;
@@ -230,7 +198,6 @@ template RobustAggregationFraudProof() {
     }
     mautCommitmentState[NUM_WORKERS * NUM_MAUT] === workerMautCommitment;
 
-    // Coordinate median for all five MAUT objectives.
     component mautSorts[NUM_MAUT];
     signal medianTwice[NUM_MAUT];
     signal medianSumTwice;
@@ -249,11 +216,6 @@ template RobustAggregationFraudProof() {
     nonZeroMedianSum.in <== medianSumTwice;
     nonZeroMedianSum.out === 0;
 
-    /*
-     * Match Math.round((median / sum) * 100) for non-negative values:
-     * floor((2 * medianTwice * 100 + medianSumTwice) /
-     *       (2 * medianSumTwice)).
-     */
     signal divisor;
     divisor <== 2 * medianSumTwice;
     signal rounded[NUM_MAUT];

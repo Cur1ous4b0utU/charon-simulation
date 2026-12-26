@@ -1,6 +1,5 @@
 "use strict";
 
-/** Resume the recoverable e2c-full-stack-deployment-01 without redeploying source contracts. */
 const fs = require("fs");
 const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, "../.env") });

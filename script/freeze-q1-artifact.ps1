@@ -15,8 +15,6 @@ $runIdBytes = [Text.Encoding]::UTF8.GetBytes($RunId)
 $runIdHasher = [Security.Cryptography.SHA256]::Create()
 try { $stageTag = ([BitConverter]::ToString($runIdHasher.ComputeHash($runIdBytes))).Replace("-", "").Substring(0, 6).ToLowerInvariant() }
 finally { $runIdHasher.Dispose() }
-# Keep the staging path deliberately short: several frozen evidence manifests have long canonical names,
-# and Windows PowerShell Copy-Item still observes the legacy MAX_PATH limit on some hosts.
 $snapshot = Join-Path $releaseRoot ".s-$stageTag"
 $zip = Join-Path $releaseRoot "$RunId.zip"
 $bundle = Join-Path $releaseRoot "$RunId.bundle"
@@ -45,7 +43,7 @@ foreach ($directory in $sourceDirectories) {
 }
 $rootFiles = @("package.json", "package-lock.json", "requirements.txt", "hardhat.config.js", ".gitignore",
     "README.md", "REPRODUCE.md", "POST_FINAL_EXPERIMENT_PROTOCOL.md",
-    "E0_E5_ROADMAP_STATUS.md", "E5_FIXED_RUNTIME_REPLICATION_RESULTS.md", "CLAIM_MATRIX.md")
+    "E0_E5_ROADMAP_STATUS.md", "E5_FIXED_RUNTIME_REPLICATION_RESULTS.md")
 foreach ($file in $rootFiles) { if (Test-Path $file) { Copy-Item -LiteralPath $file -Destination $snapshot } }
 
 $evidenceDirectories = @(
@@ -105,7 +103,6 @@ $status = @(& git -C $snapshot status --porcelain)
 if ($status.Count) { throw "Artifact snapshot is not clean after commit" }
 Set-Content -LiteralPath (Join-Path $releaseRoot "$RunId-IMMUTABLE_COMMIT.txt") -Value $artifactCommit -Encoding ascii
 
-# A self-contained Git bundle preserves the immutable history; the ZIP is the DOI upload artifact.
 & git -C $snapshot bundle create $bundle --all
 if ($LASTEXITCODE -ne 0) { throw "git bundle creation failed" }
 & git -C $snapshot archive --format=zip --output=$zip HEAD
