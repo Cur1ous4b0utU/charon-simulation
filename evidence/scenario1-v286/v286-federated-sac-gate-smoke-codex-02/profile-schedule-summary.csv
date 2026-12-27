@@ -1,5 +1,0 @@
-relay_profile,schedule_family,sac_minus_static,sac_minus_causal_mpc,sac_minus_centralized_initialization
-trace_grounded,persistent_blocks,0.0012850706834014458,-0.0015427271202610449,0
-trace_grounded,alternating_blocks,0.0004505010474458171,0.000923874095594357,0
-pareto_stress,persistent_blocks,0.00605241126102013,-0.000476409001177569,0.0019517252440619526
-pareto_stress,alternating_blocks,0.008107420499369633,0.0003509462194601909,0
